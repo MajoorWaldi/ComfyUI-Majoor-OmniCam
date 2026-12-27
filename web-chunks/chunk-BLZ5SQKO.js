@@ -1,5 +1,5 @@
-import { y as p, g as _, a as L, by as D, U as O, S as T, s as ee, bq as P, b_ as te } from "./chunk-Bm_76-Qn.js";
-import { a as ae, U as oe } from "./chunk-Bp4o9iRh.js";
+import { y as p, g as _, a as L, by as D, U as O, S as T, s as ee, bq as P, b_ as te } from "./chunk-ChlLg3-z.js";
+import { a as ae, U as oe } from "./chunk-CAg7F9rV.js";
 import { d as $, n as re } from "./chunk-eDH1quSt.js";
 function Pe(e, t) {
   const a = { "add-camera": "Create a new animated camera from the current view", record: "Record the primary camera preview as a proxy playblast", "load-card": "Replace the subject card with an image or video", "add-card": "Create another image or video card", "load-model": "Import a local GLB, OBJ, FBX, STL, or PLY scene", "reset-camera": "Reset the active camera transform and lens", play: "Play or stop the timeline (Space)", key: "Insert or replace a key at the playhead (I)", "auto-key": "Record camera or object edits at the playhead", "delete-key": "Delete the selected keyframe (Delete)", "copy-key": "Copy the selected keyframe (Ctrl/Cmd+C)", "paste-key": "Paste a keyframe at the playhead (Ctrl/Cmd+V)", "previous-key": "Jump to the previous keyframe (,)", "next-key": "Jump to the next keyframe (.)", "previous-frame": "Move one frame backward (Left Arrow)", "next-frame": "Move one frame forward (Right Arrow)", "toggle-camera-view": "Show or hide the camera preview strip", "update-key": "Store the current camera view in the selected key", "view-key": "Load the selected key's camera view" };

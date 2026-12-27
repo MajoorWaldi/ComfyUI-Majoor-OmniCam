@@ -13,7 +13,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   was not reviewed. Confirmed false positives are listed in `docs/SECURITY.md`.
 - The Video menu chooses what a playblast records: Grey layout (default), Depth,
   Contours, Lit render or Normals. The depth range is constant over the shot.
-- Model preview shows exactly the image the playblast will record.
+- Model preview shows exactly the image the playblast will record, from the
+  editor or next to REC on the node.
 - Record depth cues adds points and a floor grid to a nearly empty scene.
 - Monitor profiles for HappyWan, Wan 3.0, MAGI-2, Meta Muse Video and LTX 2.5
   Layout to Render, with the duration, size and fps limits of each model.

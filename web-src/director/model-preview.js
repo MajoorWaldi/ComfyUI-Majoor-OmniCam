@@ -10,6 +10,8 @@ function syncControls(ui) {
     button.classList.toggle("active", Boolean(ui.modelPreview));
     button.setAttribute("aria-pressed", String(Boolean(ui.modelPreview)));
   }
+  // The node's own button sits outside this root.
+  ui.runtime?.dispatchEvent(new CustomEvent("modelpreviewchange", { detail: { active: Boolean(ui.modelPreview) } }));
 }
 
 /** Fits the canvas to the output and measures what a control pass needs. */

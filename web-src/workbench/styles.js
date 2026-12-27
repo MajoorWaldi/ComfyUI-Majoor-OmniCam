@@ -75,10 +75,13 @@ export const WORKBENCH_STYLES = `
   .oc-node-shell-actions>button{flex:1 1 0}
   .oc-node-shell-secondary{padding:6px 10px;border-radius:6px;background:var(--oc-bg-control);border:1px solid var(--oc-border-default);color:var(--oc-text-primary);font-weight:600;cursor:pointer}
   .oc-node-shell-secondary:hover{border-color:${TOKENS.accent}}
-  .oc-node-shell-record{padding:6px 10px;border-radius:6px;background:var(--oc-bg-control);border:1px solid var(--oc-border-default);color:var(--oc-text-primary);font-weight:600;cursor:pointer;white-space:nowrap}
+  .oc-node-shell-record,.oc-node-shell-model-preview{padding:6px 10px;border-radius:6px;background:var(--oc-bg-control);border:1px solid var(--oc-border-default);color:var(--oc-text-primary);font-weight:600;cursor:pointer;white-space:nowrap}
   .oc-node-shell-record:hover:not(:disabled){border-color:${TOKENS.error};color:${TOKENS.error}}
   .oc-node-shell-record:disabled{opacity:.8;cursor:default;border-color:${TOKENS.error};color:${TOKENS.error}}
-  .oc-node-shell-record:focus-visible{outline:2px solid ${TOKENS.accent};outline-offset:2px}
+  .oc-node-shell-model-preview:hover:not(:disabled){border-color:${TOKENS.accent}}
+  .oc-node-shell-model-preview[aria-pressed="true"]{background:${TOKENS.accentSolid};border-color:${TOKENS.accentSolid};color:#fff}
+  .oc-node-shell-model-preview:disabled{opacity:.6;cursor:default}
+  .oc-node-shell-record:focus-visible,.oc-node-shell-model-preview:focus-visible{outline:2px solid ${TOKENS.accent};outline-offset:2px}
   .oc-node-shell-open{white-space:nowrap;padding:6px 10px;border-radius:6px;background:${TOKENS.accentSolid};border:1px solid ${TOKENS.accentSolid};color:#fff;font-weight:600;cursor:pointer;transition:filter .15s ease}
   .oc-node-shell-open:hover{filter:brightness(1.12)}
   .oc-node-shell-open:focus-visible{outline:2px solid ${TOKENS.accent};outline-offset:2px}
@@ -101,6 +104,7 @@ export const WORKBENCH_STYLES = `
   .oc-director-node[data-live="true"] .oc-node-shell-status{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .oc-director-node[data-live="true"] .oc-node-shell-actions{flex:none;margin:0 0 0 auto}
   .oc-director-node[data-live="true"] .oc-node-shell-open,
+  .oc-director-node[data-live="true"] .oc-node-shell-model-preview,
   .oc-director-node[data-live="true"] .oc-node-shell-record{padding:3px 10px;font-size:11px}
   .oc-director-node[data-live="true"] .oc-node-shell-progress{position:absolute;left:0;right:0;bottom:0;height:3px;border:none;border-radius:0}
   @container (max-width:520px){

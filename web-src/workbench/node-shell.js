@@ -20,7 +20,7 @@ import { OMNICAM_VERSION } from "../shared/version.js";
 // image. Director is the only kind that exists today.
 const VIDEO_PREVIEW_KINDS = new Set(["director"]);
 
-export function createNodeShell({ kind, title, buttonLabel, onOpen, secondaryLabel, onSecondary, recordLabel, recordTitle, onRecord }) {
+export function createNodeShell({ kind, title, buttonLabel, onOpen, secondaryLabel, onSecondary, modelPreviewLabel, modelPreviewTitle, onModelPreview, recordLabel, recordTitle, onRecord }) {
   injectWorkbenchStyles(document);
 
   const root = document.createElement("div");
@@ -92,6 +92,16 @@ export function createNodeShell({ kind, title, buttonLabel, onOpen, secondaryLab
     secondaryButton.className = "oc-node-shell-secondary";
     secondaryButton.textContent = secondaryLabel;
   }
+  // Optional on/off action (Director: show the recorded image in the live view).
+  let modelPreviewButton = null;
+  if (modelPreviewLabel) {
+    modelPreviewButton = document.createElement("button");
+    modelPreviewButton.type = "button";
+    modelPreviewButton.className = "oc-node-shell-model-preview";
+    modelPreviewButton.textContent = modelPreviewLabel;
+    modelPreviewButton.title = modelPreviewTitle ?? "";
+    modelPreviewButton.setAttribute("aria-pressed", "false");
+  }
   // Optional record action beside Open (Director: record the playblast
   // without opening the editor).
   let recordButton = null;
@@ -104,7 +114,7 @@ export function createNodeShell({ kind, title, buttonLabel, onOpen, secondaryLab
   }
   const actionsEl = document.createElement("div");
   actionsEl.className = "oc-node-shell-actions";
-  actionsEl.append(...[secondaryButton, recordButton, openButton].filter(Boolean));
+  actionsEl.append(...[secondaryButton, modelPreviewButton, recordButton, openButton].filter(Boolean));
 
   const versionEl = document.createElement("span");
   versionEl.className = "oc-node-shell-version";
@@ -116,6 +126,7 @@ export function createNodeShell({ kind, title, buttonLabel, onOpen, secondaryLab
   const abort = new AbortController();
   openButton.addEventListener("click", (event) => onOpen?.(event), { signal: abort.signal });
   secondaryButton?.addEventListener("click", (event) => onSecondary?.(event), { signal: abort.signal });
+  modelPreviewButton?.addEventListener("click", (event) => onModelPreview?.(event), { signal: abort.signal });
   recordButton?.addEventListener("click", (event) => onRecord?.(event), { signal: abort.signal });
 
   function stopVideo() {
@@ -136,7 +147,11 @@ export function createNodeShell({ kind, title, buttonLabel, onOpen, secondaryLab
       if (!recordButton) return;
       recordButton.disabled = busy;
       recordButton.textContent = busy ? label : recordLabel;
+      if (modelPreviewButton) modelPreviewButton.disabled = busy;
       root.dataset.recording = String(busy);
+    },
+    setModelPreview(active) {
+      modelPreviewButton?.setAttribute("aria-pressed", String(active));
     },
     setTitle(value) {
       titleTextEl.textContent = value ?? "";

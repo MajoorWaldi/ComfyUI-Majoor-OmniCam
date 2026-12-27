@@ -1,4 +1,4 @@
-import { P as d, c as _, y as k, S as w, C as W, g as v, E as u, F as x, s as K, a as M, G as z } from "./chunk-Bm_76-Qn.js";
+import { P as d, c as _, y as k, S as w, C as W, g as v, E as u, F as x, s as K, a as M, G as z } from "./chunk-ChlLg3-z.js";
 import { a as C } from "./chunk-eDH1quSt.js";
 const L = 360;
 function E({ containerWidth: e, otherColumnWidth: a = 0, resizeGutterWidth: o = 18, staticMax: r }) {

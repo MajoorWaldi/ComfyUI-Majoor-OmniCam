@@ -150,6 +150,15 @@ async function recordPlayblast(runtime) {
   }
 }
 
+/** The node's Model preview button: toggles it in the live inline editor, brought up first if needed. */
+async function toggleShellModelPreview(runtime) {
+  const ui = await runtime.inlineView.show();
+  if (!ui) return;
+  await ui.webglReady;
+  const { toggleModelPreview } = await import("./model-preview.js");
+  await toggleModelPreview(ui);
+}
+
 export function attachDirectorShell(node) {
   if (node.__majoorOmniCamDirectorRuntime) return node.__majoorOmniCamDirectorRuntime;
 
@@ -175,6 +184,7 @@ export function attachDirectorShell(node) {
     container: inlineHost,
     onLiveChange: (live) => {
       widgetRoot.dataset.live = String(live);
+      if (!live) runtime.shell?.setModelPreview(false);
       updateShell(runtime);
     },
     onRetire: (ui) => refreshDirectorPreview(runtime, ui),
@@ -188,6 +198,9 @@ export function attachDirectorShell(node) {
     onOpen: (event) => { void inlineView.expand(event.currentTarget); },
     secondaryLabel: t("LIVE VIEW"),
     onSecondary: () => { void inlineView.show(); },
+    modelPreviewLabel: t("Model preview"),
+    modelPreviewTitle: t("Show exactly what the playblast will record"),
+    onModelPreview: () => { void toggleShellModelPreview(runtime); },
     recordLabel: t("● REC"),
     recordTitle: t("Record the playblast without opening the editor"),
     onRecord: () => { void recordPlayblast(runtime); },
@@ -199,6 +212,7 @@ export function attachDirectorShell(node) {
     shell.setRecording(true, `${frame}/${total}`);
     shell.setProgress(frame / total);
   });
+  runtime.addEventListener("modelpreviewchange", (event) => shell.setModelPreview(event.detail.active));
   widgetRoot.append(shell.root, inlineHost);
   updateShell(runtime);
   runtime.addEventListener("statechange", () => updateShell(runtime));
