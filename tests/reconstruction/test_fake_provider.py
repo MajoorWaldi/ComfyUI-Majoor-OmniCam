@@ -15,16 +15,12 @@ from .fakes import FakeCancelToken, FakeReconstructionProvider
 def test_fake_provider_protocol_conformance():
     provider: ReconstructionProvider = FakeReconstructionProvider()
     assert provider.provider_id == "fake"
-    caps = provider.capabilities()
-    assert caps.available is True
-    assert "geometry" in caps.modes
-    assert "annotated_input" in caps.source_kinds
 
 
 def test_fake_provider_evidence_structure():
     provider = FakeReconstructionProvider(grid_size=16)
     source = ReconstructionSource(kind="annotated_input", value="room.png")
-    settings = ReconstructionSettings(provider="fake")
+    settings = ReconstructionSettings()
 
     progress_events = []
 
@@ -56,7 +52,7 @@ def test_fake_provider_handles_cancellation():
     with pytest.raises(RuntimeError, match="cancelled"):
         provider.reconstruct(
             ReconstructionSource(kind="annotated_input", value="room.png"),
-            ReconstructionSettings(provider="fake"),
+            ReconstructionSettings(),
             cancel=token,
         )
 
@@ -66,5 +62,5 @@ def test_fake_provider_simulated_failure():
     with pytest.raises(RuntimeError, match="Fake provider inference failure"):
         provider.reconstruct(
             ReconstructionSource(kind="annotated_input", value="room.png"),
-            ReconstructionSettings(provider="fake"),
+            ReconstructionSettings(),
         )

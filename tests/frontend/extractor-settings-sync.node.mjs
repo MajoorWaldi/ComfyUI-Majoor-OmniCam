@@ -18,7 +18,7 @@ import { RECON_PANEL_FIELDS } from "../../web-src/extractor/reconstruction/setti
 // unless it owns that input.
 const ALL_EXECUTE_WIDGETS = {
   extract_mode: "camera_track",
-  method: "dpvo",
+  method: "pycolmap",
   lens_mode: "fixed",
   fov_degrees: 42,
   focal_length_mm: 35,

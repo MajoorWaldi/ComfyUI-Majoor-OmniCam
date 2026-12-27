@@ -11,7 +11,7 @@ from omnicam.reconstruction.multiview.camera_track import build_scan_camera_trac
 from omnicam.reconstruction.multiview.coordinates import (
     CV_TO_OMNICAM,
     camera_world_position,
-    normalize_vggt_evidence,
+    normalize_multiview_evidence,
 )
 from omnicam.reconstruction.multiview.types import MultiViewEvidence, ViewCameraEvidence
 
@@ -48,13 +48,13 @@ def _evidence():
         points_world=points,
         point_confidence=None,
         cameras=cams,
-        provider_id="fake_vggt",
+        provider_id="fake_multiview",
         provider_version="0",
     )
 
 
 def test_anchor_camera_lands_at_origin_looking_down_minus_z():
-    norm = normalize_vggt_evidence(_evidence())
+    norm = normalize_multiview_evidence(_evidence())
     anchor = norm.cameras[0]
     pos = camera_world_position(anchor)
     assert np.allclose(pos, [0.0, 0.0, 0.0], atol=1e-9)
@@ -65,7 +65,7 @@ def test_anchor_camera_lands_at_origin_looking_down_minus_z():
 
 
 def test_camera_to_the_right_stays_to_the_right():
-    norm = normalize_vggt_evidence(_evidence())
+    norm = normalize_multiview_evidence(_evidence())
     right_cam_pos = camera_world_position(norm.cameras[1])
     assert right_cam_pos[0] == pytest.approx(1.0, abs=1e-9)  # still +X
     assert right_cam_pos[1] == pytest.approx(0.0, abs=1e-9)
@@ -74,7 +74,7 @@ def test_camera_to_the_right_stays_to_the_right():
 
 def test_points_and_cameras_share_one_rigid_transform_no_reflection():
     ev = _evidence()
-    norm = normalize_vggt_evidence(ev)
+    norm = normalize_multiview_evidence(ev)
     # With E0 = I the global transform is exactly the axis flip F.
     expected_pts = (ev.points_world @ CV_TO_OMNICAM[:3, :3].T)
     assert np.allclose(norm.points_world, expected_pts, atol=1e-9)
@@ -85,7 +85,7 @@ def test_points_and_cameras_share_one_rigid_transform_no_reflection():
 
 
 def test_scan_camera_track_is_one_track_with_frame_keyframes():
-    norm = normalize_vggt_evidence(_evidence())
+    norm = normalize_multiview_evidence(_evidence())
     track = build_scan_camera_track(
         norm.cameras, fps=24.0, duration_frames=48, width=640, height=480
     )

@@ -87,6 +87,23 @@ jobs:
         # Blocking: the bytes that ship must contain no dev paths, no missing
         # runtime files, and none of the scanner triggers 0.3.1 removed.
         run: python scripts/registry_package_audit.py node.zip --json-out registry-audit.json
+      - name: Scan the exact Registry archive with YARA
+        # Blocking: a match that is not in registry_false_positives.json has to
+        # be read by a person before this version can be published.
+        run: python scripts/registry_yara_scan.py node.zip --json-out registry-yara.json --markdown-out registry-yara.md
+      - name: Preserve the YARA report
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: majoor-omnicam-yara-report
+          path: |
+            registry-yara.json
+            registry-yara.md
+          retention-days: 90
+          if-no-files-found: warn
+      - name: Show the YARA report
+        if: always()
+        run: test ! -f registry-yara.md || cat registry-yara.md >> "$GITHUB_STEP_SUMMARY"
       - name: Fingerprint exact Registry archive
         run: sha256sum node.zip > registry-node.sha256
       - name: Resolve release version
@@ -166,6 +183,17 @@ jobs:
           test -d web-chunks
           pip install -r requirements-dev.txt
           pytest -q tests/test_release_contract.py
+      - uses: actions/download-artifact@v5
+        with:
+          name: majoor-omnicam-registry-evidence-${{ needs.release-build.outputs.version }}
+          path: .registry-evidence
+      - name: Check that the published files are the scanned ones
+        # `comfy node publish` packs again from this checkout. Pack here first:
+        # the upload is refused unless it holds exactly the audited files.
+        run: |
+          comfy --skip-prompt --no-enable-telemetry node pack
+          python scripts/compare_archives.py .registry-evidence/node.zip node.zip
+          rm node.zip
       - name: Publish Custom Node
         # Do not use the pinned publish-node composite action here: that action
         # performs its own actions/checkout, whose default git clean removes the

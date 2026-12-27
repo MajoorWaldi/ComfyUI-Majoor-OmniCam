@@ -5,6 +5,152 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.5.0] - 2026-12-27
+
+### Added
+
+- Releases scan the packed Registry archive with YARA and stop on any match that
+  was not reviewed. Confirmed false positives are listed in `docs/SECURITY.md`.
+- The Video menu chooses what a playblast records: Grey layout (default), Depth,
+  Contours, Lit render or Normals. The depth range is constant over the shot.
+- Model preview shows exactly the image the playblast will record, from the
+  editor or next to REC on the node.
+- Record depth cues adds points and a floor grid to a nearly empty scene.
+- Monitor profiles for HappyWan, Wan 3.0, MAGI-2, Meta Muse Video and LTX 2.5
+  Layout to Render, with the duration, size and fps limits of each model.
+- The Monitor names the video each model wants and warns when the playblast was
+  recorded as another type.
+- Shot Size frames the subject from extreme close-up to extreme wide shot. The
+  Agent can use it too (`camera.frame_shot`).
+- Storyboard Sheet, and First & Last Frames for image-to-video models.
+- Built-in asset kit: 91 models at real size (props, buildings, nature,
+  vehicles, 4 rigged characters with 11 clips and 12 animated animals), written
+  locally at start-up without any download.
+- Ten ready-made Sets in the Asset Browser add a furnished room, a street or a
+  park as one group, in one undo step.
+- Scene Reconstruct can swap its boxes for models of the built-in kit; no library
+  has to be installed first.
+- The Asset Browser shows real sizes, edits or removes your own assets, imports
+  several files at once and clears entries whose model file is gone.
+- An OmniCam skill for ComfyUI's own Agent, in `docs/agent-skill/`.
+- ComfyUI's own Agent can build a Director scene through the new `scene_edit`
+  widget. The OmniCam skill explains how.
+- The Director Agent knows the scene and the whole catalogue from the start,
+  places ready-made Sets, and turns and animates the models it adds.
+- The Agent can stage an action (`object.perform`: walk, run, throw, enter a
+  vehicle, drive...) and make the camera travel with a moving subject
+  (`camera.follow`), also once it rides in a vehicle.
+- Animals: dog, cat, horse, cow, pig, sheep, deer, bear, lion, elephant, chicken
+  and bird, at real size. They walk, run, eat, sit or fly, can be followed by the
+  camera, and the larger ones can be ridden. They have their own tab in the
+  Asset Browser.
+- A character can play several clips in a row, each blending into the next.
+- The cars of the built-in kit have open windows and seats, so the driver shows.
+- The Director's viewer can be used in ComfyUI App Mode, with an adjustable height.
+- Agent results and finished or failed playblasts show as ComfyUI notifications,
+  and the Agent tab has an activity bar.
+- External Agents can read a versioned contract, target one exact Director and
+  recover the result of a transaction that timed out.
+- The Director Agent works inside a subgraph and shows its answer while it is
+  written.
+
+### Changed
+
+- **Breaking:** the viewport's view and the recorded video are now separate. The
+  view is Solid, Textured, Wireframe or Lit and never reaches the playblast,
+  which always records the playblast camera. Omni Ref, Card + Grid, Point Field,
+  Grid Only, Motion Proxy, Depth Rich and the proxy presets are gone. Old
+  workflows are converted when opened: most now record the grey layout.
+- The Comfy SDK launcher in `examples/sdk/` runs LTX 2.5 Layout to Render.
+- Scaling from the gizmo centre stays proportional, and rotating several objects
+  keeps each one's own orientation.
+- The empty Subject Card is hidden when a Set or an Agent adds models.
+- **Breaking:** OmniCam no longer loads models itself. The Extractor takes them
+  from native loader nodes through three new inputs: `geometry_model`
+  (`Load MoGe Model` or `Load Depth Anything 3`), `sam3_model` and `sam3_clip`
+  (`Load Checkpoint` with SAM3). Add these nodes to existing Scene Reconstruct
+  workflows; the run names whichever is missing.
+- **Breaking:** the Director Agent uses the text-generation model connected to
+  the Director's new `clip` input. Preview queues a partial run that stops at
+  the Director. The next render recomputes the nodes after the Director.
+- **Breaking:** `recon_asset_library_path` is now a sub-folder of
+  `input/majoor_omnicam/blockout_library/`. Move a library kept elsewhere into
+  that folder and enter its sub-folder name.
+- Scan uses Depth Anything 3 (Small or Base) instead of VGGT.
+- Workflows saved by earlier versions are migrated when opened: widgets of the
+  removed options are dropped and `dpvo` becomes `auto`.
+- Discard and Clear Cache make the next identical reconstruction run again.
+- Catalog models are added at their real size instead of 2.5 m for all. Objects
+  already in a scene keep their size.
+- The Director window has one title bar instead of two, which leaves more room
+  for the timeline.
+- The Extractor hides the widgets the selected mode does not use.
+- The Monitor refreshes as soon as the Director changes; polling drops to a slow
+  fallback.
+- On ComfyUI versions that can keep a model's state, Agent follow-up steps no
+  longer reread the whole conversation.
+- Director buttons and fields are at least 24 px high.
+- Outliner rows show their action buttons on hover, focus or selection, so
+  names are no longer cut. Actions that are on stay visible.
+- Node connections are read with the current ComfyUI API instead of the
+  deprecated `input.link` and `output.links`.
+
+### Fixed
+
+- Node panels no longer stick out below their node. The Director, Extractor and
+  Monitor keep to the height ComfyUI gives them and scroll when it is too small,
+  in the classic view and in Nodes 2.0.
+- OmniCam's interface no longer loads through a route that ComfyUI 0.50
+  deprecates and will remove.
+- Queueing from the Extractor leaves another extension's request hook in place.
+- MiniMax H3 through the Comfy API was blocked as incompatible on current ComfyUI.
+- The viewport was brighter until the first change of mode, because a second
+  light rig stayed on.
+- The Director node's header follows size, FPS and duration edited on the node.
+- Scene Reconstruct failed to save its scene on ComfyUI 0.31. It now works there,
+  with flat instead of smooth shading.
+- `camera.transform` moves a camera that has a single key; it used to be ignored.
+- The Agent no longer stops when a long conversation outgrows the model's cache.
+- A reconstructed scene sent to an already open Director now appears in its
+  outliner and loads its models.
+- Compiled prompts name the right shot size for people: a person filmed head to
+  foot was described as a close-up.
+- Depth Anything 3 scenes use the photo's size and aspect ratio instead of the
+  model's working resolution.
+- The Asset Browser listed characters and props whose model did not exist.
+- Assets beyond the first 60 could not be reached.
+- Reconstructed props had the wrong size and floated half their height above the
+  floor.
+- The Monitor no longer shows READY for a blocked preflight in French.
+- Props of a custom asset library load from that library: their references
+  left out its folder.
+- Camera Position, Target and Rotation values are readable in the Inspector: the
+  side panels kept the narrow width computed for the node view, and X / Y / Z
+  now have their own line.
+- Menus, lists, tabs and status text are readable on light ComfyUI themes.
+  Controls laid over the 3D view stay dark in every theme.
+- The two groups of viewport controls no longer overlap.
+- The remaining lighting labels are translated into French.
+
+### Security
+
+- A workflow can no longer make the Extractor read or copy files outside the
+  managed asset library folder, or test whether they exist.
+- A workflow or request can no longer make Windows contact a network share
+  (`//host/share`) through a recording, cleanup, asset or pose path.
+- The Comfy SDK example script is no longer part of the Registry package, and
+  the package audit now covers every Python file that ships.
+
+### Removed
+
+- DPVO, VGGT, VGGT-Omega and SAM 3D Objects, with the Extractor's provider,
+  checkpoint and completion widgets and `/majoor/omnicam/reconstruction/capabilities`.
+- The Agent's OpenAI, Anthropic, Ollama and OpenAI-compatible clients, their
+  settings and routes, and the API key store. Shipped Python no longer makes any
+  outbound request. Keys saved by earlier versions stay in
+  `<system user dir>/omnicam/agent/secrets`, where nothing reads them: delete
+  that folder and revoke the keys you no longer need.
+
 ## [0.4.1] - 2026-09-27
 
 ### Added

@@ -34,14 +34,14 @@ def test_node_takes_a_required_video_or_image_input():
     assert not getattr(video, "optional", False)
 
 
-def test_node_offers_the_four_documented_methods():
+def test_node_offers_the_documented_methods():
     schema = MajoorOmniCamExtractor.define_schema()
     method = next(item for item in schema.inputs if item.id == "method")
-    assert list(method.options) == ["auto", "dpvo", "pycolmap", "opencv_sift"]
+    assert list(method.options) == ["auto", "pycolmap", "opencv_sift"]
     assert method.default == "auto"
 
 
-def test_node_defaults_to_an_840_pixel_dpvo_solve():
+def test_node_defaults_to_an_840_pixel_solve():
     """840 solves 1080p at 840x472, the panel default the solver is tuned for.
 
     The widget default and the job-settings default have to agree: a solve
@@ -92,3 +92,40 @@ def test_node_execution_emits_a_one_camera_motion_scene_and_a_ui_envelope(clip, 
     assert "track" not in envelope
     assert "confidence" not in envelope
     assert envelope["source"] == "omnicam/extractor_runtime/test.mp4 [temp]"
+
+
+def test_model_inputs_are_optional_lazy_sockets():
+    inputs = {item.id: item for item in MajoorOmniCamExtractor.define_schema().inputs}
+    assert inputs["geometry_model"].get_io_type() == "MOGE_MODEL,DA3_MODEL,MODEL"
+    assert inputs["sam3_model"].get_io_type() == "MODEL"
+    assert inputs["sam3_clip"].get_io_type() == "CLIP"
+    for name in ("geometry_model", "sam3_model", "sam3_clip"):
+        assert inputs[name].optional is True
+        assert inputs[name].lazy is True
+
+
+@pytest.mark.parametrize(("extract_mode", "recon_mode", "wanted"), [
+    ("camera_track", "blockout", []),
+    ("scene_reconstruct", "depth_mesh", ["geometry_model"]),
+    ("scene_reconstruct", "blockout", ["geometry_model", "sam3_model", "sam3_clip"]),
+    ("scene_reconstruct", "scan", ["geometry_model", "sam3_model", "sam3_clip"]),
+])
+def test_only_the_models_a_mode_runs_are_loaded(extract_mode, recon_mode, wanted):
+    connected = dict.fromkeys(("geometry_model", "sam3_model", "sam3_clip"))
+    status = MajoorOmniCamExtractor.check_lazy_status
+    assert status(extract_mode=extract_mode, recon_mode=recon_mode, **connected) == wanted
+    # An input nobody connected is absent, and ComfyUI rejects a request for it.
+    assert status(extract_mode=extract_mode, recon_mode=recon_mode) == []
+    loaded = {name: object() for name in connected}
+    assert status(extract_mode=extract_mode, recon_mode=recon_mode, **loaded) == []
+
+
+def test_discarding_a_reconstruction_makes_the_node_run_again(tmp_path):
+    from omnicam.reconstruction.cache import delete_reconstruction_cache_entry
+
+    folder = tmp_path / "majoor_omnicam" / "reconstruction" / "abc123"
+    folder.mkdir(parents=True)
+    before = MajoorOmniCamExtractor.fingerprint_inputs(extract_mode="scene_reconstruct")
+    delete_reconstruction_cache_entry("abc123", input_root=tmp_path)
+    assert MajoorOmniCamExtractor.fingerprint_inputs(extract_mode="scene_reconstruct") != before
+    assert MajoorOmniCamExtractor.fingerprint_inputs(extract_mode="camera_track", video=None) == 0

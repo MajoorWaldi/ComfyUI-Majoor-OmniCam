@@ -45,17 +45,19 @@ registerNodeHelp("MajoorOmniCamExtractor", {
   sections: [
     {
       heading: "What it does",
-      body: "Extracts a relative 6DoF camera trajectory from one continuous video shot: DPVO by default (deep visual odometry), or pycolmap / OpenCV as alternatives with different tradeoffs -- see `method` below. The validated solve remains an internal camera primitive and is wrapped in a one-camera MotionScene for the Director.\n\nThe video must be a single continuous shot - hard cuts are reported in the output, not stitched across.",
+      body: "Extracts a relative 6DoF camera trajectory from one continuous video shot: pycolmap when it is installed, OpenCV otherwise -- see `method` below. The validated solve remains an internal camera primitive and is wrapped in a one-camera MotionScene for the Director.\n\nThe video must be a single continuous shot - hard cuts are reported in the output, not stitched across.",
     },
     {
       heading: "Tracking without a queue",
-      body: "The node's own face carries a matchmove panel: `TRACK` starts solving immediately, with no ComfyUI prompt queued and no model loaded. It works on a connected Load Video, a file picked through the panel, or a VIDEO already materialized by a previous execution -- never on an in-memory batch that has not run yet, which the panel says plainly rather than guessing.\n\nThe job moves PREPARING -> TRACKING -> SOLVING -> REFINING -> COMPLETED, with STOP cooperative rather than a kill: the solver is asked to stop between safe frames, so nothing force-destroys a CUDA context mid-solve. The VIDEO tab shows the footage with live solver points overlaid as it tracks; TRACK 3D shows the solved path, read-only.",
+      body: "The node's own face carries a matchmove panel: `TRACK` starts solving immediately, with no ComfyUI prompt queued and no model loaded. It works on a connected Load Video, a file picked through the panel, or a VIDEO already materialized by a previous execution -- never on an in-memory batch that has not run yet, which the panel says plainly rather than guessing.\n\nThe job moves PREPARING -> TRACKING -> SOLVING -> REFINING -> COMPLETED, with STOP cooperative rather than a kill: the solver is asked to stop between safe frames, so nothing is torn down mid-solve. The VIDEO tab shows the footage with live solver points overlaid as it tracks; TRACK 3D shows the solved path, read-only.",
     },
     {
       heading: "Key inputs (queued execution)",
       defs: [
         ["video", "One continuous shot to solve."],
-        ["method", "`dpvo` is the default and does not fall back -- it errors if DPVO is not installed. `auto` tries DPVO, then `pycolmap`, then `opencv_sift`, taking the first one actually installed. `pycolmap` runs Structure-from-Motion (bundle adjustment over the whole shot) rather than frame-to-frame odometry: slower, but it does not zero out translation on a low-parallax or rotation-only segment the way `opencv_sift` does. See the optional extractor backend installation documentation for setup."],
+        ["method", "`auto` is the default: it takes `pycolmap` when installed, then `opencv_sift`. Naming one explicitly does not fall back -- it errors if that solver is not installed. `pycolmap` runs Structure-from-Motion (bundle adjustment over the whole shot) rather than frame-to-frame odometry: slower, but it does not zero out translation on a low-parallax or rotation-only segment the way `opencv_sift` does. See the optional extractor backend installation documentation for setup."],
+        ["geometry_model", "Scene Reconstruct only: the output of `Load MoGe Model` or `Load Depth Anything 3`. `Scan` needs Depth Anything 3 Small or Base. OmniCam loads no model itself."],
+        ["sam3_model / sam3_clip", "`Blockout`, `Hybrid` and `Scan` only: the MODEL and CLIP outputs of a `Load Checkpoint` node holding a SAM3 checkpoint."],
         ["lens_mode", "How the lens is described: `auto`, an explicit field of view, or a focal length + sensor width."],
         ["motion_scale", "Monocular solves have no metric scale; this rescales the recovered translation to fit your scene."],
         ["simplify_keys", "Reduces the solved path to a sparser, easier-to-edit set of keyframes within the given tolerances."],
@@ -94,6 +96,11 @@ registerNodeHelp("MajoorOmniCamMonitor", {
         ["h3_scene_coverage", "Prompt + options. No playblast: compiles the selected camera's orbit/arc directly into a complete H3 prompt and H3EDIT_OPTIONS for TextEncodeH3Edit; length resolves to 124/243/362 at 24 fps. Blocks on moving targets, cuts or more than one full turn, and recommends h3_native instead."],
         ["h3_api", "Reference video. The playblast as a VIDEO plus a prompt, for MinimaxHailuo03ReferenceNode."],
         ["seedance25_reference", "Reference video. The playblast plus a role-first prompt, for ByteDance Seedance 2.5 Reference to Video (ByteDance2ReferenceNodeV2); guide duration must be at least 1.8s, output resolves to 4-30s. guide_reference_index picks which Video N slot the guide occupies (1-10); guide_style and the Reference Role Matrix (reference_plan_json) describe what it and any other declared references are for."],
+        ["happywan_reference", "Reference video. The playblast as @VideoN plus a prompt, for HappyWanReferenceToVideoApi: 2-45s, sides of 240-4096 px."],
+        ["wan3_reference", "Reference video. The playblast as @VideoN plus a prompt, for Wan3ReferenceToVideoApi: up to 15s, and 30s shared with the output."],
+        ["magi2_reference", "Reference video. The playblast as @VideoN plus a prompt, for Magi2ReferenceToVideoApi: 2-30s, output 4-30s."],
+        ["muse_video", "Reference video. The playblast as @VideoN plus a prompt, for MetaMuseVideoEditApi: 4-30s at exactly 24 fps, and one of six sizes such as 1280x720."],
+        ["ltx25_layout_to_render", "Reference video. The grey layout for LTX Add Video IC-LoRA Guide with the Layout to Render LoRA: 24 fps, 8n+1 frames, sides divisible by 64. The look comes from a separate first frame."],
       ],
     },
     {

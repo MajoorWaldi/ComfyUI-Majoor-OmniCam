@@ -25,9 +25,26 @@ SHOT_THRESHOLDS = (
 )
 
 
-def classify_shot(coverage_y: float) -> str:
+#: A person's shot sizes are named after where the frame cuts the body, so
+#: anything tighter than a full shot is taller than the frame.
+PERSON_SHOT_THRESHOLDS = (
+    (5.20, "extreme_close_up"),
+    (3.30, "close_up"),
+    (2.25, "medium_close_up"),
+    (1.60, "medium_shot"),
+    (1.10, "medium_long_shot"),
+    (0.60, "full_shot"),
+    (0.25, "wide_shot"),
+    (0.00, "extreme_wide_shot"),
+)
+#: The viewport scales every imported model to this many units before its size applies.
+MODEL_UNIT = 2.5
+
+
+def classify_shot(coverage_y: float, *, person: bool = False) -> str:
     coverage = max(0.0, float(coverage_y))
-    return next(name for threshold, name in SHOT_THRESHOLDS if coverage >= threshold)
+    thresholds = PERSON_SHOT_THRESHOLDS if person else SHOT_THRESHOLDS
+    return next(name for threshold, name in thresholds if coverage >= threshold)
 
 
 def classify_roll(roll: float) -> str:
@@ -107,7 +124,15 @@ def _subject_object(objects: list[dict[str, Any]], subject_id: str | None) -> di
 def _framing(camera: CameraState, subject: dict[str, Any], objects: list[dict[str, Any]], width: int, height: int, frame: float) -> FramingSemantic:
     transform = sample_object_world_transform(objects, subject, frame)
     size = transform["size"]
-    corners = [[x * size[0] * 0.5, y * size[1] * 0.5, z * size[2] * 0.5] for x in (-1, 1) for y in (-1, 1) for z in (-1, 1)]
+    human = subject.get("type") == "human"
+    person = human or subject.get("asset_kind") == "character"
+    animal = subject.get("asset_kind") == "animal"
+    if animal:
+        size = [side * MODEL_UNIT * part for side, part in zip(size, subject.get("proportions") or (1, 1, 1), strict=True)]
+    tall = size[1] * MODEL_UNIT if person and not human else size[1]
+    # People and animals stand on their origin; everything else is centred on it.
+    levels = (0.0, tall) if person or animal else (-tall * 0.5, tall * 0.5)
+    corners = [[x * size[0] * 0.5, y, z * size[2] * 0.5] for x in (-1, 1) for y in levels for z in (-1, 1)]
     projected = []
     for corner in corners:
         world = rotate_quaternion(corner, transform["quaternion"])
@@ -125,7 +150,7 @@ def _framing(camera: CameraState, subject: dict[str, Any], objects: list[dict[st
     center_y = (min_y + max_y) * 0.5 / max(1, height)
     clipped = len(projected) != len(corners) or min_x < 0 or max_x > width or min_y < 0 or max_y > height
     return FramingSemantic(
-        shot_type=classify_shot(coverage_y), coverage_x=coverage_x, coverage_y=coverage_y,
+        shot_type=classify_shot(coverage_y, person=person), coverage_x=coverage_x, coverage_y=coverage_y,
         coverage_area=coverage_x * coverage_y, center_offset_x=center_x - 0.5,
         center_offset_y=center_y - 0.5, clipped=clipped, subject_id=str(subject.get("id") or ""),
     )

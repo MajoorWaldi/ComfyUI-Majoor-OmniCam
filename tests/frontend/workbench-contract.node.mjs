@@ -56,14 +56,17 @@ test("MajoorOmniCamDirector Python schema is unchanged by the workbench migratio
     "fps",
     "duration_seconds",
     "render_mode",
+    "agent_request",
+    "scene_edit",
     "image",
     "video",
     "audio",
     "scene_3d",
     "camera_info",
     "solved_scene",
+    "clip",
   ], "Director inputs must not change for a frontend-only lifecycle migration, and the LOAD3D_CAMERA " +
-     "interoperability input (docs/CAMERA_SEMANTICS_LIGHTING_IMPLEMENTATION.md PART G) is the only intentional addition");
+     "interoperability input (docs/CAMERA_SEMANTICS_LIGHTING_IMPLEMENTATION.md PART G) and the Agent inputs (clip, agent_request, scene_edit) are the only intentional additions");
   assert.match(source, /node_id="MajoorOmniCamDirector"/);
 });
 

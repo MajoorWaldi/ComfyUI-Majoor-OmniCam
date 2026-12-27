@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from omnicam.core.motion_scene import MotionScene
-from omnicam.profiles.playblast_freshness import captured_guide_style, guide_style_mismatch_check
+from omnicam.profiles.playblast_freshness import captured_guide_style
 
 
 def _scene(*, metadata: dict | None = None) -> MotionScene:
@@ -70,33 +70,3 @@ def test_captured_guide_style_reads_the_recorded_value():
 def test_captured_guide_style_ignores_a_non_string_value():
     scene = _scene(metadata={"playblast": {"guide_style": 123}})
     assert captured_guide_style(scene) is None
-
-
-# ---------------------------------------------------------------------------
-# guide_style_mismatch_check
-# ---------------------------------------------------------------------------
-
-def test_no_check_when_nothing_was_captured():
-    scene = _scene()
-    assert guide_style_mismatch_check(scene, expected="motion_proxy", display_name="X", block=False) is None
-
-
-def test_no_check_when_captured_matches_expected():
-    scene = _scene(metadata={"playblast": {"guide_style": "clay"}})
-    assert guide_style_mismatch_check(scene, expected="clay", display_name="X", block=False) is None
-
-
-def test_warns_on_mismatch_by_default():
-    scene = _scene(metadata={"playblast": {"guide_style": "clay"}})
-    check = guide_style_mismatch_check(scene, expected="motion_proxy", display_name="X", block=False)
-    assert check is not None
-    assert check.id == "guide_style_mismatch"
-    assert check.state == "WARNING"
-    assert "clay" in check.message
-    assert "motion_proxy" in check.message
-
-
-def test_blocks_on_mismatch_when_requested():
-    scene = _scene(metadata={"playblast": {"guide_style": "clay"}})
-    check = guide_style_mismatch_check(scene, expected="motion_proxy", display_name="X", block=True)
-    assert check.state == "BLOCKED"

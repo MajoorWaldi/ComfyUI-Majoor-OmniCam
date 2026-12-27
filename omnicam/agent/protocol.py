@@ -19,6 +19,7 @@ except ImportError:  # pragma: no cover - aiohttp ships with ComfyUI
 AGENT_PROTOCOL = "omnicam-agent/1"
 AGENT_SCHEMA_VERSION = 1
 AGENT_EVENT = "majoor.omnicam.agent.request"
+AGENT_PROGRESS_EVENT = "majoor.omnicam.agent.progress"
 
 MAX_AGENT_JSON_BYTES = 1024 * 1024
 MAX_SESSIONS = 64
@@ -29,7 +30,7 @@ HEARTBEAT_SECONDS = 10.0
 # 45s (4.5x the heartbeat interval) was comfortable for the external Agent's
 # fast query/transaction round trips, but the built-in planner can spend a
 # single step waiting tens of seconds on a local LLM (observed: 37s+ for a
-# 27B Ollama model on consumer hardware) before it ever dispatches a query or
+# 27B model on consumer hardware) before it ever dispatches a query or
 # transaction back through this same session. 120s (12x) gives that headroom
 # without materially delaying detection of a genuinely dead session.
 SESSION_TTL_SECONDS = 120.0

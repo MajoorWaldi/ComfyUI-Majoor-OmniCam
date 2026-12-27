@@ -7,6 +7,8 @@
 // is untrusted text, and the panel must never be a place where it becomes
 // markup.
 
+import { t } from "../i18n.js";
+
 const NUMBER = (value, digits = 3) => (Number.isFinite(Number(value)) ? Number(value).toFixed(digits) : "--");
 
 function row(doc, label, value) {
@@ -20,7 +22,7 @@ function row(doc, label, value) {
   return element;
 }
 
-export function renderRows(container, rows, emptyText = "Nothing to show") {
+export function renderRows(container, rows, emptyText = t("Nothing to show")) {
   if (!container) return 0;
   const doc = container.ownerDocument;
   container.replaceChildren();
@@ -45,7 +47,7 @@ export function cameraRows(camera, frame) {
   const pan = Math.atan2(-forward[0] / length, -forward[2] / length) * (180 / Math.PI);
   const tilt = Math.asin(Math.max(-1, Math.min(1, forward[1] / length))) * (180 / Math.PI);
   return [
-    ["Frame", String(frame)],
+    [t("Frame"), String(frame)],
     ["X", NUMBER(x)],
     ["Y", NUMBER(y)],
     ["Z", NUMBER(z)],
@@ -69,7 +71,7 @@ export function renderAnomalies(container, anomalies, { onAction = () => {}, onF
   if (!anomalies?.length) {
     const empty = doc.createElement("div");
     empty.className = "oc-empty";
-    empty.textContent = "No anomalies detected";
+    empty.textContent = t("No anomalies detected");
     container.append(empty);
     return 0;
   }
@@ -83,7 +85,7 @@ export function renderAnomalies(container, anomalies, { onAction = () => {}, onF
     const title = doc.createElement("strong");
     const start = Number(anomaly.start_frame ?? anomaly.frame);
     const end = Number(anomaly.end_frame ?? anomaly.frame);
-    title.textContent = start === end ? `Frame ${start}` : `Frames ${start}-${end}`;
+    title.textContent = start === end ? t("Frame {start}", { start }) : t("Frames {start}-{end}", { start, end });
     title.tabIndex = 0;
     title.setAttribute("role", "button");
     title.addEventListener("click", () => onFrame(anomaly.frame));
@@ -99,10 +101,11 @@ export function renderAnomalies(container, anomalies, { onAction = () => {}, onF
     item.append(text);
 
     const current = actions[String(anomaly.frame)] || anomaly.suggested_action || "ignore";
-    for (const action of ["interpolate", "ignore", "exclude"]) {
+    const actionLabels = { interpolate: t("INTERPOLATE"), ignore: t("IGNORE"), exclude: t("EXCLUDE") };
+    for (const [action, label] of Object.entries(actionLabels)) {
       const button = doc.createElement("button");
       button.type = "button";
-      button.textContent = action.toUpperCase();
+      button.textContent = label;
       button.dataset.action = action;
       button.dataset.frame = String(anomaly.frame);
       if (action === current) button.setAttribute("aria-selected", "true");
@@ -116,5 +119,5 @@ export function renderAnomalies(container, anomalies, { onAction = () => {}, onF
 
 /** Warnings the solver produced, shown once and without embellishment. */
 export function warningRows(warnings) {
-  return (warnings || []).map((warning, index) => [`Note ${index + 1}`, String(warning)]);
+  return (warnings || []).map((warning, index) => [t("Note {number}", { number: index + 1 }), String(warning)]);
 }

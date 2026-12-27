@@ -17,6 +17,7 @@
 // flight) is still adopted: the user ran the graph and the Extractor produced
 // a track.
 
+import { executionIds } from "../../execution-path.js";
 import { reconcileDisplayState } from "./job-state.js";
 
 const NATIVE_EVENTS = [
@@ -43,7 +44,7 @@ export function bindExtractorQueueEvents(ui, api) {
     listeners.push([event, wrapped]);
   };
 
-  const nodeId = () => String(ui.node?.id ?? "");
+  const isThisNode = (id) => executionIds(ui.node).includes(String(id));
   const mine = (promptId) => {
     const current = String(ui.queuePromptId || "");
     return current !== "" && String(promptId ?? "") === current;
@@ -60,13 +61,13 @@ export function bindExtractorQueueEvents(ui, api) {
     if (!mine(p.prompt_id)) return;
     const node = p.node ?? p.display_node ?? null;
     if (node == null) return; // run finished; execution_success closes it
-    if (String(node) !== nodeId()) return; // an upstream dependency is running
+    if (!isThisNode(node)) return; // an upstream dependency is running
     set(ui.extractMode === "scene_reconstruct" ? "RECONSTRUCTING" : "TRACKING");
   });
 
   on("progress", (p) => {
     if (!mine(p.prompt_id)) return;
-    if (p.node != null && String(p.node) !== nodeId()) return;
+    if (p.node != null && !isThisNode(p.node)) return;
     const max = Number(p.max) || 0;
     if (max > 0) set(null, { progress: (Number(p.value) || 0) / max });
   });
@@ -74,7 +75,7 @@ export function bindExtractorQueueEvents(ui, api) {
   on("executed", (p) => {
     // The solved track. Accept it for this node when it is our run, or when
     // there is no OmniCam-initiated run in flight (a global Queue Prompt).
-    if (String(p.node ?? p.display_node ?? "") !== nodeId()) return;
+    if (!isThisNode(p.node ?? p.display_node ?? "")) return;
     if (!mine(p.prompt_id) && ui.queuePromptId) return;
     clear();
     ui.executed(p.output ?? p);

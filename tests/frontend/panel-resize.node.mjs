@@ -231,3 +231,21 @@ test("the side/left splitters never squeeze the central stage below its minimum 
   assert.ok(ui.state.side_width < PANEL_LAYOUT.sideWidth.max, "narrower than the static max because the container is narrow");
   assert.ok(ui.state.side_width >= PANEL_LAYOUT.sideWidth.min);
 });
+
+test("panel widths are recomputed when the editor moves from the node to the window", () => {
+  const observers = [];
+  globalThis.ResizeObserver = class {
+    constructor(callback) { this.callback = callback; observers.push(this); }
+    observe() {}
+    disconnect() { this.disconnected = true; }
+  };
+  try {
+    const { ui, vars } = fixture({ side_width: 280 });
+    vars["--oc-side-w"] = "200px";
+    observers[0].callback();
+    assert.equal(vars["--oc-side-w"], "280px");
+    assert.equal(ui.state.side_width, 280, "the saved width is not touched");
+  } finally {
+    delete globalThis.ResizeObserver;
+  }
+});

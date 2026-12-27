@@ -1,12 +1,7 @@
-"""Default character rows are *population targets*, not shipped rigs.
+"""A character row never claims a rig its model file does not have.
 
-Plan section 37 / task 10: the illustrative rig maps in ``catalog.default.json``
-must never let the UI present a missing model as a verified real rig. These
-tests pin two facts:
-
-* a default character's managed GLB does not exist until something installs it;
-* a bootstrap-installed character carries the *actually inspected* bone map,
-  not a hard-coded one.
+* the default characters are the ones the built-in kit writes, bones and clips included;
+* a bootstrap-installed character carries the *actually inspected* bone map.
 """
 
 from __future__ import annotations
@@ -17,8 +12,10 @@ from omnicam.assets.bootstrap.archive import list_glb_members
 from omnicam.assets.bootstrap.curation import SelectedAsset
 from omnicam.assets.bootstrap.glb_inspect import build_rig_evidence, inspect_glb_member
 from omnicam.assets.bootstrap.installer import install_selected_asset
+from omnicam.assets.builtin import install_builtin_kit
 from omnicam.assets.catalog import load_catalog
 from omnicam.assets.storage import asset_file_path
+from omnicam.exchange.gltf_read import parse_container
 
 from .glb_fixture import build_humanoid_glb
 
@@ -29,22 +26,16 @@ _DEFAULT_CHARACTERS = (
 )
 
 
-def test_default_characters_have_no_vendored_model_file(tmp_path):
+def test_default_characters_are_the_rigged_models_the_kit_writes(tmp_path):
+    install_builtin_kit(tmp_path)
     catalog = load_catalog(tmp_path)
     for asset_id in _DEFAULT_CHARACTERS:
         row = catalog.get(asset_id)
-        assert row.source == "default"
-        path = asset_file_path(row.file, tmp_path)
-        assert not path.is_file(), f"{asset_id} unexpectedly ships a GLB"
-
-
-def test_default_rig_metadata_is_not_evidence_of_a_real_file(tmp_path):
-    """`has_rig` reflects mapping completeness only; it is not a claim that a
-    matching model exists on disk. The Asset Browser gates the RIGGED badge on
-    the runtime-loaded skeleton, so an illustrative-but-fileless row is inert."""
-    row = load_catalog(tmp_path).get("omnicam.character.human_neutral_01")
-    assert row.has_rig is True  # complete illustrative map
-    assert not asset_file_path(row.file, tmp_path).is_file()
+        assert row.source == "default" and row.has_rig
+        document, _ = parse_container(asset_file_path(row.file, tmp_path).read_bytes())
+        names = {node["name"] for node in document["nodes"]}
+        assert set(row.rig.bone_map.values()) <= names
+        assert {clip.clip for clip in row.animations} == {clip["name"] for clip in document["animations"]}
 
 
 def test_bootstrap_install_records_the_real_inspected_bone_map(tmp_path):

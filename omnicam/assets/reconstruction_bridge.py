@@ -28,7 +28,8 @@ _UNIFIED_PREFIX = "omnicam/library"
 _LEGACY_PREFIX = "majoor_omnicam/blockout_library"
 #: Semantic classes that describe a human figure.
 _PERSON_CLASSES = frozenset({"person", "human", "man", "woman", "people", "pedestrian"})
-_SOURCE_RANK = {"user": 0, "default": 1, "legacy": 2}
+#: A library the user installed beats the built-in low-poly kit.
+_SOURCE_RANK = {"user": 0, "legacy": 1, "default": 2}
 
 
 def _slug(text: str) -> str:
@@ -40,7 +41,7 @@ def resolve_semantic_class(catalog: Catalog, semantic_class: str) -> AssetDefini
 
     Matches on a factual tag, a dotted-id suffix or a slugified name. A person
     class prefers a rigged character; otherwise the highest-precedence source
-    wins (user > default > legacy).
+    wins (user > legacy > built-in).
     """
     slug = _slug(semantic_class)
     if not slug:
@@ -125,7 +126,8 @@ def placement_from_definition(
         semantic_class=semantic_class or definition.name,
         category=definition.category,
         asset_ref=_asset_reference(definition),
-        position=tuple(float(v) for v in position),  # type: ignore[arg-type]
+        # The fitted box is centred on its position; a model stands on its own.
+        position=(float(position[0]), float(position[1]) - box[1] / 2, float(position[2])),
         rotation=(0.0, float(rotation[1]), 0.0),
         size=scale,
         pose="",

@@ -1,0 +1,258 @@
+{
+  "id": "0f8c0d3a-6f1f-4a55-8f64-1c0a7f5b2e40",
+  "revision": 0,
+  "last_node_id": 2,
+  "last_link_id": 0,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "MajoorOmniCamExtractor",
+      "pos": [
+        0,
+        0
+      ],
+      "size": [
+        720,
+        900
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "video",
+          "type": "VIDEO,IMAGE",
+          "link": null
+        },
+        {
+          "name": "recon_geometry_provider",
+          "type": "COMBO",
+          "widget": {
+            "name": "recon_geometry_provider"
+          },
+          "link": null
+        },
+        {
+          "name": "recon_vggt_max_views",
+          "type": "INT",
+          "widget": {
+            "name": "recon_vggt_max_views"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "motion_scene",
+          "type": "OMNICAM_MOTION_SCENE",
+          "links": []
+        },
+        {
+          "name": "solver_coverage",
+          "type": "FLOAT",
+          "links": []
+        },
+        {
+          "name": "report",
+          "type": "STRING",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MajoorOmniCamExtractor"
+      },
+      "widgets_values": [
+        "scene_reconstruct",
+        "dpvo",
+        "auto",
+        53,
+        24,
+        36,
+        840,
+        1,
+        true,
+        1,
+        0.15,
+        0.1,
+        0.2,
+        true,
+        0.01,
+        0.25,
+        "scan",
+        "video_scan",
+        "vggt",
+        "comfy_sam3",
+        "sam3d_objects",
+        "high",
+        "sam3.1_multiplex_fp16.safetensors",
+        0.6,
+        "chair, sofa",
+        12,
+        "VGGT-1B-Commercial",
+        40,
+        8,
+        "all_bounded",
+        6,
+        "",
+        "proxy",
+        "",
+        false,
+        true,
+        true,
+        2,
+        "{scene}",
+        "fp",
+        "clip.mp4",
+        ""
+      ]
+    },
+    {
+      "id": 2,
+      "type": "6f0c1f0e-3d1b-4b64-9c0e-0d8c7c1a4a11",
+      "pos": [
+        800,
+        0
+      ],
+      "size": [
+        210,
+        60
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "proxyWidgets": [
+          [
+            "3",
+            "recon_mode"
+          ]
+        ]
+      },
+      "widgets_values": []
+    }
+  ],
+  "links": [],
+  "groups": [],
+  "definitions": {
+    "subgraphs": [
+      {
+        "id": "6f0c1f0e-3d1b-4b64-9c0e-0d8c7c1a4a11",
+        "version": 1,
+        "name": "Scan",
+        "nodes": [
+          {
+            "id": 3,
+            "type": "MajoorOmniCamExtractor",
+            "pos": [
+              0,
+              0
+            ],
+            "size": [
+              720,
+              900
+            ],
+            "flags": {},
+            "order": 0,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "video",
+                "type": "VIDEO,IMAGE",
+                "link": null
+              },
+              {
+                "name": "recon_geometry_provider",
+                "type": "COMBO",
+                "widget": {
+                  "name": "recon_geometry_provider"
+                },
+                "link": null
+              },
+              {
+                "name": "recon_vggt_max_views",
+                "type": "INT",
+                "widget": {
+                  "name": "recon_vggt_max_views"
+                },
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "name": "motion_scene",
+                "type": "OMNICAM_MOTION_SCENE",
+                "links": []
+              },
+              {
+                "name": "solver_coverage",
+                "type": "FLOAT",
+                "links": []
+              },
+              {
+                "name": "report",
+                "type": "STRING",
+                "links": []
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "MajoorOmniCamExtractor"
+            },
+            "widgets_values": [
+              "scene_reconstruct",
+              "dpvo",
+              "auto",
+              53,
+              24,
+              36,
+              840,
+              1,
+              true,
+              1,
+              0.15,
+              0.1,
+              0.2,
+              true,
+              0.01,
+              0.25,
+              "scan",
+              "video_scan",
+              "vggt",
+              "comfy_sam3",
+              "sam3d_objects",
+              "high",
+              "sam3.1_multiplex_fp16.safetensors",
+              0.6,
+              "chair, sofa",
+              12,
+              "VGGT-1B-Commercial",
+              40,
+              8,
+              "all_bounded",
+              6,
+              "",
+              "proxy",
+              "",
+              false,
+              true,
+              true,
+              2,
+              "{scene}",
+              "fp",
+              "clip.mp4",
+              ""
+            ]
+          }
+        ],
+        "links": [],
+        "inputs": [],
+        "outputs": [],
+        "widgets": []
+      }
+    ]
+  },
+  "config": {},
+  "extra": {},
+  "version": 0.4
+}

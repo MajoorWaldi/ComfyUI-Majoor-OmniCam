@@ -79,7 +79,7 @@ export function refreshObjects(ui) {
   const createActionBtn = (icon, label, active, onClick, colorStyle = "") => {
     const button = document.createElement("button");
     button.type = "button";
-    button.className = "scene-action-btn";
+    button.className = active ? "scene-action-btn is-on" : "scene-action-btn";
     if (active) button.style.cssText = colorStyle || `color:${TOKENS.warning};border-color:${TOKENS.warning};background:${TOKENS.warningSoft}`;
     button.title = t(label);
     button.innerHTML = `<i class="pi ${icon}" style="font-size:10px"></i>`;
@@ -151,14 +151,14 @@ export function refreshObjects(ui) {
         label.className = "scene-item-label";
         if (isSelected || isActive) {
           const stateMark = document.createElement("span");
-          stateMark.style.cssText = `color:${isSelected ? TOKENS.warning : TOKENS.success};font-weight:700`;
+          stateMark.style.cssText = `color:var(${isSelected ? "--oc-warn-text" : "--oc-ok-text"});font-weight:700`;
           stateMark.textContent = isSelected ? "● " : "○ ";
           label.appendChild(stateMark);
         }
         label.appendChild(document.createTextNode(camera.name));
         if (isPlayblast) {
           const outputMark = document.createElement("span");
-          outputMark.style.cssText = `color:${TOKENS.warning};font-size:10px`;
+          outputMark.style.cssText = "color:var(--oc-warn-text)";
           outputMark.title = "Playblast Output";
           outputMark.textContent = " ★";
           label.appendChild(outputMark);
@@ -303,7 +303,7 @@ export function refreshObjects(ui) {
 
         const objectIcon = document.createElement("i");
         objectIcon.className = `pi ${hasError ? "pi-exclamation-triangle" : typeInfo.icon}`;
-        objectIcon.style.cssText = hasError ? `color:${TOKENS.error}` : isEnabled ? `color:${typeInfo.color}` : "opacity:.4";
+        objectIcon.style.cssText = hasError ? "color:var(--oc-danger-text)" : isEnabled ? `color:${typeInfo.color}` : "opacity:.4";
 
         const label = document.createElement("span");
         label.className = "scene-item-label";
@@ -337,7 +337,7 @@ export function refreshObjects(ui) {
         }
         if (hasError) {
           const formatError = document.createElement("span");
-          formatError.style.cssText = `color:${TOKENS.error};font-size:9px;font-weight:700`;
+          formatError.style.cssText = "color:var(--oc-danger-text);font-weight:700";
           formatError.textContent = " [Format!]";
           label.appendChild(formatError);
         }

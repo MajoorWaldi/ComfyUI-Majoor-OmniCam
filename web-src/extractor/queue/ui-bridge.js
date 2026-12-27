@@ -2,6 +2,7 @@
 // under the source-line ceiling and the whole "run through ComfyUI" story is
 // in one place. Every function takes the ExtractorUI instance as `ui`.
 
+import { t } from "../../i18n.js";
 import { cancelExtractorJob, queueExtractor } from "./execution.js";
 import { syncExtractorPanelToWidgets } from "./widget-sync.js";
 
@@ -14,18 +15,15 @@ import { syncExtractorPanelToWidgets } from "./widget-sync.js";
  * acceptSolvedResult(..., "queued").
  */
 const QUEUE_REFUSAL = {
-  "subgraph-not-supported":
-    "OmniCam TRACK does not support an Extractor inside a subgraph yet. Move "
-    + "it to the root graph, or run the whole workflow with Queue Prompt.",
-  "no-execution-id": "This Extractor has no resolvable node id and cannot be queued.",
+  "no-execution-id": () => t("This Extractor has no resolvable node id and cannot be queued."),
   "submission-busy":
-    "ComfyUI is still sending another prompt. Press TRACK again in a moment.",
+    () => t("ComfyUI is still sending another prompt. Press TRACK again in a moment."),
 };
 
 export async function startQueuedSolve(ui, mode = "camera_track") {
   try {
     const result = await queueExtractor(ui, mode);
-    const message = QUEUE_REFUSAL[result?.reason];
+    const message = QUEUE_REFUSAL[result?.reason]?.();
     if (message) ui.dispatch({ type: "FAILED", error: message });
   } catch (error) {
     ui.dispatch({ type: "FAILED", error: String(error?.message || error) });

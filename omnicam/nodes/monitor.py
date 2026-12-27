@@ -12,9 +12,10 @@ from ..guides.prompt_ir import build_prompt_compile_ir
 from ..monitor.events import MONITOR_PREFLIGHT_EVENT, monitor_preflight_event_payload
 from ..monitor.execution_ui import execution_ui_payload
 from ..monitor.result import panel_payload, raise_on_blocked
-from ..profiles.base import GUIDE_STYLE_OPTIONS, CompileRequest
+from ..profiles.base import GUIDE_STYLE_OPTIONS, GUIDE_STYLES, OLD_GUIDE_STYLES, CompileRequest
 from ..profiles.capability_gate import capability_check
 from ..profiles.catalog import PROFILE_REGISTRY
+from ..profiles.model_video import model_video_check
 from .base import OMNICAM_MOTION_SCENE
 from .media import as_video, media_input
 
@@ -80,14 +81,13 @@ class MajoorOmniCamMonitor(IO.ComfyNode):
                 IO.Int.Input(
                     "guide_reference_index", default=1, min=1, max=10, advanced=True,
                     tooltip="Which <Video N> / Video N slot the OmniCam guide occupies on the target model. "
-                            "MiniMax H3 accepts 1-3, Seedance 2.5 accepts 1-10. An out-of-range value is "
+                            "MiniMax H3 accepts 1-3, Wan 3.0, MAGI-2 and Muse 1-5, Seedance 2.5 and HappyWan 1-10. An out-of-range value is "
                             "reported at preflight rather than silently clamped.",
                 ),
                 IO.Combo.Input(
                     "guide_style", options=list(GUIDE_STYLE_OPTIONS), default="auto", advanced=True,
-                    tooltip="Which capture-recipe semantics the compiled prompt should assume for the "
-                            "connected guide. 'auto' resolves it from what the Director actually recorded "
-                            "(see the playblast's guide_style); forcing a value here overrides that.",
+                    tooltip="Which video the compiled prompt describes. 'auto' uses the one the Director "
+                            "recorded; forcing a value here overrides that.",
                 ),
                 IO.String.Input(
                     "reference_plan_json", default="", multiline=True, optional=True, advanced=True,
@@ -112,6 +112,13 @@ class MajoorOmniCamMonitor(IO.ComfyNode):
                 IO.Float.Output(display_name="target_fps"),
             ],
         )
+
+    @classmethod
+    def validate_inputs(cls, guide_style="auto") -> bool | str:
+        # Naming the input here lets a workflow saved with an older value run.
+        if guide_style is None or guide_style in GUIDE_STYLES or guide_style in OLD_GUIDE_STYLES:
+            return True
+        return f"Unknown guide_style {guide_style!r}"
 
     @classmethod
     def execute(
@@ -159,6 +166,7 @@ class MajoorOmniCamMonitor(IO.ComfyNode):
         # install says nothing about a Wan Camera compile.
         capabilities = detect_capabilities()
         downstream = capability_check(target_profile, capabilities)
+        video = model_video_check(scene, target_profile, request.guide_style)
 
         # Binding, not decorative. Compiling a payload for a node that is not
         # installed, or whose socket contract no longer matches, produces a
@@ -179,13 +187,13 @@ class MajoorOmniCamMonitor(IO.ComfyNode):
                 scene_checks = list(profile.preflight(request))
             except Exception:  # noqa: BLE001 - a panel is worth less than the real error
                 scene_checks = []
-            stop([*scene_checks, downstream])
+            stop([*scene_checks, video, downstream])
 
         try:
             result = profile.compile(request)
         except ValueError:
             try:
-                blocked = [*profile.preflight(request)]
+                blocked = [*profile.preflight(request), video]
             except Exception:  # noqa: BLE001
                 blocked = []
             if downstream is not None:
@@ -193,7 +201,9 @@ class MajoorOmniCamMonitor(IO.ComfyNode):
             _publish(unique_id, panel_payload(blocked, capabilities, target_profile))
             raise
 
-        checks = [*result.checks, downstream] if downstream is not None else list(result.checks)
+        checks = [*result.checks, video]
+        if downstream is not None:
+            checks.append(downstream)
         try:
             semantics = semantic_panel(build_prompt_compile_ir(request))
         except Exception:  # noqa: BLE001 - the panel is diagnostics, never the gate

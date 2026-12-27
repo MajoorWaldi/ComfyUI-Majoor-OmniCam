@@ -1,6 +1,6 @@
 [project]
 name = "majoor-omnicam"
-version = "0.4.1"
+version = "0.5.0"
 description = "Interactive 3D camera authoring and proxy-reference playblasts for ComfyUI video models."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -38,10 +38,6 @@ includes = ["web", "web-chunks"]
 [tool.ruff]
 line-length = 110
 target-version = "py310"
-# Local scratch, not OmniCam source. A DPVO checkout under .dpvo-install/ ships
-# Python 2 files that ruff cannot even parse, and linting a vendored upstream
-# would be meaningless anyway.
-extend-exclude = [".dpvo-install"]
 
 [tool.ruff.lint]
 # Pinned explicitly: relying on ruff's default selection made the enforced rule
@@ -66,7 +62,6 @@ ignore = [
   "S101",   # assert is the point of a test suite.
   "S102",   # The parity harness execs a slice of an upstream module on purpose.
   "S108",   # Tests build temp paths deliberately.
-  "S301",   # A pickle round-trip is the assertion in the DPVO worker contract.
   "S603",   # The parity harness shells out to node on purpose.
   "S607",   # ... and resolves `node` from PATH on purpose.
   "N802",   # ComfyUI's INPUT_TYPES contract is upper-case.
@@ -105,10 +100,9 @@ files = [
   "omnicam/extractor/transforms.py",
   "omnicam/extractor/types.py",
   # Pure reconstruction modules: settings/DTO/math where a type error means
-  # broken output. The dynamic upstream adapters (SAM3 / VGGT / SAM3D) are
-  # covered by tests, not mypy.
+  # broken output. The upstream adapters (MoGe / DA3 / SAM3) are covered by
+  # tests, not mypy.
   "omnicam/reconstruction/settings.py",
-  "omnicam/reconstruction/model_identity.py",
   "omnicam/reconstruction/leveling.py",
   "omnicam/reconstruction/rotation_utils.py",
   "omnicam/reconstruction/blockout/types.py",

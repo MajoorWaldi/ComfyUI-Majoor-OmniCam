@@ -9,7 +9,7 @@ test("playblast manifest records exact authored timing, dimensions and cuts", ()
   const ui = {
     canvas: { width: 1280, height: 720 },
     state: {
-      fps: 24, duration_frames: 48, playblast_camera_id: "__sequence__",
+      fps: 24, duration_frames: 48, playblast_camera_id: "__sequence__", guide_capture_style: "clay",
       cameras: [{ id: "a" }, { id: "b" }],
       sequence: { enabled: true, cuts: [{ camera_id: "a", start: 0 }, { camera_id: "b", start: 24 }] },
     },
@@ -22,7 +22,7 @@ test("playblast manifest records exact authored timing, dimensions and cuts", ()
     aspect_ratio: 16 / 9, clean_capture: true, drift_ms: 0,
     cuts: [{ camera_id: "a", start_frame: 0, end_frame: 23 }, { camera_id: "b", start_frame: 24, end_frame: 47 }],
     motion_scene_fingerprint: motionFingerprint(ui.state),
-    guide_style: "auto",
+    guide_style: "clay",
   };
   assert.deepEqual(playblastManifest(ui, blob), expected);
   ui.state.metadata = { production: "demo" };
@@ -31,7 +31,7 @@ test("playblast manifest records exact authored timing, dimensions and cuts", ()
   assert.deepEqual(ui.state.metadata, { production: "demo", playblast: withProduction });
 });
 
-test("playblast manifest records a forced guide capture style, and falls back to auto when unset", () => {
+test("playblast manifest names the video that was recorded", () => {
   const ui = {
     canvas: { width: 640, height: 360 },
     state: { fps: 24, duration_frames: 24, cameras: [{ id: "a" }], guide_capture_style: "clay" },
@@ -39,11 +39,8 @@ test("playblast manifest records a forced guide capture style, and falls back to
   const blob = { type: "video/webm", omnicamMetrics: { encoder: "webcodecs", requestedFrames: 24, fps: 24, width: 640, height: 360 } };
   assert.equal(playblastManifest(ui, blob).guide_style, "clay");
 
-  ui.state.guide_capture_style = "auto";
-  assert.equal(playblastManifest(ui, blob).guide_style, "auto");
-
-  delete ui.state.guide_capture_style;
-  assert.equal(playblastManifest(ui, blob).guide_style, "auto");
+  ui.state.guide_capture_style = "edges";
+  assert.equal(playblastManifest(ui, blob).guide_style, "edges");
 });
 
 test("the manifest fingerprint changes when the recorded scene does, and not from playblast metadata itself", () => {

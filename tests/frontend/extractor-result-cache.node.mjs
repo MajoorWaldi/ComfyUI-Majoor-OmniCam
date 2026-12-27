@@ -46,11 +46,11 @@ test("a solve saved in a workflow survives the reload that rebuilds the widgets 
   // saved solve is serialized correctly and then dropped on the way back in --
   // which is a browser refresh losing the camera and the cleaned track.
   const reloaded = node([
-    { name: "method", value: "dpvo" },
+    { name: "method", value: "pycolmap" },
     { name: "max_dimension", value: 840 },
   ]);
   reloaded.widgets_values = [
-    "dpvo", 840, JSON.stringify(SCENE), "fp-124", "managed:shot.mp4",
+    "pycolmap", 840, JSON.stringify(SCENE), "fp-124", "managed:shot.mp4",
   ];
 
   ensureCacheWidgets(reloaded);
@@ -69,8 +69,8 @@ test("a solve saved in a workflow survives the reload that rebuilds the widgets 
 });
 
 test("a solve that landed during the load is never overwritten by the saved one", () => {
-  const live = node([{ name: "method", value: "dpvo" }]);
-  live.widgets_values = ["dpvo", JSON.stringify(SCENE), "fp-old", ""];
+  const live = node([{ name: "method", value: "pycolmap" }]);
+  live.widgets_values = ["pycolmap", JSON.stringify(SCENE), "fp-old", ""];
   ensureCacheWidgets(live);
   const fingerprint = live.widgets.find((widget) => widget.name === FINGERPRINT_WIDGET);
   fingerprint.value = "fp-new";
@@ -81,7 +81,7 @@ test("a solve that landed during the load is never overwritten by the saved one"
 });
 
 test("a node with nothing saved is left exactly as it is", () => {
-  const fresh = node([{ name: "method", value: "dpvo" }]);
+  const fresh = node([{ name: "method", value: "pycolmap" }]);
   ensureCacheWidgets(fresh);
 
   assert.equal(restoreLateWidgetValues(fresh), 0);
@@ -89,7 +89,7 @@ test("a node with nothing saved is left exactly as it is", () => {
 });
 
 test("a malformed widgets_values cannot break the load", () => {
-  const odd = node([{ name: "method", value: "dpvo" }]);
+  const odd = node([{ name: "method", value: "pycolmap" }]);
   odd.widgets_values = { not: "an array" };
   ensureCacheWidgets(odd);
 

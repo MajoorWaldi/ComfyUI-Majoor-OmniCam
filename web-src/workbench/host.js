@@ -50,8 +50,8 @@ export class WorkbenchHost {
             <span class="oc-workbench-title-text"></span>
           </div>
           <div class="oc-workbench-actions">
-            <button type="button" data-workbench-act="maximize" aria-label="${escapeHtml(t("Maximize workbench"))}">[ ]</button>
-            <button type="button" data-workbench-act="close" aria-label="${escapeHtml(t("Close workbench"))}">x</button>
+            <button type="button" data-workbench-act="maximize" aria-label="${escapeHtml(t("Maximize workbench"))}"><i class="pi pi-window-maximize" aria-hidden="true"></i></button>
+            <button type="button" data-workbench-act="close" aria-label="${escapeHtml(t("Close workbench"))}"><i class="pi pi-times" aria-hidden="true"></i></button>
           </div>
         </header>
         <div class="oc-workbench-content"></div>

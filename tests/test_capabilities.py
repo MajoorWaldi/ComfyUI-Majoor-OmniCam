@@ -137,13 +137,13 @@ def test_expected_inputs_match_the_installed_node_sockets():
     """These names are the contract with third-party nodes, and two were wrong.
 
     `images` (LTX) and `video` (MiniMax H3) do not exist on the real nodes -- the
-    guide takes `image` and the reference node takes `reference_video` -- so a
+    guide takes `image` and the reference node takes `reference_videos` -- so a
     perfectly healthy install was reported as "incompatible".
     """
     from omnicam.adapters.registry import ADAPTER_INFO
 
     assert ADAPTER_INFO["ltx25_motion_track"]["expected_inputs"] == ["tracks"]
-    assert ADAPTER_INFO["h3_api"]["expected_inputs"] == ["reference_video"]
+    assert ADAPTER_INFO["h3_api"]["expected_inputs"] == ["reference_videos"]
     assert ADAPTER_INFO["h3_native"]["expected_inputs"] == ["ref_videos"]
     for adapter, info in ADAPTER_INFO.items():
         # external_reference_video names no node at all -- that omission is the
@@ -161,6 +161,7 @@ def test_adapter_contract_matrix_pins_upstream_and_input_fingerprints():
         "wan_camera_native", "wan_move_native", "wan_track_native", "h3_api",
         "h3_native", "h3_scene_coverage", "ltx25_motion_track", "wanvideo_ati",
         "external_reference_video", "seedance25_reference",
+        "happywan_reference", "wan3_reference", "magi2_reference", "muse_video", "ltx25_layout_to_render",
     }
     for adapter, info in ADAPTER_INFO.items():
         if not info["requirements"]:
@@ -243,7 +244,7 @@ def test_socket_discovery_survives_hostile_shapes():
 
 def test_capabilities_report_extractor_backend_availability():
     report = detect_capabilities(set())["extractor"]
-    assert set(report) == {"dpvo", "pycolmap", "opencv_sift"}
+    assert set(report) == {"pycolmap", "opencv_sift"}
     for entry in report.values():
         assert isinstance(entry["available"], bool)
         if not entry["available"]:
@@ -253,12 +254,11 @@ def test_capabilities_report_extractor_backend_availability():
 def test_a_missing_tracker_is_a_warning_not_an_error(monkeypatch):
     from omnicam.extractor.backends import (
         BackendAvailability,
-        DpvoBackend,
         OpenCvSiftBackend,
         PycolmapBackend,
     )
 
-    for backend in (DpvoBackend, PycolmapBackend, OpenCvSiftBackend):
+    for backend in (PycolmapBackend, OpenCvSiftBackend):
         monkeypatch.setattr(
             backend, "availability", classmethod(lambda cls: BackendAvailability(False, "not here"))
         )

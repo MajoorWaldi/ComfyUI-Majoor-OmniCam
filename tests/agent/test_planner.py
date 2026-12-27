@@ -18,8 +18,6 @@ from omnicam.agent.planner_schema import (
     parse_action,
     render_conversation,
 )
-from omnicam.agent.providers.models import ProviderConfig
-from omnicam.agent.providers.registry import PROVIDERS
 
 
 def test_parses_a_query_action():
@@ -122,10 +120,10 @@ def test_system_prompt_teaches_the_catalog_character_workflow():
     prompt = build_system_prompt(operations=list(PLANNER_OPERATIONS), queries=list(PLANNER_QUERIES))
     assert "asset.catalog_search" in prompt
     assert "asset.instantiate_by_id" in prompt
-    assert '"kind": "character"' in prompt
-    assert "character_" in prompt
+    assert "do not search for them" in prompt
+    assert "asset.place_set" in prompt
     assert "character.set_motion" in prompt
-    assert '"clip"' in prompt
+    assert '"clip": "Sit"' in prompt
 
 
 def test_system_prompt_teaches_that_camera_motion_needs_several_keyframes():
@@ -178,44 +176,69 @@ def test_render_conversation_flattens_role_labeled_turns():
     assert "hello" in text
 
 
+def _transaction(operations: str) -> str:
+    return '{"action": "transaction", "transaction": {"description": "x", "operations": ' + operations
+
+
+@pytest.mark.parametrize("tail", ["]}", "]", "}}", ""])
+def test_a_forgotten_closing_bracket_is_added(tail):
+    # "}}" is what Gemma 4 wrote: the list left open, the objects around it closed.
+    action = parse_action(_transaction('[{"type": "object.delete", "objectId": "a ] }"}') + tail)
+    assert action["operations"] == [{"type": "object.delete", "objectId": "a ] }"}]
+
+
+def test_the_first_of_several_actions_is_answered():
+    first = json.dumps({"action": "query", "query": {"type": "scene.summary"}})
+    second = json.dumps({"action": "query", "query": {"type": "timeline.get"}})
+    assert parse_action(f"{first}\n{second}")["query"] == {"type": "scene.summary"}
+
+
+def test_a_json_error_shows_where_it_is():
+    with pytest.raises(PlannerProtocolError, match=r"1\.75/2"):
+        parse_action(_transaction('[{"type": "object.transform", "position": [0, 1.75/2, 0]}]}}'))
+
+
 # -- the bounded planner loop (design spec sections 24-28) -------------------
 
 
-class _ScriptedProvider:
-    """Replays one canned response.text per call, in order."""
+@pytest.fixture(autouse=True)
+def director(monkeypatch):
+    monkeypatch.setattr(planner_module, "_dispatch", lambda session_id, kind, payload: {"ok": True, "revision": 0})
+
+
+def test_planner_gives_the_scene_and_the_catalogue_with_the_instruction(monkeypatch):
+    # One search per object used up the steps before anything was built.
+    context = {"objects": [{"id": "sofa"}], "catalogue": {"models": ["omnicam.prop.chair_01 | Chair"]}}
+    monkeypatch.setattr(planner_module, "_dispatch", lambda session_id, kind, payload: context)
+    model = _ScriptedModel([json.dumps({"action": "finish", "message": "done"})])
+    planner_module.run_planner(
+        session_id="sess_1", owner_id="user_a", instruction="add a chair",
+        complete=model, max_planner_steps=1, operations=[], queries=[],
+    )
+    assert "omnicam.prop.chair_01 | Chair" in model.calls[0]
+    assert model.calls[0].endswith("Instruction: add a chair")
+
+
+class _ScriptedModel:
+    """Replays one canned response per call, in order."""
 
     def __init__(self, responses):
         self._responses = list(responses)
         self.calls = []
 
-    async def complete(self, request, config, credential):
-        self.calls.append(request)
-        from omnicam.agent.providers.models import ProviderResponse
-
-        text = self._responses.pop(0)
-        return ProviderResponse(text=text, model=config.model, usage={"input_tokens": 0, "output_tokens": 0})
-
-    async def list_models(self, config, credential):
-        return []
+    def __call__(self, turns):
+        self.calls.append(render_conversation(turns))
+        return self._responses.pop(0)
 
 
-def _install_provider(monkeypatch, provider):
-    monkeypatch.setitem(PROVIDERS, "ollama", provider)
-
-
-def _config():
-    return ProviderConfig(provider_id="ollama", model="test-model", base_url="")
-
-
-@pytest.mark.asyncio
-async def test_planner_finish_action_returns_the_message(monkeypatch):
-    _install_provider(monkeypatch, _ScriptedProvider([
+def test_planner_finish_action_returns_the_message():
+    model = _ScriptedModel([
         json.dumps({"action": "finish", "message": "cannot represent that safely"}),
-    ]))
+    ])
 
-    result = await planner_module.run_planner(
+    result = planner_module.run_planner(
         session_id="sess_1", owner_id="user_a", instruction="do the impossible",
-        provider_config=_config(), credential=None, max_planner_steps=6,
+        complete=model, max_planner_steps=6,
         operations=["camera.transform"], queries=["scene.summary"],
     )
     assert result.finished is True
@@ -223,36 +246,34 @@ async def test_planner_finish_action_returns_the_message(monkeypatch):
     assert result.plan is None
 
 
-@pytest.mark.asyncio
-async def test_planner_query_action_dispatches_then_continues(monkeypatch):
+def test_planner_query_action_dispatches_then_continues(monkeypatch):
     dispatched = []
 
-    async def fake_dispatch(session_id, kind, payload):
+    def fake_dispatch(session_id, kind, payload):
         dispatched.append((session_id, kind, payload))
         return {"ok": True, "revision": 3, "type": payload.get("type")}
 
-    monkeypatch.setattr(planner_module.BROKER, "dispatch", fake_dispatch)
-    _install_provider(monkeypatch, _ScriptedProvider([
+    monkeypatch.setattr(planner_module, "_dispatch", fake_dispatch)
+    model = _ScriptedModel([
         json.dumps({"action": "query", "query": {"type": "scene.summary"}}),
         json.dumps({"action": "finish", "message": "done"}),
-    ]))
+    ])
 
-    result = await planner_module.run_planner(
+    result = planner_module.run_planner(
         session_id="sess_1", owner_id="user_a", instruction="what's in the scene?",
-        provider_config=_config(), credential=None, max_planner_steps=6,
+        complete=model, max_planner_steps=6,
         operations=["camera.transform"], queries=["scene.summary"],
     )
     assert result.finished is True
-    assert dispatched == [("sess_1", "query", {"type": "scene.summary"})]
+    assert [payload["type"] for _session, _kind, payload in dispatched] == ["scene.context", "scene.summary"]
 
 
-@pytest.mark.asyncio
-async def test_planner_transaction_action_creates_a_pending_plan(monkeypatch):
+def test_planner_transaction_action_creates_a_pending_plan(monkeypatch):
     dispatched = []
 
-    async def fake_dispatch(session_id, kind, payload):
+    def fake_dispatch(session_id, kind, payload):
         dispatched.append((kind, payload))
-        if kind == "query" and payload.get("type") == "health.get":
+        if kind == "query" and payload.get("type") in ("scene.context", "health.get"):
             return {"ok": True, "revision": 17}
         if kind == "transaction":
             assert payload["validateOnly"] is True
@@ -260,8 +281,8 @@ async def test_planner_transaction_action_creates_a_pending_plan(monkeypatch):
             return {"ok": True, "revision": 17, "changes": [{"entity": "camera_1", "field": "position"}]}
         raise AssertionError(f"unexpected dispatch: {kind} {payload}")
 
-    monkeypatch.setattr(planner_module.BROKER, "dispatch", fake_dispatch)
-    _install_provider(monkeypatch, _ScriptedProvider([
+    monkeypatch.setattr(planner_module, "_dispatch", fake_dispatch)
+    model = _ScriptedModel([
         json.dumps({
             "action": "transaction",
             "transaction": {
@@ -269,11 +290,11 @@ async def test_planner_transaction_action_creates_a_pending_plan(monkeypatch):
                 "operations": [{"type": "camera.transform", "cameraId": "camera_1", "position": [0, 1, 2]}],
             },
         }),
-    ]))
+    ])
 
-    result = await planner_module.run_planner(
+    result = planner_module.run_planner(
         session_id="sess_1", owner_id="user_a", instruction="lower the camera",
-        provider_config=_config(), credential=None, max_planner_steps=6,
+        complete=model, max_planner_steps=6,
         operations=["camera.transform"], queries=["scene.summary"],
     )
     assert result.finished is False
@@ -283,11 +304,10 @@ async def test_planner_transaction_action_creates_a_pending_plan(monkeypatch):
     assert result.plan.preview["changes"][0]["entity"] == "camera_1"
 
 
-@pytest.mark.asyncio
-async def test_planner_retries_after_a_rejected_preview(monkeypatch):
+def test_planner_retries_after_a_rejected_preview(monkeypatch):
     calls = {"transaction": 0}
 
-    async def fake_dispatch(session_id, kind, payload):
+    def fake_dispatch(session_id, kind, payload):
         if kind == "query":
             return {"ok": True, "revision": 5}
         calls["transaction"] += 1
@@ -295,8 +315,8 @@ async def test_planner_retries_after_a_rejected_preview(monkeypatch):
             return {"ok": False, "error": {"code": "UNKNOWN_CAMERA", "message": "no such camera"}}
         return {"ok": True, "revision": 5, "changes": []}
 
-    monkeypatch.setattr(planner_module.BROKER, "dispatch", fake_dispatch)
-    _install_provider(monkeypatch, _ScriptedProvider([
+    monkeypatch.setattr(planner_module, "_dispatch", fake_dispatch)
+    model = _ScriptedModel([
         json.dumps({
             "action": "transaction",
             "transaction": {"description": "x", "operations": [{"type": "camera.transform", "cameraId": "camera_404"}]},
@@ -305,11 +325,11 @@ async def test_planner_retries_after_a_rejected_preview(monkeypatch):
             "action": "transaction",
             "transaction": {"description": "x", "operations": [{"type": "camera.transform", "cameraId": "camera_1"}]},
         }),
-    ]))
+    ])
 
-    result = await planner_module.run_planner(
+    result = planner_module.run_planner(
         session_id="sess_1", owner_id="user_a", instruction="move the camera",
-        provider_config=_config(), credential=None, max_planner_steps=6,
+        complete=model, max_planner_steps=6,
         operations=["camera.transform"], queries=["scene.summary"],
     )
     assert result.finished is False
@@ -317,60 +337,56 @@ async def test_planner_retries_after_a_rejected_preview(monkeypatch):
     assert calls["transaction"] == 2
 
 
-@pytest.mark.asyncio
-async def test_planner_recovers_from_malformed_json_within_the_step_budget(monkeypatch):
-    async def fake_dispatch(session_id, kind, payload):
+def test_planner_recovers_from_malformed_json_within_the_step_budget(monkeypatch):
+    def fake_dispatch(session_id, kind, payload):
         return {"ok": True, "revision": 0}
 
-    monkeypatch.setattr(planner_module.BROKER, "dispatch", fake_dispatch)
-    _install_provider(monkeypatch, _ScriptedProvider([
+    monkeypatch.setattr(planner_module, "_dispatch", fake_dispatch)
+    model = _ScriptedModel([
         "not valid json at all",
         json.dumps({"action": "finish", "message": "recovered"}),
-    ]))
+    ])
 
-    result = await planner_module.run_planner(
+    result = planner_module.run_planner(
         session_id="sess_1", owner_id="user_a", instruction="hi",
-        provider_config=_config(), credential=None, max_planner_steps=6,
+        complete=model, max_planner_steps=6,
         operations=["camera.transform"], queries=["scene.summary"],
     )
     assert result.finished is True
     assert result.message == "recovered"
 
 
-@pytest.mark.asyncio
-async def test_planner_stops_after_the_bounded_step_budget(monkeypatch):
-    async def fake_dispatch(session_id, kind, payload):
+def test_planner_stops_after_the_bounded_step_budget(monkeypatch):
+    def fake_dispatch(session_id, kind, payload):
         return {"ok": True, "revision": 0, "type": payload.get("type")}
 
-    monkeypatch.setattr(planner_module.BROKER, "dispatch", fake_dispatch)
+    monkeypatch.setattr(planner_module, "_dispatch", fake_dispatch)
     # The model always asks another query and never finishes or proposes --
     # the loop must still terminate at max_planner_steps.
     infinite_queries = [json.dumps({"action": "query", "query": {"type": "scene.summary"}})] * 10
-    provider = _ScriptedProvider(infinite_queries)
-    _install_provider(monkeypatch, provider)
+    model = _ScriptedModel(infinite_queries)
 
-    result = await planner_module.run_planner(
+    result = planner_module.run_planner(
         session_id="sess_1", owner_id="user_a", instruction="keep going",
-        provider_config=_config(), credential=None, max_planner_steps=3,
+        complete=model, max_planner_steps=3,
         operations=["camera.transform"], queries=["scene.summary"],
     )
     assert result.finished is True
     assert "step budget" in result.message
-    assert len(provider.calls) == 3
+    assert len(model.calls) == 3
 
 
-@pytest.mark.asyncio
-async def test_planner_never_lets_the_model_supply_baserevision_or_validateonly(monkeypatch):
+def test_planner_never_lets_the_model_supply_baserevision_or_validateonly(monkeypatch):
     captured = {}
 
-    async def fake_dispatch(session_id, kind, payload):
+    def fake_dispatch(session_id, kind, payload):
         if kind == "query":
             return {"ok": True, "revision": 42}
         captured.update(payload)
         return {"ok": True, "revision": 42, "changes": []}
 
-    monkeypatch.setattr(planner_module.BROKER, "dispatch", fake_dispatch)
-    _install_provider(monkeypatch, _ScriptedProvider([
+    monkeypatch.setattr(planner_module, "_dispatch", fake_dispatch)
+    model = _ScriptedModel([
         json.dumps({
             "action": "transaction",
             "transaction": {
@@ -383,11 +399,11 @@ async def test_planner_never_lets_the_model_supply_baserevision_or_validateonly(
                 "operations": [{"type": "camera.transform", "cameraId": "camera_1"}],
             },
         }),
-    ]))
+    ])
 
-    result = await planner_module.run_planner(
+    result = planner_module.run_planner(
         session_id="sess_1", owner_id="user_a", instruction="x",
-        provider_config=_config(), credential=None, max_planner_steps=6,
+        complete=model, max_planner_steps=6,
         operations=["camera.transform"], queries=["scene.summary"],
     )
     assert captured["baseRevision"] == 42
@@ -395,68 +411,63 @@ async def test_planner_never_lets_the_model_supply_baserevision_or_validateonly(
     assert result.plan.base_revision == 42
 
 
-@pytest.mark.asyncio
-async def test_planner_rejects_a_query_type_it_never_advertised(monkeypatch):
+def test_planner_rejects_a_query_type_it_never_advertised(monkeypatch):
     # Enforcement, not just prompt vocabulary: even if a model hallucinates
     # or is coaxed into requesting scene.get, the built-in planner must never
     # forward it to the live Director session.
     dispatched = []
 
-    async def fake_dispatch(session_id, kind, payload):
+    def fake_dispatch(session_id, kind, payload):
         dispatched.append((kind, payload))
         return {"ok": True, "revision": 3, "type": payload.get("type")}
 
-    monkeypatch.setattr(planner_module.BROKER, "dispatch", fake_dispatch)
-    _install_provider(monkeypatch, _ScriptedProvider([
+    monkeypatch.setattr(planner_module, "_dispatch", fake_dispatch)
+    model = _ScriptedModel([
         json.dumps({"action": "query", "query": {"type": "scene.get"}}),
         json.dumps({"action": "finish", "message": "done"}),
-    ]))
+    ])
 
-    result = await planner_module.run_planner(
+    result = planner_module.run_planner(
         session_id="sess_1", owner_id="user_a", instruction="dump everything",
-        provider_config=_config(), credential=None, max_planner_steps=6,
+        complete=model, max_planner_steps=6,
         operations=["camera.transform"], queries=["scene.summary"],
     )
     assert result.finished is True
-    assert dispatched == []  # scene.get never reached the Director session
+    assert [payload["type"] for _kind, payload in dispatched] == ["scene.context"]  # scene.get never reached the Director session
 
 
-@pytest.mark.asyncio
-async def test_planner_feeds_back_a_bounded_observation_when_oversized(monkeypatch):
+def test_planner_feeds_back_a_bounded_observation_when_oversized(monkeypatch):
     huge = {"ok": True, "revision": 3, "items": ["x" * 1000] * 200}
 
-    async def fake_dispatch(session_id, kind, payload):
+    def fake_dispatch(session_id, kind, payload):
         return huge
 
-    monkeypatch.setattr(planner_module.BROKER, "dispatch", fake_dispatch)
-    provider = _ScriptedProvider([
+    monkeypatch.setattr(planner_module, "_dispatch", fake_dispatch)
+    model = _ScriptedModel([
         json.dumps({"action": "query", "query": {"type": "scene.summary"}}),
         json.dumps({"action": "finish", "message": "done"}),
     ])
-    _install_provider(monkeypatch, provider)
 
-    result = await planner_module.run_planner(
+    result = planner_module.run_planner(
         session_id="sess_1", owner_id="user_a", instruction="what's in the scene?",
-        provider_config=_config(), credential=None, max_planner_steps=6,
+        complete=model, max_planner_steps=6,
         operations=["camera.transform"], queries=["scene.summary"],
     )
     assert result.finished is True
     # The huge payload never reached the model; only the bounded error did.
-    second_call_prompt = provider.calls[1]
+    second_call_prompt = model.calls[1]
     assert "OBSERVATION_TOO_LARGE" in second_call_prompt
     assert "x" * 1000 not in second_call_prompt
 
 
-@pytest.mark.asyncio
-async def test_planner_stops_before_the_provider_call_when_context_budget_is_exceeded(monkeypatch):
+def test_planner_stops_before_calling_the_model_when_context_budget_is_exceeded(monkeypatch):
     monkeypatch.setattr(planner_module, "MAX_PLANNER_CONTEXT_BYTES", 64)
-    provider = _ScriptedProvider([json.dumps({"action": "finish", "message": "unreachable"})])
-    _install_provider(monkeypatch, provider)
+    model = _ScriptedModel([json.dumps({"action": "finish", "message": "unreachable"})])
 
     with pytest.raises(PlannerProtocolError):
-        await planner_module.run_planner(
+        planner_module.run_planner(
             session_id="sess_1", owner_id="user_a", instruction="do something",
-            provider_config=_config(), credential=None, max_planner_steps=6,
+            complete=model, max_planner_steps=6,
             operations=["camera.transform"], queries=["scene.summary"],
         )
-    assert provider.calls == []  # the provider is never called over budget
+    assert model.calls == []  # the model is never called over budget

@@ -7,6 +7,8 @@
 //
 // Frames the backend never reported stay grey. Unknown is a real answer.
 
+import { t } from "../i18n.js";
+import { stateLabel } from "../shared/state-labels.js";
 import { TOKENS } from "../shared/tokens.js";
 
 export const QUALITY_COLORS = {
@@ -102,15 +104,15 @@ export function drawQualityTimeline(canvas, samples, frameCount, { currentFrame 
 /** The detail lines for one frame; absent measurements are simply absent. */
 export function qualityDetails(samples, frame) {
   const sample = (samples || []).find((item) => Number(item.frame) === Number(frame));
-  const rows = [["Frame", String(frame)]];
+  const rows = [[t("Frame"), String(frame)]];
   if (!sample) {
-    rows.push(["Tracking state", "UNKNOWN"]);
+    rows.push([t("Tracking state"), stateLabel("UNKNOWN")]);
     return rows;
   }
-  rows.push(["Tracking state", qualityState(sample).toUpperCase()]);
+  rows.push([t("Tracking state"), stateLabel(qualityState(sample))]);
   if (Number.isFinite(Number(sample.coverage))) {
-    rows.push(["Coverage", `${Math.round(Number(sample.coverage) * 100)}%`]);
+    rows.push([t("Coverage"), `${Math.round(Number(sample.coverage) * 100)}%`]);
   }
-  if (sample.inliers != null) rows.push(["Inliers", String(sample.inliers)]);
+  if (sample.inliers != null) rows.push([t("Inliers"), String(sample.inliers)]);
   return rows;
 }

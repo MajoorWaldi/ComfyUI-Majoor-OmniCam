@@ -14,7 +14,6 @@ export function reconstructionInspectorRows(object) {
     ["Height", Number(axis.height ?? 0).toFixed(2)],
     ["Depth", Number(axis.depth ?? 0).toFixed(2)],
     ["Yaw", Number(axis.yaw ?? 0).toFixed(2)],
-    ["Completion", String(recon.completion_provider || "none")],
   ];
 }
 

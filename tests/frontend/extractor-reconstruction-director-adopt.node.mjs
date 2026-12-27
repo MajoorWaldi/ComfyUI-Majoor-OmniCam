@@ -10,6 +10,7 @@ import {
 } from "../../web-src/extractor/reconstruction/director-adopt.js";
 import { restoreAssets } from "../../web-src/dom-media.js";
 import { adoptReconstructionIntoDownstreamDirectors } from "../../web-src/extractor/director-link.js";
+import { withConnections } from "./graph-double.mjs";
 
 function createMockDirector({ objects = [], cameras = [{ id: "camera_1", name: "Camera 1", keyframes: [] }] } = {}) {
   return {
@@ -50,13 +51,13 @@ test("downstream reconstruction adoption refreshes a mounted workbench and still
     const director = createMockDirector();
     const runtime = mounted ? { workbench: director } : director;
     const target = { id: 2, __majoorOmniCamDirectorRuntime: runtime };
-    const extractor = {
+    const extractor = withConnections({
       outputs: [{ links: [101] }],
       graph: {
         links: new Map([[101, { target_id: 2 }]]),
         getNodeById: (id) => id === 2 ? target : null,
       },
-    };
+    });
     const result = {
       motion_scene: {
         cameras: [],

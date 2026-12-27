@@ -1,4 +1,5 @@
 // The source-footage viewer.
+import { t } from "../i18n.js";
 import { ManagedVideoPlayer } from "../shared/video-player.js";
 //
 // It plays the same managed file the solver is reading, so what the user
@@ -18,15 +19,13 @@ import { ManagedVideoPlayer } from "../shared/video-player.js";
  */
 export function mediaErrorMessage(error, url = "") {
   const code = Number(error?.code) || 0;
-  const suffix = url ? "" : " (no source URL was set)";
+  const suffix = url ? "" : ` ${t("(no source URL was set)")}`;
   switch (code) {
-    case 1: return `Loading the footage was aborted${suffix}.`;
-    case 2: return "The footage could not be fetched from ComfyUI. Is the file still in the input folder?";
-    case 3: return "The browser could not decode this file. The solve can still read it -- "
-      + "this only affects the preview. Re-encode to H.264 MP4 to preview it here.";
-    case 4: return "The browser cannot play this container or codec (H.265, ProRes and most AVI "
-      + "variants are common causes). The solve can still read it; only the preview is affected.";
-    default: return `The footage could not be played${suffix}.`;
+    case 1: return `${t("Loading the footage was aborted")}${suffix}.`;
+    case 2: return t("The footage could not be fetched from ComfyUI. Is the file still in the input folder?");
+    case 3: return t("The browser could not decode this file. The solve can still read it -- this only affects the preview. Re-encode to H.264 MP4 to preview it here.");
+    case 4: return t("The browser cannot play this container or codec (H.265, ProRes and most AVI variants are common causes). The solve can still read it; only the preview is affected.");
+    default: return `${t("The footage could not be played")}${suffix}.`;
   }
 }
 

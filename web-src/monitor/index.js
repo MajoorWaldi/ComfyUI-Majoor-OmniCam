@@ -18,19 +18,13 @@ import { loadMonitorProfileInfo, renderMonitorProfileInfo } from "./profile-info
 import { bindMonitorPreflightEvents } from "./preflight-events.js";
 import { readReferenceMatrix, referencePlanToSpecs, renderReferenceMatrix } from "./reference-role-matrix.js";
 import { panelWheelKeeper } from "../shared/panel-scroll.js";
+import { onDirectorWrite } from "../shared/director-signal.js";
 import { EventScope } from "../shared/event-scope.js";
 import { closeHelpPopup } from "../help/schema.js";
 import { buildMonitorRoot } from "./template.js";
 import { hideMonitorParameters, isH3Profile, MONITOR_WIDGETS, monitorWidgetValues, writeMonitorWidget } from "./widget-contract.js";
 
-//: How often a connected Director's widgets are re-read for a live preflight.
-//: Independent of MonitorSourceWatcher's own poll, which only fires on a
-//: *topology* change (a different node connected) -- this is what catches an
-//: edit within the same connected Director (a moved key, a changed fps).
-//: MonitorRefreshController's own debounce, not this interval, is what
-//: actually paces the network requests; running the cheap read+diff this
-//: often just keeps the lag between an edit and a scheduled request small.
-const LIVE_POLL_INTERVAL_MS = 250;
+const LIVE_TICK_DELAY_MS = 200;
 
 //: Monitor settings whose 0 means "inherit from the connected shot" rather
 //: than a literal zero. Shown blank with an "auto" placeholder.
@@ -53,6 +47,8 @@ class MonitorUI {
         onMetadata: ({ frameCount }) => this.setFrameCount(frameCount),
       },
     );
+    this.unwatchDirectors = [];
+    this.liveTickTimer = null;
     // Set before the watcher's first poll can call sourceChanged() -> liveTick().
     this.hasExecutedOnce = false;
     this._liveUnavailableText = "";
@@ -65,8 +61,11 @@ class MonitorUI {
     this.bindControls();
     this.syncControlsFromWidgets();
     this.loadProfileInfo();
-    this.watcher = new MonitorSourceWatcher(node, (source) => this.sourceChanged(source));
-    this.liveTimer = setInterval(() => this.liveTick(), LIVE_POLL_INTERVAL_MS);
+    this.watcher = new MonitorSourceWatcher(node, (source) => this.sourceChanged(source), {
+      onIdle: () => {
+        if (this.source?.playblastOrigin) this.refreshPlayblastPreview();
+      },
+    });
   }
 
   async loadProfileInfo() {
@@ -140,12 +139,11 @@ class MonitorUI {
   }
 
   /**
-   * A Monitor setting changed. A live-able Director means the next poll tick
-   * (at most ``LIVE_POLL_INTERVAL_MS`` away) replaces the panel with a fresh
-   * preview of the new settings, so "OUTDATED" would be true for a fraction
-   * of a second and then wrong. Only mark outdated when there is no live
-   * preview coming to correct it -- an executed result with nothing to
-   * refresh it really has gone stale.
+   * A Monitor setting changed. A live-able Director means the panel is
+   * about to be replaced with a fresh preview of the new settings, so
+   * "OUTDATED" would be true for a fraction of a second and then wrong. Only
+   * mark outdated when there is no live preview coming to correct it -- an
+   * executed result with nothing to refresh it really has gone stale.
    */
   settingsChanged() {
     if (canPreviewLive(this.source?.sceneOrigin)) {
@@ -192,12 +190,15 @@ class MonitorUI {
     const origin = this.source?.sceneOrigin;
     const shot = canPreviewLive(origin) ? directorLivePayload(origin) : null;
     const fields = {
-      duration_seconds: shot ? t("{value} (from Director)", {value: shot.duration_seconds}) : t("auto (from shot)"),
-      target_fps: shot ? t("{value} (from Director)", {value: shot.fps}) : t("auto (from shot)"),
+      duration_seconds: shot?.duration_seconds,
+      target_fps: shot?.fps,
     };
-    for (const [name, placeholder] of Object.entries(fields)) {
+    for (const [name, value] of Object.entries(fields)) {
       const control = this.root.querySelector(`[data-setting="${name}"]`);
-      if (control) control.placeholder = placeholder;
+      if (!control) continue;
+      // The field only has room for the number; the tooltip says where it comes from.
+      control.placeholder = value ?? "auto";
+      control.title = value == null ? t("auto (from shot)") : t("{value} (from Director)", { value });
     }
   }
 
@@ -226,9 +227,26 @@ class MonitorUI {
     }, 1200);
   }
 
+  /** A drag serializes the Director every frame; read it a few times a second. */
+  scheduleLiveTick() {
+    if (this.liveTickTimer) return;
+    this.liveTickTimer = setTimeout(() => {
+      this.liveTickTimer = null;
+      this.liveTick();
+    }, LIVE_TICK_DELAY_MS);
+  }
+
+  followDirectors(source) {
+    for (const unwatch of this.unwatchDirectors) unwatch();
+    this.unwatchDirectors = [...new Set([source.sceneOrigin, source.playblastOrigin])]
+      .filter(canPreviewLive)
+      .map((director) => onDirectorWrite(director, () => this.scheduleLiveTick()));
+  }
+
   sourceChanged(source) {
     if (this.disposed) return;
     this.source = source;
+    this.followDirectors(source);
     const status = this.root.querySelector('[data-role="source-status"]');
     status.textContent = source.sceneConnected
       ? t("{source} connected · {playblast}", {
@@ -238,7 +256,7 @@ class MonitorUI {
       })
       : t("Connect a MotionScene and queue the workflow.");
     const badge = this.root.querySelector('[data-role="monitor-status"]');
-    badge.dataset.state = source.sceneConnected ? t("CONNECTED") : "OFFLINE";
+    badge.dataset.state = source.sceneConnected ? "CONNECTED" : "OFFLINE";
     badge.lastChild.textContent = source.sceneConnected ? " " + t("CONNECTED") : " " + t("WAITING");
     this.reflectInheritedShot();
     this.refreshPlayblastPreview();
@@ -247,18 +265,13 @@ class MonitorUI {
 
   /**
    * Read the connected Director's current widgets and, if anything actually
-   * changed, schedule a debounced live preflight request. Runs on a timer
-   * (LIVE_POLL_INTERVAL_MS) rather than on a widget "change" event: LiteGraph
-   * widgets do not all fire one, and a camera dragged in the 3D viewport
-   * never touches a DOM input at all.
+   * changed, schedule a debounced live preflight request.
    */
   liveTick() {
     if (this.disposed) return;
     // Not just the preflight: a playblast recorded (or re-recorded) after the
     // Director was already connected changes no link, so the topology
-    // watcher alone would never notice it. Reading it on the same cadence as
-    // the preflight is what makes a fresh recording show up without needing
-    // to unplug and replug the cable.
+    // watcher alone would never notice it.
     this.refreshPlayblastPreview();
     this.reflectInheritedShot();
     const origin = this.source?.sceneOrigin;
@@ -270,8 +283,7 @@ class MonitorUI {
     // Cheap change gate. The Director's state_json plus this Monitor's own
     // settings fully determine the request, and state_json is already a
     // reference here -- so an exact match skips schedule()'s full-payload
-    // JSON.stringify (which would otherwise re-encode the entire scene four
-    // times a second while nothing is being edited).
+    // JSON.stringify.
     const director = payload.director;
     const liveKey = `${director.state_json}\u0000${JSON.stringify(payload.monitor)}\u0000${director.recording_path}\u0000${director.card_asset}\u0000${director.width}x${director.height}@${director.fps}/${director.duration_seconds}:${director.render_mode}`;
     if (liveKey === this._liveKey) return;
@@ -393,7 +405,8 @@ class MonitorUI {
   dispose() {
     if (this.disposed) return;
     this.disposed = true;
-    clearInterval(this.liveTimer);
+    clearTimeout(this.liveTickTimer);
+    for (const unwatch of this.unwatchDirectors) unwatch();
     clearTimeout(this.connectionRefreshTimer);
     closeHelpPopup(); // body-level popup + capture keydown, else orphaned on graph clear
     this.refreshController?.dispose();
@@ -436,6 +449,7 @@ export function attachMonitor(node) {
   node.onConfigure = function() {
     configured?.apply(this, arguments);
     ui.syncControlsFromWidgets();
+    ui.scheduleLiveTick();
   };
   const changed = node.onConnectionsChange;
   node.onConnectionsChange = function() {

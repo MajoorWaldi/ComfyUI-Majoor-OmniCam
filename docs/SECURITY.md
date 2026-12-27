@@ -65,64 +65,38 @@ See `docs/AGENT_INTEGRATION.md` for the full design. Security-relevant facts:
   named, validated operations over Director state -- never a script, a
   workflow submission, or a proxy to an arbitrary endpoint.
 
-### Built-in OmniCam Agent: providers and the planner
+- **The `scene_edit` widget has no more rights than an Agent transaction.** The
+  browser accepts the same list of operations, resolves catalogue ids itself and
+  never takes a file path. A workflow file from someone else can carry a pending
+  `scene_edit`: opening it can change that workflow's own scene, nothing else.
 
-The built-in Agent (`omnicam/agent/planner*.py`, `provider_routes.py`,
-`omnicam/agent/providers/`) is a browser/ComfyUI surface -- the Director's own
-Agent panel calling its own backend -- not a remote-Agent authentication API;
-see `docs/AGENT_INTEGRATION.md` for how it composes with the Agent Contract
-above.
+### Built-in OmniCam Agent: the planner
 
-- **Credentials live in a private, per-user secrets backend only**
-  (`omnicam/agent/providers/secret_store.py`): never in a workflow, in
-  `comfy.settings.json`, or anywhere an HTTP-exposed userdata route could
-  serve them, and never in the process environment either -- shipped code
-  reads no `os.environ`/`os.getenv` at all (enforced by
-  `scripts/registry_package_audit.py`).
-- **Remote custom provider endpoints are disabled by default.** A
-  caller-supplied `base_url` (OpenAI-compatible or Ollama) is subject to the network policy in
-  `omnicam/agent/providers/network.py`: loopback is always allowed; any other
-  host is rejected with `REMOTE_CUSTOM_PROVIDER_BLOCKED` unless the operator
-  sets `"allow_remote_custom_providers": true` in the server-side policy file
-  at `<system user dir>/omnicam/agent/policy.json` -- a file only an operator
-  with filesystem access can write, never the browser or a workflow.
-  **Native OpenAI and Anthropic endpoints are fixed** to their official HTTPS
-  origin and API base path. An override returns `CREDENTIAL_ORIGIN_MISMATCH`
-  before network access, even for loopback or after remote-provider opt-in.
-  Configure proxies as a separate compatible provider with a separate key;
-  saved native credentials are never forwarded to a caller-selected origin.
-- **Even with that opt-in, sensitive infrastructure/metadata targets stay
-  blocked unconditionally**: unspecified, multicast, and link-local
-  addresses -- including `169.254.169.254`, the cloud-metadata IP on
-  AWS/GCP/Azure. This is a literal-IP-address check only; it does not resolve
-  or pin DNS names, so it is not a claim of full SSRF/DNS-rebinding
-  protection.
-- **Provider Test proves reachability, not model discovery.** `probe()` is a
-  separate capability from `list_models()` specifically because the
-  OpenAI-compatible adapter's model discovery intentionally degrades a
-  failure to an empty list (for a nicer picker UX) -- without `probe()`, that
-  same degrade would make a dead/blocked endpoint indistinguishable from
-  "reachable, doesn't support discovery."
-- **Provider/planner errors reaching the browser are redacted**
-  (`omnicam/agent/providers/public_errors.py`). A curated exception
-  (`NetworkPolicyError`, `SecretStoreError`, `AgentProtocolError`) keeps its
-  own stable code/message; any other exception becomes a fixed, generic
-  message -- never `str(error)` -- so a future exception type can never leak
-  a credential, header, or internal detail through a catch-all handler.
+The built-in Agent (`omnicam/agent/planner*.py`, `clip_llm.py`) is a
+browser/ComfyUI surface -- the Director's own Agent panel calling its own
+backend -- not a remote-Agent authentication API; see
+`docs/AGENT_INTEGRATION.md` for how it composes with the Agent Contract above.
+
+- **No outbound request, no credential.** The planner's model is the CLIP
+  connected to the Director, run by ComfyUI on the user's machine. Shipped
+  Python contains no network client and reads no `os.environ`/`os.getenv`; both
+  are enforced by `scripts/registry_package_audit.py`.
+- **Leftover API keys.** Releases up to 0.4.1 could store provider API keys in
+  `<system user dir>/omnicam/agent/secrets`. OmniCam no longer reads that folder
+  and does not delete it: remove it yourself, and revoke keys you no longer use.
+- **A run id is not an authority.** The route stores the instruction for the
+  session's own owner and returns a random id. The queued run can use that id
+  once, and it expires; an unknown id only produces an error.
+- **Errors reaching the browser are redacted.** An `AgentProtocolError` keeps
+  its stable code and message; any other exception in the routes becomes a fixed
+  message, and the details go to the server log. A model failure is a normal
+  ComfyUI execution error.
 - **The planner's own context is bounded.** It cannot request `scene.get`
   (a large, unbounded semantic snapshot; enforced, not just omitted from its
-  prompt vocabulary -- a hallucinated request for it is rejected before
-  reaching the Director session), a single query observation is capped at
-  128 KiB, and the total conversation is capped at 512 KiB before every
-  provider call.
-- **Cloud/remote provider data disclosure.** Before Preview, the Agent panel
-  states what leaves the machine for the currently configured provider:
-  OpenAI/Anthropic and a non-loopback custom endpoint show an outbound
-  notice; a loopback Ollama/OpenAI-compatible endpoint shows a local-only
-  notice. Either way, only the user's instruction and the semantic Director
-  query observations the planner requested are ever sent -- **Agent v1 never
-  sends playblast video, source video, image pixels, 3D binary files, or
-  secret values.**
+  prompt vocabulary), a single query observation is capped at 128 KiB, and the
+  total conversation is capped at 512 KiB before every generation.
+- **Model output is data.** It is parsed as one JSON action and checked against
+  the Agent Contract; it can never name a file, a node or a script.
 - **Preview before Apply is mandatory, not a preference.** Every built-in
   Agent transaction is proposed with `validateOnly=true` first; there is no
   setting that lets the planner mutate the scene immediately.
@@ -238,6 +212,37 @@ ComfyUI input directory, including through symbolic links or junctions.
 Superseded background uploads are ignored and their partial managed files are
 removed through the validated cleanup route.
 
+## Registry archive scan
+
+Before a version is published, the workflow packs `node.zip` with Comfy CLI,
+checks its contents (`scripts/registry_package_audit.py`) and scans every file
+in it with YARA (`scripts/registry_yara_scan.py`). The report lists the file,
+line, rule and code of each match and is kept with the workflow run. The
+publishing job then checks that the files it uploads are the scanned ones.
+
+- **A new match blocks the release** until someone has read the code. Remove the
+  code, or add the match to `scripts/registry_false_positives.json` with the
+  reason. Tests on a branch only warn.
+- **A review covers an exact number of matches.** One more or one less in the
+  same file, for instance after a three.js update, asks for a new review.
+- **The Registry's own rules are private.** `scripts/registry_rules.yar` rebuilds
+  them from the reports it sent for 0.1.0 to 0.4.1 and adds a few. A clean scan
+  here does not guarantee the Registry's verdict.
+
+### Confirmed false positives
+
+All of them are JavaScript method names that the rule for Python sockets and the
+`requests` module also matches. None opens a connection.
+
+| File | Matches | What the code does |
+|---|---|---|
+| OmniCam bundle | `.bind(` x2 | `SkinnedMesh.bind`: attaches an outline to a skeleton |
+| mediabunny | `Requests.get(`, `Requests.delete(` x4 | A `Map` of messages sent to a Web Worker |
+| mediabunny | `.connect(` x2 | Web Audio: links two audio nodes |
+| mediabunny | `.bind(` x3 | `Function.prototype.bind` |
+| three.js | `.connect(` x3 | Pointer listeners on the canvas, WebXR controllers |
+| three.js | `.bind(` x13 | Event handlers, animation tracks, skeletons, WebGL uniforms |
+
 ## Resource ceilings
 
 Every upload, cache and complexity ceiling is a fixed constant in
@@ -273,23 +278,16 @@ planned from the container metadata, then decoded through bounded
 `VIDEO.as_trimmed()` ranges. The 2 GiB LTX decode budget is checked before any
 frame is decoded.
 
-## Managed model directory
+## Models and optional packages
 
-The optional camera-tracking backends read their weights from one fixed,
-managed location:
-
-```text
-ComfyUI/models/omnicam/dpvo/dpvo.pth
-```
-
-The node exposes **no checkpoint path widget**. A path taken from a frontend
-field would turn a camera node into an arbitrary-file loader, so the directory
-is derived from ComfyUI's own `folder_paths.models_dir` and nothing else.
+OmniCam opens no model file. Models reach its nodes as loaded objects from
+native ComfyUI loader nodes, so file selection, containment and safe loading
+are ComfyUI's own.
 
 OmniCam never installs Python packages at runtime. When a backend is missing,
-the Extractor raises an actionable error naming the expected package and
-checkpoint; it does not attempt to fetch or build either. Backend availability
-is probed with `importlib.util.find_spec` plus a file existence check, and a
+the Extractor raises an actionable error naming the expected package; it does
+not attempt to fetch or build it. Backend availability is probed with
+`importlib.util.find_spec`, and a
 probe that raises is reported as unavailable rather than propagated: a broken
 optional dependency must not be able to stop OmniCam from loading.
 
@@ -297,6 +295,22 @@ Decoded video is bounded like every other media path. Frames are downscaled
 inside the decoder to the requested solver resolution, never upscaled, and a
 solve is refused above a hard sample budget rather than allowed to exhaust
 memory.
+
+## Paths from workflows and requests
+
+An absolute path, a drive, a network share (`//host/share`) or a `..` segment is
+refused from the text alone, before the path is resolved: on Windows, resolving
+a share already contacts its host. This covers the Director's `recording_path`,
+the asset cleanup route, the asset library and saved poses.
+
+## Blockout asset library
+
+`recon_asset_library_path` is a workflow value, so it is not trusted: it names a
+sub-folder of `<ComfyUI input>/majoor_omnicam/blockout_library/`. An absolute or
+UNC path, a drive letter or a `..` segment is refused before the disk is read,
+so the error never tells whether a path exists. Links leading outside are
+refused too. A `library.json` can only name `.glb` files below its own folder,
+and no file is copied.
 
 ## Unified asset library
 
@@ -364,23 +378,11 @@ frontend path. OmniCam generates the filename below
 Existing files are reused only when their resolved path is already below a
 ComfyUI input, output or temp root and the VIDEO has no active trim.
 
-### Scene Reconstruction models and scan sources
-
-Model weights load only from fixed managed roots — `ComfyUI/models/geometry_estimation/` (MoGe, VGGT), `ComfyUI/models/checkpoints/` (SAM3), `ComfyUI/models/sam3d_objects/` (SAM 3D Objects). No config, checkpoint or executable path is ever accepted from an HTTP payload or the DOM. There is no runtime `pip`/`mamba`/`pixi` install and no hidden weight download; VGGT's `from_pretrained` (which can pull from Hugging Face) is never called.
+### Scene Reconstruction scan sources
 
 Scan input takes a queued `IMAGE` batch (encoded through the managed path, no graph-supplied filename) or a managed `VIDEO` reference. The video resolver is a separate code path from the image resolver: it rejects absolute paths and `..`, resolves only references already under a ComfyUI input/output/temp root, and accepts only `.mp4 .mov .mkv .webm .avi`. Only the uniformly sampled frames are decoded.
 
 Generated scan manifests (`<fingerprint>/blockout.json`, `<fingerprint>/scan_evidence.json`) are written atomically under the managed reconstruction subtree and contain only bounded scalars, strings and camera matrices/FOV — never dense depth tensors, point maps or masks, and no source image pixels unless the user explicitly saved a managed reference asset. Dense model tensors never enter `OMNICAM_MOTION_SCENE`; `max_state_bytes` is not raised to accommodate model evidence.
-
-SAM 3D Objects is capability-gated (Linux 64-bit + CUDA GPU ≥ 32 GB VRAM + package + managed config) and fails that gate cleanly on unsupported systems; removing the package leaves Blockout and Scan fully operational.
-
-DPVO runs in a fresh spawned child process. Its private frame exchange is a
-generated `omnicam-dpvo-*` directory below ComfyUI temp, and cleanup validates
-the exact owned directory before recursive removal. The child receives the
-fixed managed checkpoint path and generated exchange path over a versioned
-pipe; neither is accepted from the browser. All terminal paths join or
-terminate the child, which also makes CUDA VRAM release independent of the
-long-lived ComfyUI allocator.
 
 ## Starter asset bootstrap (`scripts/bootstrap_asset_library.py`)
 

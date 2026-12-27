@@ -215,7 +215,7 @@ def build_reconstructed_scene(
         "duration_frames": total_frames,
         "width": width,
         "height": height,
-        "render_mode": "graybox",
+        "render_mode": "solid",
         "keyframes": [
             {
                 "frame": 0,

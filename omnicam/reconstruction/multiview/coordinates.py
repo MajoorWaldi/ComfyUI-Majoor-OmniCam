@@ -1,4 +1,4 @@
-"""Bring VGGT cameras + points into OmniCam anchor coordinates.
+"""Bring multi-view cameras + points into OmniCam anchor coordinates.
 
 One global rigid transform, derived from view 0, is applied to everything --
 never a per-camera conversion, which is how orbit direction gets mirrored.
@@ -75,7 +75,7 @@ def normalize_camera(
     )
 
 
-def normalize_vggt_evidence(evidence: MultiViewEvidence) -> MultiViewEvidence:
+def normalize_multiview_evidence(evidence: MultiViewEvidence) -> MultiViewEvidence:
     """Rewrite ``evidence`` so view 0 is the OmniCam anchor at the origin."""
     if not evidence.cameras:
         return evidence

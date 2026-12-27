@@ -1,34 +1,24 @@
 """Native ComfyUI SAM3 / SAM3.1 semantic segmentation adapter.
 
-Uses the official blueprint chain (``CheckpointLoaderSimple`` -> ``CLIPTextEncode``
--> ``SAM3_Detect``) through the installed ComfyUI nodes -- no second segmentation
-dependency is added. Every ComfyUI import is lazy so this module imports fine in
-a pure-reconstruction test environment; the fake provider covers pipeline tests.
+Runs the MODEL and CLIP the user wired in from ``Load Checkpoint`` through the
+native ``CLIPTextEncode`` -> ``SAM3_Detect`` chain. ComfyUI imports are lazy so
+this module also imports in a pure-reconstruction test environment.
 """
 
 from __future__ import annotations
 
-import contextlib
-import uuid
-from dataclasses import dataclass
 from typing import Any
 
 import numpy as np
 
 from ..errors import (
     ReconCancelledError,
-    ReconRequestInvalidError,
     ReconSegmentationFailedError,
     ReconSegmentationModelMissingError,
 )
-from ..model_cache import SingleSlotModelCache
-from ..model_identity import ModelIdentity, file_model_identity
+from ..providers.base import run_native_node
 from ..settings import ReconstructionSettings
-from .base import CancelToken, InstanceEvidence, ProgressSink, SegmentationCapabilities
-
-#: ``auto`` picks the first of these that is installed, then falls back to the
-#: lexically first ``sam3*`` checkpoint.
-_AUTO_PRIORITY: tuple[str, ...] = ("sam3.1_multiplex_fp16.safetensors",)
+from .base import CancelToken, InstanceEvidence, ProgressSink
 
 #: SAM3's text path caps detections per category at 1 unless the prompt carries
 #: a ``category : N`` suffix (see comfy/text_encoders/sam3_clip.py). Hard cap
@@ -38,65 +28,6 @@ _MAX_DETECTIONS_PER_LABEL = 64
 #: one furniture type, and a high N invites SAM3 to emit low-quality extras that
 #: only get thrown away downstream.
 _DEFAULT_DETECTIONS_PER_LABEL = 6
-
-#: Process-lifetime, capacity-1. Shared across provider instances (the registry
-#: builds a fresh ``ComfySam3Provider`` per job) so the SAM3 checkpoint is
-#: loaded once, not re-read from disk on every reconstruction.
-_SHARED_MODEL_CACHE = SingleSlotModelCache()
-
-
-@contextlib.contextmanager
-def _node_execution_context():
-    """Give SAM3's internal ``comfy.utils.ProgressBar`` a node context.
-
-    Run outside ComfyUI's prompt queue, that ProgressBar falls back to
-    ``PromptServer.instance.last_prompt_id`` -- absent until a real prompt has
-    executed once. Same escape hatch the MoGe adapter uses; contextvar-based so
-    it cannot collide with a real prompt on the main thread.
-    """
-    try:
-        from comfy_execution.utils import CurrentNodeContext
-
-        ctx = CurrentNodeContext(
-            prompt_id=f"omnicam-sam3-{uuid.uuid4().hex[:12]}",
-            node_id="MajoorOmniCamReconstruction",
-        )
-    except Exception:  # noqa: BLE001
-        ctx = None
-    with ctx if ctx is not None else contextlib.nullcontext():
-        yield
-
-
-@dataclass(slots=True)
-class _Sam3Modules:
-    sam3_nodes: Any
-    core_nodes: Any
-    folder_paths: Any
-
-
-def extract_node_outputs(out: Any, *, expected: int = 2) -> tuple[Any, ...]:
-    """Pull the positional outputs out of whatever a ComfyUI node returned.
-
-    Handles a bare tuple/list, a V3 ``NodeOutput``-like object (``.result`` /
-    ``.outputs``), and a single value. Raises if fewer than ``expected`` values
-    are available.
-    """
-    candidate = out
-    for attr in ("result", "outputs", "args"):
-        inner = getattr(candidate, attr, None)
-        if inner is not None and not callable(inner):
-            candidate = inner
-            break
-    if isinstance(candidate, dict):
-        candidate = tuple(candidate.values())
-    if not isinstance(candidate, (tuple, list)):
-        candidate = (candidate,)
-    if len(candidate) < expected:
-        raise ReconSegmentationFailedError(
-            f"SAM3_Detect returned {len(candidate)} outputs, expected at least {expected}"
-        )
-    return tuple(candidate[:expected])
-
 
 def _as_mask_stack(masks: Any) -> np.ndarray:
     arr = masks
@@ -238,110 +169,16 @@ def deduplicate_instances(
 
 class ComfySam3Provider:
     provider_id = "comfy_sam3"
-    adapter_version = "1"
 
-    def __init__(
-        self,
-        *,
-        modules: _Sam3Modules | None = None,
-        model_cache: SingleSlotModelCache | None = None,
-    ) -> None:
-        self._modules = modules
-        self._model_cache: SingleSlotModelCache = model_cache or _SHARED_MODEL_CACHE
-
-    # -- module / checkpoint resolution ----------------------------------- #
-    def _load_modules(self) -> _Sam3Modules:
-        if self._modules is not None:
-            return self._modules
-        import comfy_extras.nodes_sam3 as sam3_nodes
-        import folder_paths
-        import nodes as core_nodes
-
-        return _Sam3Modules(sam3_nodes=sam3_nodes, core_nodes=core_nodes, folder_paths=folder_paths)
-
-    @staticmethod
-    def _sam3_checkpoints(mods: _Sam3Modules) -> list[str]:
-        names = mods.folder_paths.get_filename_list("checkpoints")
-        return sorted(n for n in names if "sam3" in str(n).lower())
-
-    def resolve_checkpoint(self, requested: str, mods: _Sam3Modules) -> str:
-        available = self._sam3_checkpoints(mods)
-        if not available:
+    def __init__(self, model: Any, clip: Any) -> None:
+        if model is None or clip is None:
             raise ReconSegmentationModelMissingError(
-                "No sam3* checkpoint found under models/checkpoints "
-                "(install e.g. sam3.1_multiplex_fp16.safetensors)"
+                "Blockout, Hybrid and Scan need SAM3: connect the MODEL and CLIP outputs of a "
+                "'Load Checkpoint' node holding a SAM3 checkpoint to the Extractor's sam3_model "
+                "and sam3_clip inputs, or use Depth Mesh."
             )
-        if requested and requested != "auto":
-            if requested in available:
-                return requested
-            raise ReconRequestInvalidError(
-                f"Requested SAM3 checkpoint {requested!r} is not installed"
-            )
-        for preferred in _AUTO_PRIORITY:
-            if preferred in available:
-                return preferred
-        return available[0]
-
-    def _checkpoint_identity(self, name: str, mods: _Sam3Modules) -> ModelIdentity:
-        getter = getattr(mods.folder_paths, "get_full_path", None)
-        path = None
-        if callable(getter):
-            try:
-                path = getter("checkpoints", name)
-            except Exception:  # noqa: BLE001 - fall back to name-only identity
-                path = None
-        if path:
-            try:
-                return file_model_identity(
-                    path, provider_id=self.provider_id, adapter_version=self.adapter_version
-                )
-            except OSError:
-                pass
-        return ModelIdentity(self.provider_id, self.adapter_version, str(name), 0, 0)
-
-    def identity_token(self, settings: ReconstructionSettings) -> str:
-        """Best-effort cache token for the SAM3 checkpoint this run will load.
-
-        Folded into the reconstruction cache key so swapping the SAM3 checkpoint
-        invalidates a stale blockout. Falls back to a name-only token when the
-        ComfyUI modules are not importable (pure-test env).
-        """
-        try:
-            mods = self._load_modules()
-            checkpoint = self.resolve_checkpoint(settings.sam3_checkpoint, mods)
-            return self._checkpoint_identity(checkpoint, mods).cache_token
-        except Exception:  # noqa: BLE001
-            return ModelIdentity(
-                self.provider_id, self.adapter_version, str(settings.sam3_checkpoint), 0, 0
-            ).cache_token
-
-    # -- public API ----------------------------------------------------- #
-    def capabilities(self) -> SegmentationCapabilities:
-        try:
-            mods = self._load_modules()
-        except ImportError as exc:
-            return SegmentationCapabilities(
-                provider_id=self.provider_id,
-                available=False,
-                reason=f"ComfyUI SAM3 nodes not importable: {exc}",
-            )
-        try:
-            checkpoints = self._sam3_checkpoints(mods)
-        except Exception as exc:  # noqa: BLE001
-            return SegmentationCapabilities(
-                provider_id=self.provider_id, available=False, reason=f"checkpoint scan failed: {exc}"
-            )
-        if not checkpoints:
-            return SegmentationCapabilities(
-                provider_id=self.provider_id,
-                available=False,
-                reason="Install a sam3* checkpoint (e.g. sam3.1_multiplex_fp16.safetensors) in models/checkpoints",
-            )
-        return SegmentationCapabilities(
-            provider_id=self.provider_id,
-            available=True,
-            checkpoints=checkpoints,
-        )
+        self._model = model
+        self._clip = clip
 
     @staticmethod
     def _as_comfy_image(image: Any) -> Any:
@@ -349,7 +186,7 @@ class ComfySam3Provider:
         a float tensor ``[B, H, W, 3]`` in ``[0, 1]``.
 
         The single-image path already passes a ComfyUI IMAGE tensor; the scan
-        path passes an HWC NumPy frame (the VGGT-preprocessed view). SAM3's
+        path passes an HWC NumPy frame (the geometry model's own resized view). SAM3's
         ``execute`` does ``image.movedim(-1, 1)`` and unpacks four dims, so an
         HWC array or a uint8 tensor would crash it.
         """
@@ -387,15 +224,10 @@ class ComfySam3Provider:
         progress: ProgressSink | None = None,
         cancel: CancelToken | None = None,
     ) -> list[InstanceEvidence]:
-        image = self._as_comfy_image(image)
-        mods = self._load_modules()
-        checkpoint = self.resolve_checkpoint(settings.sam3_checkpoint, mods)
-        identity = self._checkpoint_identity(checkpoint, mods)
+        from comfy_extras.nodes_sam3 import SAM3_Detect
+        from nodes import CLIPTextEncode
 
-        model, clip = self._model_cache.get_or_load(
-            identity.cache_token,
-            lambda: tuple(mods.core_nodes.CheckpointLoaderSimple().load_checkpoint(checkpoint))[:2],
-        )
+        image = self._as_comfy_image(image)
 
         # SAM3 keeps only the single top-scoring detection per category unless
         # the prompt asks for more via a ``category : N`` suffix.
@@ -406,31 +238,31 @@ class ComfySam3Provider:
 
         instances: list[InstanceEvidence] = []
         n_labels = max(1, len(labels))
-        with _node_execution_context():
-            for label_index, label in enumerate(labels):
-                if cancel is not None and cancel.is_cancelled():
-                    raise ReconCancelledError("Segmentation cancelled")
-                prompt = f"{label} : {max_det}" if max_det > 1 else label
-                conditioning = mods.core_nodes.CLIPTextEncode().encode(clip, prompt)[0]
-                out = mods.sam3_nodes.SAM3_Detect.execute(
-                    model,
-                    image,
-                    conditioning=conditioning,
-                    threshold=settings.sam3_threshold,
-                    refine_iterations=settings.sam3_refine_iterations,
-                    individual_masks=True,
+        for label_index, label in enumerate(labels):
+            if cancel is not None and cancel.is_cancelled():
+                raise ReconCancelledError("Segmentation cancelled")
+            prompt = f"{label} : {max_det}" if max_det > 1 else label
+            conditioning = CLIPTextEncode().encode(self._clip, prompt)[0]
+            masks, boxes = run_native_node(
+                SAM3_Detect,
+                self._model,
+                image,
+                label="SAM3",
+                conditioning=conditioning,
+                threshold=settings.sam3_threshold,
+                refine_iterations=settings.sam3_refine_iterations,
+                individual_masks=True,
+            )[:2]
+            instances.extend(
+                instances_from_sam3_output(
+                    label=label,
+                    label_index=label_index,
+                    masks=masks,
+                    boxes=boxes,
+                    min_area_ratio=settings.min_instance_area_ratio,
                 )
-                masks, boxes = extract_node_outputs(out, expected=2)
-                instances.extend(
-                    instances_from_sam3_output(
-                        label=label,
-                        label_index=label_index,
-                        masks=masks,
-                        boxes=boxes,
-                        min_area_ratio=settings.min_instance_area_ratio,
-                    )
-                )
-                if progress is not None:
-                    progress("SEGMENT_SCENE", (label_index + 1) / n_labels, f"Detecting {label}")
+            )
+            if progress is not None:
+                progress("SEGMENT_SCENE", (label_index + 1) / n_labels, f"Detecting {label}")
 
         return deduplicate_instances(instances, iou_threshold=settings.instance_iou_dedup)

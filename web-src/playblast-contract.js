@@ -37,7 +37,7 @@ export function playblastManifest(ui, blob) {
     // (Guide Capture Style, decoupled from Viewport Shading / render_mode).
     // "auto" is stored as-is: Monitor is the one place "auto" resolution is
     // actually specified (the compiled prompt's semantics), not the Director.
-    guide_style: ui.state.guide_capture_style || "auto",
+    guide_style: ui.state.guide_capture_style,
   };
 }
 

@@ -18,7 +18,6 @@ import numpy as np
 import torch
 
 from ..asset_writer import write_reconstruction_assets
-from ..cache import CacheEntry, lookup_cache, write_cache_manifest
 from ..camera import reconstruct_camera_from_evidence, resolve_source_dimensions
 from ..coordinates import evidence_points_omnicam
 from ..errors import (
@@ -28,7 +27,7 @@ from ..errors import (
     ReconMeshTooLargeError,
     ReconSourceInvalidError,
 )
-from ..fingerprint import compute_reconstruction_fingerprint
+from ..fingerprint import compute_reconstruction_fingerprint, evidence_digest
 from ..geometry import EmptyGeometryError, MeshTooLargeError, build_proxy_mesh
 from ..leveling import level_rotation_from_normal, level_scene, recenter_scene
 from ..planes import detect_planes, scale_planes
@@ -44,9 +43,7 @@ from ..types import (
     ReconstructionSource,
 )
 from .base import (
-    GpuContentionGuard,
     PipelineOutput,
-    geometry_provider_version,
     hash_source_file,
     make_progress_gate,
 )
@@ -62,10 +59,9 @@ def run_depth_mesh_pipeline(
     input_root: Path | str | None = None,
     triangulate_fn: Callable[..., Any] | None = None,
     save_glb_fn: Callable[..., Any] | None = None,
-    gpu_guard: GpuContentionGuard | None = None,
 ) -> PipelineOutput:
     start_time = time.time()
-    report, _check_cancel = make_progress_gate(progress, cancel, gpu_guard)
+    report = make_progress_gate(progress, cancel)
 
     report("PREPARING", 0.02, "Resolving source image")
 
@@ -82,35 +78,6 @@ def run_depth_mesh_pipeline(
     except OSError as exc:
         raise ReconSourceInvalidError(f"Cannot read image file {resolved_path}: {exc}") from exc
 
-    fp = compute_reconstruction_fingerprint(
-        source_fingerprint=source_fp,
-        provider=provider.provider_id,
-        settings=settings,
-    )
-
-    report("PREPARING", 0.08, "Checking reconstruction cache")
-
-    # Key the cache on the checkpoint settings.checkpoint actually selects, not
-    # whichever one folder_paths happens to list first.
-    provider_version = geometry_provider_version(provider, settings)
-
-    cached = lookup_cache(
-        fingerprint=fp,
-        provider=provider.provider_id,
-        provider_version=provider_version,
-        input_root=input_root,
-    )
-    if cached is not None and "motion_scene" in cached.summary:
-        report("FINALIZING", 1.0, "Reconstruction loaded from cache")
-        return PipelineOutput(
-            motion_scene=cached.summary["motion_scene"],
-            summary=cached.summary,
-            warnings=list(cached.summary.get("warnings", [])),
-            fingerprint=fp,
-        )
-
-    if gpu_guard is not None:
-        gpu_guard.arm()
     report("INFER_GEOMETRY", 0.10, "Starting geometry estimation")
 
     def inference_progress(_stage: str, sub_pct: float, sub_msg: str) -> None:
@@ -132,6 +99,12 @@ def run_depth_mesh_pipeline(
     if evidence is None or evidence.points is None:
         raise ReconEmptyGeometryError("Provider returned empty 3D geometry points")
 
+    fp = compute_reconstruction_fingerprint(
+        source_fingerprint=f"{source_fp}:{evidence_digest(evidence.points)}",
+        provider=provider.provider_id,
+        settings=settings,
+    )
+
     report("BUILD_MESH", 0.55, "Building proxy mesh")
     try:
         proxy_mesh = build_proxy_mesh(
@@ -148,7 +121,7 @@ def run_depth_mesh_pipeline(
 
     report("ANALYZE_LAYOUT", 0.72, "Reconstructing camera and detecting layout")
     camera = reconstruct_camera_from_evidence(evidence, settings)
-    source_width, source_height = resolve_source_dimensions(evidence)
+    source_width, source_height = evidence.source_size or resolve_source_dimensions(evidence)
     planes = scale_planes(detect_planes(evidence, settings, seed=fp), settings.scene_scale)
 
     # scene_scale as one similarity about the origin on the camera + the points
@@ -206,7 +179,7 @@ def run_depth_mesh_pipeline(
     report("SAVE_ASSETS", 0.84, "Saving bounded GLB environment proxy")
     asset_summary = {
         "provider": provider.provider_id,
-        "provider_version": provider_version,
+        "provider_version": evidence.provider_version,
         "triangles": proxy_mesh.triangle_count,
         "confidence": evidence.confidence,
     }
@@ -267,17 +240,6 @@ def run_depth_mesh_pipeline(
         "motion_scene": motion_scene,
         "warnings": list(evidence.warnings),
     }
-
-    cache_entry = CacheEntry(
-        cache_version=1,
-        fingerprint=fp,
-        provider=provider.provider_id,
-        provider_version=provider_version,
-        asset=annotated_asset,
-        summary=summary,
-        created_at=time.time(),
-    )
-    write_cache_manifest(cache_entry, input_root=input_root)
 
     report("FINALIZING", 1.00, "Reconstruction complete")
 

@@ -21,6 +21,9 @@ const EDITOR_CHROME_KEYS = new Set([
   "spatial_snap_mode", "spatial_grid_size", "snap_enabled", "snap_frames",
   // Viewport chrome: which panel layout, which view is showing, panel density.
   "ui_density", "editor_views", "view_mode", "camera_view_visible",
+  "render_mode", "show_grid", "show_radar", "show_camera_paths",
+  "show_camera_gizmos", "show_look_at", "show_helper_axes", "show_gizmo",
+  "show_wireframe", "show_vertices", "guides", "safe_areas",
   "timecode_mode", "loop_playback", "playback_range",
   // Bookkeeping that carries no scene geometry.
   "schema_version", "reference_index", "markers",

@@ -7,3 +7,5 @@ mypy==1.19.1
 numpy==2.2.6
 # Validates the published contracts in schemas/ against real payloads.
 jsonschema==4.26.0
+# Scans the packed Registry archive (scripts/registry_yara_scan.py).
+yara-python==4.5.4

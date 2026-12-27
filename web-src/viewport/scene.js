@@ -383,7 +383,11 @@ export function createSceneMethods(dependencies) {
     const model = this.models.get(objectId);
     const animated = model?.mixer && model.duration > 0;
     const restoreTime = animated ? model.mixer.time : null;
-    if (animated) {
+    const restoreFrame = model?.motionFrame;
+    if (animated && model.motion) {
+      this.poseMotion(objectId, model.motion, frame, fps);
+      node.updateMatrixWorld(true);
+    } else if (animated) {
       model.mixer.setTime((Math.max(0, frame) / Math.max(1, fps)) % model.duration);
       node.updateMatrixWorld(true);
     }
@@ -398,7 +402,10 @@ export function createSceneMethods(dependencies) {
     } else {
       point = this.getObjectWorldCenter(objectId);
     }
-    if (animated && Number.isFinite(restoreTime)) {
+    if (animated && model.motion) {
+      this.poseMotion(objectId, model.motion, restoreFrame, fps);
+      node.updateMatrixWorld(true);
+    } else if (animated && Number.isFinite(restoreTime)) {
       model.mixer.setTime(restoreTime);
       node.updateMatrixWorld(true);
     }

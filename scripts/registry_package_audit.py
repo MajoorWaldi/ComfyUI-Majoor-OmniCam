@@ -14,12 +14,10 @@ It **fails** (exit 1) on:
 * a direct runtime ``eval(...)`` / ``exec(...)`` or a ``pip install`` subprocess
   in shipped Python -- matched on the AST, never on comment/docstring text;
 * the return of avoidable scanner triggers OmniCam removed on purpose: any
-  ``os.environ`` / ``os.getenv`` read in shipped code at all (the Agent v1
-  provider credential/SSRF-policy overrides that used to be exempted through
-  ``ALLOWED_ENV_VAR_READS`` were removed in favor of a local secret store and
-  a server-side policy file; see omnicam/agent/providers/) -- the
+  ``os.environ`` / ``os.getenv`` read or outbound network client in shipped
+  code at all (OmniCam runs only models connected to its nodes), the
   string-based ``importlib.import_module("comfy_extras.nodes_moge")``, and
-  duplex ``Connection.send``/``recv`` in the DPVO worker.
+  duplex ``Connection.send``/``recv``.
 
 It **reports** (exit 0) a provenance breakdown of the ``.bind(`` /
 ``.connect(`` / ``.listen(`` hits in the shipped JavaScript, split into
@@ -40,11 +38,9 @@ from dataclasses import dataclass, field
 FORBIDDEN_TOP_DIRS = ("tests", "scripts", "web-src", ".github", "node_modules", ".venv")
 REQUIRED_FILES = ("web/omnicam.js", "pyproject.toml")
 REQUIRED_PREFIXES = ("omnicam/",)
-ALLOWED_NETWORK_PREFIXES = ("omnicam/agent/providers/",)
 
-# Removed on purpose and never to return: the DPVO child talks over a one-way
-# ``multiprocessing.Queue`` plus a ``multiprocessing.Event``, so nothing in
-# shipped Python should look like a duplex connection again.
+# Removed on purpose: nothing in shipped Python should look like a duplex
+# connection again.
 FORBIDDEN_IPC_MARKERS = ("connection.send(", "connection.recv(", "Pipe(duplex=")
 
 #: Heuristics a Registry scanner reads as networking or event wiring. Counted
@@ -62,7 +58,6 @@ class AuditResult:
     notes: list[str] = field(default_factory=list)
     files: int = 0
     sha256: str = ""
-    network_exemptions: list[str] = field(default_factory=list)
     javascript_provenance: dict[str, dict[str, dict[str, int]]] = field(default_factory=dict)
 
     @property
@@ -111,8 +106,7 @@ def _is_os_environ_attr(node: ast.AST) -> bool:
 
 def _is_os_environ_read(node: ast.AST) -> bool:
     """A *read* of process environment: os.getenv(...), os.environ.get(...),
-    os.environ[...]. A write (os.environ.pop / __setitem__ / clear) is fine --
-    dpvo_worker legitimately pops inherited CUDA allocator tuning."""
+    os.environ[...]. A write (os.environ.pop / __setitem__ / clear) is fine."""
     # os.getenv("X")
     if (
         isinstance(node, ast.Call)
@@ -252,8 +246,6 @@ def _scan_python(name: str, source: str, result: AuditResult) -> None:
         result.violations.append(f"shipped Python does not parse: {name} ({exc})")
         return
     derived_names = _request_derived_names(tree)
-    allowed_network = name.startswith(ALLOWED_NETWORK_PREFIXES)
-    network_reported = False
     for node in ast.walk(tree):
         if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id in {"eval", "exec"}:
             result.violations.append(f"{name}:{node.lineno}: direct {node.func.id}() in shipped code")
@@ -262,10 +254,7 @@ def _scan_python(name: str, source: str, result: AuditResult) -> None:
         if _is_pip_install_subprocess(node):
             result.violations.append(f"{name}:{node.lineno}: pip install subprocess in shipped code")
         if _is_network_client(node):
-            if allowed_network:
-                network_reported = True
-            else:
-                result.violations.append(f"{name}:{getattr(node, 'lineno', '?')}: outbound network client outside reviewed provider layer")
+            result.violations.append(f"{name}:{getattr(node, 'lineno', '?')}: outbound network client in shipped code")
         if _is_os_environ_read(node):
             result.violations.append(
                 f"{name}:{getattr(node, 'lineno', '?')}: os.environ / os.getenv read returned "
@@ -278,9 +267,6 @@ def _scan_python(name: str, source: str, result: AuditResult) -> None:
             )
         if _is_request_derived_host_path(node, derived_names):
             result.violations.append(f"{name}:{getattr(node, 'lineno', '?')}: request-derived host path operation in shipped code")
-    if allowed_network and network_reported:
-        result.notes.append(f"allowed-network: {name} — reviewed provider transport")
-        result.network_exemptions.append(f"{name} — reviewed provider transport")
 
 
 def audit(zip_path: str) -> AuditResult:
@@ -301,14 +287,14 @@ def audit(zip_path: str) -> AuditResult:
         own_js: dict[str, dict[str, int]] = {}
         vendor_js: dict[str, dict[str, int]] = {}
         for logical, raw in raw_by_logical.items():
-            if logical.endswith(".py") and (logical.startswith("omnicam/") or logical == "__init__.py"):
+            if logical.endswith(".py"):
                 source = archive.read(raw).decode("utf-8", "replace")
                 _scan_python(logical, source, result)
                 for marker in FORBIDDEN_IPC_MARKERS:
                     if marker in source:
                         result.violations.append(
-                            f"{logical}: {marker!r} returned -- the DPVO child uses a one-way "
-                            "multiprocessing.Queue and a stop Event, not a duplex connection"
+                            f"{logical}: {marker!r} returned -- shipped code must not open "
+                            "a duplex connection"
                         )
             if logical.endswith(".js"):
                 text = archive.read(raw).decode("utf-8", "replace")
@@ -376,7 +362,6 @@ def main(argv: list[str] | None = None) -> int:
                 "notes": result.notes,
                 "files": result.files,
                 "sha256": result.sha256,
-                "network_exemptions": result.network_exemptions,
                 "javascript_provenance": result.javascript_provenance,
             }, handle, indent=2, sort_keys=True)
     for note in result.notes:

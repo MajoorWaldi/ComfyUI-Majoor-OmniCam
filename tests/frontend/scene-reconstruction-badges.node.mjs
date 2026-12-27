@@ -128,22 +128,16 @@ test("Reconstruction Appearance control defaults to Source Texture and supports 
   assert.equal(getReconstructionAppearance(mockUi.state), "neutral");
 });
 
-test("reconstructionMaterialMode never lets a clean capture show the source texture", () => {
+test("reconstructionMaterialMode follows the appearance toggle", () => {
   const reconstructed = { id: "recon_environment", type: "glb", reconstruction: { role: "environment" } };
   const ordinary = { id: "cube_1", type: "cube" };
 
-  // Interactive: follows the toggle.
-  assert.equal(reconstructionMaterialMode(reconstructed, { reconstruction_appearance: "source_texture" }, false), "textured");
-  assert.equal(reconstructionMaterialMode(reconstructed, { reconstruction_appearance: "neutral" }, false), "neutral");
+  assert.equal(reconstructionMaterialMode(reconstructed, { reconstruction_appearance: "source_texture" }), "textured");
+  assert.equal(reconstructionMaterialMode(reconstructed, { reconstruction_appearance: "neutral" }), "neutral");
   // Missing/invalid state falls back to source_texture for interactive viewing.
-  assert.equal(reconstructionMaterialMode(reconstructed, {}, false), "textured");
-
-  // omni_ref conditioning playblast (cleanCapture): always Neutral, regardless
-  // of the toggle -- this is the one guarantee that must never regress.
-  assert.equal(reconstructionMaterialMode(reconstructed, { reconstruction_appearance: "source_texture" }, true), "neutral");
-  assert.equal(reconstructionMaterialMode(reconstructed, { reconstruction_appearance: "neutral" }, true), "neutral");
+  assert.equal(reconstructionMaterialMode(reconstructed, {}), "textured");
 
   // Non-reconstructed objects are untouched by any of this.
-  assert.equal(reconstructionMaterialMode(ordinary, { reconstruction_appearance: "source_texture" }, false), null);
-  assert.equal(reconstructionMaterialMode(null, {}, false), null);
+  assert.equal(reconstructionMaterialMode(ordinary, { reconstruction_appearance: "source_texture" }), null);
+  assert.equal(reconstructionMaterialMode(null, {}), null);
 });

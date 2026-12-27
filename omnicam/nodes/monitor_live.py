@@ -27,6 +27,7 @@ from ..monitor.result import panel_payload
 from ..profiles.base import CompileRequest
 from ..profiles.capability_gate import capability_check
 from ..profiles.catalog import PROFILE_REGISTRY
+from ..profiles.model_video import model_video_check
 from .base import resolve_video
 
 #: Generous relative to any real Director edit; large enough that a real
@@ -77,7 +78,7 @@ def build_live_preflight(payload: dict[str, Any]) -> dict[str, Any]:
             height=_numeric(director, "height", 720, cast=int),
             fps=_numeric(director, "fps", 24, cast=int),
             duration_seconds=_numeric(director, "duration_seconds", 5.0, cast=float),
-            render_mode=str(director.get("render_mode", "graybox")),
+            render_mode=str(director.get("render_mode", "solid")),
             card_asset=str(director.get("card_asset", "")),
             recording_path=str(director.get("recording_path", "")),
         )
@@ -134,6 +135,7 @@ def build_live_preflight(payload: dict[str, Any]) -> dict[str, Any]:
         checks = list(profile.preflight(request))
     except Exception:  # noqa: BLE001 - a live preview must never 500 on a mid-edit scene
         checks = []
+    checks.append(model_video_check(scene, target_profile, request.guide_style))
     if downstream is not None:
         checks.append(downstream)
 

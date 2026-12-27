@@ -1,6 +1,5 @@
 // Orchestrator for the scene reconstruction panel.
 
-import { loadReconstructionCapabilities } from "./capabilities.js";
 import { bindReconstructionControls } from "./controls.js";
 import { ReconstructionClient } from "./client.js";
 import {
@@ -8,6 +7,7 @@ import {
   reduceReconstructionState,
 } from "./state.js";
 import { hydratePanelFromWidgets, syncWidgetsFromPanel } from "./settings-sync.js";
+import { syncWidgetVisibility } from "../widget-visibility.js";
 import { updateReconstructionModeVisibility } from "./controls.js";
 import { renderReconstructionView } from "./views.js";
 import { annotatedAssetUrl } from "../../shared/managed-assets.js";
@@ -33,7 +33,7 @@ export class ReconstructionPanelController {
     this.getSource = getSource;
     this.onAdopt = onAdopt;
     // Start / Stop delegate to the parent's partial-queue path. The panel keeps
-    // capabilities, source inspection, the 3D preview, discard and Director
+    // source inspection, the 3D preview, discard and Director
     // adoption -- but no longer owns a heavy job manager.
     this.onQueue = onQueue;
     this.onCancel = onCancel;
@@ -55,14 +55,15 @@ export class ReconstructionPanelController {
         // The node widgets are the authority: every panel edit is mirrored
         // onto them so a queued graph run and a save/reload match the panel.
         syncWidgetsFromPanel(this.node, this.root);
+        syncWidgetVisibility(this.node);
         this.dispatch({ type: "SETTINGS", settings });
       },
       on: this.on,
     });
 
     // Hydrate the panel from whatever the saved workflow put on the widgets,
-    // then push that same state straight back (fills in derived widgets like
-    // recon_completion_provider) so the first queued run is consistent too.
+    // then push that same state straight back so the first queued run is
+    // consistent too.
     this.syncFromWidgets();
     syncWidgetsFromPanel(this.node, this.root);
 
@@ -81,7 +82,6 @@ export class ReconstructionPanelController {
         Promise.resolve(this.discard()).finally(() => this.render());
       });
     }
-    this.initCapabilities();
     this.render();
   }
 
@@ -132,28 +132,6 @@ export class ReconstructionPanelController {
     hydratePanelFromWidgets(this.node, this.root);
     updateReconstructionModeVisibility(this.root);
     this.render();
-  }
-
-  async initCapabilities() {
-    try {
-      const select = this.root.querySelector('[data-role="reconstruction-provider"]');
-      const status = this.root.querySelector('[data-role="reconstruction-stage"]');
-      const checkpointSelect = this.root.querySelector('[data-role="reconstruction-checkpoint"]');
-      await loadReconstructionCapabilities(this.client, {
-        selectElement: select,
-        statusElement: status,
-        checkpointSelectElement: checkpointSelect,
-      });
-      if (this.disposed) return;
-      // The provider / checkpoint <select> options only exist once capabilities
-      // load; re-apply the saved widget values so the panel shows the saved
-      // provider, not the first available one.
-      hydratePanelFromWidgets(this.node, this.root);
-      updateReconstructionModeVisibility(this.root);
-      this.render();
-    } catch {
-      // Degrades gracefully
-    }
   }
 
   setSource(source) {

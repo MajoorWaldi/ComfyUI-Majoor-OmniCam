@@ -19,6 +19,7 @@ import {
 // The per-node "?" help button attaches to the selection toolbar rather than
 // to a node, so it has nothing to defer to and stays here.
 import "./help/index.js";
+import { migrateExtractorWorkflow } from "./extractor/workflow-migration.js";
 
 // This module is the whole of OmniCam's startup cost: everything ComfyUI has
 // to parse before the user has placed a single node. Each product's UI is
@@ -116,6 +117,9 @@ app.registerExtension({
 
 app.registerExtension({
   name: "Majoor.OmniCam.Extractor",
+  beforeConfigureGraph(graphData) {
+    migrateExtractorWorkflow(graphData);
+  },
   async nodeCreated(node) {
     if (nodeClassOf(node) !== EXTRACTOR_NODE_CLASS) return;
     const seedDefaults = !configuringGraph;

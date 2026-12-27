@@ -99,7 +99,7 @@ def combo_options(spec) -> list | None:
 def check_install(comfyui: str, graph: dict, running: set[str]) -> None:
     """Fail early, with the fix, on a missing node pack or model file."""
     try:
-        with urllib.request.urlopen(f"{comfyui.rstrip('/')}/object_info", timeout=30) as response:  # noqa: S310 - operator-supplied ComfyUI URL
+        with urllib.request.urlopen(f"{comfyui.rstrip('/')}/object_info", timeout=30) as response:  # noqa: S310 - the address given on the command line
             info = json.load(response)
     except (urllib.error.URLError, OSError) as error:
         raise SetupError(f"ComfyUI is not reachable at {comfyui} ({error}). Start it first.") from error

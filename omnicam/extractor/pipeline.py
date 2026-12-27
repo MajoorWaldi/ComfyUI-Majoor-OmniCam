@@ -217,7 +217,7 @@ def extract_camera_track(
 
     ``control`` is the cooperative cancellation gate the solver polls at every
     bounded wait; a queued run passes a ComfyInterruptControl so a Comfy job
-    cancel abandons the solve (and reaps the DPVO child). ``backend`` is an
+    cancel abandons the solve. ``backend`` is an
     injection point for tests; production callers leave it unset and let
     ``method`` select.
     """

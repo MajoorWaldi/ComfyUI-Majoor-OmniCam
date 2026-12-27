@@ -107,12 +107,12 @@ ADAPTER_INFO = {
         display_name="MiniMax H3 - Comfy API",
         target="reference video and prompt",
         node_classes=[["MinimaxHailuo03ReferenceNode"]],
-        inputs=["reference_video"],
+        inputs=["reference_videos"],
         repository="https://github.com/Comfy-Org/ComfyUI",
-        tested_ref="v0.35.0",
-        tested_commit="40c4fcdf513a4523e39d54a9d391908af8df8171",
-        docs="https://github.com/Comfy-Org/ComfyUI/blob/v0.35.0/comfy_api_nodes/nodes_minimax.py",
-        connection_recipe="Use the playblast as Omni Reference and the generated prompt as camera-motion guidance.",
+        tested_ref="v0.50.0",
+        tested_commit="908b255d84823bcd8449ce149bdd1ef3706a6490",
+        docs="https://github.com/Comfy-Org/ComfyUI/blob/v0.50.0/comfy_api_nodes/nodes_minimax.py",
+        connection_recipe="Connect reference_video to model.reference_videos.video_N and final_prompt to the prompt.",
     ),
     "h3_native": _contract(
         display_name="MiniMax H3 - Native",
@@ -205,6 +205,92 @@ ADAPTER_INFO = {
             "guide_reference_index) on ByteDance Seedance 2.5 Reference to Video, set "
             "model.task_type to 'reference', and wire final_prompt into model.prompt. "
             "Do not target the deprecated ByteDance2ReferenceNode."
+        ),
+    ),
+    "happywan_reference": _contract(
+        display_name="HappyWan Reference to Video",
+        target="reference video and prompt",
+        node_classes=[["HappyWanReferenceToVideoApi"]],
+        inputs=["reference_videos", "prompt"],
+        repository="https://github.com/Comfy-Org/ComfyUI",
+        tested_ref="v0.50.0",
+        tested_commit="908b255d84823bcd8449ce149bdd1ef3706a6490",
+        docs="https://github.com/Comfy-Org/ComfyUI/blob/v0.50.0/comfy_api_nodes/nodes_wan.py",
+        motion_limits={
+            "reference_video_seconds": "2-45",
+            "side_pixels": "240-4096",
+            "output_duration_seconds": "2-45",
+        },
+        connection_recipe=(
+            "Connect reference_video to model.reference_videos.videoN and final_prompt to model.prompt."
+        ),
+    ),
+    "wan3_reference": _contract(
+        display_name="Wan 3.0 Reference to Video",
+        target="reference video and prompt",
+        node_classes=[["Wan3ReferenceToVideoApi"]],
+        inputs=["reference_videos", "prompt"],
+        repository="https://github.com/Comfy-Org/ComfyUI",
+        tested_ref="v0.50.0",
+        tested_commit="908b255d84823bcd8449ce149bdd1ef3706a6490",
+        docs="https://github.com/Comfy-Org/ComfyUI/blob/v0.50.0/comfy_api_nodes/nodes_wan.py",
+        motion_limits={
+            "reference_video_seconds": "up to 15",
+            "reference_plus_output_seconds": "30",
+        },
+        connection_recipe=(
+            "Connect reference_video to model.reference_videos.videoN and final_prompt to model.prompt."
+        ),
+    ),
+    "magi2_reference": _contract(
+        display_name="MAGI-2 Reference to Video",
+        target="reference video and prompt",
+        node_classes=[["Magi2ReferenceToVideoApi"]],
+        inputs=["reference_videos", "prompt"],
+        repository="https://github.com/Comfy-Org/ComfyUI",
+        tested_ref="v0.50.0",
+        tested_commit="908b255d84823bcd8449ce149bdd1ef3706a6490",
+        docs="https://github.com/Comfy-Org/ComfyUI/blob/v0.50.0/comfy_api_nodes/nodes_magi.py",
+        motion_limits={
+            "reference_video_seconds": "2-30",
+            "output_duration_seconds": "4-30",
+        },
+        connection_recipe=(
+            "Connect reference_video to reference_videos.video_N and final_prompt to prompt."
+        ),
+    ),
+    "muse_video": _contract(
+        display_name="Meta Muse Video Edit",
+        target="reference video and prompt",
+        node_classes=[["MetaMuseVideoEditApi"]],
+        inputs=["reference_videos", "prompt"],
+        repository="https://github.com/Comfy-Org/ComfyUI",
+        tested_ref="v0.50.0",
+        tested_commit="908b255d84823bcd8449ce149bdd1ef3706a6490",
+        docs="https://github.com/Comfy-Org/ComfyUI/blob/v0.50.0/comfy_api_nodes/nodes_meta.py",
+        motion_limits={
+            "reference_video_seconds": "4-30",
+            "fps": "24",
+            "size": "1280x720, 720x1280, 960x720, 720x960, 720x720 or 1680x720",
+        },
+        connection_recipe=(
+            "Connect reference_video to model.reference_videos.video_N and final_prompt to model.prompt."
+        ),
+    ),
+    "ltx25_layout_to_render": _contract(
+        display_name="LTX 2.5 Layout to Render",
+        target="layout video for the Layout to Render IC-LoRA",
+        node_classes=[["LTXAddVideoICLoRAGuide", "LTXAddVideoICLoRAGuideAdvanced"]],
+        inputs=["image"],
+        repository="https://github.com/Lightricks/ComfyUI-LTXVideo",
+        tested_ref="3bf3ca62595f1764c47d01c35c8e5dfe47e1a88f",
+        tested_commit="3bf3ca62595f1764c47d01c35c8e5dfe47e1a88f",
+        docs="https://docs.ltx.io/open-source-model/vfx-post-production/layout-to-render",
+        motion_limits={"length": "8n+1", "size": "multiple of 64", "fps": "24"},
+        connection_recipe=(
+            "Split reference_video with Get Video Components, then connect its images to LTX Add "
+            "Video IC-LoRA Guide with the Layout to Render LoRA. Give the look as a separate first "
+            "frame, and describe the final picture in the prompt, not the grey layout."
         ),
     ),
     "wanvideo_ati": _contract(

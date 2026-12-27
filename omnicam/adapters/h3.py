@@ -30,7 +30,6 @@ __all__ = [
     "H3_API_MEDIA_LIMITS",
     "H3_DIALECTS",
     "H3_NATIVE_MEDIA_LIMITS",
-    "H3_PROXY_PRESETS",
     "H3_RECOMMENDED_MOTION_LIMITS",
     "build_camera_motion_block",
     "build_h3_prompt",
@@ -39,13 +38,6 @@ __all__ = [
     "h3_native_aligned_length",
     "resolve_h3_dialect",
 ]
-
-H3_PROXY_PRESETS = {
-    "balanced": {"render_mode": "omni_ref", "point_count": 90, "burn_in": False},
-    "parallax": {"render_mode": "point_field", "point_count": 160, "burn_in": False},
-    "subject": {"render_mode": "card_grid", "point_count": 48, "burn_in": False},
-    "debug": {"render_mode": "omni_ref", "point_count": 90, "burn_in": True},
-}
 
 # Heuristic, not a published model limit. OmniCam world units have no metric
 # meaning, so these grade *authoring* comfort and are surfaced as Motion Risk

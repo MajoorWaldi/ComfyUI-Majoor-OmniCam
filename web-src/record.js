@@ -4,10 +4,12 @@ import { notifyCompletion } from "./director/completion-toast.js";
 
 import { api } from "../../scripts/api.js";
 import { captureRealtimePlayblast, uploadPlayblast, waitForSeekingMedia } from "./omnicam-playblast.js";
+import { leaveModelPreview } from "./director/model-preview.js";
 import { SEQUENCE_TARGET } from "./director/sequence.js";
 import { t } from "./i18n.js";
 import { storePlayblastManifest } from "./playblast-contract.js";
 import { playblastDimensions } from "./playblast-size.js";
+import { prepareControlPass } from "./viewport/control-pass.js";
 
 export async function waitForMediaFrame(ui) {
   await waitForSeekingMedia(ui.cardMediaById.values());
@@ -50,9 +52,10 @@ export async function uploadDirectorPlayblast(ui, blob) {
 export async function makePlayblast(ui, { inline = false } = {}) {
   if (ui.recording) return { ok: false, message: "" };
   ui.stopPlay();
+  leaveModelPreview(ui);
   ui.recording = true;
   ui.root.classList.add("recording");
-  ui.setStatus(t("Encoding deterministic proxy…"));
+  ui.setStatus(t("Encoding the video…"));
   const oldFrame = ui.frame;
   const restoreW = ui.canvas.width;
   const restoreH = ui.canvas.height;
@@ -64,6 +67,7 @@ export async function makePlayblast(ui, { inline = false } = {}) {
   }
   let outcome = { ok: false, message: "" };
   try {
+    await prepareControlPass(ui, waitForMediaFrame);
     let blob = null;
     const encoderChoice = ui.root.querySelector('[data-role="encoder"]').value;
     // Imported here rather than at module scope: this module is on the

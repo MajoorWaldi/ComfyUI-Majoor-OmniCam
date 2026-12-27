@@ -10,13 +10,18 @@
 
 import { t } from "../i18n.js";
 import { annotatedAssetUrl } from "../shared/managed-assets.js";
+import { confirmAction } from "../director/ui-services.js";
 import { builtInAgentEnabled } from "../settings.js";
 import { createAssetLibraryApi } from "./api.js";
 import { createCatalogStore } from "./catalog-store.js";
+import { assetDetailsMarkup } from "./details.js";
 import { KIND_TABS } from "./filters.js";
 import { rigStatus } from "./character/rig-profile.js";
-import { assetReference, placementPoint } from "./instantiate.js";
+import { assetReference, compileInstance, placementPoint } from "./instantiate.js";
+import { escapeHtml, kindLabel } from "./markup.js";
 import { createPreviewCache, createPreviewQueue } from "./preview-cache.js";
+import { hidePlaceholder } from "./placeholder.js";
+import { facingYaw, listSets, setAssetIds, setOperations } from "./scene-sets.js";
 import { createThumbnailRenderer } from "./thumbnail-renderer.js";
 
 // three.js + the model loaders are pulled in only when the ASSETS tab is first
@@ -45,26 +50,15 @@ export const ASSET_KIND_GLYPH = Object.freeze({
   prop: "pi-box",
   environment: "pi-building",
   vehicle: "pi-car",
+  animal: "pi-heart",
   helper: "pi-compass",
+  set: "pi-images",
 });
 
-const KIND_LABEL = {
-  all: "All",
-  character: "Characters",
-  prop: "Props",
-  environment: "Env",
-  vehicle: "Vehicles",
-};
-
-function escapeHtml(value) {
-  return String(value ?? "").replace(/[&<>"']/g, (c) =>
-    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-}
-
 export function kindTabsMarkup(activeKind, counts = {}) {
-  return KIND_TABS.map((kind) => {
-    const label = t(KIND_LABEL[kind] || kind);
-    const count = kind === "all" ? "" : ` <span class="oc-asset-kind-n">${Number(counts[kind] || 0)}</span>`;
+  return ["all", "set", ...KIND_TABS.slice(1)].map((kind) => {
+    const label = kindLabel(kind);
+    const count = kind === "all" || kind === "set" ? "" : ` <span class="oc-asset-kind-n">${Number(counts[kind] || 0)}</span>`;
     const active = kind === (activeKind || "all") ? " active" : "";
     return `<button type="button" class="oc-asset-kind${active}" data-asset-kind="${kind}">${escapeHtml(label)}${count}</button>`;
   }).join("");
@@ -76,13 +70,14 @@ export function assetCardMarkup(definition, { selected = false, thumbUrl = "" } 
   // one (design spec section 22).
   const rigged = definition.kind === "character" && rigStatus(definition.rig) === "rigged"
     ? `<span class="oc-asset-badge">${t("RIGGED")}</span>` : "";
+  const missing = definition.available === false;
   const media = thumbUrl
     ? `<img class="oc-asset-thumb" src="${escapeHtml(thumbUrl)}" alt="" loading="lazy">`
     : `<span class="oc-asset-thumb oc-asset-thumb--glyph"><i class="pi ${glyph}"></i></span>`;
-  return `<button type="button" class="oc-asset-card${selected ? " selected" : ""}" data-asset-id="${escapeHtml(definition.id)}" title="${escapeHtml(definition.name)}">
+  return `<button type="button" class="oc-asset-card${selected ? " selected" : ""}${missing ? " missing" : ""}" data-asset-id="${escapeHtml(definition.id)}" title="${escapeHtml(definition.name)}">
     ${media}
     <span class="oc-asset-name">${escapeHtml(definition.name)}</span>
-    <span class="oc-asset-kind-tag">${escapeHtml((definition.kind || "").toUpperCase())}</span>
+    <span class="oc-asset-kind-tag">${missing ? t("File missing") : escapeHtml(kindLabel(definition.kind))}</span>
     ${rigged}
   </button>`;
 }
@@ -152,7 +147,7 @@ export function createAssetBrowserPanel(ui, options = {}) {
    */
   function hydrateThumbnails() {
     for (const item of store.state.items) {
-      if (item.kind === "helper" || !item.file) continue;
+      if (item.kind === "helper" || !item.file || item.available === false) continue;
       if (previews.get(item.id) || item.thumbnail || thumbFailed.has(item.id)) continue;
       const url = assetModelUrl(item);
       if (!url) continue;
@@ -180,6 +175,24 @@ export function createAssetBrowserPanel(ui, options = {}) {
     }
   }
 
+  function hydrateSetThumbnails() {
+    for (const set of listSets()) {
+      if (previews.get(set.id) || thumbFailed.has(set.id)) continue;
+      previewQueue.enqueue(set.id, async () => {
+        // One attempt per session: a set whose models do not load keeps its icon.
+        thumbFailed.add(set.id);
+        const renderer = await ensureThumbnailRenderer();
+        const definitions = await store.resolve(setAssetIds(set.id));
+        const dataUrl = await renderer.renderGroup(setOperations(set, definitions, { seed: "preview" }).slice(1).map((op) => {
+          const { position, rotation, size, format } = compileInstance(op.asset, { ...op, idSeed: op.id });
+          return { url: assetModelUrl(op.asset), format, position, rotation, size, clip: op.motion?.clip_id };
+        }));
+        previews.set(set.id, dataUrl);
+        renderGrid();
+      }).catch(() => {});
+    }
+  }
+
   const el = (role) => root.querySelector(`[data-role="${role}"]`);
   const panel = el("assets-panel");
   const grid = el("asset-grid");
@@ -187,6 +200,8 @@ export function createAssetBrowserPanel(ui, options = {}) {
   const search = el("asset-search");
   const status = el("asset-status");
   const fileInput = el("asset-import-file");
+  const details = el("asset-details");
+  const cleanupButton = root.querySelector('[data-asset-act="asset-cleanup"]');
   const sceneTab = el("scene-tab");
   const assetsTab = el("assets-tab");
   const agentTab = el("agent-tab");
@@ -197,6 +212,8 @@ export function createAssetBrowserPanel(ui, options = {}) {
   const tabBodies = { assets: assetsTab, agent: agentTab };
 
   let selectedId = "";
+  //: the Sets chip lists built-in layouts, not catalog rows.
+  let showSets = false;
   let searchTimer = null;
   let firstOpen = true;
   let firstAgentOpen = true;
@@ -214,8 +231,16 @@ export function createAssetBrowserPanel(ui, options = {}) {
     stickyUntil = sticky ? Date.now() + 9000 : 0;
   }
 
+  const visibleRows = () => (showSets ? listSets(search?.value) : store.state.items);
+  const selectedRow = () => visibleRows().find((row) => row.id === selectedId) || null;
+
+  function renderDetails() {
+    if (details && !details.contains(document.activeElement)) details.innerHTML = assetDetailsMarkup(selectedRow());
+  }
+
   function markSelected(id) {
     selectedId = id;
+    renderDetails();
     if (!grid) return;
     for (const card of grid.querySelectorAll(".oc-asset-card")) {
       card.classList.toggle("selected", card.dataset.assetId === id);
@@ -225,41 +250,76 @@ export function createAssetBrowserPanel(ui, options = {}) {
   let rendering = false;
 
   function renderGrid() {
-    if (kinds) kinds.innerHTML = kindTabsMarkup(store.state.filter.kind, store.state.kinds);
+    if (kinds) kinds.innerHTML = kindTabsMarkup(showSets ? "set" : store.state.filter.kind, store.state.kinds);
+    const rows = visibleRows();
     if (grid) {
       const thumbUrls = {};
-      for (const item of store.state.items) {
+      for (const item of rows) {
         const cached = previews.get(item.id) || persistedThumbUrl(item);
         if (cached) thumbUrls[item.id] = cached;
       }
-      grid.innerHTML = assetGridMarkup(store.state.items, { selectedId, thumbUrls });
+      grid.innerHTML = assetGridMarkup(rows, { selectedId, thumbUrls });
     }
+    renderDetails();
+    if (cleanupButton) cleanupButton.hidden = !store.state.missing;
     // Kick lazy thumbnail rendering once the grid markup exists. Guarded so the
     // re-render each finished job triggers does not recurse.
     if (!rendering) {
       rendering = true;
-      try { hydrateThumbnails(); } finally { rendering = false; }
+      try { if (showSets) hydrateSetThumbnails(); else hydrateThumbnails(); } finally { rendering = false; }
     }
     if (store.state.error) setStatus(store.state.error.message);
     else if (store.state.loading) setStatus(t("Loading assets..."));
+    else if (showSets) setStatus(t("{n} sets").replace("{n}", rows.length));
     else setStatus(t("{n} of {total} assets")
       .replace("{n}", store.state.items.length)
       .replace("{total}", store.state.total));
+    loadVisible();
+  }
+
+  /** Fetch the next page once the end of the grid is in sight. */
+  function loadVisible() {
+    if (showSets || store.state.error || !grid?.clientHeight) return;
+    if (grid.scrollTop + grid.clientHeight > grid.scrollHeight - 240) store.loadMore();
+  }
+
+  async function instantiateSet(set) {
+    setStatus(t("Loading assets..."), { sticky: true });
+    try {
+      const definitions = await store.resolve(setAssetIds(set.id));
+      const target = ui.webgl?.getOrbitTarget?.() || ui.camera?.target;
+      const operations = setOperations(set, definitions, {
+        point: placementPoint({ orbitTarget: target }),
+        yaw: facingYaw(ui.camera?.position, ui.camera?.target),
+        seed: Date.now().toString(36),
+      });
+      runAdd(set.name, [...operations, ...hidePlaceholder(ui, operations)]);
+    } catch (error) {
+      ui.setStatus?.(error.message || t("Could not add the asset"));
+    }
+    stickyUntil = 0;
+    renderGrid();
   }
 
   function instantiate(definition) {
     if (!definition) return;
+    if (definition.kind === "set") return void instantiateSet(definition);
+    if (definition.available === false) return void setStatus(t("The model file is missing"), { sticky: true });
     const point = placementPoint({
       groundHit: ui.webgl?.orbitGroundHit?.(),
       orbitTarget: ui.webgl?.getOrbitTarget?.() || ui.camera?.target,
     });
     // The catalog row is already resolved (in the store) -- hand it straight to
     // the Semantic API, which compiles a deterministic object with no HTTP.
+    runAdd(definition.name, [{ type: "asset.instantiate", asset: definition, point }]);
+  }
+
+  function runAdd(name, operations) {
     const result = ui.directorApi?.execute({
       version: 1,
       id: `tx_instantiate_${Date.now().toString(36)}`,
       description: t("Add asset"),
-      operations: [{ type: "asset.instantiate", asset: definition, point }],
+      operations,
     });
     if (!result?.ok) {
       ui.setStatus?.(result?.error?.message || t("Could not add the asset"));
@@ -276,18 +336,56 @@ export function createAssetBrowserPanel(ui, options = {}) {
     ui.refreshObjects?.();
     ui.refreshInspector?.();
     ui.render?.();
-    ui.setStatus?.(t("{name} added").replace("{name}", definition.name));
+    ui.setStatus?.(t("{name} added").replace("{name}", name));
+  }
+
+  async function importModels(files) {
+    for (const file of files) await importModel(file);
   }
 
   async function importModel(file) {
-    if (!file) return;
     setStatus(t("Importing {name}...").replace("{name}", file.name));
     try {
-      const result = await apiClient.importModel(file, { kind: "prop", name: file.name.replace(/\.[^.]+$/, "") });
+      const result = await apiClient.importModel(file, { kind: KIND_TABS.slice(1).includes(store.state.filter.kind) ? store.state.filter.kind : "prop", name: file.name.replace(/\.[^.]+$/, "") });
       if (result.asset) store.upsert(result.asset);
-      setStatus(t("Imported {name}").replace("{name}", result.asset?.name || file.name));
+      setStatus(t("Imported {name}").replace("{name}", result.asset?.name || file.name), { sticky: true });
     } catch (error) {
-      setStatus(error.message || t("Import failed"));
+      setStatus(`${file.name}: ${error.message || t("Import failed")}`, { sticky: true });
+    }
+  }
+
+  async function editSelected(patch) {
+    try {
+      const { asset } = await apiClient.patch(selectedId, patch);
+      store.upsert(asset);
+      if (patch.kind) store.refresh();
+    } catch (error) {
+      setStatus(error.message, { sticky: true });
+    }
+  }
+
+  async function removeSelected() {
+    const row = selectedRow();
+    if (!row) return;
+    const agreed = await confirmAction(ui, t("Remove from the library"),
+      t("Remove {name} from the library? Its model file stays on disk, so scenes that use it still open.").replace("{name}", row.name));
+    if (!agreed) return;
+    try {
+      await apiClient.remove(row.id);
+      markSelected("");
+      await store.refresh();
+    } catch (error) {
+      setStatus(error.message, { sticky: true });
+    }
+  }
+
+  async function cleanLibrary() {
+    try {
+      const { removed } = await apiClient.cleanup();
+      await store.refresh();
+      setStatus(t("{n} entries without a model file removed").replace("{n}", removed.length), { sticky: true });
+    } catch (error) {
+      setStatus(error.message, { sticky: true });
     }
   }
 
@@ -326,10 +424,14 @@ export function createAssetBrowserPanel(ui, options = {}) {
     const intent = resolveCardIntent(event.target);
     if (!intent) return;
     if (intent.action === "switch-view") return switchView(intent.view);
-    if (intent.action === "filter-kind") return void store.setFilter({ kind: intent.kind });
-    if (intent.action === "asset-add") {
-      return instantiate(store.get(selectedId));
+    if (intent.action === "filter-kind") {
+      showSets = intent.kind === "set";
+      grid.scrollTop = 0;
+      return showSets ? renderGrid() : void store.setFilter({ kind: intent.kind });
     }
+    if (intent.action === "asset-add") return instantiate(selectedRow());
+    if (intent.action === "asset-remove") return void removeSelected();
+    if (intent.action === "asset-cleanup") return void cleanLibrary();
     if (intent.action === "asset-import") {
       return fileInput?.click();
     }
@@ -340,7 +442,7 @@ export function createAssetBrowserPanel(ui, options = {}) {
 
   function onDblClick(event) {
     const intent = resolveCardIntent(event.target);
-    if (intent?.action === "card") instantiate(store.get(intent.assetId));
+    if (intent?.action === "card") instantiate(visibleRows().find((row) => row.id === intent.assetId));
   }
 
   function onSearchInput() {
@@ -348,10 +450,16 @@ export function createAssetBrowserPanel(ui, options = {}) {
     searchTimer = setTimeout(() => store.setFilter({ search: search.value }), 200);
   }
 
+  function onDetailsChange(event) {
+    const field = event.target.dataset?.assetField;
+    const value = event.target.value.trim();
+    if (field && value) editSelected({ [field]: value });
+  }
+
   function onFileChange(event) {
-    const file = event.target.files?.[0];
+    const files = [...(event.target.files || [])];
     event.target.value = "";
-    importModel(file);
+    importModels(files);
   }
 
   const unsubscribe = store.subscribe(renderGrid);
@@ -360,6 +468,8 @@ export function createAssetBrowserPanel(ui, options = {}) {
   root.querySelector('[data-role="left-tabs"]')?.addEventListener("click", onClick);
   search?.addEventListener("input", onSearchInput);
   fileInput?.addEventListener("change", onFileChange);
+  details?.addEventListener("change", onDetailsChange);
+  grid?.addEventListener("scroll", loadVisible, { passive: true });
   renderGrid();
   syncAgentAvailability();
 
@@ -376,6 +486,8 @@ export function createAssetBrowserPanel(ui, options = {}) {
       root.querySelector('[data-role="left-tabs"]')?.removeEventListener("click", onClick);
       search?.removeEventListener("input", onSearchInput);
       fileInput?.removeEventListener("change", onFileChange);
+      details?.removeEventListener("change", onDetailsChange);
+      grid?.removeEventListener("scroll", loadVisible);
       previewQueue.clear();
       thumbnailRenderer?.dispose?.();
       previews.clear();

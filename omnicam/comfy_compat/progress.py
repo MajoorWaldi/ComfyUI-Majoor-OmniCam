@@ -29,8 +29,7 @@ SCENE_RECONSTRUCT_PHASES: dict[str, tuple[float, float]] = {
     "source": (0.0, 10.0),
     "geometry": (10.0, 45.0),
     "segmentation": (45.0, 70.0),
-    "completion": (70.0, 90.0),
-    "compile": (90.0, 100.0),
+    "compile": (70.0, 100.0),
 }
 
 

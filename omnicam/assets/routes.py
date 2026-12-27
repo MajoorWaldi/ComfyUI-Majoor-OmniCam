@@ -4,6 +4,7 @@
     GET    /majoor/omnicam/library/{asset_id}      one row
     POST   /majoor/omnicam/library/import          multipart model + ?meta -> row
     POST   /majoor/omnicam/library/register        JSON AssetDefinition -> row
+    POST   /majoor/omnicam/library/cleanup         drop rows without a file + unused previews
     PATCH  /majoor/omnicam/library/{asset_id}      merge fields into a user row
     DELETE /majoor/omnicam/library/{asset_id}      drop a user row
     POST   /majoor/omnicam/library/thumbnail/{id}  multipart image -> row.thumbnail
@@ -23,6 +24,7 @@ Registered from ``omnicam/routes.py`` after its helpers exist, like
 from __future__ import annotations
 
 import asyncio
+import logging
 from pathlib import Path
 
 import folder_paths
@@ -40,9 +42,13 @@ from ..routes import (
     _validate_model_complexity,
 )
 from . import manifest, pose_library
+from .builtin import install_builtin_kit
 from .catalog import DEFAULT_PAGE_LIMIT, load_catalog
 from .errors import AssetError, AssetNotFoundError
+from .glb_size import glb_size
+from .reconstruction_bridge import catalog_asset_file_exists
 from .storage import ensure_library_tree, resolve_within
+from .types import AssetDefinition
 
 MAX_LIBRARY_JSON_BYTES = 512 * 1024
 MAX_THUMBNAIL_BYTES = 4 * 1024 * 1024
@@ -70,12 +76,28 @@ def _error_response(exc: AssetError) -> web.Response:
 
 
 # -- catalog reads --------------------------------------------------- #
+def _describe(definition: AssetDefinition) -> dict:
+    return {**definition.to_dict(), "available": catalog_asset_file_exists(definition)}
+
+
+def _list_page(**filters) -> dict:
+    try:
+        install_builtin_kit()
+    except OSError as exc:
+        logging.warning("OmniCam: built-in assets were not written: %s", exc)
+    catalog = load_catalog()
+    page = catalog.list(**filters)
+    page["items"] = [_describe(catalog.get(item["id"])) for item in page["items"]]
+    missing = sum(row.source == "user" and not catalog_asset_file_exists(row) for row in catalog.all())
+    return {**page, "kinds": catalog.kinds(), "missing": missing}
+
+
 @PromptServer.instance.routes.get("/majoor/omnicam/library")
 async def library_list(request: web.Request):
     query = getattr(request, "query", {})
     try:
-        catalog = await asyncio.to_thread(load_catalog)
-        page = catalog.list(
+        page = await asyncio.to_thread(
+            _list_page,
             kind=query.get("kind"),
             tag=query.get("tag"),
             search=query.get("search"),
@@ -84,8 +106,7 @@ async def library_list(request: web.Request):
         )
     except AssetError as exc:
         return _error_response(exc)
-    return web.json_response({"format": "majoor.omnicam.library.v2", **page,
-                              "kinds": catalog.kinds()})
+    return web.json_response({"format": "majoor.omnicam.library.v2", **page})
 
 
 @PromptServer.instance.routes.get("/majoor/omnicam/library/poses")
@@ -121,7 +142,17 @@ async def library_register(request: web.Request):
         definition = await asyncio.to_thread(manifest.register_asset, None, body)
     except AssetError as exc:
         return _error_response(exc)
-    return web.json_response({"asset": definition.to_dict()})
+    return web.json_response({"asset": _describe(definition)})
+
+
+@PromptServer.instance.routes.post("/majoor/omnicam/library/cleanup")
+async def library_cleanup(_request: web.Request):
+    try:
+        removed = await asyncio.to_thread(manifest.prune_missing_assets, None)
+        thumbnails = await asyncio.to_thread(manifest.prune_orphan_thumbnails, None)
+    except AssetError as exc:
+        return _error_response(exc)
+    return web.json_response({"removed": removed, "thumbnails": thumbnails})
 
 
 @PromptServer.instance.routes.post("/majoor/omnicam/library/import")
@@ -157,13 +188,16 @@ async def library_import(request: web.Request):
         "fit": str(query.get("fit", "upright")).strip().lower() or "upright",
         "tags": [t for t in str(query.get("tags", "")).split(",") if t.strip()],
     }
+    size = await asyncio.to_thread(glb_size, absolute) if extension == ".glb" else None
+    if size:
+        definition["base_size"] = size
     try:
         registered = await asyncio.to_thread(manifest.register_asset, None, definition)
     except AssetError as exc:
         absolute.unlink(missing_ok=True)
         await _finish_quota_reservation(0, -payload["size"])
         return _error_response(exc)
-    return web.json_response({"asset": registered.to_dict(), "file": payload})
+    return web.json_response({"asset": _describe(registered), "file": payload})
 
 
 @PromptServer.instance.routes.post("/majoor/omnicam/library/thumbnail/{asset_id}")
@@ -203,7 +237,7 @@ async def library_thumbnail(request: web.Request):
         updated = await asyncio.to_thread(manifest.patch_asset, None, asset_id, {"thumbnail": thumb_rel})
     except AssetError as exc:
         return _error_response(exc)
-    return web.json_response({"asset": updated.to_dict(), "thumbnail": thumb_rel, "size": size})
+    return web.json_response({"asset": _describe(updated), "thumbnail": thumb_rel, "size": size})
 
 
 # -- keep the parametrised route last so it never shadows the literals above -- #
@@ -214,7 +248,7 @@ async def library_get(request: web.Request):
         definition = catalog.get(request.match_info["asset_id"])
     except AssetError as exc:
         return _error_response(exc)
-    return web.json_response({"asset": definition.to_dict()})
+    return web.json_response({"asset": _describe(definition)})
 
 
 @PromptServer.instance.routes.patch("/majoor/omnicam/library/{asset_id}")
@@ -226,7 +260,7 @@ async def library_patch(request: web.Request):
         )
     except AssetError as exc:
         return _error_response(exc)
-    return web.json_response({"asset": definition.to_dict()})
+    return web.json_response({"asset": _describe(definition)})
 
 
 @PromptServer.instance.routes.delete("/majoor/omnicam/library/{asset_id}")
@@ -242,6 +276,7 @@ async def library_delete(request: web.Request):
 # -- helpers ------------------------------------------------------- #
 _KIND_CATEGORY = {
     "character": "characters",
+    "animal": "animals",
     "prop": "props",
     "environment": "environments",
     "vehicle": "vehicles",

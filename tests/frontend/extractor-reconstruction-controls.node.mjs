@@ -5,6 +5,7 @@ import {
   applyQualityPreset,
   bindReconstructionControls,
   readReconstructionSettings,
+  updateReconstructionModeVisibility,
 } from "../../web-src/extractor/reconstruction/controls.js";
 
 class FakeElement {
@@ -33,7 +34,6 @@ function fakeRoot(elements) {
 
 function makeReconstructionRoot() {
   const elements = {
-    "reconstruction-provider": new FakeElement({ tagName: "SELECT", value: "comfy_moge" }),
     "reconstruction-mode": new FakeElement({ tagName: "SELECT", value: "geometry" }),
     "reconstruction-quality": new FakeElement({ tagName: "SELECT", value: "balanced" }),
     "reconstruction-recover-fov": new FakeElement({ type: "checkbox", checked: true }),
@@ -122,48 +122,27 @@ test("readReconstructionSettings reads whatever the (possibly preset-synced) fie
 });
 
 
-test("readReconstructionSettings aliases legacy modes and stays MoGe-only for depth_mesh", () => {
+test("readReconstructionSettings aliases legacy modes and sends no semantic fields for depth_mesh", () => {
   const { root } = makeReconstructionRoot();
   root.querySelector('[data-role="reconstruction-mode"]').value = "layout";
   const s = readReconstructionSettings(root);
   assert.equal(s.mode, "depth_mesh");
-  assert.equal(s.provider, "comfy_moge");
-  assert.equal(s.segmentation_provider, undefined); // no semantic fields on depth mesh
+  assert.equal(s.max_blockout_objects, undefined);
 });
 
 test("readReconstructionSettings emits semantic fields for blockout / hybrid / scan", () => {
   const elements = {
     "reconstruction-mode": new FakeElement({ tagName: "SELECT", value: "blockout" }),
     "reconstruction-quality": new FakeElement({ tagName: "SELECT", value: "balanced" }),
-    "reconstruction-segmentation": new FakeElement({ tagName: "SELECT", value: "comfy_sam3" }),
-    "reconstruction-completion-policy": new FakeElement({ tagName: "SELECT", value: "low_depth_confidence" }),
     "reconstruction-max-objects": new FakeElement({ value: "40" }),
     "reconstruction-semantic-labels": new FakeElement({ value: "chair, table\nsofa" }),
     "reconstruction-blockout-assets": new FakeElement({ tagName: "SELECT", value: "proxy" }),
   };
   const s = readReconstructionSettings(fakeRoot(elements));
   assert.equal(s.mode, "blockout");
-  assert.equal(s.segmentation_provider, "comfy_sam3");
-  assert.equal(s.completion_policy, "low_depth_confidence");
-  // A non-off policy must carry a real provider or the backend resolves nothing.
-  assert.equal(s.completion_provider, "sam3d_objects");
   assert.equal(s.max_blockout_objects, 40);
   assert.equal(s.blockout_assets, "proxy");
   assert.deepEqual(s.semantic_labels, ["chair", "table", "sofa"]);
-});
-
-test("completion_provider is 'none' when the policy is off; scan forwards the checkpoint as vggt_checkpoint", () => {
-  const off = readReconstructionSettings(fakeRoot({
-    "reconstruction-mode": new FakeElement({ tagName: "SELECT", value: "blockout" }),
-    "reconstruction-completion-policy": new FakeElement({ tagName: "SELECT", value: "off" }),
-  }));
-  assert.equal(off.completion_provider, "none");
-
-  const scan = readReconstructionSettings(fakeRoot({
-    "reconstruction-mode": new FakeElement({ tagName: "SELECT", value: "scan" }),
-    "reconstruction-checkpoint": new FakeElement({ value: "VGGT-1B-Commercial" }),
-  }));
-  assert.equal(scan.vggt_checkpoint, "VGGT-1B-Commercial");
 });
 
 test("blockout_assets defaults to 'off' and is omitted for depth_mesh", () => {
@@ -178,12 +157,21 @@ test("blockout_assets defaults to 'off' and is omitted for depth_mesh", () => {
   assert.equal(depthMesh.blockout_assets, undefined);
 });
 
-test("scan mode defaults its geometry provider to vggt", () => {
-  const elements = {
-    "reconstruction-mode": new FakeElement({ tagName: "SELECT", value: "scan" }),
-    "reconstruction-quality": new FakeElement({ tagName: "SELECT", value: "balanced" }),
-  };
-  const s = readReconstructionSettings(fakeRoot(elements));
-  assert.equal(s.mode, "scan");
-  assert.equal(s.provider, "vggt");
+test("the models hint names what the selected mode needs connected", () => {
+  const mode = new FakeElement({ tagName: "SELECT", value: "depth_mesh" });
+  const hint = new FakeElement();
+  const root = fakeRoot({ "reconstruction-mode": mode, "reconstruction-models-hint": hint });
+
+  updateReconstructionModeVisibility(root);
+  assert.match(hint.textContent, /MoGe/);
+  assert.doesNotMatch(hint.textContent, /SAM3/);
+
+  mode.value = "blockout";
+  updateReconstructionModeVisibility(root);
+  assert.match(hint.textContent, /MoGe.*SAM3/);
+
+  mode.value = "scan";
+  updateReconstructionModeVisibility(root);
+  assert.doesNotMatch(hint.textContent, /MoGe/);
+  assert.match(hint.textContent, /Depth Anything 3.*SAM3/);
 });

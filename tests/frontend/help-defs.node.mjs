@@ -42,15 +42,12 @@ test("Monitor's help explains the live preflight, not just the post-Run one", ()
 });
 
 test("Extractor's help states the real method default, not just auto's fallback behavior", () => {
-  // Regression: the def described only what `auto` does, silently implying
-  // the widget defaults to something that falls back gracefully -- it does
-  // not. `method` defaults to `dpvo`, which errors outright when DPVO is not
-  // installed. The node's own native tooltip (omnicam/nodes/extractor.py)
-  // already says this; the popup has to agree with it.
+  // The popup has to agree with the widget default and its native tooltip
+  // (omnicam/nodes/extractor.py), including that a named solver never falls back.
   const help = getNodeHelp("MajoorOmniCamExtractor");
   const methodDef = section(help, "Key inputs (queued execution)").defs.find(([id]) => id === "method");
   assert.ok(methodDef, "no `method` entry in Extractor's help");
-  assert.match(methodDef[1], /`dpvo`.*(default|is the default)/i);
+  assert.match(methodDef[1], /`auto` is the default.*does not fall back/i);
 });
 
 test("Extractor's help documents the interactive TRACK panel, not only queued execution", () => {

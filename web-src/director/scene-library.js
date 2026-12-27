@@ -11,6 +11,7 @@
 // state (it reads them from the number widgets), so adoptSceneState pushes
 // those first.
 
+import { viewName } from "./display-modes.js";
 import { defaultState } from "./core.js";
 import { confirmAction, omnicamListModal, promptText } from "./ui-services.js";
 import { t } from "../i18n.js";
@@ -38,7 +39,7 @@ export function adoptSceneState(ui, state, { name = "", status } = {}) {
   if (ui.durationWidget && next.fps && next.duration_frames != null) {
     ui.durationWidget.value = next.duration_frames / next.fps;
   }
-  if (ui.modeWidget && next.render_mode != null) ui.modeWidget.value = next.render_mode;
+  if (ui.modeWidget && next.render_mode != null) ui.modeWidget.value = viewName(next.render_mode);
   if (ui.cardWidget) ui.cardWidget.value = next.card_asset || "";
 
   ui.restoreFromWidgets();

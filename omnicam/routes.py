@@ -15,6 +15,7 @@ from aiohttp import web
 
 from .asset_index import invalidate_asset_index, list_asset_page
 from .comfy_compat.server import PromptServer
+from .core.managed_paths import is_plain_relative
 from .http_json import read_bounded_json_object
 
 _CARD_EXTENSIONS = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".mp4", ".webm", ".mov"}
@@ -539,6 +540,8 @@ async def cleanup_assets(request: web.Request):
     for relative in files:
         if not isinstance(relative, str):
             raise web.HTTPBadRequest(text="Asset paths must be strings")
+        if not is_plain_relative(relative):
+            raise web.HTTPBadRequest(text=f"Invalid managed asset path: {relative}")
         candidate = (root / relative).resolve()
         if root not in candidate.parents:
             raise web.HTTPBadRequest(text=f"Invalid managed asset path: {relative}")
@@ -678,7 +681,6 @@ async def import_camera_route(request: web.Request):
 from . import routes_chunks as _routes_chunks  # noqa: E402,F401
 from . import routes_scenes as _routes_scenes  # noqa: E402,F401
 from .agent import planner_routes as _routes_agent_planner  # noqa: E402,F401
-from .agent import provider_routes as _routes_agent_providers  # noqa: E402,F401
 from .agent import routes as _routes_agent  # noqa: E402,F401
 from .assets import routes as _routes_assets  # noqa: E402,F401
 from .extractor import refine_route as _routes_extractor_refine  # noqa: E402,F401

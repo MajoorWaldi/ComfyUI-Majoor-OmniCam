@@ -68,7 +68,8 @@ def test_camera_track_default_mode_regression(clip, monkeypatch):
     assert envelope["report"] == report
 
 
-def test_scene_reconstruct_rejects_multi_image_batch():
+def test_scene_reconstruct_rejects_multi_image_batch(monkeypatch):
+    monkeypatch.setattr("omnicam.reconstruction.node_bridge.geometry_provider_for_model", lambda model: object())
     batch = torch.zeros((4, 64, 64, 3), dtype=torch.float32)
     with pytest.raises(ValueError) as exc:
         MajoorOmniCamExtractor.execute(

@@ -23,7 +23,7 @@ export class FrameCoordinator {
     frameCount = 0,
     fps = 24,
     loop = false,
-    // Closures, not .bind(globalThis): the receiver is what matters here and a
+    // Closures, not bound functions: the receiver is what matters here and a
     // closure states it directly instead of through a partial application.
     requestAnimationFrame = (fn) => globalThis.requestAnimationFrame?.(fn),
     cancelAnimationFrame = (handle) => globalThis.cancelAnimationFrame?.(handle),

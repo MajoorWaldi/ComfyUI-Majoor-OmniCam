@@ -11,6 +11,12 @@ from __future__ import annotations
 import sys
 import types
 
+import pytest
+
+pytest.importorskip("aiohttp")
+
+from aiohttp import web
+
 # routes_chunks imports omnicam.comfy_compat.server at module load; stub the
 # PromptServer so importing it here does not need a running ComfyUI.
 _fake_server = types.ModuleType("omnicam.comfy_compat.server")
@@ -25,7 +31,7 @@ class _Routes:
 
 
 class _PromptServer:
-    instance = types.SimpleNamespace(routes=_Routes())
+    instance = types.SimpleNamespace(routes=_Routes(), app=web.Application())
 
 
 _fake_server.PromptServer = _PromptServer
@@ -51,3 +57,19 @@ def test_resolve_chunk_path_rejects_traversal_and_subpaths(tmp_path, monkeypatch
 
     for bad in ("", ".", "..", "../secret.js", "sub/chunk-aa.js", "sub\\x.js", "missing.js"):
         assert routes_chunks.resolve_chunk_path(bad) is None
+
+
+def test_chunks_are_registered_on_the_application(monkeypatch):
+    """ComfyUI deprecates what PromptServer.routes serves without /api."""
+    app = web.Application()
+    routes = web.RouteTableDef()
+    monkeypatch.setattr(
+        routes_chunks, "PromptServer",
+        types.SimpleNamespace(instance=types.SimpleNamespace(routes=routes, app=app)),
+    )
+
+    routes_chunks._register()
+
+    assert len(routes) == 0
+    paths = {resource.canonical for resource in app.router.resources()}
+    assert paths == {routes_chunks.CHUNK_URL_PREFIX + "/{name}"}

@@ -6,8 +6,6 @@ import pytest
 
 from omnicam.agent.broker import AgentBroker
 from omnicam.agent.protocol import AgentProtocolError
-from omnicam.agent.providers.models import ProviderConfig
-from omnicam.agent.providers.openai import OpenAIProvider
 
 
 def register(broker, **target):
@@ -46,46 +44,29 @@ async def test_late_commit_reply_is_recoverable_and_retry_does_not_resend(monkey
     assert error.value.code == "TRANSACTION_ID_CONFLICT"
 
 
-@pytest.mark.asyncio
-async def test_native_provider_never_sends_saved_key_to_custom_origin(monkeypatch):
-    # A loopback override must also be rejected before any connection is made.
-    config = ProviderConfig(provider_id="openai", model="test", base_url="http://127.0.0.1:1234/v1")
-    with pytest.raises(Exception) as error:
-        await OpenAIProvider().probe(config, "fake-secret")
-    assert getattr(error.value, "code", None) == "CREDENTIAL_ORIGIN_MISMATCH"
-
-
-@pytest.mark.asyncio
-async def test_planner_preserves_observation_revision(monkeypatch):
+@pytest.mark.parametrize(("query_revision", "transactions"), [(3, 1), (4, 0)])
+def test_planner_stops_when_the_director_changes_during_planning(monkeypatch, query_revision, transactions):
     from omnicam.agent import planner
-    from omnicam.agent.providers.models import ProviderResponse
 
-    dispatched = []
+    sent = []
 
-    async def dispatch(session, kind, payload):
-        dispatched.append((kind, payload))
+    def dispatch(session, kind, payload):
         if kind == "query":
-            return {"ok": True, "revision": 3 if payload["type"] == "scene.summary" else 4}
-        assert payload["baseRevision"] == 3
+            return {"ok": True, "revision": 3 if payload["type"] == "scene.context" else query_revision}
+        sent.append(payload)
         return {"ok": False, "error": {"code": "STALE_REVISION"}}
 
     actions = iter([
         {"action": "query", "query": {"type": "scene.summary"}},
         {"action": "transaction", "transaction": {"description": "move", "operations": [{"type": "camera.transform"}]}},
     ])
-
-    class Provider:
-        async def complete(self, *args):
-            return ProviderResponse(text=json.dumps(next(actions)), model="test", usage={})
-
-    monkeypatch.setattr(planner.BROKER, "dispatch", dispatch)
-    monkeypatch.setattr(planner, "get_provider", lambda _: Provider())
+    monkeypatch.setattr(planner, "_dispatch", dispatch)
     with pytest.raises(AgentProtocolError) as error:
-        await planner.run_planner(session_id="s", owner_id="u", instruction="move",
-                                  provider_config=ProviderConfig(provider_id="ollama", model="test", base_url=""),
-                                  credential=None, max_planner_steps=2,
-                                  operations=["camera.transform"], queries=["scene.summary"])
+        planner.run_planner(session_id="s", owner_id="u", instruction="move",
+                            complete=lambda conversation: json.dumps(next(actions)), max_planner_steps=2,
+                            operations=["camera.transform"], queries=["scene.summary"])
     assert error.value.code == "STALE_PLAN"
+    assert [transaction["baseRevision"] for transaction in sent] == [3] * transactions
 
 
 @pytest.mark.asyncio

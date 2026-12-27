@@ -25,7 +25,7 @@ class MockVideo:
         return 100
 
     def get_dimensions(self) -> tuple[int, int]:
-        return (640, 360)
+        return (1280, 720)
 
     def as_trimmed(self, start_time: float, duration: float, strict_duration: bool):
         frame_count = max(1, round(duration * 24.0))
@@ -33,7 +33,7 @@ class MockVideo:
         class Trimmed:
             def get_components(self):
                 class Components:
-                    images = torch.zeros((frame_count, 360, 640, 3))
+                    images = torch.zeros((frame_count, 720, 1280, 3))
 
                 return Components()
 
@@ -94,7 +94,7 @@ def _outputs(node_output):
     return node_output.outputs if hasattr(node_output, "outputs") else tuple(node_output)
 
 
-def _director_outputs():
+def _director_outputs(duration_seconds: float = 2.0):
     return _outputs(
         MajoorOmniCamDirector.execute(
             state_json=json.dumps(_state()),
@@ -103,7 +103,7 @@ def _director_outputs():
             width=1280,
             height=720,
             fps=24,
-            duration_seconds=2.0,
+            duration_seconds=duration_seconds,
             render_mode="omni_ref",
             video=MockVideo(),
         )
@@ -112,7 +112,8 @@ def _director_outputs():
 
 @pytest.mark.parametrize("profile_id", PROFILE_REGISTRY.ids)
 def test_director_to_monitor_compiles_every_registered_profile(profile_id, all_targets_installed):
-    director_outputs = _director_outputs()
+    # 4 s is the shortest output the MiniMax H3 API and Seedance 2.5 accept.
+    director_outputs = _director_outputs(duration_seconds=4.0)
     assert len(director_outputs) == 3
     motion_scene, playblast_video, _audio = director_outputs
 
@@ -155,6 +156,11 @@ def test_director_to_monitor_compiles_every_registered_profile(profile_id, all_t
         "h3_api": 1,
         "seedance25_reference": 1,
         "ltx25_motion_track": 5,
+        "happywan_reference": 1,
+        "wan3_reference": 1,
+        "magi2_reference": 1,
+        "muse_video": 1,
+        "ltx25_layout_to_render": 1,
     }[profile_id]
     payload = monitor_outputs[payload_index]
     assert payload is not None

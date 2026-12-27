@@ -11,6 +11,10 @@ import {
   DIRECTOR_OPS,
   DIRECTOR_QUERY_VALUES,
 } from "../director-api/constants.js";
+import { createAgentCatalog } from "./catalog.js";
+import { ASSET_INSTANTIATE_BY_ID, ASSET_PLACE_SET, resolveAgentOperations } from "./operations.js";
+import { describeObjects, sceneContext } from "./scene-context.js";
+import { watchSceneEdits } from "./scene-edit.js";
 import {
   AGENT_EVENT,
   AGENT_HEARTBEAT_INTERVAL_MS,
@@ -26,105 +30,17 @@ const REGISTER_RETRY_MS = 5_000;
 // animations) that only the trusted catalogue may produce -- an external
 // Agent must never be able to fabricate one, so it is never advertised and
 // any transaction that slips one in is rejected before it reaches
-// ui.directorApi.execute (design spec section 21).
-//
-// asset.instantiate_by_id is the safe alternative design spec section 21
-// itself calls out for later: the Agent supplies only a catalogue id, this
-// module resolves it against the *already-loaded, trusted* Asset Browser
-// catalogue (ui.assetBrowser.store -- the same store the Asset Browser panel
-// itself reads), and rewrites the operation into a real asset.instantiate
-// carrying that trusted AssetDefinition before the transaction ever reaches
-// ui.directorApi.execute. The Agent never sees or constructs a file path,
-// rig, or animation list itself.
-const ASSET_INSTANTIATE_BY_ID = "asset.instantiate_by_id";
+// ui.directorApi.execute (design spec section 21). operations.js resolves the
+// two operations that name a catalogue id instead.
 const ASSET_CATALOG_SEARCH = "asset.catalog_search";
+const SCENE_CONTEXT = "scene.context";
 
 export const EXTERNAL_AGENT_OPERATIONS = Object.freeze([
   ...DIRECTOR_OP_VALUES.filter((operation) => operation !== DIRECTOR_OPS.ASSET_INSTANTIATE),
   ASSET_INSTANTIATE_BY_ID,
+  ASSET_PLACE_SET,
 ]);
 export const EXTERNAL_AGENT_QUERIES = Object.freeze([...DIRECTOR_QUERY_VALUES, ASSET_CATALOG_SEARCH]);
-
-/** The three "Human Neutral/Male/Female 01" rows shipped in
- * catalog.default.json (and any future row like them) exist only to
- * illustrate a fully-mapped rig row's shape -- they carry no real file
- * (docs/CHARACTERS.md: "The illustrative rig maps in catalog.default.json
- * are never trusted for a downloaded file"). A real character always comes
- * from bootstrap/import and therefore has source "user". Picking one of
- * these for the Agent would silently degrade to a placeholder box instead
- * of a real character, so both catalog_search and instantiate_by_id must
- * treat them as if they were not in the catalogue at all. */
-function isUntrustedIllustrativeCharacter(definition) {
-  return definition?.kind === "character" && definition?.source === "default";
-}
-
-/** The catalogue row for `assetId`, loading/searching for it first if the
- * Asset Browser has not already fetched it. Null if it truly does not exist
- * or is an untrusted illustrative row (see isUntrustedIllustrativeCharacter). */
-async function resolveCatalogAsset(store, assetId) {
-  if (!store || !assetId || typeof assetId !== "string") return null;
-  const found = store.get(assetId);
-  if (found) return isUntrustedIllustrativeCharacter(found) ? null : found;
-  try {
-    await store.setFilter({ kind: "all", search: assetId });
-  } catch {
-    // A failed catalogue fetch just means resolution fails below too.
-  }
-  const resolved = store.get(assetId);
-  return isUntrustedIllustrativeCharacter(resolved) ? null : resolved;
-}
-
-/** Rewrites every asset.instantiate_by_id in `operations` into a real
- * asset.instantiate carrying the resolved, trusted AssetDefinition. Any
- * other operation passes through untouched. */
-async function resolveTrustedAssetOperations(ui, operations) {
-  const store = ui.assetBrowser?.store;
-  const resolved = [];
-  for (const operation of operations || []) {
-    if (operation?.type !== ASSET_INSTANTIATE_BY_ID) {
-      resolved.push(operation);
-      continue;
-    }
-    if (!store) {
-      return { ok: false, code: "ASSET_CATALOG_UNAVAILABLE", message: "The asset catalogue is not available in this Director session" };
-    }
-    const definition = await resolveCatalogAsset(store, operation.assetId);
-    if (!definition) {
-      return { ok: false, code: "UNKNOWN_ASSET", message: `Unknown catalogue asset: ${operation.assetId}` };
-    }
-    resolved.push({ type: "asset.instantiate", asset: definition, id: operation.id, point: operation.point });
-  }
-  return { ok: true, operations: resolved };
-}
-
-/** A safe, credential/file-path-free summary of matching catalogue rows, for
- * the planner to pick an assetId (and, for a character, an animation clip)
- * from -- never the raw AssetDefinition. */
-async function resolveCatalogSearchQuery(ui, query) {
-  const store = ui.assetBrowser?.store;
-  if (!store) {
-    const error = new Error("The asset catalogue is not available in this Director session");
-    error.code = "ASSET_CATALOG_UNAVAILABLE";
-    throw error;
-  }
-  await store.setFilter({ kind: query?.kind || "all", search: String(query?.search || "") });
-  const items = (store.state?.items || [])
-    .filter((item) => !isUntrustedIllustrativeCharacter(item))
-    .slice(0, 20)
-    .map((item) => ({
-      id: item.id,
-      name: item.name,
-      kind: item.kind,
-      tags: [...(item.tags || [])],
-      animations: (item.animations || []).map((clip) => ({ id: clip.id, name: clip.name, clip: clip.clip })),
-    }));
-  return {
-    version: DIRECTOR_API_VERSION,
-    type: ASSET_CATALOG_SEARCH,
-    items,
-    revision: Number(ui.directorRevision || 0),
-  };
-}
 
 async function postJson(api, path, payload) {
   const response = await api.fetchApi(path, {
@@ -170,6 +86,7 @@ export function createDirectorAgentBridge(ui, node, api) {
   let heartbeatTimer = null;
   let retryTimer = null;
   let registrationGeneration = 0;
+  const catalog = createAgentCatalog(api);
 
   function currentClientId() {
     return api.clientId || api.initialClientId || null;
@@ -258,6 +175,53 @@ export function createDirectorAgentBridge(ui, node, api) {
     }
   }
 
+  async function answerQuery(query) {
+    const revision = Number(ui.directorRevision || 0);
+    if (query?.type === ASSET_CATALOG_SEARCH) {
+      return { version: DIRECTOR_API_VERSION, type: query.type, items: await catalog.search(query), revision };
+    }
+    if (query?.type === SCENE_CONTEXT) {
+      return { version: DIRECTOR_API_VERSION, type: query.type, ...(await sceneContext(ui, catalog)), revision };
+    }
+    return ui.directorApi.query(query);
+  }
+
+  async function runTransaction(tx, expired = () => false) {
+    if (!Number.isInteger(tx?.baseRevision) || tx.baseRevision < 0) {
+      return failureResult(ui, "BASE_REVISION_REQUIRED", "External Agent transactions require baseRevision");
+    }
+    const disallowed = (tx.operations || []).find((operation) => !EXTERNAL_AGENT_OPERATIONS.includes(operation?.type));
+    if (disallowed) {
+      return failureResult(ui, "OPERATION_NOT_ADVERTISED", `External Agent transactions cannot use operation: ${disallowed.type}`);
+    }
+    const operations = await resolveAgentOperations(ui, catalog, tx.operations || []);
+    if (expired()) {
+      return failureResult(ui, "REQUEST_EXPIRED", "The request expired before commit; query the current state before retrying");
+    }
+    const result = ui.directorApi.execute({ ...tx, operations });
+    // Unlike the Director UI's own synchronous callers, this reply is
+    // serialized and posted back immediately -- await the same
+    // resource-reconciliation promise executeDirectorTransaction()
+    // otherwise leaves running in the background, so a warning it
+    // pushes is never missed just because this path answers first.
+    await result?._reconciliation;
+    return result;
+  }
+
+  /** One request ComfyUI's own Agent wrote into the scene_edit widget. */
+  async function answerSceneEdit(request) {
+    if (request.query) return { status: "context", ...(await sceneContext(ui, catalog)) };
+    const result = await runTransaction({
+      version: DIRECTOR_API_VERSION,
+      id: `scene_edit_${Date.now().toString(36)}`,
+      description: request.description || "Agent scene edit",
+      baseRevision: Number(ui.directorRevision || 0),
+      operations: request.operations,
+    });
+    if (!result.ok) return { status: "rejected", error: result.error?.message };
+    return { status: "applied", warnings: result.warnings || [], objects: describeObjects(ui) };
+  }
+
   async function handleAgentEvent(event) {
     const detail = event?.detail;
     if (disposed || !detail) return;
@@ -275,50 +239,9 @@ export function createDirectorAgentBridge(ui, node, api) {
 
     let result;
     try {
-      if (detail.kind === "query") {
-        result = detail.payload?.type === ASSET_CATALOG_SEARCH
-          ? await resolveCatalogSearchQuery(ui, detail.payload)
-          : ui.directorApi.query(detail.payload);
-      } else if (detail.kind === "transaction") {
-        const tx = detail.payload;
-        const disallowed = (tx?.operations || []).find(
-          (operation) => !EXTERNAL_AGENT_OPERATIONS.includes(operation?.type),
-        );
-        if (!Number.isInteger(tx?.baseRevision) || tx.baseRevision < 0) {
-          result = failureResult(
-            ui,
-            "BASE_REVISION_REQUIRED",
-            "External Agent transactions require baseRevision",
-          );
-        } else if (disallowed) {
-          result = failureResult(
-            ui,
-            "OPERATION_NOT_ADVERTISED",
-            `External Agent transactions cannot use operation: ${disallowed?.type}`,
-          );
-        } else {
-          // Resolved *after* the disallow-list check above (which still runs
-          // against the original asset.instantiate_by_id markers, not the
-          // asset.instantiate they become -- that real op stays off the
-          // advertised list on purpose).
-          const resolved = await resolveTrustedAssetOperations(ui, tx.operations);
-          if (expired()) {
-            result = failureResult(ui, "REQUEST_EXPIRED", "The request expired before commit; query the current state before retrying");
-          } else if (resolved.ok) {
-            result = ui.directorApi.execute({ ...tx, operations: resolved.operations });
-            // Unlike the Director UI's own synchronous callers, this reply is
-            // serialized and posted back immediately -- await the same
-            // resource-reconciliation promise executeDirectorTransaction()
-            // otherwise leaves running in the background, so a warning it
-            // pushes is never missed just because this path answers first.
-            await result?._reconciliation;
-          } else {
-            result = failureResult(ui, resolved.code, resolved.message);
-          }
-        }
-      } else {
-        result = failureResult(ui, "UNKNOWN_AGENT_REQUEST", `Unsupported Agent request kind: ${detail.kind}`);
-      }
+      if (detail.kind === "query") result = await answerQuery(detail.payload);
+      else if (detail.kind === "transaction") result = await runTransaction(detail.payload, expired);
+      else result = failureResult(ui, "UNKNOWN_AGENT_REQUEST", `Unsupported Agent request kind: ${detail.kind}`);
     } catch (error) {
       result = failureResult(ui, error?.code || "INTERNAL", error?.message || "OmniCam Agent request failed");
     }
@@ -364,6 +287,7 @@ export function createDirectorAgentBridge(ui, node, api) {
 
   api.addEventListener?.(AGENT_EVENT, handleAgentEvent);
   api.addEventListener?.("status", handleStatus);
+  const stopWatching = watchSceneEdits(node, answerSceneEdit);
   void register();
 
   return {
@@ -384,6 +308,7 @@ export function createDirectorAgentBridge(ui, node, api) {
       if (disposed) return;
       disposed = true;
 
+      stopWatching();
       clearInterval(heartbeatTimer);
       clearTimeout(retryTimer);
 

@@ -79,5 +79,5 @@ def test_no_match_returns_none(tmp_path):
     catalog = _catalog(tmp_path, [
         {"id": "omnicam.prop.chair", "name": "Chair", "kind": "prop", "file": "props/chair.glb", "tags": ["chair"]},
     ])
-    assert resolve_semantic_class(catalog, "helicopter") is None
+    assert resolve_semantic_class(catalog, "submarine") is None
     assert resolve_semantic_class(catalog, "") is None

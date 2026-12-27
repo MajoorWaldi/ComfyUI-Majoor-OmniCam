@@ -99,14 +99,14 @@ export function resetPanelLayout(ui) {
 
 export function bindPanelResize(ui, signal) {
   applyPanelLayout(ui);
-  // bindPanelResize runs during construction, before ui.root is attached to
-  // the workbench (WorkbenchHost.mount() appends it afterwards) -- so the
-  // call above measures an unattached, zero-height .oc-left-body and every
-  // effectiveMax() falls back to the static max, unable to correct a
-  // default/saved size that doesn't actually fit. Re-apply one frame later,
-  // once layout has settled, mirroring WorkbenchHost's own post-mount
-  // `requestAnimationFrame(() => this.onResize())` (host.js).
-  if (typeof requestAnimationFrame === "function") requestAnimationFrame(() => applyPanelLayout(ui));
+  // The limits depend on the space around the panels, and the same editor moves
+  // between the small node view and the full window (inline-view.js). Without
+  // this the panels keep the minimum widths computed for the node.
+  if (typeof ResizeObserver === "function") {
+    const observer = new ResizeObserver(() => applyPanelLayout(ui));
+    observer.observe(ui.root);
+    signal?.addEventListener("abort", () => observer.disconnect(), { once: true });
+  }
 
   for (const btn of ui.root.querySelectorAll('[data-act="reset-layout"]')) {
     btn.addEventListener("click", () => resetPanelLayout(ui), { signal });

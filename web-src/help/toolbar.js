@@ -26,16 +26,7 @@ function injectIconCSS() {
 }
 
 function selectedNodes() {
-  const canvas = app.canvas;
-  if (!canvas) return [];
-  const nodes = [];
-  if (canvas.selected_nodes) nodes.push(...Object.values(canvas.selected_nodes));
-  if (canvas.selectedItems) {
-    for (const item of canvas.selectedItems) {
-      if (item && item.comfyClass) nodes.push(item);
-    }
-  }
-  return nodes;
+  return [...(app.canvas?.selectedItems || [])].filter((item) => item?.comfyClass);
 }
 
 function firstHelp() {

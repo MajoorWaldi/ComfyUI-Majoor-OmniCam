@@ -58,31 +58,6 @@ const RESPONSES = {
     ],
     total: 2, offset: 2, limit: 60, kinds: { character: 1, prop: 1 },
   },
-  "/majoor/omnicam/reconstruction/capabilities": {
-    feature: "scene_reconstruction",
-    version: 2,
-    providers: [
-      {
-        provider_id: "fake_provider",
-        available: true,
-        modes: ["depth_mesh", "blockout", "hybrid"],
-        source_kinds: ["single_image"],
-        reason: null,
-      },
-    ],
-    segmentation: [
-      { provider_id: "comfy_sam3", available: true, reason: "", checkpoints: ["sam3.1_multiplex_fp16.safetensors"] },
-    ],
-    completion: [
-      {
-        provider_id: "sam3d_objects",
-        available: false,
-        reason:
-          "SAM3D Objects needs Linux + an NVIDIA GPU with >=32 GB VRAM. Blockout and Scan work without it.",
-      },
-    ],
-    recommended_provider: "fake_provider",
-  },
 };
 
 const listeners = new Map();

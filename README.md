@@ -4,8 +4,6 @@
 
 <h1 align="center">Majoor OmniCam</h1>
 
-New layouts and imported scenes use **Graybox (Clay Blockout)** by default. Saved workflows preserve their explicit render mode.
-
 In ComfyUI App Builder, select the Director's `majoor_omnicam_director_shell`
 widget as an input to expose its viewer. The App viewer uses the same scene and
 timeline as the workflow editor, with a vertically resizable canvas area and
@@ -109,8 +107,8 @@ byte-for-byte match what's committed, so a source change without a rebuild
 never merges silently.
 
 There are no mandatory Python packages beyond OmniCam's declared ComfyUI
-frontend compatibility dependency. Extractor solver backends and advanced
-reconstruction providers remain optional; see the
+frontend compatibility dependency. Extractor solver backends remain optional, and
+models come from native ComfyUI loader nodes; see the
 [User Guide](docs/USER_GUIDE.md#install).
 
 ### Nightly builds
@@ -151,8 +149,9 @@ neutral proxy playblast. This is where a MotionScene is authored:
 - **Graph Editor & Animation Curves**: 12 easing interpolation modes (`ease`, `smooth`, `bezier`, `linear`, `ease_in`, `ease_out`, `hold`, `sine`, `cubic`, `quintic`, `expo`, `back`) and 6 Bézier tangent modes (`auto`, `clamped`, `vector`, `free`, `aligned`, `flat`) with dynamic aspect-ratio canvas scaling.
 - **Dynamic Layout Splitters**: Drag-resizable Outliner list, Camera Previews column, Right Inspector / Side Panel, and Graph Editor — all persistent in saved workflows and fully keyboard-operable (`role="separator"`).
 - **Interactive Camera Authoring**: Freehand **Draw Camera Path** in Top View with automatic keyframe timing, Follow Path orientation, Look At targets, and editable 3D spatial Bézier control handles. A real Three.js `TransformControls` gizmo drives every transform — objects, cameras, camera targets, single/multi-selected path keys and the whole path — with multi-select, double-click insert / `Delete` remove, Position/Target editing per key, per-key Timing Weight with Redistribute Timing, editable path Presets (Dolly, Truck, Orbit, Spiral, …), and read-only path diagnostics.
+- **Guides for Video Models**: record the shot as a **grey layout** (default), **depth**, **contours** or a lit render, whatever the viewport shows, and check it first with **Model preview**; frame subjects by **Shot Size**; export a **Storyboard Sheet** or the **First & Last Frames**.
 - **Inspector & Quick Controls**: Axis scrubbing, vector reset buttons (`⟲`), lens presets (`14mm`–`135mm`, including `18mm`), and Camera Health analysis.
-- **Unified Asset Library & Characters**: a **SCENE / ASSETS** left panel with a filtered thumbnail grid over one semantic catalog (characters, props, environments, vehicles). Double-click to instantiate. Rigged characters map any Mixamo / generic-GLTF rig to `OMNICAM_HUMANOID_V1`, with an FK **Pose editor** (canonical-joint overlay + X/Y/Z rotation + source-independent presets) and **Motion clips** (timeline-driven, speed / loop / range, *Bake current frame to pose*). Objects carry semantic **tags** and visible viewport **Labels** (`Off / Selected / All`). A fresh install ships no heavy models; run `python scripts/bootstrap_asset_library.py --preset starter --download` once for a ~30–45 GLB CC0 starter set (Kenney only, licence-gated, nothing vendored in Git). See [Asset Library](docs/ASSET_LIBRARY.md) and [Characters](docs/CHARACTERS.md).
+- **Unified Asset Library & Characters**: a **SCENE / ASSETS** left panel with a filtered thumbnail grid over one semantic catalog (characters, animals, props, environments, vehicles). Double-click to instantiate. Rigged characters map any Mixamo / generic-GLTF rig to `OMNICAM_HUMANOID_V1`, with an FK **Pose editor** (canonical-joint overlay + X/Y/Z rotation + source-independent presets) and **Motion clips** (timeline-driven, speed / loop / range, *Bake current frame to pose*). Objects carry semantic **tags** and visible viewport **Labels** (`Off / Selected / All`). A built-in kit of 79 models at real size (props, buildings, nature, vehicles, 4 animated characters) works offline from the first start, and ten ready-made **Sets** (living room, office, street, park, …) add a whole place in one click. `python scripts/bootstrap_asset_library.py --preset starter --download` adds a ~30–45 GLB CC0 starter set (Kenney only). See [Asset Library](docs/ASSET_LIBRARY.md) and [Characters](docs/CHARACTERS.md).
 
 ### OmniCam Extractor
 
@@ -161,12 +160,12 @@ neutral proxy playblast. This is where a MotionScene is authored:
 Two extraction modes:
 - **Camera Track**: Recover a relative 6DoF camera track from one continuous reference shot and hand it on as a solved MotionScene. Connect it to the Director's `solved_scene` input to keep editing the recovered move, or take it straight to Monitor.
 - **Scene Reconstruct**: Turn a still image or a scan into an editable 3D blocking scene, adopted directly into Director with lock controls, confidence badges, and neutral/textured playblast rendering.
-  - **Depth Mesh**: visible-surface MoGe reference proxy.
-  - **Blockout**: MoGe + native ComfyUI SAM3.1 → closed, editable MotionScene primitives + an oriented room shell (no holes on a 90° orbit).
+  - **Depth Mesh**: visible-surface reference proxy.
+  - **Blockout**: depth + native ComfyUI SAM3.1 → closed, editable MotionScene primitives + an oriented room shell (no holes on a 90° orbit).
   - **Hybrid**: blockout primitives plus an independently toggleable dense reference.
-  - **Scan**: VGGT multi-view / video scene blocking with a single camera trajectory and cross-view object fusion.
-  - Optional SAM 3D Objects completion refines weak hidden dimensions (Linux + ≥ 32 GB VRAM; absence does not affect the other modes).
-  - Optional **asset library**: swap each fitted box for a real CC0 GLB prop (interior / exterior furniture + posed humans). Populate once with `python scripts/fetch_blockout_library.py --download` (23 CC0 Kenney props, ~0.5 MB); see [docs/BLOCKOUT_ASSET_LIBRARY.md](docs/BLOCKOUT_ASSET_LIBRARY.md).
+  - **Scan**: Depth Anything 3 multi-view / video scene blocking with a single camera trajectory and cross-view object fusion.
+  - Models are yours to choose: connect `Load MoGe Model` or `Load Depth Anything 3`, and `Load Checkpoint` for SAM3. Scan needs Depth Anything 3 Small or Base.
+  - Optional **asset library**: swap each fitted box for a GLB model of the same class, from the built-in kit or your own library. `python scripts/fetch_blockout_library.py --download` adds 23 CC0 Kenney props (~0.5 MB); see [docs/BLOCKOUT_ASSET_LIBRARY.md](docs/BLOCKOUT_ASSET_LIBRARY.md).
 
 TRACK and Scene Reconstruct run through ComfyUI's prompt queue as a partial
 execution ending at the Extractor output node. ComfyUI therefore owns queue
@@ -202,8 +201,16 @@ one exception, by design -- see below.
 | `ltx25_motion_track` | `screen_tracks` | `tracks_json` | `LTXVDrawTracks.tracks` |
 | `h3_native` | `reference_video` | `reference_frames` + `final_prompt` | `MiniMaxH3ReferenceToVideo.ref_videos` |
 | `h3_scene_coverage` | `prompt_options` | `final_prompt` + `h3edit_options` | `TextEncodeH3Edit.compiled_prompt` / `.options` |
-| `h3_api` | `reference_video` | `reference_video` + `final_prompt` | `MinimaxHailuo03ReferenceNode.reference_video` |
+| `h3_api` | `reference_video` | `reference_video` + `final_prompt` | `MinimaxHailuo03ReferenceNode.reference_videos.video_N` |
 | `seedance25_reference` | `reference_video` | `reference_video` + `final_prompt` | `ByteDance2ReferenceNodeV2.reference_videos.video_N` |
+| `happywan_reference` | `reference_video` | `reference_video` + `final_prompt` | `HappyWanReferenceToVideoApi.reference_videos.videoN` |
+| `wan3_reference` | `reference_video` | `reference_video` + `final_prompt` | `Wan3ReferenceToVideoApi.reference_videos.videoN` |
+| `magi2_reference` | `reference_video` | `reference_video` + `final_prompt` | `Magi2ReferenceToVideoApi.reference_videos.video_N` |
+| `muse_video` | `reference_video` | `reference_video` + `final_prompt` | `MetaMuseVideoEditApi.reference_videos.video_N` |
+| `ltx25_layout_to_render` | `reference_video` | `reference_video` + `final_prompt` | `LTXAddVideoICLoRAGuide.image`, through `Get Video Components` |
+
+The Monitor also names the playblast each profile wants and warns when the
+recorded one is another type, or breaks the model's duration, size or fps limits.
 
 `external_reference_video` is the Monitor default and the odd one out: it names
 no upstream node, imposes no frame grid or fps conversion, and never blocks on
@@ -264,8 +271,9 @@ These are preflight results, not bugs:
 
 ## Agent integration
 
-The official **Comfy Agent** side panel is not yet wired to OmniCam's live
-Director API. A versioned discovery contract, exact document/session targets,
+The official **Comfy Agent** side panel builds a scene through the Director's
+`scene_edit` widget; it is not yet wired to the live Director API, with its
+preview. A versioned discovery contract, exact document/session targets,
 idempotent transaction recovery and a local example client prepare that future
 adapter. See [integration status and acceptance checks](docs/AGENT_INTEGRATION.md).
 
@@ -274,12 +282,11 @@ adapter. See [integration status and acceptance checks](docs/AGENT_INTEGRATION.m
 - **Live Director semantic control:** the OmniCam Agent Contract v1 lets an
   external Agent process reach a specific, already-open Director instance
   through a loopback-only broker (`docs/AGENT_INTEGRATION.md`).
-- **Built-in Director Agent (v1, GO for Ollama; GO for
-  OpenAI/Anthropic/custom endpoints after the final hardening pass):** the
-  Director's own AGENT tab — describe a shot, a bounded planner proposes a
-  Preview through the same Semantic Director API, then explicit Apply.
-  Provider network policy, credential storage, and error redaction are
-  covered in [Security](docs/SECURITY.md).
+- **Built-in Director Agent:** connect a `Load CLIP` node with a text-generation
+  model to the Director's `clip` input, describe a shot in the AGENT tab, and a
+  bounded planner proposes a Preview through the same Semantic Director API, then
+  explicit Apply. No API key and no outbound request; see
+  [Security](docs/SECURITY.md).
 - **Local-only external control in v1** — see [Security](docs/SECURITY.md).
 - Agent edits use the same Semantic Director API and undo history as manual
   edits: bounded, validated, one undo step.
@@ -292,7 +299,7 @@ adapter. See [integration status and acceptance checks](docs/AGENT_INTEGRATION.m
 - [Shortcuts](docs/SHORTCUTS.md) — viewport, timeline and editing controls.
 - [Asset Library](docs/ASSET_LIBRARY.md) — the unified catalog, routes, Semantic API, limits.
 - [Characters](docs/CHARACTERS.md) — `OMNICAM_HUMANOID_V1`, Rig Mapper, FK poses, motion clips.
-- [Technical Reference](docs/TECHNICAL_REFERENCE.md) — runtime behaviour, DPVO, validation, development.
+- [Technical Reference](docs/TECHNICAL_REFERENCE.md) — runtime behaviour, models, validation, development.
 - [Security](docs/SECURITY.md) — managed files, upload limits, request boundaries.
 - [Agent Integration](docs/AGENT_INTEGRATION.md) — headless MCP vs. live Director Agent control.
 - [LTX-2.5](docs/LTX.md) — version matrix, weights, length/size rules, limits and licences.

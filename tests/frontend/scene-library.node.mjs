@@ -66,7 +66,7 @@ function makeUi({ scenesResponse } = {}) {
 
 test("adoptSceneState pushes the incoming format onto the number widgets", () => {
   const { ui, calls } = makeUi();
-  const incoming = { ...defaultState(), width: 1920, height: 1080, fps: 30, duration_frames: 300, render_mode: "graybox" };
+  const incoming = { ...defaultState(), width: 1920, height: 1080, fps: 30, duration_frames: 300, render_mode: "wireframe" };
 
   adoptSceneState(ui, incoming, { name: "Shot 7" });
 
@@ -74,7 +74,7 @@ test("adoptSceneState pushes the incoming format onto the number widgets", () =>
   assert.equal(ui.heightWidget.value, 1080);
   assert.equal(ui.fpsWidget.value, 30);
   assert.equal(ui.durationWidget.value, 10); // 300 / 30
-  assert.equal(ui.modeWidget.value, "graybox");
+  assert.equal(ui.modeWidget.value, "wireframe");
   assert.equal(calls.restore, 1);
   assert.equal(ui.sceneName, "Shot 7");
   assert.equal(JSON.parse(ui.sceneBaseline).metadata.scene_name, "Shot 7");

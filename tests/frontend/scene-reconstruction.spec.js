@@ -29,9 +29,8 @@ test("scene reconstruction end-to-end: run, adopt into director, unlock, and tra
   await expect(camModeBtn).not.toHaveClass(/active/);
   await expect(reconPanel).not.toHaveAttribute("hidden");
 
-  // Check provider select is populated from capabilities
-  const providerSelect = extractorHost.locator('[data-role="reconstruction-provider"]');
-  await expect(providerSelect).toHaveValue("fake_provider");
+  // The panel says which loader node to connect; it offers no model of its own.
+  await expect(extractorHost.locator('[data-role="reconstruction-models-hint"]')).toContainText("geometry_model");
 
   // Check open in Director is initially disabled
   const openDirectorBtn = extractorHost.locator('[data-role="reconstruction-open-director"]');
@@ -258,28 +257,10 @@ test("Result modes: Blockout reveals the semantic controls, Depth Mesh hides the
   await expect(semanticRow).toBeHidden();
   await expect(labelsRow).toBeHidden();
 
-  // Blockout: segmentation provider + max objects + completion + labels appear.
+  // Blockout: max objects + labels appear.
   await resultSelect.selectOption("blockout");
   await resultSelect.dispatchEvent("change");
   await expect(semanticRow).toBeVisible();
   await expect(labelsRow).toBeVisible();
-  await expect(host.locator('[data-role="reconstruction-segmentation"]')).toBeVisible();
-  await expect(host.locator('[data-role="reconstruction-completion-policy"]')).toBeVisible();
   await expect(host.locator('[data-role="reconstruction-max-objects"]')).toBeVisible();
-});
-
-test("capabilities endpoint exposes segmentation + completion so SAM3D reads as unavailable", async ({ page }) => {
-  await page.goto("/tests/frontend/scene-reconstruction-mount.html?mode=scene_reconstruct");
-  await expect(page.locator("#status")).toHaveText("ready", { timeout: 20_000 });
-
-  const caps = await page.evaluate(async () => {
-    const { api } = await import("/tests/frontend/stubs/api.js");
-    const resp = await api.fetchApi("/majoor/omnicam/reconstruction/capabilities");
-    return resp.json ? resp.json() : resp;
-  });
-  expect(caps.version).toBe(2);
-  const sam3d = caps.completion.find((c) => c.provider_id === "sam3d_objects");
-  expect(sam3d.available).toBe(false);
-  expect(sam3d.reason).toMatch(/32\s*GB/i);
-  expect(caps.segmentation.some((s) => s.provider_id === "comfy_sam3" && s.available)).toBe(true);
 });

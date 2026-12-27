@@ -12,6 +12,7 @@
 // the Agent bridge, a closed compact shell).
 
 import { clamp, sampleCamera, sanitizeState } from "./core.js";
+import { announceDirectorWrite } from "../shared/director-signal.js";
 import { serializeEditorState } from "../state-sync.js";
 import { EditorHistory } from "./history.js";
 import { invalidateDirectorRevision } from "./revision.js";
@@ -175,6 +176,7 @@ export class DirectorRuntime extends EventTarget {
     this.camera = sampleCamera(this.state, Math.min(this.frame, this.state.duration_frames - 1));
     this.sceneBaseline = this.stateWidget?.value ?? this.sceneBaseline;
     this.sceneName = this.state.metadata?.scene_name || "";
+    announceDirectorWrite(this.node);
     this.dispatchEvent(new CustomEvent("upstreamchange", { detail: { reason: "restore" } }));
   }
 

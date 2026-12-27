@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import json
+import sys
+import types
 from pathlib import Path
 
 import pytest
@@ -90,3 +92,14 @@ def test_asset_writer_containment_check(tmp_path):
     assert torch.equal(kwargs["normals"], mesh.normals)
     assert "unlit" not in kwargs
     assert "producer" in kwargs["metadata"]
+
+
+def test_an_older_core_without_normals_still_writes_the_scene(tmp_path, monkeypatch):
+    def save_glb(vertices, faces, filepath, metadata=None, uvs=None, vertex_colors=None, texture_image=None, unlit=False):
+        Path(filepath).write_bytes(b"glTFfake")
+
+    monkeypatch.setitem(sys.modules, "comfy_extras", types.ModuleType("comfy_extras"))
+    monkeypatch.setitem(sys.modules, "comfy_extras.nodes_save_3d", types.SimpleNamespace(save_glb=save_glb))
+    mesh = ProxyMesh(vertices=torch.zeros((3, 3)), faces=torch.tensor([[0, 1, 2]]), normals=torch.ones((3, 3)), triangle_count=1)
+    _ref, glb, _json = write_reconstruction_assets(fingerprint="0123456789abcdef0123", mesh=mesh, summary={}, input_root=tmp_path)
+    assert glb.is_file()

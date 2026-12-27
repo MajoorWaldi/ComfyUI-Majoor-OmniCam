@@ -2,7 +2,7 @@
 
 Three sources, in *rising* precedence (design spec section 8)::
 
-    default definition   omnicam/assets/catalog.default.json  (shipped)
+    default definition   catalog.default.json + omnicam/assets/builtin  (shipped)
     legacy mapped entry  reconstruction blockout library      (read-only)
     user catalog         <input>/omnicam/library/catalog.json (writable)
 
@@ -18,6 +18,7 @@ import json
 from pathlib import Path
 from typing import Any
 
+from .builtin import builtin_rows
 from .errors import AssetCatalogInvalidError, AssetNotFoundError
 from .legacy_reconstruction import iter_legacy_definitions
 from .storage import user_catalog_path
@@ -83,7 +84,7 @@ class Catalog:
         include_legacy: bool = True,
     ) -> Catalog:
         raw: dict[str, list[dict[str, Any]] | list[AssetDefinition]] = {
-            "default": _read_catalog_file(_DEFAULT_CATALOG_PATH, source="default"),
+            "default": [*_read_catalog_file(_DEFAULT_CATALOG_PATH, source="default"), *builtin_rows()],
             "legacy": iter_legacy_definitions(input_root) if include_legacy else [],
             "user": _read_catalog_file(user_catalog_path(input_root), source="user"),
         }

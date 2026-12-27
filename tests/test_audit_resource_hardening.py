@@ -18,7 +18,7 @@ if not hasattr(folder_paths_stub, "get_output_directory"):
     folder_paths_stub.get_output_directory = lambda: "."
 server_stub = sys.modules.setdefault("server", types.ModuleType("server"))
 if not hasattr(server_stub, "PromptServer"):
-    server_stub.PromptServer = type("PromptServer", (), {"instance": types.SimpleNamespace(routes=web.RouteTableDef())})
+    server_stub.PromptServer = type("PromptServer", (), {"instance": types.SimpleNamespace(routes=web.RouteTableDef(), app=web.Application())})
 
 # Must follow the ComfyUI module stubs above: omnicam.routes imports both at
 # module initialization, while this regression test deliberately runs without a

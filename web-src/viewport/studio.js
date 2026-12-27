@@ -2,11 +2,8 @@
 // shadows on a catcher plane, and a graded sky.
 //
 // This is the "Tripo / Meshy / Mixamo" presentation layer. It is deliberately
-// separate from the proxy render so the two can disagree: while the editor is
-// being driven the viewport can be beautiful, and the playblast still falls
-// back to the neutral motion reference the conditioning models expect
-// (AGENTS.md §7). The only render mode that keeps the studio look during a
-// capture is "beauty", which the user has to pick explicitly.
+// separate from what a playblast records: only the "Lit render" model video
+// keeps this look, and the grey layout keeps its shadows without its colours.
 
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 
@@ -206,5 +203,24 @@ export function setStudioEnabled(THREE, scene, renderer, studio, enabled) {
   renderer.toneMappingExposure = enabled ? qualityPreset(studio.quality).toneExposure : 1;
   scene.traverse((object) => {
     if (object.material) object.material.needsUpdate = true;
+  });
+}
+
+const CLAY_BACKGROUND = 0x707070;
+// The room light alone would wash a grey scene out: faces need to read apart.
+const CLAY_ROOM_LIGHT = 0.4;
+
+/** Drops every tint of the studio for a grey layout, or puts them back. */
+export function setClayLook(THREE, scene, studio, studioEnabled, clay) {
+  if (clay) scene.background = new THREE.Color(CLAY_BACKGROUND);
+  scene.fog = studioEnabled && !clay ? studio.fog : null;
+  scene.environmentIntensity = clay ? CLAY_ROOM_LIGHT : 1;
+  if (studio.clay === clay) return;
+  studio.clay = clay;
+  const tinted = [studio.key.color, studio.fill.color, studio.rim.color, studio.bounce.color, studio.bounce.groundColor, studio.catcher.material.color];
+  studio.colors ||= tinted.map((color) => color.getHex());
+  tinted.forEach((color, index) => {
+    color.setHex(studio.colors[index]);
+    if (clay) color.setScalar((color.r + color.g + color.b) / 3);
   });
 }

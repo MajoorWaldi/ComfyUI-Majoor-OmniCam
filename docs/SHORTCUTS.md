@@ -293,7 +293,8 @@ altitude dot coloured by height band. The scale adapts to keep the paths, the
 - **World / Local Space Toggle (`W` / `L`)**: Switch the active transformation coordinate space directly on the vertical tool rail without opening menus.
 - **Snapping Toggle (🧲)**: 1-click grid snapping toggle on the tool rail.
 - **Quick Overlays Cluster**: Direct header toggle buttons for Floor Grid (⊞), Wireframe on Shaded Geometry, Backface Culling (Solid Interior / Single-Sided), Transform Gizmos (✛), Rule of Thirds Guides (#), Safe Areas (⊡), and 2D Radar (◎).
-- **Shading Mode Selector**: Direct switch between Omni Ref, Graybox, Textured, Wireframe, Wireframe + Texture, Grid, and Beauty.
+- **View Selector**: Solid, Textured, Wireframe or Lit. It never changes the recorded video.
+- **Model preview** (top bar, and next to `REC` on the node): shows exactly what the playblast will record. `Esc` leaves it.
 - **Fullscreen Floating Transport**: Glassmorphic player pill at the bottom of the viewport during fullscreen mode with step backward/forward, play/pause, timecode, and keyframe insertion (`I`).
 
 ## Inspector & Vector Scrubbing
@@ -313,6 +314,7 @@ altitude dot coloured by height band. The scale adapts to keep the paths, the
 
 - **SCENE / ASSETS tabs** (left panel top): switch between the outliner and the
   asset catalog grid. The ASSETS tab fetches nothing until first opened.
+- **Sets chip** — ready-made places; double-click one to add it as a group.
 - **Double-click an asset card** — instantiate at the placement point (ground
   hit → orbit target → origin). Single-click selects; **Add to scene** places
   the selected card; **Import…** uploads a `.glb` / `.fbx`.
@@ -422,4 +424,4 @@ selection ring, dims the path and removes its glow, camera body and filled film
 gate. Transform axes and Bezier handles remain visible; the live camera guides
 return when the keyframe selection is cleared.
 
-Transform stability: dragging the scale gizmo center uses proportional screen-space motion, including when grabbed exactly at the pivot. Scale snapping uses relative factors, preserving proportions for small objects. Shift precision changes affect only subsequent movement in modal transforms and numeric scrubbing. Multi-object gizmos use the selection centroid; group rotations compose each member?s existing orientation.
+Transform stability: dragging the scale gizmo center uses proportional screen-space motion, including when grabbed exactly at the pivot. Scale snapping uses relative factors, preserving proportions for small objects. Shift precision changes affect only subsequent movement in modal transforms and numeric scrubbing. Multi-object gizmos use the selection centroid; group rotations compose each member's existing orientation.

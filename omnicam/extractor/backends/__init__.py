@@ -1,7 +1,7 @@
 """Backend registry and deterministic selection.
 
 No solver is a hard dependency of OmniCam: importing this package must succeed
-on a machine with no CUDA toolchain, no OpenCV and no pycolmap, because
+on a machine with no OpenCV and no pycolmap, because
 otherwise a missing tracker would take the whole node pack down with it.
 Availability is therefore probed lazily, and the runtime classes are imported
 inside ``solve``.
@@ -17,19 +17,17 @@ from .base import (
     coverage_ratio,
     report_progress,
 )
-from .dpvo import DpvoBackend
 from .opencv_vo import OpenCvSiftBackend
 from .pycolmap_vo import PycolmapBackend
 
-METHODS = ("auto", "dpvo", "pycolmap", "opencv_sift")
+METHODS = ("auto", "pycolmap", "opencv_sift")
 
 # Ordered by solve quality: `auto` walks this list and takes the first backend
-# that is actually installed. pycolmap sits between the two: a stronger
-# fallback than OpenCV/SIFT (bundle-adjusted Structure-from-Motion rather than
-# frame-to-frame essential-matrix VO, so it does not zero out translation on a
-# low-parallax segment the way OpenCV/SIFT's own module documents doing), but
-# DPVO remains OmniCam's tracker of choice where it is installed.
-BACKEND_CLASSES: tuple[type, ...] = (DpvoBackend, PycolmapBackend, OpenCvSiftBackend)
+# that is actually installed. pycolmap comes first: bundle-adjusted
+# Structure-from-Motion rather than frame-to-frame essential-matrix VO, so it
+# does not zero out translation on a low-parallax segment the way OpenCV/SIFT's
+# own module documents doing.
+BACKEND_CLASSES: tuple[type, ...] = (PycolmapBackend, OpenCvSiftBackend)
 BACKENDS_BY_NAME = {backend.name: backend for backend in BACKEND_CLASSES}  # type: ignore[attr-defined]
 
 
@@ -46,7 +44,7 @@ def backend_availability() -> dict[str, BackendAvailability]:
 
 def _no_backend_message(report: dict[str, BackendAvailability]) -> str:
     lines = ["No OmniCam camera-tracking backend is available."]
-    labels = {"dpvo": "DPVO", "pycolmap": "pycolmap", "opencv_sift": "OpenCV/SIFT"}
+    labels = {"pycolmap": "pycolmap", "opencv_sift": "OpenCV/SIFT"}
     for name, availability in report.items():
         lines.append(f"{labels.get(name, name)}: {availability.reason or 'unavailable'}")
     lines.append(
@@ -54,27 +52,6 @@ def _no_backend_message(report: dict[str, BackendAvailability]) -> str:
         "packages for you."
     )
     return "\n".join(lines)
-
-
-def backend_requires_gpu_slot(method: str) -> bool:
-    """Whether the method that would actually run needs OmniCam's GPU slot.
-
-    `auto` is resolved using the same ordered availability policy as
-    :func:`select_backend`. This prevents a CPU-only pycolmap/OpenCV fallback
-    from being blocked just because DPVO would have needed the card. When no
-    backend is available we stay conservative; the worker will later report the
-    useful installation error without allowing two potential GPU jobs to race.
-    """
-    requested = str(method)
-    if requested not in METHODS:
-        raise BackendUnavailableError(f"Unknown extraction method {requested!r}; expected one of {list(METHODS)}")
-    if requested != "auto":
-        return bool(getattr(BACKENDS_BY_NAME[requested], "gpu_exclusive", False))
-    report = backend_availability()
-    for backend in BACKEND_CLASSES:
-        if report[backend.name].available:  # type: ignore[attr-defined]
-            return bool(getattr(backend, "gpu_exclusive", False))
-    return True
 
 
 def select_backend(method: str) -> CameraMotionBackend:
@@ -102,12 +79,10 @@ __all__ = [
     "BackendAvailability",
     "BackendUnavailableError",
     "CameraMotionBackend",
-    "DpvoBackend",
     "OpenCvSiftBackend",
     "PycolmapBackend",
     "SolveError",
     "backend_availability",
-    "backend_requires_gpu_slot",
     "coverage_ratio",
     "report_progress",
     "select_backend",

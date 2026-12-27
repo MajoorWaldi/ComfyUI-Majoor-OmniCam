@@ -198,7 +198,7 @@ def _extractor_track(fingerprint="fp-1", fps=30, duration=90):
              "interpolation": "linear"},
         ],
         "objects": [],
-        "metadata": {"source": "omnicam_extractor", "backend": "dpvo", "confidence": 0.94,
+        "metadata": {"source": "omnicam_extractor", "backend": "pycolmap", "confidence": 0.94,
                      "monocular_scale": True, "extractor_fingerprint": fingerprint},
     }
 
@@ -298,3 +298,52 @@ def test_director_keeps_local_edits_once_the_fingerprint_is_imported():
 def test_director_without_a_cable_is_unchanged():
     track = _run_with_upstream({"duration_frames": 48, "fps": 24}, None)
     assert "upstream_camera_track" not in track["metadata"]
+
+
+def test_director_loads_the_language_model_only_for_an_agent_run():
+    lazy = MajoorOmniCamDirector.check_lazy_status
+    assert lazy(agent_request="", clip=None, image=None, solved_scene={"version": 1}) == ["image"]
+    assert lazy(agent_request="req", clip=None, image=None, video=None) == ["clip"]
+    assert lazy(agent_request="req", clip=object(), image=None) == []
+
+
+def test_agent_run_returns_the_plan_as_ui_output(monkeypatch):
+    from omnicam.agent import planner
+
+    clip = object()
+    monkeypatch.setattr(planner, "plan_with_clip", lambda request_id, model: {"request_id": request_id, "same": model is clip})
+    out = MajoorOmniCamDirector.execute(
+        state_json="{}", recording_path="", card_asset="", width=1280, height=720, fps=24,
+        duration_seconds=1.0, render_mode="omni_ref", agent_request="req", clip=clip,
+    )
+    assert out.ui == {"omnicam_agent_plan": [{"request_id": "req", "same": True}]}
+
+
+def test_director_can_be_the_target_of_a_partial_run():
+    schema = MajoorOmniCamDirector.define_schema()
+    assert schema.is_output_node is True
+    widgets = [item for item in schema.inputs if item.io_type in ("STRING", "INT", "FLOAT", "COMBO")]
+    assert [item.id for item in widgets[-2:]] == ["agent_request", "scene_edit"], (
+        "a new widget goes last so saved widget values keep their place"
+    )
+    assert all(item.optional for item in widgets[-2:]), "API prompts saved without them keep running"
+
+
+@pytest.mark.parametrize(("text", "pending"), [
+    ("", False),
+    ('{"status": "applied", "objects": []}', False),
+    ('{"operations": [{"type": "asset.place_set", "setId": "set.bar"}]}', True),
+    ("{broken", True),
+])
+def test_a_scene_edit_the_director_has_not_applied_stops_the_run(text, pending):
+    def run():
+        return MajoorOmniCamDirector.execute(
+            state_json="{}", recording_path="", card_asset="", width=1280, height=720, fps=24,
+            duration_seconds=1.0, render_mode="omni_ref", scene_edit=text,
+        )
+
+    if pending:
+        with pytest.raises(ValueError, match="still waiting"):
+            run()
+    else:
+        run()

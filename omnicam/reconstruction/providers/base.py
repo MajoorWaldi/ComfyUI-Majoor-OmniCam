@@ -1,13 +1,25 @@
-"""Provider interface protocols and capability reporting."""
+"""Provider interface protocols."""
 
 from __future__ import annotations
 
+import logging
 from collections.abc import Callable
-from dataclasses import dataclass, field
+from pathlib import Path
 from typing import Any, Protocol, runtime_checkable
 
+import numpy as np
+import torch
+from PIL import Image, ImageOps
+
+from ..errors import (
+    ReconGpuOomError,
+    ReconInferenceFailedError,
+    ReconSourceInvalidError,
+)
 from ..settings import ReconstructionSettings
 from ..types import GeometryEvidence, ReconstructionSource
+
+logger = logging.getLogger(__name__)
 
 ProgressSink = Callable[[str, float, str], None]
 
@@ -19,50 +31,15 @@ class CancelToken(Protocol):
     def is_cancelled(self) -> bool: ...
 
 
-@dataclass(slots=True)
-class ProviderCapabilities:
-    provider_id: str
-    available: bool
-    modes: list[str]
-    source_kinds: list[str]
-    reason: str = ""
-    recommended: bool = False
-    metadata: dict[str, Any] = field(default_factory=dict)
-
-    def to_dict(self) -> dict[str, Any]:
-        return {
-            "provider_id": self.provider_id,
-            "available": bool(self.available),
-            "modes": list(self.modes),
-            "source_kinds": list(self.source_kinds),
-            "reason": str(self.reason),
-            "recommended": bool(self.recommended),
-            "metadata": dict(self.metadata),
-        }
-
-    @classmethod
-    def from_dict(cls, data: dict[str, Any]) -> ProviderCapabilities:
-        if not isinstance(data, dict):
-            raise TypeError(f"Expected dict for ProviderCapabilities, got {type(data).__name__}")
-        return cls(
-            provider_id=str(data.get("provider_id", "")),
-            available=bool(data.get("available", False)),
-            modes=[str(m) for m in data.get("modes", [])],
-            source_kinds=[str(s) for s in data.get("source_kinds", [])],
-            reason=str(data.get("reason", "")),
-            recommended=bool(data.get("recommended", False)),
-            metadata=dict(data.get("metadata", {})),
-        )
-
-
 @runtime_checkable
 class ReconstructionProvider(Protocol):
-    """Protocol for reconstruction geometry providers."""
+    """Protocol for single-image geometry providers.
+
+    A provider that also handles Scan exposes ``reconstruct_views``.
+    """
 
     @property
     def provider_id(self) -> str: ...
-
-    def capabilities(self) -> ProviderCapabilities: ...
 
     def reconstruct(
         self,
@@ -72,3 +49,28 @@ class ReconstructionProvider(Protocol):
         progress: ProgressSink | None = None,
         cancel: CancelToken | None = None,
     ) -> GeometryEvidence: ...
+
+
+def load_source_image(source: ReconstructionSource, resolved_path: Path | None = None) -> torch.Tensor:
+    """The managed source still as a ``[1, H, W, 3]`` float tensor in [0, 1]."""
+    if resolved_path is None:
+        from ..source import ReconstructionSourceResolutionError, resolve_reconstruction_source
+
+        try:
+            resolved_path = resolve_reconstruction_source(source)
+        except ReconstructionSourceResolutionError as err:
+            raise ReconSourceInvalidError(str(err)) from err
+    with Image.open(resolved_path) as img:
+        rgb = ImageOps.exif_transpose(img).convert("RGB")
+        return torch.from_numpy(np.array(rgb).astype(np.float32) / 255.0).unsqueeze(0)
+
+
+def run_native_node(node: Any, *args: Any, label: str, **kwargs: Any) -> tuple[Any, ...]:
+    """Run a native V3 node and return its outputs, with stable error codes."""
+    try:
+        return node.execute(*args, **kwargs).args
+    except (torch.OutOfMemoryError, RuntimeError, ValueError) as err:
+        if isinstance(err, torch.OutOfMemoryError) or "out of memory" in str(err).lower():
+            raise ReconGpuOomError(f"Out of memory during {label} inference. Try 'fast' quality.") from err
+        logger.exception("%s inference failed", label)
+        raise ReconInferenceFailedError(f"{label} inference failed: {err}") from err

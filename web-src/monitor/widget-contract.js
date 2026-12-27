@@ -20,6 +20,9 @@ export function hideMonitorParameters(node) {
   }
 }
 
+// Values of workflows saved before the Director recorded five named videos.
+const OLD_GUIDE_STYLES = { motion_proxy: "clay", depth_rich: "clay", passthrough: "auto", diagnostic: "auto" };
+
 const NUMERIC_WIDGETS = new Set([
   "target_width", "target_height", "duration_seconds", "target_fps", "guide_reference_index",
 ]);
@@ -29,7 +32,9 @@ function widget(node, name) {
 }
 
 export function monitorWidgetValues(node) {
-  return Object.fromEntries(MONITOR_WIDGETS.map((name) => [name, widget(node, name)?.value]));
+  const values = Object.fromEntries(MONITOR_WIDGETS.map((name) => [name, widget(node, name)?.value]));
+  values.guide_style = OLD_GUIDE_STYLES[values.guide_style] || values.guide_style;
+  return values;
 }
 
 export function writeMonitorWidget(node, name, value) {

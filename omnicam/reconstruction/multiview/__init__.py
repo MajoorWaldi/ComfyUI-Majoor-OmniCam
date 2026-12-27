@@ -1,4 +1,4 @@
-"""Multi-view / video-scan reconstruction support (VGGT-backed)."""
+"""Multi-view / video-scan reconstruction support."""
 
 from __future__ import annotations
 

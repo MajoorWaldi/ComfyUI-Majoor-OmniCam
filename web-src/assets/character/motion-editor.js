@@ -6,7 +6,7 @@
 // disables Edit Pose.
 
 import { t } from "../../i18n.js";
-import { sanitizeMotion } from "./motion-state.js";
+import { activeClipIndex, motionClips, sanitizeMotion } from "./motion-state.js";
 
 function optionEl(value, label) {
   const option = document.createElement("option");
@@ -31,6 +31,8 @@ export function createMotionEditor(ui) {
   const loopEl = q("motion-loop");
   const bakeBtn = panel.querySelector('[data-motion-act="bake"]');
   let objectId = null;
+  // Which clip of a sequence the fields show: the one playing at the playhead.
+  let clipIndex = 0;
 
   const object = () => ui.state?.objects?.find((item) => item.id === objectId) || null;
   const clipNames = () => ui.modelInfoById?.get(objectId)?.animationNames || [];
@@ -49,7 +51,12 @@ export function createMotionEditor(ui) {
   }
 
   function commit() {
-    const motion = readMotion();
+    const edited = readMotion();
+    const clips = motionClips(object()?.character?.motion);
+    if (edited) clips[clipIndex] = edited;
+    else clips.splice(clipIndex, 1);
+    const [first, ...then] = clips;
+    const motion = first ? { ...first, then } : null;
     const operation = motion
       ? { type: "character.set_motion", objectId, motion }
       : { type: "character.clear_motion", objectId };
@@ -67,7 +74,8 @@ export function createMotionEditor(ui) {
   function render() {
     const obj = object();
     const names = clipNames();
-    const motion = obj?.character?.motion || null;
+    clipIndex = activeClipIndex(obj?.character?.motion, ui.frame || 0);
+    const motion = motionClips(obj?.character?.motion)[clipIndex] || null;
 
     if (clipSel) {
       const signature = names.join("|");
@@ -120,7 +128,7 @@ export function createMotionEditor(ui) {
 
   function sync() {
     const selected = ui.selectedObject?.();
-    const show = selected?.asset_kind === "character";
+    const show = ["character", "animal"].includes(selected?.asset_kind);
     panel.hidden = !show;
     if (!show) {
       objectId = null;

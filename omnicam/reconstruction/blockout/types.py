@@ -40,8 +40,7 @@ class InstanceEvidence:
 class AxisConfidence:
     """Per-axis trust in a fitted proxy, each in ``[0, 1]``.
 
-    ``depth`` is typically the weakest for a single frontal view -- it is what
-    optional SAM3D completion is allowed to touch.
+    ``depth`` is typically the weakest for a single frontal view.
     """
 
     width: float
@@ -81,7 +80,6 @@ class BlockoutObject:
     confidence: float
     axis_confidence: AxisConfidence
     source_instance_ids: list[str] = field(default_factory=list)
-    completion_provider: str = "none"
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -95,7 +93,6 @@ class BlockoutObject:
             "confidence": _clamp01(self.confidence),
             "axis_confidence": self.axis_confidence.to_dict(),
             "source_instance_ids": list(self.source_instance_ids),
-            "completion_provider": self.completion_provider,
         }
 
     @classmethod
@@ -111,7 +108,6 @@ class BlockoutObject:
             confidence=float(data.get("confidence", 0.0)),
             axis_confidence=AxisConfidence.from_dict(data.get("axis_confidence", {})),
             source_instance_ids=[str(v) for v in data.get("source_instance_ids", [])],
-            completion_provider=str(data.get("completion_provider", "none")),
         )
 
 

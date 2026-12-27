@@ -12,13 +12,6 @@ DESIGN_CODES = {
     "RECON_SEGMENTATION_FAILED": errs.ReconSegmentationFailedError,
     "RECON_NO_INSTANCES": errs.ReconNoInstancesError,
     "RECON_BLOCKOUT_EMPTY": errs.ReconBlockoutEmptyError,
-    "RECON_VGGT_UNAVAILABLE": errs.ReconVggtUnavailableError,
-    "RECON_VGGT_MODEL_MISSING": errs.ReconVggtModelMissingError,
-    "RECON_VGGT_INFERENCE_FAILED": errs.ReconVggtInferenceFailedError,
-    "RECON_SAM3D_UNAVAILABLE": errs.ReconSam3dUnavailableError,
-    "RECON_SAM3D_MODEL_MISSING": errs.ReconSam3dModelMissingError,
-    "RECON_SAM3D_INFERENCE_FAILED": errs.ReconSam3dInferenceFailedError,
-    "RECON_GPU_CONTENTION": errs.ReconGpuContentionError,
     "RECON_SOURCE_SET_INVALID": errs.ReconSourceSetInvalidError,
     "RECON_TOO_MANY_VIEWS": errs.ReconTooManyViewsError,
 }
@@ -36,9 +29,6 @@ def test_specific_errors_stay_catchable_by_the_broad_categories():
     assert issubclass(errs.ReconSegmentationUnavailableError, errs.ReconProviderUnavailableError)
     assert issubclass(errs.ReconSegmentationModelMissingError, errs.ReconProviderUnavailableError)
     assert issubclass(errs.ReconSegmentationFailedError, errs.ReconInferenceFailedError)
-    assert issubclass(errs.ReconVggtUnavailableError, errs.ReconProviderUnavailableError)
-    assert issubclass(errs.ReconVggtInferenceFailedError, errs.ReconInferenceFailedError)
-    assert issubclass(errs.ReconSam3dInferenceFailedError, errs.ReconInferenceFailedError)
     assert issubclass(errs.ReconSourceSetInvalidError, errs.ReconSourceInvalidError)
     assert issubclass(errs.ReconTooManyViewsError, errs.ReconRequestInvalidError)
     # all still a ReconstructionError -> the job runner's blanket handler catches them

@@ -8,8 +8,13 @@ export const PROFILE_OPTIONS = [
   ["h3_api", "MiniMax H3 · Comfy API"],
   ["h3_native", "MiniMax H3 · Native"],
   ["h3_scene_coverage", "MiniMax H3 · Scene Coverage"],
+  ["happywan_reference", "HappyWan Reference"],
+  ["ltx25_layout_to_render", "LTX 2.5 Layout to Render"],
   ["ltx25_motion_track", "LTX 2.5 Motion Track"],
+  ["magi2_reference", "MAGI-2 Reference"],
+  ["muse_video", "Meta Muse Video"],
   ["seedance25_reference", "ByteDance Seedance 2.5 Reference"],
+  ["wan3_reference", "Wan 3.0 Reference"],
   ["wan_camera_native", "Wan Camera Native"],
   ["wan_move_native", "Wan Move Native"],
   ["wan_track_native", "Wan Track Native"],
@@ -17,13 +22,12 @@ export const PROFILE_OPTIONS = [
 ];
 
 export const GUIDE_STYLE_OPTIONS = [
-  ["auto", t("Auto")],
-  ["motion_proxy", t("Motion Proxy")],
-  ["clay", t("Clay / White Model")],
-  ["depth_rich", t("Depth Rich")],
-  ["beauty_reference", t("Beauty Reference")],
-  ["passthrough", t("Passthrough")],
-  ["diagnostic", t("Diagnostic")],
+  ["auto", t("Auto (what was recorded)")],
+  ["clay", t("Grey layout")],
+  ["depth_map", t("Depth (near = white)")],
+  ["edges", t("Contours")],
+  ["beauty_reference", t("Lit render")],
+  ["normal_map", t("Normals")],
 ];
 
 function guideStyleOptions() {
@@ -63,7 +67,7 @@ export function monitorMarkup() {
           <label>${escapeHtml(t("Duration (seconds)"))}<input data-setting="duration_seconds" type="number" min="0" max="600" step="0.1" placeholder="${escapeHtml(t("auto (from shot)"))}"></label>
           <label>${escapeHtml(t("FPS"))}<input data-setting="target_fps" type="number" min="0" max="120" step="1" placeholder="${escapeHtml(t("auto (from shot)"))}"></label>
           <label>${escapeHtml(t("Guide reference index"))}<input data-setting="guide_reference_index" type="number" min="1" max="10" step="1"></label>
-          <label>${escapeHtml(t("Guide style"))}<select data-setting="guide_style">${guideStyleOptions()}</select></label>
+          <label>${escapeHtml(t("Video for the model"))}<select data-setting="guide_style">${guideStyleOptions()}</select></label>
         </div></div>
         <details class="oc-card oc-collapsible"><summary class="oc-section">${escapeHtml(t("Reference Role Matrix"))}</summary>
           <div class="oc-hint">${escapeHtml(t("Declare references OmniCam does not own the media for (an identity image, an action video...). Compiled into the prompt alongside the OmniCam guide."))}</div>

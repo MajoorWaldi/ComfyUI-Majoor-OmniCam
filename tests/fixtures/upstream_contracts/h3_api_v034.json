@@ -32,7 +32,8 @@
       "required_literals": [
         "node_id=\"MinimaxHailuo03ReferenceNode\"",
         "IO.Video.Input(\"reference_video\")",
-        "'Video 1', 'Audio 1'",
+        "'Video 1'..'Video 3' in connection order",
+        "'Audio 1'..'Audio 3' in connection order",
         "Supported range is 23.976-60 FPS.",
         "Maximum is 15 seconds."
       ]

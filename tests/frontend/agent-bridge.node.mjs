@@ -45,7 +45,7 @@ function makeUi(overrides = {}) {
 const node = { id: 42 };
 
 async function flush() {
-  for (let i = 0; i < 10; i += 1) await Promise.resolve();
+  for (let i = 0; i < 40; i += 1) await Promise.resolve();
 }
 
 test("register() sends the current client id and the real semantic vocabulary", async () => {
@@ -70,10 +70,17 @@ test("register() sends the current client id and the real semantic vocabulary", 
   bridge.dispose();
 });
 
-async function registeredBridge(overrides = {}) {
+async function registeredBridge({ catalog = [], ...overrides } = {}) {
   const api = makeApi({
     async onFetch(url) {
       if (url === AGENT_ROUTES.register) return { ok: true, status: 200, json: async () => ({ session_id: "s1", session_token: "t1" }) };
+      if (url.startsWith("/majoor/omnicam/library?")) {
+        return { ok: true, status: 200, json: async () => ({ items: catalog, total: catalog.length }) };
+      }
+      if (url.startsWith("/majoor/omnicam/library/")) {
+        const asset = catalog.find((row) => row.id === decodeURIComponent(url.split("/").pop()));
+        return { ok: Boolean(asset), status: asset ? 200 : 404, json: async () => ({ asset }) };
+      }
       return { ok: true, status: 200, json: async () => ({}) };
     },
   });
@@ -113,19 +120,19 @@ test("an expired transaction cannot commit after asynchronous asset resolution",
 test("catalogue lookup crossing the deadline cannot create an asset", async (context) => {
   context.mock.timers.enable({ apis: ["Date"], now: 1000 });
   let release;
-  let available = false;
   let commits = 0;
-  const loading = new Promise((resolve) => { release = resolve; });
-  const store = {
-    get: () => available ? { id: "cube", kind: "primitive" } : null,
-    async setFilter() { await loading; available = true; },
-  };
-  const { api, bridge } = await registeredBridge({ assetBrowser: { store }, directorApi: {
+  const { api, bridge } = await registeredBridge({ catalog: [CHARACTER_ROW], directorApi: {
     execute() { commits++; return { ok: true }; }, query() {},
   } });
+  const loading = new Promise((resolve) => { release = resolve; });
+  const fetchApi = api.fetchApi.bind(api);
+  api.fetchApi = async (url, options) => {
+    if (url.includes("/library/")) await loading;
+    return fetchApi(url, options);
+  };
   try {
     api.dispatch(AGENT_EVENT, baseDetail({ kind: "transaction", deadline_ms: 1005,
-      payload: { baseRevision: 0, operations: [{ type: "asset.instantiate_by_id", assetId: "cube" }] } }));
+      payload: { baseRevision: 0, operations: [{ type: "asset.instantiate_by_id", assetId: CHARACTER_ROW.id }] } }));
     await flush();
     context.mock.timers.tick(10);
     release();
@@ -270,21 +277,6 @@ test("a transaction using asset.instantiate is rejected before reaching director
   bridge.dispose();
 });
 
-function makeFakeStore(items) {
-  const state = { items, byId: new Map(items.map((item) => [item.id, item])) };
-  return {
-    state,
-    filterCalls: [],
-    get(id) { return state.byId.get(id) || null; },
-    async setFilter(filter) {
-      this.filterCalls.push(filter);
-      // The tests below only exercise ids already "loaded"; a real store
-      // would refetch here, but that path is covered by the
-      // ASSET_CATALOG_UNAVAILABLE / UNKNOWN_ASSET cases instead.
-    },
-  };
-}
-
 const CHARACTER_ROW = {
   id: "omnicam.character.ual2_standard",
   name: "UAL2_Standard",
@@ -296,16 +288,13 @@ const CHARACTER_ROW = {
   animations: [{ id: "farm-harvest", name: "Farm_Harvest", clip: "Farm_Harvest" }],
 };
 
-// catalog.default.json ships "Human Neutral/Male/Female 01" purely to
-// illustrate a fully-mapped rig row's shape (docs/CHARACTERS.md: "never
-// trusted for a downloaded file"); they have no backing GLB. source:
-// "default" is what tells them apart from a real, bootstrap-installed row
-// (which always carries source: "user").
-const ILLUSTRATIVE_ROW = {
+// A row whose model file is gone would place an empty box.
+const MISSING_ROW = {
   id: "omnicam.character.human_neutral_01",
   name: "Human Neutral 01",
   kind: "character",
-  source: "default",
+  source: "user",
+  available: false,
   file: "characters/human_neutral_01.glb",
   tags: ["human", "adult", "neutral"],
   rig: { profile: "omnicam_humanoid_v1", bone_map: { root: "Hips" } },
@@ -314,9 +303,8 @@ const ILLUSTRATIVE_ROW = {
 
 test("asset.instantiate_by_id resolves the trusted catalogue row and instantiates it", async () => {
   let executedTx = null;
-  const store = makeFakeStore([CHARACTER_ROW]);
   const { api, bridge } = await registeredBridge({
-    assetBrowser: { store },
+    catalog: [CHARACTER_ROW],
     directorApi: {
       query: () => ({}),
       execute: (tx) => { executedTx = tx; return { ok: true, outcomes: [{ objectId: "character_man1" }] }; },
@@ -344,9 +332,8 @@ test("asset.instantiate_by_id resolves the trusted catalogue row and instantiate
 
 test("asset.instantiate_by_id with an unknown assetId never reaches directorApi.execute", async () => {
   let executed = false;
-  const store = makeFakeStore([CHARACTER_ROW]);
   const { api, bridge } = await registeredBridge({
-    assetBrowser: { store },
+    catalog: [CHARACTER_ROW],
     directorApi: { query: () => ({}), execute: () => { executed = true; return { ok: true }; } },
   });
   api.dispatch(
@@ -364,27 +351,8 @@ test("asset.instantiate_by_id with an unknown assetId never reaches directorApi.
   bridge.dispose();
 });
 
-test("asset.instantiate_by_id fails cleanly when the Asset Browser never mounted", async () => {
-  const { api, bridge } = await registeredBridge({
-    directorApi: { query: () => ({}), execute: () => ({ ok: true }) },
-  });
-  api.dispatch(
-    AGENT_EVENT,
-    baseDetail({
-      kind: "transaction",
-      payload: { baseRevision: 0, operations: [{ type: "asset.instantiate_by_id", assetId: "omnicam.character.ual2_standard" }] },
-    }),
-  );
-  await flush();
-  const reply = api.calls.find((c) => c.url === AGENT_ROUTES.reply);
-  assert.equal(reply.body.result.ok, false);
-  assert.equal(reply.body.result.error.code, "ASSET_CATALOG_UNAVAILABLE");
-  bridge.dispose();
-});
-
 test("asset.catalog_search returns a safe summary, never the raw AssetDefinition", async () => {
-  const store = makeFakeStore([CHARACTER_ROW]);
-  const { api, bridge } = await registeredBridge({ assetBrowser: { store } });
+  const { api, bridge } = await registeredBridge({ catalog: [CHARACTER_ROW] });
   api.dispatch(
     AGENT_EVENT,
     baseDetail({ kind: "query", payload: { type: "asset.catalog_search", kind: "character", search: "ual2" } }),
@@ -398,13 +366,12 @@ test("asset.catalog_search returns a safe summary, never the raw AssetDefinition
   // Never the trusted-only fields: file path, rig bone map.
   assert.equal("file" in item, false);
   assert.equal("rig" in item, false);
-  assert.deepEqual(store.filterCalls[0], { kind: "character", search: "ual2" });
+  assert.ok(api.calls.some((c) => c.url.includes("search=ual2") && c.url.includes("kind=character")));
   bridge.dispose();
 });
 
-test("asset.catalog_search never surfaces an illustrative, file-less default character row", async () => {
-  const store = makeFakeStore([ILLUSTRATIVE_ROW, CHARACTER_ROW]);
-  const { api, bridge } = await registeredBridge({ assetBrowser: { store } });
+test("asset.catalog_search never surfaces a row whose file is missing", async () => {
+  const { api, bridge } = await registeredBridge({ catalog: [MISSING_ROW, CHARACTER_ROW] });
   api.dispatch(
     AGENT_EVENT,
     baseDetail({ kind: "query", payload: { type: "asset.catalog_search", kind: "character", search: "" } }),
@@ -415,11 +382,10 @@ test("asset.catalog_search never surfaces an illustrative, file-less default cha
   bridge.dispose();
 });
 
-test("asset.instantiate_by_id refuses an illustrative, file-less default character row", async () => {
+test("asset.instantiate_by_id refuses a row whose file is missing", async () => {
   let executed = false;
-  const store = makeFakeStore([ILLUSTRATIVE_ROW]);
   const { api, bridge } = await registeredBridge({
-    assetBrowser: { store },
+    catalog: [MISSING_ROW],
     directorApi: { query: () => ({}), execute: () => { executed = true; return { ok: true }; } },
   });
   api.dispatch(
@@ -437,16 +403,6 @@ test("asset.instantiate_by_id refuses an illustrative, file-less default charact
   assert.equal(reply.body.result.ok, false);
   assert.equal(reply.body.result.error.code, "UNKNOWN_ASSET");
   assert.equal(executed, false);
-  bridge.dispose();
-});
-
-test("asset.catalog_search fails cleanly when the Asset Browser never mounted", async () => {
-  const { api, bridge } = await registeredBridge();
-  api.dispatch(AGENT_EVENT, baseDetail({ kind: "query", payload: { type: "asset.catalog_search" } }));
-  await flush();
-  const reply = api.calls.find((c) => c.url === AGENT_ROUTES.reply);
-  assert.equal(reply.body.result.ok, false);
-  assert.equal(reply.body.result.error.code, "ASSET_CATALOG_UNAVAILABLE");
   bridge.dispose();
 });
 

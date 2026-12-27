@@ -1,15 +1,18 @@
 // Viewport navigation, object picking and transform gizmo interaction.
 
 import { add, cameraBasis, clamp, cloneCamera, cross, distanceToSegment, length, mul, norm, project, rotateEuler, sampleCamera, sampleObjectTransform, sub } from "./director/core.js";
+import { showsModelVideo } from "./director/display-modes.js";
 import { t } from "./i18n.js";
 import { frameObjects } from "./viewport-controls/framing.js";
 import { resolveTransformTarget } from "./viewport-controls/transform-target.js";
 
 export function viewportCamera(ui) {
+  // A model video is the shot, whichever view the artist is working in.
+  if (showsModelVideo(ui)) return ui.playblastCameraAtFrame ? ui.playblastCameraAtFrame() : ui.camera;
   if (ui.state?.view_mode && ui.state.view_mode !== "camera" && ui.state.editor_views) {
     return ui.state.editor_views[ui.state.view_mode] || ui.camera;
   }
-  return ui.recording ? (ui.playblastCameraAtFrame ? ui.playblastCameraAtFrame() : ui.camera) : ui.camera;
+  return ui.camera;
 }
 
 export function setViewMode(ui, mode) {

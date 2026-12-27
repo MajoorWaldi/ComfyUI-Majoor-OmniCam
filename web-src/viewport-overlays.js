@@ -3,6 +3,8 @@
 import { add, clamp, generatePointField, length, project, sampleCamera, sampleObjectWorldTransform, sub, worldTransform } from "./director/core.js";
 import { labelAnchorWorld, labelText, sanitizeLabelSettings, shouldShowLabel } from "./assets/labels.js";
 import { drawResolutionGate } from "./viewport/resolution-gate.js";
+import { isControlPass } from "./viewport/control-pass.js";
+import { showsModelVideo } from "./director/display-modes.js";
 import { drawTopDownRadar } from "./viewport/minimap.js";
 import { applyMediaAspectToCard, getSubjectPlaceholderCanvas } from "./viewport/subject-placeholder.js";
 
@@ -327,7 +329,7 @@ export function drawCard(ui, obj) {
   ui.ctx.moveTo(corners[0][0], corners[0][1]);
   ui.ctx.closePath();
   ui.ctx.clip();
-  if (ui.state.render_mode === "graybox") {
+  if (ui.state.render_mode === "solid" || showsModelVideo(ui)) {
     ui.ctx.fillStyle = "#3f4654";
     ui.ctx.fill();
     ui.ctx.restore();
@@ -457,7 +459,8 @@ export function drawOverlays(ui) {
   const c = ui.ctx;
   const w = ui.canvas.width;
   const h = ui.canvas.height;
-  if (!ui.recording && ui.state.view_mode === "camera" && ui.state.guides !== false) {
+  const capturing = showsModelVideo(ui);
+  if (!capturing && ui.state.view_mode === "camera" && ui.state.guides !== false) {
     c.save();
     c.strokeStyle = "#ffffff33";
     c.lineWidth = 1;
@@ -480,7 +483,7 @@ export function drawOverlays(ui) {
     c.restore();
   }
   // Safe Areas (90% Action Safe, 80% Title Safe)
-  if (!ui.recording && ui.state.view_mode === "camera" && ui.state.safe_areas) {
+  if (!capturing && ui.state.view_mode === "camera" && ui.state.safe_areas) {
     c.save();
     c.strokeStyle = "#00d2d388";
     c.lineWidth = 1;
@@ -494,17 +497,17 @@ export function drawOverlays(ui) {
   }
   // The render-area mask, shared with the camera preview tiles so the two
   // can never disagree about what will actually be rendered.
-  if (!ui.recording && ui.state.view_mode === "camera") drawResolutionGate(c, ui.state, w, h);
-  if (!ui.recording && ui.state.show_gizmo) {
+  if (!capturing && ui.state.view_mode === "camera") drawResolutionGate(c, ui.state, w, h);
+  if (!capturing && ui.state.show_gizmo) {
     try { ui.drawTransformGizmo(); } catch (err) { console.warn("[OmniCam Gizmo Error]", err); }
   }
-  if (!ui.recording && ui.boxSelection) {
+  if (!capturing && ui.boxSelection) {
     const { start, current } = ui.boxSelection;
     c.save(); c.fillStyle = "rgba(74,163,239,.14)"; c.strokeStyle = "#4aa3ef"; c.lineWidth = 1.5; c.setLineDash([6, 4]);
     c.fillRect(start[0], start[1], current[0] - start[0], current[1] - start[1]);
     c.strokeRect(start[0], start[1], current[0] - start[0], current[1] - start[1]); c.restore();
   }
-  if (!ui.recording && ui.state.show_radar) {
+  if (!capturing && ui.state.show_radar) {
     try {
       drawTopDownRadar(ui, c, w, h);
     } catch (err) {
@@ -517,7 +520,7 @@ export function drawOverlays(ui) {
   // A soft vignette settles the studio render into its frame. Orbit views only:
   // the camera POV is a framing surface the resolution gate already darkens, and
   // a capture must record flat.
-  if (!ui.recording && ui.state.view_mode !== "camera" && w > 1 && h > 1) {
+  if (!capturing && ui.state.view_mode !== "camera" && w > 1 && h > 1) {
     const radius = Math.hypot(w, h) / 2;
     const vignette = c.createRadialGradient(w / 2, h / 2, radius * 0.62, w / 2, h / 2, radius);
     vignette.addColorStop(0, "rgba(0,0,0,0)");
@@ -527,6 +530,8 @@ export function drawOverlays(ui) {
     c.fillRect(0, 0, w, h);
     c.restore();
   }
+  // Nothing may be painted over a control pass: it would read as geometry.
+  if (capturing && isControlPass(ui.state.guide_capture_style)) return;
   if (ui.state.burn_in) {
     const camera = ui.viewportCamera();
     c.save();
@@ -534,14 +539,10 @@ export function drawOverlays(ui) {
     c.fillRect(0, h - 34, w, 34);
     c.fillStyle = "#fff";
     c.font = `${Math.max(12, Math.round(h * 0.025))}px monospace`;
-    c.fillText(`F ${ui.frame}/${ui.state.duration_frames - 1}  ${ui.state.fps}fps  FOV ${camera.fov.toFixed(1)}  ${ui.state.render_mode}`, 12, h - 12);
+    c.fillText(`F ${ui.frame}/${ui.state.duration_frames - 1}  ${ui.state.fps}fps  FOV ${camera.fov.toFixed(1)}`, 12, h - 12);
     c.restore();
   }
-  // Burned-in Viewport Labels: opt in with `playblast_labels`, or in editor view
-  // modes when labels are actively displayed in the viewport.
-  const showLabelsInCapture = Boolean(ui.state.playblast_labels)
-    || (ui.state.view_mode !== "camera" && ui.state?.metadata?.viewport_labels?.mode && ui.state.metadata.viewport_labels.mode !== "off");
-  if (ui.recording && showLabelsInCapture) drawPlayblastLabels(ui);
+  if (capturing && ui.state.playblast_labels) drawPlayblastLabels(ui);
 }
 
 export { drawTopDownRadar, getCameraHeightColor, getCameraHeightLabel } from "./viewport/minimap.js";

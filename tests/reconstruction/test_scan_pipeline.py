@@ -5,23 +5,24 @@ from __future__ import annotations
 import numpy as np
 
 from omnicam.core.motion_scene import MotionScene
-from omnicam.reconstruction.multiview.coordinates import normalize_vggt_evidence
+from omnicam.reconstruction.multiview.coordinates import normalize_multiview_evidence
 from omnicam.reconstruction.multiview.source import sample_image_batch
 from omnicam.reconstruction.multiview.types import MultiViewEvidence, ViewCameraEvidence
 from omnicam.reconstruction.pipelines.scan import run_scan_pipeline
-from omnicam.reconstruction.segmentation.fake import FakeSegmentationProvider
 from omnicam.reconstruction.settings import ReconstructionSettings
+
+from .fake_segmentation import FakeSegmentationProvider
 
 
 def _K(fx=400.0, fy=400.0, cx=80.0, cy=60.0):
     return np.array([[fx, 0, cx], [0, fy, cy], [0, 0, 1.0]])
 
 
-class FakeVggtProvider:
-    provider_id = "vggt"
+class FakeMultiViewProvider:
+    provider_id = "fake_multiview"
     adapter_version = "fake"
 
-    def reconstruct_views(self, samples, settings, *, cancel=None, progress=None, gpu_guard=None):
+    def reconstruct_views(self, samples, settings, *, cancel=None):
         v = len(samples)
         h, w = samples[0].height, samples[0].width
         ys, xs = np.mgrid[0:h, 0:w]
@@ -52,10 +53,10 @@ class FakeVggtProvider:
             points_world=points,
             point_confidence=None,
             cameras=cams,
-            provider_id="vggt",
+            provider_id="fake_multiview",
             provider_version="fake",
         )
-        return normalize_vggt_evidence(ev)
+        return normalize_multiview_evidence(ev)
 
 
 def _samples(n=4, h=120, w=160):
@@ -66,10 +67,9 @@ def _samples(n=4, h=120, w=160):
 
 def _settings(**kw):
     kw.setdefault("mode", "scan")
-    kw.setdefault("provider", "vggt")
     kw.setdefault("semantic_labels", ("chair", "table"))
     kw.setdefault("quality", "custom")  # honour the explicit view fields below
-    kw.setdefault("vggt_segmentation_views", 2)
+    kw.setdefault("scan_segmentation_views", 2)
     kw.setdefault("source_mode", "video_scan")  # -> trajectory Scan Camera track
     return ReconstructionSettings(**kw)
 
@@ -78,7 +78,7 @@ def _run(**over):
     kw = dict(
         source=None,
         settings=_settings(),
-        geometry_provider=FakeVggtProvider(),
+        geometry_provider=FakeMultiViewProvider(),
         segmentation_provider=FakeSegmentationProvider(),
         samples=_samples(),
     )
@@ -135,7 +135,7 @@ def test_scan_view_presets_drive_segmentation_view_count():
     assert balanced.scan_view_counts() == (24, 6)
     assert high.scan_view_counts() == (48, 10)
     # custom keeps the explicit fields
-    assert _settings(quality="custom", vggt_max_views=9, vggt_segmentation_views=4).scan_view_counts() == (9, 4)
+    assert _settings(quality="custom", scan_max_views=9, scan_segmentation_views=4).scan_view_counts() == (9, 4)
 
 
 def test_two_views_of_same_chair_do_not_double_count():
@@ -159,10 +159,10 @@ def test_two_physical_chairs_stay_two_objects():
 
 def test_objects_seen_from_more_views_get_a_depth_confidence_bump():
     one_view = _run(
-        settings=_settings(semantic_labels=("chair",), vggt_segmentation_views=1)
+        settings=_settings(semantic_labels=("chair",), scan_segmentation_views=1)
     )
     many_view = _run(
-        settings=_settings(semantic_labels=("chair",), vggt_segmentation_views=4)
+        settings=_settings(semantic_labels=("chair",), scan_segmentation_views=4)
     )
 
     def _depth_conf(out):
@@ -192,14 +192,14 @@ def test_scan_fingerprint_is_plain_hex_and_returned():
 
 
 def test_scan_segments_on_the_point_map_grid_when_images_are_preprocessed():
-    from omnicam.reconstruction.multiview.coordinates import normalize_vggt_evidence
+    from omnicam.reconstruction.multiview.coordinates import normalize_multiview_evidence
     from omnicam.reconstruction.multiview.types import MultiViewEvidence, ViewCameraEvidence
 
-    class ResizingVggt:
-        provider_id = "vggt"
+    class ResizingProvider:
+        provider_id = "fake_multiview"
         adapter_version = "fake"
 
-        def reconstruct_views(self, samples, settings, *, cancel=None, progress=None, gpu_guard=None):
+        def reconstruct_views(self, samples, settings, *, cancel=None):
             v = len(samples)
             mh, mw = 84, 126  # model resolution differs from the 120x160 source
             ys, xs = np.mgrid[0:mh, 0:mw]
@@ -210,10 +210,10 @@ def test_scan_segments_on_the_point_map_grid_when_images_are_preprocessed():
                                        extrinsic_camera_from_world=np.eye(4), intrinsics=_K(),
                                        source_frame=s.source_frame) for i, s in enumerate(samples)]
             ev = MultiViewEvidence(images=imgs, depth=None, depth_confidence=None, points_world=pts,
-                                   point_confidence=None, cameras=cams, provider_id="vggt", provider_version="fake")
-            return normalize_vggt_evidence(ev)
+                                   point_confidence=None, cameras=cams, provider_id="fake_multiview", provider_version="fake")
+            return normalize_multiview_evidence(ev)
 
-    out = _run(geometry_provider=ResizingVggt())
+    out = _run(geometry_provider=ResizingProvider())
     # Canvas follows the point-map grid so masks / intrinsics / fov stay in one space.
     assert out.motion_scene["canvas"] == {"width": 126, "height": 84}
 

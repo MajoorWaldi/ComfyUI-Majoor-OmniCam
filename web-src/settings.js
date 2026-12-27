@@ -8,20 +8,19 @@
 
 // `t` was used by applyDirectorDefaults() without being imported, so a quality
 // downgrade threw a ReferenceError instead of showing its status message.
+import { modelVideoName, viewName } from "./director/display-modes.js";
 import { getLocale, registerLocale, setLocale, t } from "./i18n.js";
 import { FR } from "./locales/fr.js";
 import {
-  AGENT_PROVIDERS, agentBaseUrlSettingId, agentModelSettingId,
-  SETTING_ADAPTIVE, SETTING_AGENT_BASE_URL, SETTING_AGENT_ENABLED, SETTING_AGENT_MAX_OUTPUT_TOKENS,
-  SETTING_AGENT_MAX_STEPS, SETTING_AGENT_MODEL, SETTING_AGENT_PROVIDER,
-  SETTING_AGENT_TIMEOUT, SETTING_ASPECT_RATIO, SETTING_AUTO_KEY, SETTING_BG_COLOR, SETTING_BURN_IN,
+  SETTING_ADAPTIVE, SETTING_AGENT_ENABLED, SETTING_AGENT_MAX_OUTPUT_TOKENS,
+  SETTING_AGENT_MAX_STEPS, SETTING_ASPECT_RATIO, SETTING_AUTO_KEY, SETTING_BG_COLOR, SETTING_BURN_IN,
   SETTING_CAMERA_VIEW_VISIBLE, SETTING_CARD_FIT, SETTING_DEFAULT_INTERP, SETTING_DOLLY_SENSITIVITY,
   SETTING_DURATION, SETTING_ENABLE_SHORTCUTS, SETTING_ENCODER, SETTING_EXTRACTOR_BACKEND,
   SETTING_FLY_SPEED, SETTING_FPS, SETTING_GIZMO_MODE, SETTING_GIZMO_SPACE, SETTING_GUIDES,
   SETTING_GUIDE_CAPTURE_STYLE,
   SETTING_HEIGHT, SETTING_INVERT_ORBIT_Y, SETTING_LOCALE, SETTING_LOOP_PLAYBACK,
   SETTING_MONITOR_PROFILE, SETTING_NAVIGATION_PROFILE, SETTING_ORBIT_SENSITIVITY,
-  SETTING_PAN_SENSITIVITY, SETTING_PLAYBLAST_GRID, SETTING_PLAYBLAST_LABELS, SETTING_PLAYBLAST_QUALITY,
+  SETTING_PAN_SENSITIVITY, SETTING_PLAYBLAST_LABELS, SETTING_PLAYBLAST_QUALITY,
   SETTING_PLAYBLAST_RESOLUTION, SETTING_POINT_COLOR, SETTING_POINT_DENSITY, SETTING_POINT_SPREAD,
   SETTING_PREVIEW_LAYOUT, SETTING_QUALITY, SETTING_RENDER_MODE, SETTING_RESOLUTION_GATE,
   SETTING_SAFE_AREAS, SETTING_SELECT_MODE, SETTING_SHOW_CAMERA_GIZMOS, SETTING_SHOW_CAMERA_PATHS,
@@ -216,18 +215,10 @@ export function applyAgentAvailability() {
  * directorDefaults(), ui.state or a MotionScene (design spec section 6).
  */
 export function agentSettings() {
-  const provider = choiceSetting(SETTING_AGENT_PROVIDER, "ollama", ["openai", "openai_compatible", "anthropic", "ollama"]);
   return {
     enabled: booleanSetting(SETTING_AGENT_ENABLED, true),
-    provider,
-    // Scoped per provider (agentModelSettingId/agentBaseUrlSettingId) so
-    // switching Provider never carries over another provider's model id or
-    // endpoint override -- see catalogue.js's comment on SETTING_AGENT_MODEL.
-    model: String(readSetting(agentModelSettingId(provider), "") || "").trim(),
-    baseUrl: String(readSetting(agentBaseUrlSettingId(provider), "") || "").trim(),
     maxOutputTokens: numericSetting(SETTING_AGENT_MAX_OUTPUT_TOKENS, 4096, 512, 32768, true),
     maxPlannerSteps: numericSetting(SETTING_AGENT_MAX_STEPS, 6, 1, 12, true),
-    requestTimeoutSeconds: numericSetting(SETTING_AGENT_TIMEOUT, 120, 15, 300, true),
   };
 }
 
@@ -238,13 +229,12 @@ export function directorDefaults() {
     durationSeconds: numericSetting(SETTING_DURATION, 5, 1, 120, true),
     width: numericSetting(SETTING_WIDTH, 1280, 64, 4096, true),
     height: numericSetting(SETTING_HEIGHT, 720, 64, 4096, true),
-    renderMode: String(readSetting(SETTING_RENDER_MODE, "graybox")),
+    renderMode: viewName(readSetting(SETTING_RENDER_MODE, "solid")),
     encoder: String(readSetting(SETTING_ENCODER, "auto")),
     playblastResolution: choiceSetting(SETTING_PLAYBLAST_RESOLUTION, "output", ["viewport", "half", "output", "double"]),
     playblastQuality: choiceSetting(SETTING_PLAYBLAST_QUALITY, "balanced", ["low", "balanced", "high"]),
-    playblastGrid: booleanSetting(SETTING_PLAYBLAST_GRID, false),
     playblastLabels: booleanSetting(SETTING_PLAYBLAST_LABELS, false),
-    guideCaptureStyle: choiceSetting(SETTING_GUIDE_CAPTURE_STYLE, "auto", ["auto", "motion_proxy", "clay", "depth_rich"]),
+    guideCaptureStyle: modelVideoName(readSetting(SETTING_GUIDE_CAPTURE_STYLE, "clay")),
 
     pointDensity: choiceSetting(SETTING_POINT_DENSITY, "balanced", ["none", "sparse", "balanced", "dense", "ultra"]),
     pointSpread: choiceSetting(SETTING_POINT_SPREAD, "all_views", ["all_views", "ground_focus", "dome"]),
@@ -296,40 +286,15 @@ export function directorDefaults() {
 
     undoLimit: numericSetting(SETTING_UNDO_LIMIT, 100, 10, 500, true),
 
-    extractorBackend: choiceSetting(SETTING_EXTRACTOR_BACKEND, "dpvo", ["dpvo", "pycolmap"]),
+    extractorBackend: choiceSetting(SETTING_EXTRACTOR_BACKEND, "auto", ["auto", "pycolmap", "opencv_sift"]),
     monitorProfile: choiceSetting(SETTING_MONITOR_PROFILE, "wan_camera_native", ["wan_camera_native", "minimax_h3", "ltx_motion", "generic_video"]),
   };
-}
-
-/** Migrates the pre-provider-scoping Agent.Model/Agent.BaseUrl pair (see
- * catalogue.js's comment on SETTING_AGENT_MODEL) into the provider-scoped
- * setting for whichever provider was active when they were saved, then
- * clears the legacy pair so this never re-fires and never leaks a value
- * into a *different* provider on a later switch. A no-op once already
- * migrated (or for a fresh install, which never had the legacy pair). */
-function migrateAgentProviderSettings() {
-  const legacyModel = String(readSetting(SETTING_AGENT_MODEL, "") || "").trim();
-  const legacyBaseUrl = String(readSetting(SETTING_AGENT_BASE_URL, "") || "").trim();
-  if (!legacyModel && !legacyBaseUrl) return;
-
-  const legacyProvider = choiceSetting(
-    SETTING_AGENT_PROVIDER, "ollama", AGENT_PROVIDERS.map((provider) => provider.id)
-  );
-  const modelId = agentModelSettingId(legacyProvider);
-  const baseUrlId = agentBaseUrlSettingId(legacyProvider);
-
-  if (legacyModel && !String(readSetting(modelId, "") || "").trim()) writeSetting(modelId, legacyModel);
-  if (legacyBaseUrl && !String(readSetting(baseUrlId, "") || "").trim()) writeSetting(baseUrlId, legacyBaseUrl);
-
-  writeSetting(SETTING_AGENT_MODEL, "");
-  writeSetting(SETTING_AGENT_BASE_URL, "");
 }
 
 export function registerOmniCamLocales(app) {
   appRef = app;
   registerLocale("fr", FR);
   applyLocale();
-  migrateAgentProviderSettings();
 }
 
 /**
@@ -375,7 +340,6 @@ export function seedDirectorDefaults(ui) {
   Object.assign(ui.state, {
     playblast_resolution: defaults.playblastResolution,
     playblast_quality: defaults.playblastQuality,
-    playblast_grid: defaults.playblastGrid,
     playblast_labels: defaults.playblastLabels,
     guide_capture_style: defaults.guideCaptureStyle,
 

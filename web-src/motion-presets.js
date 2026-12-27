@@ -54,22 +54,6 @@ export function applyCameraShake(ui, shakeType) {
     : `Camera shake applied: ${shakeType}`);
 }
 
-export function applyProxyPreset(ui, preset) {
-  const presets = {
-    clean_proxy: { render_mode: "omni_ref", playblast_grid: true, burn_in: false, speed_heatmap: false, guides: false, safe_areas: false },
-    debug_motion: { render_mode: "wireframe", playblast_grid: true, burn_in: true, speed_heatmap: true, guides: true, safe_areas: false },
-    cinematic_view: { render_mode: "graybox", playblast_grid: false, burn_in: false, speed_heatmap: false, guides: true, safe_areas: true },
-  };
-  const cfg = presets[preset];
-  if (!cfg) return;
-  ui.checkpoint(`Apply proxy preset: ${preset}`);
-  Object.assign(ui.state, cfg);
-  ui.state.proxy_preset = preset;
-  ui.serialize();
-  ui.render();
-  ui.setStatus(`Proxy preset applied: ${preset}`);
-}
-
 export function applyBlockingScenePreset(ui, sceneType) {
   ui.checkpoint(`Apply blocking scene: ${sceneType}`);
   const duration = ui.state.duration_frames || 120;

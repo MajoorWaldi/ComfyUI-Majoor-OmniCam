@@ -21,47 +21,19 @@ import {
   assetsIcon,
 } from "./object-icons.js";
 
-// Markup only -- all imperative wiring (provider status, credential
-// Replace/Remove/Test, Preview/Apply/Cancel) lives in web-src/agent/panel.js,
+// Markup only -- all imperative wiring (Preview/Apply/Cancel) lives in web-src/agent/panel.js,
 // lazy-loaded the first time this tab is opened (see assets/panel.js's
 // switchView(), which owns tab visibility for all three left-panel tabs).
 function agentTabMarkup() {
   return `
     <div class="oc-left-body oc-assets" data-role="agent-tab" hidden>
       <div class="oc-asset-panel oc-agent-panel" data-role="agent-panel">
-        <div class="oc-asset-toolbar" data-role="agent-provider-row">
-          <select class="oc-search" data-role="agent-provider-select" aria-label="${t("Provider")}">
-            <option value="">${t("Loading providers...")}</option>
-          </select>
-        </div>
-        <div class="oc-asset-toolbar" data-role="agent-model-row">
-          <select class="oc-search" data-role="agent-model-select" aria-label="${t("Model")}">
-            <option value="">${t("Loading models...")}</option>
-          </select>
-          <button type="button" class="icon-button" data-agent-act="model-refresh"
-                  title="${t("Refresh model list")}"><i class="pi pi-refresh"></i></button>
-        </div>
-        <div class="oc-asset-toolbar" data-role="agent-credential-row">
-          <span class="oc-asset-status hint" data-role="agent-provider-label"></span>
-          <span class="oc-asset-status hint" data-role="agent-credential-status"></span>
-          <button type="button" class="icon-button" data-agent-act="credential-replace"
-                  title="${t("Set credential")}"><i class="pi pi-key"></i></button>
-          <button type="button" class="icon-button" data-agent-act="credential-remove"
-                  title="${t("Remove credential")}"><i class="pi pi-trash"></i></button>
-          <button type="button" class="icon-button" data-agent-act="credential-test"
-                  title="${t("Test connection")}"><i class="pi pi-bolt"></i></button>
-        </div>
-        <div class="oc-asset-toolbar" data-role="agent-credential-form" hidden>
-          <input class="oc-search" data-role="agent-credential-input" type="password" autocomplete="new-password"
-                 placeholder="${t("Paste API key...")}" aria-label="${t("Credential")}">
-          <button type="button" class="oc-btn oc-btn--primary" data-agent-act="credential-save">${t("Save")}</button>
-        </div>
-        <p class="oc-asset-status hint oc-agent-privacy" data-role="agent-privacy-note"></p>
-        <p class="oc-asset-status hint oc-agent-feedback" data-role="agent-hint" role="status" aria-live="polite" aria-atomic="true"></p>
+        <p class="oc-asset-status hint oc-agent-feedback" data-role="agent-hint" role="status" aria-live="polite" aria-atomic="true">${t("Runs the language model connected to the Director's clip input.")}</p>
         <div class="oc-agent-progress" data-role="agent-progress" role="progressbar" aria-label="${t("Planning...")}" aria-valuemin="0" aria-valuemax="100" hidden><div class="oc-agent-progress-fill"></div></div>
         <textarea class="oc-search oc-agent-describe" data-role="agent-describe" rows="5"
                   placeholder="${t('Describe the shot... ex: "the camera slowly orbits the character while zooming in on the face"')}"
                   aria-label="${t("Describe the shot")}"></textarea>
+        <pre class="oc-agent-live" data-role="agent-live" aria-label="${t("What the model is writing")}" hidden></pre>
         <div class="oc-asset-toolbar">
           <strong>${t("Planned changes")}</strong>
         </div>
@@ -87,16 +59,17 @@ function assetsTabMarkup() {
           <button type="button" class="icon-button" data-asset-act="asset-import"
                   title="${t("Import 3D Model (+)")}"><i class="pi pi-upload"></i></button>
         </div>
-        <p class="oc-asset-status hint">${t("Import GLB/FBX files with the upload action.")}</p>
+        <button type="button" class="oc-btn oc-asset-cleanup" data-asset-act="asset-cleanup" hidden>${t("Remove entries without a model file")}</button>
         <div class="oc-asset-kinds" data-role="asset-kinds"></div>
         <div class="oc-asset-grid" data-role="asset-grid"></div>
         <div class="oc-resize-v" data-role="assets-resize" role="separator" aria-orientation="horizontal" tabindex="0"
              title="${t("Drag to resize the assets grid — double-click to reset")}" aria-label="${t("Resize the assets grid")}"></div>
+        <div class="oc-asset-details" data-role="asset-details"></div>
         <div class="oc-asset-foot">
           <button type="button" class="oc-btn" data-asset-act="asset-add">${t("Add to scene")}</button>
           <span class="oc-asset-status hint" data-role="asset-status"></span>
         </div>
-        <input type="file" data-role="asset-import-file" accept=".glb,.fbx" hidden>
+        <input type="file" data-role="asset-import-file" accept=".glb,.fbx" multiple hidden>
       </div>
     </div>`;
 }

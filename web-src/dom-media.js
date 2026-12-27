@@ -7,7 +7,7 @@ import { syncExtractorCameraTrack } from "./extractor/director-link.js";
 import { uploadManagedFile } from "./director/media.js";
 import { t } from "./i18n.js";
 import { upstreamPreviewMedia } from "./shared/upstream-preview.js";
-import { linkedOrigin } from "./graph-links.js";
+import { inputOrigin } from "./graph-links.js";
 import { adoptUpstreamMediaMetadata } from "./upstream-media-metadata.js";
 import { fileSizeError } from "./shared/upload-limits.js";
 import { applyMediaAspectToCard } from "./viewport/subject-placeholder.js";
@@ -386,10 +386,9 @@ export async function syncUpstreamInputs(ui) {
   let hasAudioLink = false;
   const activeUpstreamModelIds = new Set();
 
-  for (const input of inputs) {
+  for (const [index, input] of inputs.entries()) {
     const inputName = String(input.name || "").toLowerCase();
-    if (input.link == null) continue;
-    const originNode = linkedOrigin(graph, input.link);
+    const originNode = inputOrigin(ui.node, index);
     if (!originNode) continue;
 
     // 1. IMAGE or VIDEO Input

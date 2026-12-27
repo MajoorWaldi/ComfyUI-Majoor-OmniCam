@@ -14,12 +14,15 @@ if "server" not in sys.modules:
     try:
         from aiohttp import web
         _routes = web.RouteTableDef()
+        _app = web.Application()
     except ImportError:
         _routes = []
+        _app = None
     _server_stub = types.ModuleType("server")
     _server_stub.PromptServer = types.SimpleNamespace(
         instance=types.SimpleNamespace(
             routes=_routes,
+            app=_app,
             send_sync=lambda *args, **kwargs: None,
             sockets={},
             # Real ComfyUI's single-user default: every request resolves to
@@ -33,6 +36,17 @@ if "server" not in sys.modules:
 _comfy_root = Path(__file__).resolve().parents[3]
 if (_comfy_root / "comfy_api").is_dir() and str(_comfy_root) not in sys.path:
     sys.path.insert(0, str(_comfy_root))
+
+try:
+    from comfy.cli_args import args as _comfy_args
+except ImportError:
+    pass
+else:
+    import torch
+
+    # ComfyUI assumes CUDA unless told otherwise, and CI runners have none.
+    if not torch.cuda.is_available():
+        _comfy_args.cpu = True
 
 import numpy as np  # noqa: E402
 import pytest  # noqa: E402

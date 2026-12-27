@@ -4,7 +4,8 @@
 
 The official **Comfy Agent** side panel and OmniCam's built-in AGENT tab are
 separate products. OmniCam does not register tools with that official panel
-or import its internal stores. The integration seam is ready for a future
+or import its internal stores: that panel's Agent edits a scene only through the
+Director's `scene_edit` widget, described below. The integration seam is ready for a future
 version-specific adapter; a real conversation with the official panel remains
 an acceptance gate, not a claimed capability.
 
@@ -95,7 +96,7 @@ B. OmniCam Agent Contract v1
    process reaching a specific, already-open Director)
 
 C. Built-in OmniCam Agent
-   provider -> bounded planner -> Agent Contract -> validateOnly -> Preview -> Apply
+   connected CLIP -> bounded planner -> Agent Contract -> validateOnly -> Preview -> Apply
    (the Director's own AGENT tab, describing a shot in the browser)
 ```
 
@@ -165,7 +166,8 @@ transport.
 
 ```text
 User instruction (Director AGENT tab)
-    -> provider (Ollama / OpenAI / OpenAI-compatible / Anthropic)
+    -> partial ComfyUI run ending at the Director
+    -> the language model connected to the Director's clip input
     -> bounded planner loop (query/transaction/finish JSON actions)
     -> the same Agent Contract v1 broker surface as an external Agent uses
     -> ui.directorApi with validateOnly=true
@@ -177,32 +179,66 @@ The built-in Agent is a **browser/ComfyUI surface**, not a remote-Agent
 authentication API: its two HTTP routes
 (`/majoor/omnicam/agent/v1/plan`, `/majoor/omnicam/agent/v1/apply-plan`) are
 browser callbacks the Director's own panel calls for the session it already
-registered, the same trust model as the provider config routes in
-`docs/SECURITY.md`. They are not loopback-restricted the way the *external*
+registered (see `docs/SECURITY.md`). They are not loopback-restricted the way the *external*
 Agent Contract v1 routes (`/capabilities`, `/sessions`, `/query`,
 `/transaction`) are -- those remain loopback-only regardless of anything
 described here.
 
-- **Providers:** `ollama` (local, no credential), `openai_compatible` (local
-  or remote self-hosted server, no credential), `openai`, `anthropic`
-  (cloud, credential required). See `omnicam/agent/providers/`.
-- **Local vs cloud data boundary:** only the user's instruction and the
-  semantic Director query observations the planner requested are ever sent
-  to the configured provider -- never playblast video, source video, image
-  pixels, 3D binary files, or secret values. The Agent panel discloses this
-  per provider before Preview (a loopback Ollama/OpenAI-compatible endpoint
-  gets a local-only notice; anything else gets an outbound notice).
-- **`baseRevision`:** every proposed transaction carries the Director's
-  current revision at plan time; Apply is rejected with `STALE_PLAN` if the
-  scene changed since the Preview was generated, exactly like an external
-  Agent's `STALE_REVISION`.
-- **Plan TTL:** a previewed-but-not-yet-applied plan is held server-side
-  (`omnicam/agent/plan_store.py`) for `PLAN_TTL_SECONDS` (120s) before it
-  expires and Apply reports `UNKNOWN_PLAN`.
+- **The model is a node.** Connect a `Load CLIP` node holding a
+  text-generation model (the kind ComfyUI's own `Generate Text` node accepts)
+  to the Director's `clip` input. OmniCam contains no model client, address or
+  credential. A CLIP that cannot generate text fails the run with ComfyUI's own
+  error.
+- **Preview is a ComfyUI job.** It queues a partial run that stops at the
+  Director: only `Load CLIP` and what feeds it execute. It waits its turn
+  behind a running render, and Cancel cancels that job. The model stays under
+  ComfyUI's own memory management.
+- **The next render recomputes the Director's downstream nodes.** An Agent run
+  replaces the Director's cached result, even when the preview is cancelled.
+- **Subgraphs are supported.** The run targets the Director through the
+  subgraphs that contain it.
+- **The answer appears while it is written,** and an answer cut off by the token
+  limit is reported as such.
+- **Shots are framed by name.** `camera.frame_shot` places the camera for a shot
+  size (`close_up`, `medium_shot`, `full_shot`...) on an object, so the model
+  does not have to compute a distance.
+- **Actions are staged, not keyed.** `object.perform` takes a list of steps (run
+  there, throw at someone, enter a vehicle, drive) and writes the keyframes and
+  clips itself, at real speeds. It extends the timeline when the action does not
+  fit; with an `endFrame` it speeds the action up instead. Both are reported.
+- **The camera can travel with a subject.** `camera.follow` writes ordinary camera
+  keys beside, in front of or behind a moving object. It backs away when a
+  character gets in a vehicle, and replaces a live look-at. The keys are computed
+  once: follow again after changing the action. It ignores walls and other
+  objects between the camera and its subject.
+- **What the model reads:** the instruction, the scene (timeline, camera,
+  objects), the catalogue (ids, names, sizes, clips, ready-made sets) and the
+  answers to its own queries, never pixels, video, 3D files or file paths.
+- **It builds with the catalogue.** `asset.instantiate_by_id` places one model
+  with its point, turn and animation; `asset.place_set` places a whole furnished
+  place. The empty Subject Card is hidden when models take its place.
+- **Tested models:** Gemma 4 (E2B, E4B, 12B), Qwen 3.5 9B and Qwen3-VL 4B. All
+  of them produce a scene; the smallest place objects less carefully, so check
+  the preview. What the catalogue lacks is replaced or left out.
 - **Preview -> Apply is mandatory**, not a setting the planner can bypass --
   there is no way to make a built-in Agent transaction commit immediately.
-- The bounded planner loop, provider network policy, and error redaction are
+- The bounded planner loop and error redaction are
   documented in full in `docs/SECURITY.md`'s "Built-in OmniCam Agent" section.
+
+## ComfyUI's own Agent: the OmniCam skill
+
+[agent-skill/SKILL.md](agent-skill/SKILL.md) teaches the Agent built into recent
+ComfyUI versions how to wire the three nodes, build a scene and choose a guide.
+Paste the file into that Agent's chat and ask it to save it as a skill. OmniCam
+does not install it for you.
+
+That Agent can only edit nodes and widgets, so the Director has a hidden
+`scene_edit` widget for it. The Agent writes `{"operations": [...]}` or
+`{"query": "scene.context"}`; the open Director answers in the same widget with
+`"status"` `applied`, `rejected` or `context`. A change goes through the same
+validation as every other Agent edit and is one undo step. There is no preview:
+undo it in the Director if it is not what you wanted. A run that starts while a
+change is still waiting stops with an error instead of rendering the old scene.
 
 ## Security summary
 

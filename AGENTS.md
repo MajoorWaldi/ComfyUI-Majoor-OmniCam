@@ -118,7 +118,7 @@ Required fields:
   "duration_frames": 120,
   "width": 1280,
   "height": 720,
-  "render_mode": "omni_ref",
+  "render_mode": "solid",
   "keyframes": [
     {
       "frame": 0,
@@ -180,7 +180,7 @@ Required baseline:
 - Simple primitives.
 - Image/video card.
 - Camera path visualization.
-- Neutral proxy render modes optimized for motion readability.
+- Four working views (Solid, Textured, Wireframe, Lit), separate from the recorded video.
 
 The UI should feel closer to a small shot-layout tool than a generic form node.
 
@@ -199,7 +199,7 @@ Optimize for:
 - dolly/crane/pan readability,
 - subject framing.
 
-Default `omni_ref` should include card + floor grid + sparse depth/point cues and avoid distracting textures/lights.
+The default video is the grey layout (`clay`): neutral volumes with soft shadows, no texture, grid, points, labels or text. Depth, contours, a lit render and normals are explicit choices, and depth cues (points + floor grid) an option for nearly empty scenes. The viewport's view never changes what is recorded.
 
 ## 8. Adapter rules
 
@@ -211,7 +211,7 @@ is downstream of the Monitor profile compiler.
 
 ### MiniMax H3
 
-Primary product path: pass the proxy video as an Omni Reference and generate a prompt fragment that explicitly says to copy camera motion only, not proxy appearance.
+Primary product path: pass the grey layout as a reference video and generate a prompt fragment that explicitly says to copy camera motion only, not proxy appearance.
 
 ### Wan / ATI
 

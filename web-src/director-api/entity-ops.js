@@ -200,6 +200,7 @@ export function createObject(state, op) {
     ...defaults,
     ...(op.position ? { position: [...op.position] } : {}),
     ...(op.rotation ? { rotation: [...op.rotation] } : {}),
+    ...(op.size ? { size: [...op.size] } : {}),
     keyframes: [],
     enabled: true,
     locked: false,

@@ -22,6 +22,13 @@ export const WORKBENCH_STYLES = `
   .oc-workbench-actions button{display:inline-grid;place-items:center;width:28px;height:28px;padding:0;color:var(--oc-text-secondary);background:var(--oc-bg-control);border:1px solid var(--oc-border-default);border-radius:6px;cursor:pointer;transition:all .15s ease}
   .oc-workbench-actions button:hover{background:var(--oc-bg-control);border-color:${TOKENS.accent};color:var(--oc-text-primary)}
   .oc-workbench-actions button:focus-visible{outline:2px solid ${TOKENS.accent};outline-offset:2px}
+  /* The Director brings its own header (name, status, output menu). The window
+     only adds its dirty dot and buttons to that row instead of a second title bar. */
+  .oc-workbench-backdrop[data-kind="director"] .oc-workbench-window{position:relative}
+  .oc-workbench-backdrop[data-kind="director"] .oc-workbench-header{position:absolute;z-index:60;top:0;right:0;gap:8px;min-height:46px;padding:0 12px;background:none;border:0;pointer-events:none}
+  .oc-workbench-backdrop[data-kind="director"] .oc-workbench-actions{pointer-events:auto}
+  .oc-workbench-backdrop[data-kind="director"] .oc-workbench-title-text{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .oc-workbench-backdrop[data-kind="director"] .oc-header{padding-right:102px}
   /* auto, not hidden: the embedded editor's natural content height (built for
      a graph node that grows to fit it) can exceed a modest 92vh window on a
      short viewport. Clipping it with overflow:hidden would silently strand
@@ -68,18 +75,22 @@ export const WORKBENCH_STYLES = `
   .oc-node-shell-actions>button{flex:1 1 0}
   .oc-node-shell-secondary{padding:6px 10px;border-radius:6px;background:var(--oc-bg-control);border:1px solid var(--oc-border-default);color:var(--oc-text-primary);font-weight:600;cursor:pointer}
   .oc-node-shell-secondary:hover{border-color:${TOKENS.accent}}
-  .oc-node-shell-record{padding:6px 10px;border-radius:6px;background:var(--oc-bg-control);border:1px solid var(--oc-border-default);color:var(--oc-text-primary);font-weight:600;cursor:pointer;white-space:nowrap}
+  .oc-node-shell-record,.oc-node-shell-model-preview{padding:6px 10px;border-radius:6px;background:var(--oc-bg-control);border:1px solid var(--oc-border-default);color:var(--oc-text-primary);font-weight:600;cursor:pointer;white-space:nowrap}
   .oc-node-shell-record:hover:not(:disabled){border-color:${TOKENS.error};color:${TOKENS.error}}
   .oc-node-shell-record:disabled{opacity:.8;cursor:default;border-color:${TOKENS.error};color:${TOKENS.error}}
-  .oc-node-shell-record:focus-visible{outline:2px solid ${TOKENS.accent};outline-offset:2px}
-  .oc-node-shell-open{white-space:nowrap;padding:6px 10px;border-radius:6px;background:${TOKENS.accent};border:1px solid ${TOKENS.accent};color:#fff;font-weight:600;cursor:pointer;transition:filter .15s ease}
+  .oc-node-shell-model-preview:hover:not(:disabled){border-color:${TOKENS.accent}}
+  .oc-node-shell-model-preview[aria-pressed="true"]{background:${TOKENS.accentSolid};border-color:${TOKENS.accentSolid};color:#fff}
+  .oc-node-shell-model-preview:disabled{opacity:.6;cursor:default}
+  .oc-node-shell-record:focus-visible,.oc-node-shell-model-preview:focus-visible{outline:2px solid ${TOKENS.accent};outline-offset:2px}
+  .oc-node-shell-open{white-space:nowrap;padding:6px 10px;border-radius:6px;background:${TOKENS.accentSolid};border:1px solid ${TOKENS.accentSolid};color:#fff;font-weight:600;cursor:pointer;transition:filter .15s ease}
   .oc-node-shell-open:hover{filter:brightness(1.12)}
   .oc-node-shell-open:focus-visible{outline:2px solid ${TOKENS.accent};outline-offset:2px}
 
   /* Director node: status card, then the live inline editor
      (director/inline-view.js). While live, the card shrinks to one header
-     row and the editor takes the rest of the node. */
-  .oc-director-node{${HOST_THEME_VARS};display:flex;flex-direction:column;gap:6px;width:100%;height:100%;min-height:420px;container-type:inline-size}
+     row and the editor takes the rest of the node. contain:size keeps the
+     content from pushing the widget past the height ComfyUI gave it. */
+  .oc-director-node{${HOST_THEME_VARS};display:flex;flex-direction:column;gap:6px;width:100%;height:100%;min-height:0;contain:size;contain-intrinsic-height:400px;container-type:inline-size}
   .oc-director-node>.oc-node-shell{flex:1 1 auto;height:auto;min-height:124px}
   .oc-director-inline{display:none;flex:1 1 auto;min-height:0}
   .oc-director-inline>.majoor-omnicam{flex:1 1 auto;width:100%;min-width:0;min-height:0}
@@ -93,6 +104,7 @@ export const WORKBENCH_STYLES = `
   .oc-director-node[data-live="true"] .oc-node-shell-status{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .oc-director-node[data-live="true"] .oc-node-shell-actions{flex:none;margin:0 0 0 auto}
   .oc-director-node[data-live="true"] .oc-node-shell-open,
+  .oc-director-node[data-live="true"] .oc-node-shell-model-preview,
   .oc-director-node[data-live="true"] .oc-node-shell-record{padding:3px 10px;font-size:11px}
   .oc-director-node[data-live="true"] .oc-node-shell-progress{position:absolute;left:0;right:0;bottom:0;height:3px;border:none;border-radius:0}
   @container (max-width:520px){

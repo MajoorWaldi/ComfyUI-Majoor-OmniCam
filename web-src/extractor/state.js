@@ -9,6 +9,8 @@
 // -- which are genuinely fiddly, because STOPPING is not STOPPED and STOPPED
 // is not COMPLETED -- are testable without a browser.
 
+import { t } from "../i18n.js";
+import { stateLabel } from "../shared/state-labels.js";
 import { reconcileDisplayState } from "./queue/job-state.js";
 
 export const SOLVE_STATES = [
@@ -203,19 +205,19 @@ export function statusLabel(state) {
     case "SOLVING":
     case "RECONSTRUCTING":
     case "FINALIZING":
-      return `${state.solveState} ${percent}%`;
+      return `${stateLabel(state.solveState)} ${percent}%`;
     case "STOPPING":
     case "CANCELLING":
-      return `${state.solveState}…`;
+      return `${stateLabel(state.solveState)}…`;
     default:
-      return state.solveState;
+      return stateLabel(state.solveState);
   }
 }
 
 /** The progress block under the viewer. No ETA: V1 cannot honestly predict one. */
 export function progressLabel(state) {
-  if (!state.frameCount) return state.solveState === "IDLE" ? "Ready to track" : state.solveState;
-  return `${state.frame} / ${state.frameCount} frames`;
+  if (!state.frameCount) return state.solveState === "IDLE" ? t("Ready to track") : stateLabel(state.solveState);
+  return t("{frame} / {count} frames", { frame: state.frame, count: state.frameCount });
 }
 
 export function appliedLabel(state) {

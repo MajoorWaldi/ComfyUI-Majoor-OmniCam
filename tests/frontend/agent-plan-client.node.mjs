@@ -18,21 +18,23 @@ function ok(payload) {
   return { ok: true, status: 200, json: async () => payload };
 }
 
-test("requestPlan POSTs session_id/instruction/provider and never a credential", async () => {
-  const api = makeApi(() => ok({ ok: true, plan_id: "plan_1", changes: [] }));
-  await requestPlan(api, {
+test("requestPlan POSTs the instruction and its bounds, and nothing about a model", async () => {
+  const api = makeApi(() => ok({ ok: true, request_id: "req_1" }));
+  const result = await requestPlan(api, {
     sessionId: "sess_1",
     instruction: "lower the camera",
-    provider: { id: "ollama", model: "qwen3" },
+    maxPlannerSteps: 6,
+    maxOutputTokens: 4096,
   });
+  assert.equal(result.request_id, "req_1");
   const call = api.calls[0];
   assert.equal(call.url, "/majoor/omnicam/agent/v1/plan");
   assert.deepEqual(call.body, {
     session_id: "sess_1",
     instruction: "lower the camera",
-    provider: { id: "ollama", model: "qwen3" },
+    max_planner_steps: 6,
+    max_output_tokens: 4096,
   });
-  assert.equal("credential" in call.body, false);
 });
 
 test("applyPlan POSTs only plan_id", async () => {

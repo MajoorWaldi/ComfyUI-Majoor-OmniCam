@@ -1,5 +1,8 @@
 # OmniCam Release Audit — Agent v1 final hardening
 
+> Dated report. The Agent providers, their secret store and the DPVO worker it
+> mentions were removed after 0.4.1.
+
 **Audited SHA:** `7223b03eef9d4a27acdddf28d6a80dbb66061bdd` (branch
 `fix/agent-v1-final-security-audit`, based on `main` @ `eac318354d167e17f05a0a8223ed32799d2749fa`)
 **Date:** 2026-09-13

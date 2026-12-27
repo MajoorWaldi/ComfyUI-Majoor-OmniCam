@@ -11,7 +11,6 @@ export const RECONSTRUCTION_STATES = [
   "FUSE_VIEWS",
   "ANALYZE_LAYOUT",
   "FIT_BLOCKOUT",
-  "COMPLETE_OBJECTS",
   "BUILD_REFERENCE",
   "SAVE_ASSETS",
   "FINALIZING",
@@ -30,7 +29,6 @@ export const ACTIVE_STATES = new Set([
   "FUSE_VIEWS",
   "ANALYZE_LAYOUT",
   "FIT_BLOCKOUT",
-  "COMPLETE_OBJECTS",
   "BUILD_REFERENCE",
   "SAVE_ASSETS",
   "FINALIZING",
@@ -38,10 +36,8 @@ export const ACTIVE_STATES = new Set([
 
 export function initialReconstructionSettings() {
   return {
-    provider: "comfy_moge",
     mode: "geometry",
     quality: "balanced",
-    checkpoint: "auto",
     triangle_budget: 120000,
     discontinuity_threshold: 0.04,
     scene_scale: 1.0,

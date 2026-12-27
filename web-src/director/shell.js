@@ -12,6 +12,7 @@ import { DirectorRuntime } from "./runtime.js";
 import { attachDirectorApi } from "../director-api/index.js";
 import { createDirectorAgentBridge } from "../agent/bridge.js";
 import { watchGraphConnections } from "../graph-connection-watch.js";
+import { onDirectorWrite } from "../shared/director-signal.js";
 import { createNodeShell } from "../workbench/node-shell.js";
 import { workbenchSessions } from "../workbench/session-manager.js";
 import { directorPlayblastSource } from "../monitor/reference-source.js";
@@ -23,7 +24,7 @@ const MIN_WIDGET_HEIGHT = 420;
 const RECORD_NOTICE_MS = 6000;
 
 function hideInternalWidgets(node) {
-  for (const name of ["state_json", "recording_path", "card_asset"]) {
+  for (const name of ["state_json", "recording_path", "card_asset", "agent_request", "scene_edit"]) {
     const widget = node.widgets?.find((w) => w.name === name);
     if (!widget) continue;
     widget.computeSize = () => [0, -4];
@@ -43,7 +44,7 @@ function updateShell(runtime) {
   runtime.shell?.setDirty(snapshot.isDirty);
   runtime.shell?.setMeta(metaParts.join("  |  "));
   runtime.shell?.setStatus(
-    runtime.recordNotice || `${snapshot.cameraCount} ${t("cameras")}  |  ${snapshot.objectCount} ${t("objects")}`,
+    runtime.recordNotice || `${snapshot.cameraCount} ${snapshot.cameraCount === 1 ? t("camera") : t("cameras")}  |  ${snapshot.objectCount} ${snapshot.objectCount === 1 ? t("object") : t("objects")}`,
   );
   // Live-mirrors onto the open workbench's own top bar, if one is mounted
   // right now (DirectorInlineView.expand() sets/clears this ref).
@@ -155,6 +156,15 @@ async function recordPlayblast(runtime) {
   }
 }
 
+/** The node's Model preview button: toggles it in the live inline editor, brought up first if needed. */
+async function toggleShellModelPreview(runtime) {
+  const ui = await runtime.inlineView.show();
+  if (!ui) return;
+  await ui.webglReady;
+  const { toggleModelPreview } = await import("./model-preview.js");
+  await toggleModelPreview(ui);
+}
+
 export function attachDirectorShell(node) {
   if (node.__majoorOmniCamDirectorRuntime) return node.__majoorOmniCamDirectorRuntime;
 
@@ -180,6 +190,7 @@ export function attachDirectorShell(node) {
     container: inlineHost,
     onLiveChange: (live) => {
       widgetRoot.dataset.live = String(live);
+      if (!live) runtime.shell?.setModelPreview(false);
       updateShell(runtime);
     },
     onRetire: (ui) => refreshDirectorPreview(runtime, ui),
@@ -193,6 +204,9 @@ export function attachDirectorShell(node) {
     onOpen: (event) => { void inlineView.expand(event.currentTarget); },
     secondaryLabel: t("LIVE VIEW"),
     onSecondary: () => { void inlineView.show(); },
+    modelPreviewLabel: t("Model preview"),
+    modelPreviewTitle: t("Show exactly what the playblast will record"),
+    onModelPreview: () => { void toggleShellModelPreview(runtime); },
     recordLabel: t("● REC"),
     recordTitle: t("Record the playblast without opening the editor"),
     onRecord: () => { void recordPlayblast(runtime); },
@@ -204,6 +218,7 @@ export function attachDirectorShell(node) {
     shell.setRecording(true, `${frame}/${total}`);
     shell.setProgress(frame / total);
   });
+  runtime.addEventListener("modelpreviewchange", (event) => shell.setModelPreview(event.detail.active));
   widgetRoot.append(shell.root, inlineHost);
   const appStyles = document.createElement("style");
   appStyles.textContent = DIRECTOR_APP_MODE_STYLES;
@@ -212,6 +227,8 @@ export function attachDirectorShell(node) {
   runtime.addEventListener("statechange", () => updateShell(runtime));
   runtime.addEventListener("statuschange", () => updateShell(runtime));
   runtime.addEventListener("upstreamchange", () => updateShell(runtime));
+  // Edits made on the node's own widgets only reach the scene through a write.
+  onDirectorWrite(node, () => updateShell(runtime));
 
   node.__majoorOmniCamDirectorRuntime = runtime;
   node.addDOMWidget("majoor_omnicam_director_shell", "omnicam", widgetRoot, {

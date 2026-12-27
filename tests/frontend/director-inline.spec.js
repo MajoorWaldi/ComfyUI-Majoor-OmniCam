@@ -291,3 +291,35 @@ test("while a recording runs the panel's resize leaves the canvas at the recordi
   expect(result.retired).toBe(false);
   expect(result.afterRecording).not.toEqual([1280, 720]);
 });
+
+test("the node's Model preview button shows the recorded image without opening the editor", async ({ page }) => {
+  await mount(page);
+  const button = page.locator("#host-a .oc-node-shell-model-preview");
+  const active = () => page.evaluate(() => Boolean(window.omnicamNodeA.__majoorOmniCam.modelPreview));
+
+  await expect(button).toHaveText("Model preview");
+  await button.click();
+  await expect(button).toHaveAttribute("aria-pressed", "true");
+  expect(await active()).toBe(true);
+  await expect(page.locator("#host-a .oc-inline-bar")).toBeHidden();
+  await expect(page.locator("#host-b .oc-node-shell-model-preview")).toHaveAttribute("aria-pressed", "false");
+  await expect(page.locator(".oc-workbench-backdrop")).toHaveCount(0);
+
+  await button.click();
+  await expect(button).toHaveAttribute("aria-pressed", "false");
+  expect(await active()).toBe(false);
+  await expect(page.locator("#host-a .oc-inline-bar")).toBeVisible();
+
+  // Left from inside the editor: the node's button follows.
+  await button.click();
+  await expect(button).toHaveAttribute("aria-pressed", "true");
+  await page.locator("#host-a .oc-inline-bar").evaluate((bar) => bar.closest(".majoor-omnicam").focus());
+  await page.keyboard.press("Escape");
+  await expect(button).toHaveAttribute("aria-pressed", "false");
+
+  // A retired node comes back without the preview.
+  await button.click();
+  await expect(button).toHaveAttribute("aria-pressed", "true");
+  await page.evaluate(() => window.omnicamNodeA.__majoorOmniCam.runtime.inlineView.hide());
+  await expect(button).toHaveAttribute("aria-pressed", "false");
+});

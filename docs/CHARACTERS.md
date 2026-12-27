@@ -95,6 +95,10 @@ local quaternions `[x, y, z, w]`.
   clip's natural end".
 * Embedded root translation is ignored — world movement stays the Director
   object transform / path.
+* A motion may hold a `then` list of further clips. Each takes over at its own
+  `start_frame`, blending in over 0.2 s. The Motion fields edit the one playing
+  at the playhead. `object.perform` writes these lists.
+* Animals carry the same `motion` block and Motion fields, but no pose or rig map.
 * **Pose editing and an active motion clip are mutually exclusive.** Setting a
   clip clears any FK joint overrides. **Bake current frame to pose** samples the
   live mixer pose, maps it to canonical joints, clears the motion and enters
@@ -136,14 +140,13 @@ skin / bone hierarchy, and `auto_map_bones()` must resolve every required
 
 Kenney's *Blocky* / *Mini Characters* only carry a 7-bone stylised rig, so they
 install as animated **proxy props** (`character-proxy`), never as rigged
-characters. The illustrative rig maps in `catalog.default.json` are never
-trusted for a downloaded file. Generated tags are factual only (`human`,
+characters. Generated tags are factual only (`human`,
 `character`, `proxy`, `kenney`, `animated`) — sex and gender are never
 inferred. Animation clip ids come from real embedded clip names; unknown names
 get no guessed semantic tags.
 
 For a full-humanoid character with a large animation set, use
-`--character-dir <folder>` (or the Director → ASSETS folder button) on a pack
+`--character-dir <folder>` on a pack
 you downloaded yourself (Quaternius *Universal Animation Library*, etc. — QAL
 forbids automatic download). Each `.glb` / `.fbx` is inspected by the same
 skeleton reader; only files that map every `OMNICAM_HUMANOID_V1` joint install

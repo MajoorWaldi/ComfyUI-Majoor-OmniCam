@@ -24,7 +24,7 @@ server_stub = types.ModuleType("server")
 
 
 class _PromptServer:
-    instance = types.SimpleNamespace(routes=web.RouteTableDef())
+    instance = types.SimpleNamespace(routes=web.RouteTableDef(), app=web.Application())
 
 
 server_stub.PromptServer = _PromptServer

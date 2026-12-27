@@ -34,9 +34,11 @@ import dataclasses
 import hashlib
 import json
 import math
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 from typing import Any
 
+from ...core.camera_semantics import MODEL_UNIT
+from ...core.managed_paths import is_plain_relative
 from ..errors import ReconAssetLibraryInvalidError
 from .poses import select_pose
 from .types import AssetEntry, AssetPlacement
@@ -69,21 +71,30 @@ def resolve_library_root(input_root: Path | str | None = None) -> Path:
         ) from exc
 
 
+def _contained(root: Path, relative: str) -> Path:
+    """``relative`` resolved below ``root``, or an error.
+
+    The text is checked before the disk is touched, so the error never reveals
+    whether a path outside the folder exists.
+    """
+    if not is_plain_relative(relative) or ":" in relative:
+        raise ReconAssetLibraryInvalidError(
+            f"{relative!r} must be a relative path inside the managed asset library folder "
+            f"(input/{_ANNOTATED_PREFIX})"
+        )
+    root = root.resolve()
+    resolved = (root / PureWindowsPath(relative).as_posix()).resolve()
+    if not resolved.is_relative_to(root):
+        raise ReconAssetLibraryInvalidError(f"{relative!r} links outside the managed asset library folder")
+    return resolved
+
+
 class AssetLibrary:
     """A loaded ``library.json`` plus its on-disk root."""
 
-    @classmethod
-    def _rooted(cls, root: Path, template: AssetLibrary) -> AssetLibrary:
-        """A copy of ``template`` with a different on-disk root (for staging)."""
-        obj = cls.__new__(cls)
-        obj.root = root
-        obj.name = template.name
-        obj.version = template.version
-        obj.entries = template.entries
-        return obj
-
-    def __init__(self, root: Path, manifest: dict[str, Any]) -> None:
+    def __init__(self, root: Path, manifest: dict[str, Any], folder: str = "") -> None:
         self.root = root
+        self._ref_prefix = "/".join((_ANNOTATED_PREFIX, *PureWindowsPath(folder).parts))
         self.name = str(manifest.get("name", "asset library"))
         self.version = int(manifest.get("version", 1))
         raw_assets = manifest.get("assets")
@@ -101,6 +112,10 @@ class AssetLibrary:
                 entry = AssetEntry.from_dict(semantic_class, data)
             except ValueError as exc:
                 raise ReconAssetLibraryInvalidError(str(exc)) from exc
+            for rel in entry.glb_candidates():
+                if not rel.lower().endswith(".glb"):
+                    raise ReconAssetLibraryInvalidError(f"asset {semantic_class!r}: {rel!r} is not a .glb file")
+                _contained(root, rel)
             entries[entry.semantic_class.lower()] = entry
         self.entries = entries
 
@@ -191,8 +206,9 @@ class AssetLibrary:
             source_object_id=str(object_id),
             semantic_class=entry.semantic_class,
             category=entry.category,
-            asset_ref=f"{_ANNOTATED_PREFIX}/{rel} [input]",
-            position=(float(position[0]), float(position[1]), float(position[2])),
+            asset_ref=f"{self._ref_prefix}/{rel} [input]",
+            # The fitted box is centred on its position; a model stands on its own.
+            position=(float(position[0]), float(position[1]) - box[1] / 2, float(position[2])),
             rotation=(0.0, yaw, 0.0),
             size=scale,
             pose=pose,
@@ -224,63 +240,30 @@ class AssetLibrary:
             sx = sy = sz = ry
         else:  # uniform
             sx = sy = sz = min(rx, ry, rz)
-        u = float(unit_scale)
+        # The Director normalises every model so its largest side is MODEL_UNIT.
+        u = float(unit_scale) * max(base_size) / MODEL_UNIT
         out = (sx * u, sy * u, sz * u)
         if any(not math.isfinite(v) or v <= 0.0 for v in out):
             return (max(1e-3, box[0]), max(1e-3, box[1]), max(1e-3, box[2]))
         return out
 
 
-def stage_custom_library(library: AssetLibrary, input_root: Path | str | None = None) -> AssetLibrary:
-    """Copy a library that lives outside the managed folder into
-    ``<input>/majoor_omnicam/blockout_library/_staged/<token>/`` and return a
-    handle rooted there.
-
-    ``AssetLibrary.resolve`` always emits ``majoor_omnicam/blockout_library/<rel>
-    [input]`` references, so an out-of-tree library would otherwise produce
-    unloadable GLB paths (or silently hit a same-named prop in the default
-    folder). Staging keeps the annotated-input contract intact and preserves the
-    read restrictions -- nothing outside ``library.root`` is ever copied.
-    """
-    managed_default = resolve_library_root(input_root)
-    try:
-        library.root.relative_to(managed_default)
-        return library  # already inside the managed folder
-    except ValueError:
-        pass
-    staged_root = (managed_default / "_staged" / library.identity_token().split(":")[-1]).resolve()
-    for rel in sorted({r for e in library.entries.values() for r in e.glb_candidates()}):
-        src = (library.root / rel).resolve()
-        try:
-            src.relative_to(library.root.resolve())
-        except ValueError:
-            continue  # never copy a path that escapes the library root
-        if not src.is_file():
-            continue
-        dst = staged_root / rel
-        dst.parent.mkdir(parents=True, exist_ok=True)
-        if not dst.is_file() or dst.stat().st_size != src.stat().st_size:
-            import shutil
-
-            shutil.copyfile(src, dst)
-    return AssetLibrary._rooted(staged_root, library)
-
-
 def load_asset_library(
-    root: Path | str | None = None,
+    folder: str = "",
     *,
     input_root: Path | str | None = None,
 ) -> AssetLibrary:
-    """Read ``library.json`` from ``root`` (or the resolved default). Raises
+    """Read ``library.json`` from the managed library folder, or from its
+    sub-folder ``folder``. Raises
     :class:`ReconAssetLibraryInvalidError` when the manifest is absent or
     malformed -- callers gate on :meth:`AssetLibrary.status` for the softer
     "installed but empty" case."""
-    resolved = Path(root).resolve() if root is not None else resolve_library_root(input_root)
+    resolved = _contained(resolve_library_root(input_root), folder)
     manifest_path = resolved / MANIFEST_NAME
     if not manifest_path.is_file():
         raise ReconAssetLibraryInvalidError(
             f"no {MANIFEST_NAME} at {resolved}. Run scripts/fetch_blockout_library.py "
-            "or point recon_asset_library_path at your own library."
+            "or name a sub-folder holding your own library in recon_asset_library_path."
         )
     try:
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
@@ -288,4 +271,4 @@ def load_asset_library(
         raise ReconAssetLibraryInvalidError(f"{manifest_path}: {exc}") from exc
     if not isinstance(manifest, dict):
         raise ReconAssetLibraryInvalidError(f"{manifest_path}: top level must be an object")
-    return AssetLibrary(resolved, manifest)
+    return AssetLibrary(resolved, manifest, folder)

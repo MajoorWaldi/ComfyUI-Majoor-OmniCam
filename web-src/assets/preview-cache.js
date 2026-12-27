@@ -14,7 +14,7 @@ export function previewKey(definition) {
   return `${definition.id}::${fingerprint}::${definition.version ?? 2}`;
 }
 
-export function createPreviewCache({ max = 96 } = {}) {
+export function createPreviewCache({ max = 2000 } = {}) {
   const entries = new Map(); // key -> url, iteration order == LRU order
 
   return {

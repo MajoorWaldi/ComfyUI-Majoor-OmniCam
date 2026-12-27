@@ -6,7 +6,7 @@ from omnicam.core.track import OmniCamTrack
 def test_default_track_is_valid():
     track = OmniCamTrack.from_dict({})
     assert track.fps == 24
-    assert track.render_mode == "graybox"
+    assert track.render_mode == "solid"
     assert track.duration_frames > 0
     assert len(track.keyframes) == 1
 

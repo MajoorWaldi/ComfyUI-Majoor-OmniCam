@@ -2,6 +2,7 @@ import { SEQUENCE_TARGET, defaultSequence, sanitizeSequence } from "./sequence.j
 import { sanitizeMotionState } from "../motion-tracks/state.js";
 import { sanitizeAnnotation, sanitizeTags } from "../assets/labels.js";
 import { sanitizeCharacterBlock } from "../assets/character/pose-state.js";
+import { keepPlayblastFresh, migrateDisplay } from "./display-modes.js";
 import { DEFAULT_TIMING_WEIGHT, MAX_TIMING_WEIGHT, MIN_TIMING_WEIGHT } from "./camera-path-timing.js";
 
 // A key's optional `timing.weight` (plan section 14.2) is dropped entirely
@@ -433,18 +434,16 @@ export function defaultState() {
   const camera = defaultCamera();
   const keyframes = [{ frame: 0, camera: cloneCamera(camera), interpolation: "ease" }];
   return {
-    schema_version: 1, fps: 24, duration_frames: 120, width: 1280, height: 720, render_mode: "graybox", camera, keyframes,
+    schema_version: 1, fps: 24, duration_frames: 120, width: 1280, height: 720, render_mode: "solid", camera, keyframes,
     cameras: [{ id: "camera_1", name: "Camera 1", color: "#4aa3ef", camera: cloneCamera(camera), keyframes }], active_camera_id: "camera_1", playblast_camera_id: "camera_1",
     objects: [
       { id: "subject", type: "card", name: "Subject Card", position: [0, 1.5, 0], rotation: [0, 0, 0], size: [2, 3, 0.01], material_mode: "textured", color: "#8c929b", keyframes: [], enabled: true, asset: "" },
       { id: "sun_light", type: "sun_light", name: "Sun light", position: [5.0, 8.5, 4.0], rotation: [-55, 35, 0], size: [1, 1, 1], color: "#fff6ec", intensity: 2.2, cast_shadow: true, light_role: "auto", keyframes: [], enabled: true },
     ],
-    metadata: {}, guides: true, burn_in: false, speed_heatmap: false, playblast_grid: false, playblast_labels: false, playblast_resolution: "output", playblast_quality: "balanced", guide_capture_style: "auto", card_fit: "contain", card_asset: "", reference_index: 0,
+    metadata: {}, guides: true, burn_in: false, speed_heatmap: false, playblast_labels: false, playblast_resolution: "output", playblast_quality: "balanced", guide_capture_style: "clay", guide_depth_cues: false, card_fit: "contain", card_asset: "", reference_index: 0,
     // Interactive inspection defaults to the recovered source texture (the plan's
-    // "interactive layout inspection may use Source Texture"); omni_ref conditioning
-    // playblasts force Neutral regardless of this value (see viewport/resources.js's
-    // cleanCapture check), so this default never leaks a textured proxy into a
-    // conditioning reference.
+    // "interactive layout inspection may use Source Texture"). It never reaches a
+    // grey layout video, which paints every surface neutral.
     reconstruction_appearance: "source_texture",
     point_density: "balanced", point_spread: "all_views", point_color: "#cbd5e1", viewport_bg_color: "#121212", viewport_bg_image: "", viewport_bg_sequence: [],
     show_grid: true, show_radar: true, show_camera_paths: true, show_camera_gizmos: true, show_look_at: true, show_helper_axes: true, show_gizmo: true, show_wireframe: false, show_vertices: false, backface_culling: false, select_mode: "object",
@@ -644,14 +643,17 @@ export function sanitizeState(raw) {
   out.agent_height = Math.round(boundedNumber(out.agent_height, PANEL_LAYOUT.agentHeight.default, PANEL_LAYOUT.agentHeight.min, PANEL_LAYOUT.agentHeight.max));
   out.maximized_camera_id = typeof out.maximized_camera_id === "string" ? out.maximized_camera_id : null;
   out.safe_areas = Boolean(out.safe_areas); out.resolution_gate = Boolean(out.resolution_gate);
-  out.aspect_ratio = ["auto", "16:9", "4:3", "1:1", "9:16", "2.39:1"].includes(out.aspect_ratio) ? out.aspect_ratio : "auto"; out.auto_key = Boolean(out.auto_key); out.playblast_grid = Boolean(out.playblast_grid); out.playblast_labels = Boolean(out.playblast_labels); out.playblast_resolution = ["viewport", "half", "output", "double"].includes(out.playblast_resolution) ? out.playblast_resolution : "output"; out.playblast_quality = ["low", "balanced", "high"].includes(out.playblast_quality) ? out.playblast_quality : "balanced"; out.reference_index = Math.max(0, Number(out.reference_index || 0)); out.view_mode = ["camera", "perspective", "iso", "front", "back", "top", "right", "left", "bottom"].includes(out.view_mode) ? out.view_mode : "perspective"; out.camera_view_visible = out.camera_view_visible !== false;
+  out.aspect_ratio = ["auto", "16:9", "4:3", "1:1", "9:16", "2.39:1"].includes(out.aspect_ratio) ? out.aspect_ratio : "auto"; out.auto_key = Boolean(out.auto_key); out.playblast_labels = Boolean(out.playblast_labels); out.playblast_resolution = ["viewport", "half", "output", "double"].includes(out.playblast_resolution) ? out.playblast_resolution : "output"; out.playblast_quality = ["low", "balanced", "high"].includes(out.playblast_quality) ? out.playblast_quality : "balanced"; out.reference_index = Math.max(0, Number(out.reference_index || 0)); out.view_mode = ["camera", "perspective", "iso", "front", "back", "top", "right", "left", "bottom"].includes(out.view_mode) ? out.view_mode : "perspective"; out.camera_view_visible = out.camera_view_visible !== false;
   // The MotionScene omnicam/reconstruction produces never sets this field (it
   // isn't part of the canonical schema), so every freshly-adopted reconstruction
   // falls through to this default -- source_texture, so it doesn't render as an
   // untextured grey proxy the moment it lands in Director.
   out.reconstruction_appearance = ["neutral", "source_texture"].includes(out.reconstruction_appearance) ? out.reconstruction_appearance : "source_texture";
   const editorViews = defaultEditorViews(); out.editor_views = Object.fromEntries(Object.entries(editorViews).map(([name, camera]) => [name, cloneCamera(out.editor_views?.[name] || camera)]));
-  return sanitizeMotionState(out);
+  const converted = migrateDisplay(out, raw);
+  const clean = sanitizeMotionState(out);
+  if (converted) keepPlayblastFresh(clean);
+  return clean;
 }
 
 

@@ -263,3 +263,17 @@ def test_package_never_imports_itself_by_absolute_name() -> None:
         "omnicam/ must import itself with relative imports only; found:\n  "
         + "\n  ".join(offenders)
     )
+
+
+def test_the_scanned_archive_is_the_published_one() -> None:
+    workflow = _text(".github/workflows/publish_action.yml")
+    steps = [
+        "node pack",
+        "scripts/registry_package_audit.py node.zip",
+        "scripts/registry_yara_scan.py node.zip",
+        "scripts/compare_archives.py .registry-evidence/node.zip node.zip",
+        "node publish --token",
+    ]
+    positions = [workflow.index(step) for step in steps]
+    assert positions == sorted(positions)
+    assert "--warn-only" not in workflow

@@ -54,7 +54,7 @@ def moving(count=12, step=0.2):
 def test_builder_emits_schema_v1_track():
     track = build(moving())
     assert track["schema_version"] == 1
-    assert track["render_mode"] == "graybox"
+    assert track["render_mode"] == "solid"
     assert track["objects"] == []
     assert track["fps"] == 24
     assert track["duration_frames"] == 48
@@ -199,8 +199,8 @@ def test_fingerprint_is_json_safe():
 # ---------------------------------------------------------------------------
 
 def test_report_names_the_backend_the_keys_and_the_caveats():
-    report = build_report(build(moving(), backend="dpvo", confidence=0.98))
-    assert "dpvo" in report
+    report = build_report(build(moving(), backend="pycolmap", confidence=0.98))
+    assert "pycolmap" in report
     assert "camera keys" in report
     assert "98%" in report
     assert "relative" in report

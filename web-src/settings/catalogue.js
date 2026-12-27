@@ -27,7 +27,6 @@ export const SETTING_RENDER_MODE = "MajoorOmniCam.Defaults.RenderMode";
 export const SETTING_ENCODER = "MajoorOmniCam.Defaults.Encoder";
 export const SETTING_PLAYBLAST_RESOLUTION = "MajoorOmniCam.Defaults.PlayblastResolution";
 export const SETTING_PLAYBLAST_QUALITY = "MajoorOmniCam.Playblast.Quality";
-export const SETTING_PLAYBLAST_GRID = "MajoorOmniCam.Defaults.PlayblastGrid";
 export const SETTING_PLAYBLAST_LABELS = "MajoorOmniCam.Defaults.PlayblastLabels";
 export const SETTING_GUIDE_CAPTURE_STYLE = "MajoorOmniCam.Defaults.GuideCaptureStyle";
 
@@ -97,62 +96,10 @@ export const SETTING_UNDO_LIMIT = "MajoorOmniCam.History.Limit";
 export const SETTING_EXTRACTOR_BACKEND = "MajoorOmniCam.Extractor.DefaultBackend";
 export const SETTING_MONITOR_PROFILE = "MajoorOmniCam.Monitor.DefaultProfile";
 
-// Director Agent (design spec: OmniCam Agent v1 provider settings). The
-// Credential control is deliberately NOT registered here -- it lives in the
-// Director's Agent tab instead (web-src/agent/panel.js), backed directly by
-// the provider HTTP routes, because a ComfyUI settings entry always persists
-// its value through the ordinary setting setter and this repo cannot rely on
-// a custom non-persisting settings-dialog renderer across every supported
-// frontend version (1.48.7 through master).
+// Director Agent. The model is not a setting: it is the CLIP connected to the node.
 export const SETTING_AGENT_ENABLED = "MajoorOmniCam.Agent.Enabled";
-export const SETTING_AGENT_PROVIDER = "MajoorOmniCam.Agent.Provider";
-// MajoorOmniCam.Agent.Model / .BaseUrl were a single pair shared by every
-// provider: switching Provider left the previous provider's model id and
-// endpoint override in place, so an OpenAI proxy Base URL could silently
-// carry over onto Anthropic. Model/BaseUrl are now scoped per provider (see
-// AGENT_PROVIDERS / agentModelSettingId() / agentBaseUrlSettingId() below).
-// These two ids are kept only so settings.js can migrate a value left over
-// from before that split into the provider that was active when it was
-// saved; once migrated they are cleared and, like
-// MajoorOmniCam.Agent.PreviewBeforeApply before them, are simply inert if
-// anything is ever written back into them again.
-export const SETTING_AGENT_MODEL = "MajoorOmniCam.Agent.Model";
-export const SETTING_AGENT_BASE_URL = "MajoorOmniCam.Agent.BaseUrl";
 export const SETTING_AGENT_MAX_OUTPUT_TOKENS = "MajoorOmniCam.Agent.MaxOutputTokens";
 export const SETTING_AGENT_MAX_STEPS = "MajoorOmniCam.Agent.MaxPlannerSteps";
-// MajoorOmniCam.Agent.PreviewBeforeApply was removed (design spec Task 7):
-// Preview -> Apply is a mandatory safety invariant for the built-in Agent,
-// never a preference the LLM's mutation could bypass. A user with that key
-// still persisted from an older version simply has an inert, unregistered
-// setting value sitting in their ComfyUI storage -- harmless to leave there.
-export const SETTING_AGENT_TIMEOUT = "MajoorOmniCam.Agent.RequestTimeoutSeconds";
-
-/** Every Agent provider, and the distinct settings-category leaf segment
- * used for its own Model/Base URL pair (the settings dialog collapses
- * entries whose full category path -- including this last segment --
- * matches another entry, so each provider needs its own). */
-export const AGENT_PROVIDERS = [
-  { id: "ollama", settingKey: "Ollama", label: "Ollama" },
-  { id: "openai", settingKey: "OpenAI", label: "OpenAI" },
-  { id: "openai_compatible", settingKey: "OpenAICompatible", label: "OpenAI-compatible" },
-  { id: "anthropic", settingKey: "Anthropic", label: "Anthropic" },
-];
-
-function agentProvider(providerId) {
-  return AGENT_PROVIDERS.find((provider) => provider.id === providerId) || AGENT_PROVIDERS[0];
-}
-
-/** The Model setting id scoped to one provider -- e.g.
- * "MajoorOmniCam.Agent.Anthropic.Model" -- so switching Agent.Provider never
- * reuses another provider's model id. */
-export function agentModelSettingId(providerId) {
-  return `MajoorOmniCam.Agent.${agentProvider(providerId).settingKey}.Model`;
-}
-
-/** The Base URL setting id scoped to one provider, for the same reason. */
-export function agentBaseUrlSettingId(providerId) {
-  return `MajoorOmniCam.Agent.${agentProvider(providerId).settingKey}.BaseUrl`;
-}
 
 /** Shorthand for the many on/off preferences, which are otherwise identical. */
 function toggle(id, group, name, tooltip, defaultValue) {
@@ -165,10 +112,6 @@ function choice(id, group, name, tooltip, options, defaultValue) {
 
 function slider(id, group, name, tooltip, attrs, defaultValue) {
   return { id, category: [...CATEGORY, group, name], name, tooltip, type: "slider", attrs, defaultValue };
-}
-
-function text(id, group, name, tooltip, defaultValue = "") {
-  return { id, category: [...CATEGORY, group, name], name, tooltip, type: "text", defaultValue };
 }
 
 export function buildOmniCamSettings({
@@ -212,9 +155,13 @@ export function buildOmniCamSettings({
       "Output width applied to newly created Director nodes.", { min: 64, max: 4096, step: 16 }, 1280),
     slider(SETTING_HEIGHT, "Defaults", "Default height",
       "Output height applied to newly created Director nodes.", { min: 64, max: 4096, step: 16 }, 720),
-    choice(SETTING_RENDER_MODE, "Defaults", "Default proxy render mode",
-      "Render mode applied to newly created Director nodes.",
-      ["omni_ref", "graybox", "grid", "point_field", "wireframe", "card_grid", "beauty"], "graybox"),
+    choice(SETTING_RENDER_MODE, "Defaults", "Default view",
+      "How the viewport is drawn in newly created Director nodes. It never changes the recorded video.", [
+        { text: "Solid", value: "solid" },
+        { text: "Textured", value: "textured" },
+        { text: "Wireframe", value: "wireframe" },
+        { text: "Lit", value: "lit" },
+      ], "solid"),
     choice(SETTING_ENCODER, "Defaults", "Default playblast encoder",
       "WebCodecs is deterministic; realtime is the MediaRecorder fallback.", [
         { text: "WebCodecs (deterministic)", value: "auto" },
@@ -233,21 +180,19 @@ export function buildOmniCamSettings({
         { text: "Balanced", value: "balanced" },
         { text: "High", value: "high" },
       ], "balanced"),
-    toggle(SETTING_PLAYBLAST_GRID, "Defaults", "Keep the grid in the playblast",
-      "Records the floor grid into the playblast instead of hiding it for the capture.", false),
     toggle(SETTING_PLAYBLAST_LABELS, "Defaults", "Burn labels / annotations into the playblast",
       "Paints the viewport Labels overlay onto the recorded frames (they are hidden by default for a clean capture).", false),
-    choice(SETTING_GUIDE_CAPTURE_STYLE, "Defaults", "Default guide capture style",
-      "Material/lighting recipe applied only while recording a playblast -- independent of Viewport Shading. "
-      + "'Auto' records the current shading as-is.", [
-        { text: "Auto", value: "auto" },
-        { text: "Motion Proxy", value: "motion_proxy" },
-        { text: "Clay / White Model", value: "clay" },
-        { text: "Depth Rich", value: "depth_rich" },
-      ], "auto"),
+    choice(SETTING_GUIDE_CAPTURE_STYLE, "Defaults", "Default video for the model",
+      "What a playblast records in newly created Director nodes, whatever the view shows.", [
+        { text: "Grey layout", value: "clay" },
+        { text: "Depth", value: "depth_map" },
+        { text: "Contours", value: "edges" },
+        { text: "Lit render", value: "beauty_reference" },
+        { text: "Normals", value: "normal_map" },
+      ], "clay"),
 
     choice(SETTING_POINT_DENSITY, "Proxy", "Default point density",
-      "Point count of the omni-reference point field.",
+      "Point count of the depth cues.",
       ["none", "sparse", "balanced", "dense", "ultra"], "balanced"),
     choice(SETTING_POINT_SPREAD, "Proxy", "Default point spread",
       "How the reference points are distributed around the scene.", [
@@ -433,9 +378,10 @@ export function buildOmniCamSettings({
 
     choice(SETTING_EXTRACTOR_BACKEND, "Defaults", "Default extractor tracker",
       "Default tracking backend for OmniCam Extractor.", [
-        { text: "DPVO (Dense Point-Visual Odometry)", value: "dpvo" },
+        { text: "Auto (first one installed)", value: "auto" },
         { text: "PyColmap (SfM feature matching)", value: "pycolmap" },
-      ], "dpvo"),
+        { text: "OpenCV / SIFT (visual odometry)", value: "opencv_sift" },
+      ], "auto"),
     choice(SETTING_MONITOR_PROFILE, "Defaults", "Default monitor profile",
       "Default compilation profile for OmniCam Monitor.", [
         { text: "Wan 2.1 Native Camera (Trajectory/Plücker)", value: "wan_camera_native" },
@@ -449,24 +395,9 @@ export function buildOmniCamSettings({
         "Enables the OmniCam Director Agent panel. The external Agent Contract v1 bridge is a separate concern and stays available either way.", true),
       onChange: () => onAgentEnabledChange?.(),
     },
-    choice(SETTING_AGENT_PROVIDER, "Agent", "Provider",
-      "Provider used by the built-in Director Agent.", [
-        { text: "Ollama / local", value: "ollama" },
-        { text: "OpenAI", value: "openai" },
-        { text: "OpenAI-compatible / local", value: "openai_compatible" },
-        { text: "Anthropic", value: "anthropic" },
-      ], "ollama"),
-    ...AGENT_PROVIDERS.flatMap((provider) => [
-      text(agentModelSettingId(provider.id), "Agent", `${provider.label} model`,
-        `Model id used by the Agent planner when Provider is set to ${provider.label}.`),
-      text(agentBaseUrlSettingId(provider.id), "Agent", `${provider.label} base URL`,
-        `Optional endpoint override used when Provider is set to ${provider.label}.`),
-    ]),
     slider(SETTING_AGENT_MAX_OUTPUT_TOKENS, "Agent", "Max output tokens",
-      "Maximum provider output budget.", { min: 512, max: 32768, step: 512 }, 4096),
+      "Maximum tokens the connected language model generates per step.", { min: 512, max: 32768, step: 512 }, 4096),
     slider(SETTING_AGENT_MAX_STEPS, "Agent", "Max planner steps",
       "Maximum bounded Agent iterations.", { min: 1, max: 12, step: 1 }, 6),
-    slider(SETTING_AGENT_TIMEOUT, "Agent", "Provider timeout",
-      "Maximum provider request duration.", { min: 15, max: 300, step: 5 }, 120),
   ];
 }

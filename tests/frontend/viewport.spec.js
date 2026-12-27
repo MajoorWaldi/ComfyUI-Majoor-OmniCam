@@ -125,7 +125,7 @@ test("quick views and the compact axis tripod drive editor navigation", async ({
   expect(await page.evaluate(() => window.omnicamNode.__majoorOmniCam.__frameSelectionCalls)).toBe(1);
 });
 
-test("the studio look is editor-only unless the beauty mode asks for it", async ({ page }) => {
+test("only the Textured view is flat, and leaving it brings the studio light back", async ({ page }) => {
   await page.goto("/tests/frontend/director-mount.html");
   await page.waitForFunction(() => document.querySelector("#status")?.textContent !== "loading", null, { timeout: 15000 });
 
@@ -133,31 +133,21 @@ test("the studio look is editor-only unless the beauty mode asks for it", async 
     const ui = window.omnicamNode.__majoorOmniCam;
     await ui.webglReady;
     const viewport = ui.webgl;
-    const shoot = (mode, cleanCapture) => {
+    const shoot = (mode) => {
       viewport.render({ ...ui.state, render_mode: mode }, ui.camera, new Map(), 256, 256,
-        new Map(), 0, cleanCapture, "camera", "subject", null);
+        new Map(), 0, false, "camera", "subject", null);
       return {
         studio: viewport.studioEnabled,
         toneMapped: viewport.renderer.toneMapping !== 0,
         lit: !!viewport.scene.environment,
       };
     };
-    return {
-      editing: shoot("omni_ref", false),
-      neutralCapture: shoot("omni_ref", true),
-      beautyCapture: shoot("beauty", true),
-      backEditing: shoot("omni_ref", false),
-    };
+    return { solid: shoot("solid"), textured: shoot("textured"), lit: shoot("lit") };
   });
-
-  // Editing is always lit, whatever the proxy mode is set to.
-  expect(probe.editing).toEqual({ studio: true, toneMapped: true, lit: true });
-  // A neutral proxy capture must record flat: no IBL, no tone mapping.
-  expect(probe.neutralCapture).toEqual({ studio: false, toneMapped: false, lit: false });
-  // Only the explicit beauty mode keeps the look during a capture.
-  expect(probe.beautyCapture).toEqual({ studio: true, toneMapped: true, lit: true });
-  // And the editor gets its look back afterwards.
-  expect(probe.backEditing).toEqual({ studio: true, toneMapped: true, lit: true });
+  const on = { studio: true, toneMapped: true, lit: true };
+  expect(probe.solid).toEqual(on);
+  expect(probe.textured).toEqual({ studio: false, toneMapped: false, lit: false });
+  expect(probe.lit).toEqual(on);
 });
 
 test("path smoothing survives the state.keyframes alias sync", async ({ page }) => {

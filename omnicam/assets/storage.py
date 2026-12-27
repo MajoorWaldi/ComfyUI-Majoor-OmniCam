@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
+from ..core.managed_paths import is_plain_relative
 from .errors import AssetError
 
 LIBRARY_SUBDIR = ("omnicam", "library")
@@ -24,6 +25,7 @@ LIBRARY_FOLDERS = (
     "props",
     "environments",
     "vehicles",
+    "animals",
     "poses",
     "animations",
     "thumbnails",
@@ -53,14 +55,15 @@ def resolve_library_root(input_root: Path | str | None = None) -> Path:
 def resolve_within(root: Path, relative: str | Path) -> Path:
     """Resolve ``relative`` under ``root`` or raise. The result is guaranteed to
     be ``root`` itself or a descendant -- symlinks and ``..`` cannot escape."""
-    root = root.resolve()
-    candidate = (root / Path(str(relative).replace("\\", "/"))).resolve()
-    if candidate != root and root not in candidate.parents:
-        raise AssetError(
-            f"path escapes the managed asset library: {relative!r}",
-            code="ASSET_FILE_INVALID",
-        )
-    return candidate
+    if is_plain_relative(str(relative)):
+        root = root.resolve()
+        candidate = (root / Path(str(relative).replace("\\", "/"))).resolve()
+        if candidate == root or root in candidate.parents:
+            return candidate
+    raise AssetError(
+        f"path escapes the managed asset library: {relative!r}",
+        code="ASSET_FILE_INVALID",
+    )
 
 
 def user_catalog_path(input_root: Path | str | None = None) -> Path:

@@ -10,6 +10,7 @@ save_glb(vertices, faces, filepath=None, metadata=None,
 
 from __future__ import annotations
 
+import inspect
 import json
 import re
 import time
@@ -85,17 +86,17 @@ def write_reconstruction_assets(
 
     target_dir.mkdir(parents=True, exist_ok=True)
     glb_path = target_dir / "environment.glb"
-    # Deliberately not reconstruction.json: that name belongs to the cache
-    # manifest written by omnicam.reconstruction.cache, which would clobber this.
     json_path = target_dir / "asset.json"
 
     pil_texture = _convert_texture_to_pil(mesh.texture)
 
+    takes_normals = True
     if save_glb_fn is None:
         try:
             from comfy_extras.nodes_save_3d import save_glb
 
             save_glb_fn = save_glb
+            takes_normals = "normals" in inspect.signature(save_glb).parameters
         except Exception as exc:  # pragma: no cover
             raise RuntimeError(f"Could not import comfy_extras.nodes_save_3d.save_glb: {exc}") from exc
 
@@ -119,7 +120,7 @@ def write_reconstruction_assets(
     # texture; a reconstruction always embeds the source photo, so this is a
     # normally-lit PBR material regardless of an unlit=True flag -- and
     # without a NORMAL accessor that renders solid black. Pass normals, not
-    # unlit.
+    # unlit. ComfyUI 0.31 cannot store them; viewers then shade each face flat.
     save_glb_fn(
         vertices=verts,
         faces=faces,
@@ -127,7 +128,7 @@ def write_reconstruction_assets(
         metadata=metadata,
         uvs=uvs,
         texture_image=pil_texture,
-        normals=normals,
+        **({"normals": normals} if takes_normals else {}),
     )
 
     manifest_data = {

@@ -30,7 +30,7 @@ def test_default_catalog_loads_and_is_self_consistent(tmp_path):
 
 def test_get_and_find(tmp_path):
     catalog = load_catalog(tmp_path, include_legacy=False)
-    assert catalog.get("omnicam.character.human_neutral_01").name == "Human Neutral 01"
+    assert catalog.get("omnicam.character.human_neutral_01").name == "Human Neutral"
     assert catalog.find("nope") is None
     with pytest.raises(AssetNotFoundError):
         catalog.get("nope")

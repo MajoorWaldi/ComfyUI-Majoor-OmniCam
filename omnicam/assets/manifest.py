@@ -188,3 +188,14 @@ def prune_missing_assets(input_root: Path | str | None) -> list[str]:
         if removed:
             _write_rows(input_root, kept)
         return removed
+
+
+def prune_orphan_thumbnails(input_root: Path | str | None) -> int:
+    """Delete generated previews no catalog row uses any more."""
+    folder = ensure_library_tree(input_root) / "thumbnails"
+    with _CATALOG_LOCK:
+        used = {Path(definition.thumbnail).name for definition in load_catalog(input_root).all() if definition.thumbnail}
+        orphans = [path for path in folder.iterdir() if path.is_file() and path.name not in used]
+        for path in orphans:
+            path.unlink(missing_ok=True)
+    return len(orphans)

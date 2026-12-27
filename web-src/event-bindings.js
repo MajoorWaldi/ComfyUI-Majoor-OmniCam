@@ -7,6 +7,7 @@ import { bindViewportSettings } from "./event-bindings/viewport-settings.js";
 import { bindPanelResize } from "./event-bindings/panel-resize.js";
 import { bindCameraPathDraw } from "./event-bindings/camera-path-draw.js";
 import { bindSceneLibrary } from "./event-bindings/scene-library.js";
+import { bindPreviz } from "./event-bindings/previz.js";
 import { bindMotionTrackEvents } from "./motion-tracks/interactions.js";
 import { bindMotionCreation } from "./motion-tracks/creation.js";
 import { bindMotionPreview } from "./motion-tracks/preview.js";
@@ -29,6 +30,7 @@ export function bindEditorEvents(ui) {
   bindPanelResize(ui, signal);
   bindCameraPathDraw(ui, signal);
   bindSceneLibrary(ui, signal);
+  bindPreviz(ui, signal);
   bindEditorAndGlobal(ui, q, signal);
   bindDirectorChrome(ui, signal);
 }

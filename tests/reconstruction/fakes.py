@@ -10,7 +10,6 @@ import torch
 from omnicam.reconstruction.providers.base import (
     CancelToken,
     ProgressSink,
-    ProviderCapabilities,
 )
 from omnicam.reconstruction.settings import ReconstructionSettings
 from omnicam.reconstruction.types import GeometryEvidence, ReconstructionSource
@@ -40,27 +39,12 @@ class FakeReconstructionProvider:
         grid_size: int = 32,
         distance: float = 2.0,
         fov_deg: float = 60.0,
-        available: bool = True,
         fail: bool = False,
-        capabilities_metadata: dict | None = None,
     ) -> None:
         self.grid_size = grid_size
         self.distance = distance
         self.fov_deg = fov_deg
-        self.available = available
         self.fail = fail
-        self.capabilities_metadata = capabilities_metadata
-
-    def capabilities(self) -> ProviderCapabilities:
-        return ProviderCapabilities(
-            provider_id=self.provider_id,
-            available=self.available,
-            modes=["geometry", "layout"],
-            source_kinds=["annotated_input", "annotated_output"],
-            reason="" if self.available else "Fake provider intentionally disabled",
-            recommended=False,
-            metadata=self.capabilities_metadata if self.capabilities_metadata is not None else {"synthetic": True},
-        )
 
     def reconstruct(
         self,

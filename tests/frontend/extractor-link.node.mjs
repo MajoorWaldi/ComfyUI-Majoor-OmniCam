@@ -28,6 +28,7 @@ import {
   readCachedResult,
   statusLine,
 } from "../../web-src/extractor/result-cache.js";
+import { withConnections } from "./graph-double.mjs";
 
 const BASE_CAMERA = {
   fov: 53, roll: 0, camera_type: "perspective", zoom: 1, near: 0.01, far: 10000,
@@ -48,7 +49,7 @@ function extractorTrack(fingerprint = "fp-1", { fps = 30, duration = 90 } = {}) 
     keyframes: [key(0, [0, 0, 0]), key(45, [0, 0, -2]), key(89, [0, 0, -4])],
     objects: [],
     metadata: {
-      source: "omnicam_extractor", backend: "dpvo", confidence: 0.98,
+      source: "omnicam_extractor", backend: "pycolmap", confidence: 0.98,
       monocular_scale: true, extractor_fingerprint: fingerprint,
     },
   };
@@ -110,7 +111,7 @@ class FakeGraph {
   }
 
   add(id, type) {
-    const node = new FakeNode(id, type, this);
+    const node = withConnections(new FakeNode(id, type, this));
     this.nodes.set(id, node);
     return node;
   }
@@ -273,7 +274,7 @@ test("a node with nothing cached, or with junk cached, reads as empty", () => {
 
 test("the node status is one compact line, not the payload", () => {
   const line = statusLine(parseExtractorMessage(solvedMessage("fp-1")));
-  assert.equal(line, "DPVO · 90 f · 3 keys · Solver Coverage 98%");
+  assert.equal(line, "PYCOLMAP · 90 f · 3 keys · Solver Coverage 98%");
   assert.ok(!line.includes("keyframes"));
 });
 
