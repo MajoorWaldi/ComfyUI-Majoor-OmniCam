@@ -46,6 +46,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Asset Browser.
 - A character can play several clips in a row, each blending into the next.
 - The cars of the built-in kit have open windows and seats, so the driver shows.
+- The Director's viewer can be used in ComfyUI App Mode, with an adjustable height.
+- Agent results and finished or failed playblasts show as ComfyUI notifications,
+  and the Agent tab has an activity bar.
+- External Agents can read a versioned contract, target one exact Director and
+  recover the result of a transaction that timed out.
 - The Director Agent works inside a subgraph and shows its answer while it is
   written.
 
@@ -56,6 +61,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   which always records the playblast camera. Omni Ref, Card + Grid, Point Field,
   Grid Only, Motion Proxy, Depth Rich and the proxy presets are gone. Old
   workflows are converted when opened: most now record the grey layout.
+- The Comfy SDK launcher in `examples/sdk/` runs LTX 2.5 Layout to Render.
+- Scaling from the gizmo centre stays proportional, and rotating several objects
+  keeps each one's own orientation.
 - The empty Subject Card is hidden when a Set or an Agent adds models.
 - **Breaking:** OmniCam no longer loads models itself. The Extractor takes them
   from native loader nodes through three new inputs: `geometry_model`

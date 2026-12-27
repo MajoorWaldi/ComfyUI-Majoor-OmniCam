@@ -4,9 +4,24 @@ export async function waitForComfyCanvas(page) {
   await page.waitForFunction(() => {
     const app = window.comfyAPI?.app?.app;
     const canvas = app?.canvas?.canvas;
-    return app?.isGraphReady && canvas?.isConnected && canvas.getBoundingClientRect().width > 0;
+    // GraphCanvas publishes window.app after registering the canvas, then
+    // clears the workspace spinner after restoring the saved workflow/tabs.
+    // isGraphReady alone becomes true before either step has finished.
+    return window.app === app && app?.extensionManager?.spinner === false
+      && app.isGraphReady && canvas?.isConnected && canvas.getBoundingClientRect().width > 0;
   }, null, {timeout: 30000});
   await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+}
+
+export async function waitForDirectorInline(page, handle) {
+  await page.evaluate(async (handle) => {
+    const runtime = window[handle].__majoorOmniCamDirectorRuntime;
+    // Registration precedes the lazy editor mount, whose initial widget sync
+    // serializes on RAF and advances the revision used by Agent transactions.
+    const ui = await runtime.inlineView.show();
+    await ui.webglReady;
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+  }, handle);
 }
 
 // Give every product a real output sink. Extractor without footage must reject

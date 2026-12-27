@@ -4,6 +4,13 @@
 
 <h1 align="center">Majoor OmniCam</h1>
 
+In ComfyUI App Builder, select the Director's `majoor_omnicam_director_shell`
+widget as an input to expose its viewer. The App viewer uses the same scene and
+timeline as the workflow editor, with a vertically resizable canvas area and
+the existing **OPEN DIRECTOR** action for a larger workspace. Builder preview
+can disable interaction; use **View app** to edit. Select a video output
+separately to display an executed playblast in the results area.
+
 <p align="center">
   <strong>Author camera and object motion in ComfyUI, then compile it for whichever video model you are using.</strong>
 </p>
@@ -238,14 +245,14 @@ Direct MiniMax starter: [`07_minimax_h3_native_global_example.json`](examples/wo
 
 **LTX-2.5:** [`09_ltx25_motion_track.json`](examples/workflows/09_ltx25_motion_track.json)
 drives Lightricks' Motion Track IC-LoRA from the Director's camera and motion
-layers; versions, weights and limits are in [docs/LTX.md](docs/LTX.md). To run
-it from a script, without opening the Director, use the Comfy SDK launcher in
-[`examples/sdk/`](examples/sdk/README.md).
+layers; versions, weights and limits are in [docs/LTX.md](docs/LTX.md).
 
 **LTX-2.5 Layout to Render:** [`10_ltx25_layout_to_render.json`](examples/workflows/10_ltx25_layout_to_render.json)
 uses an OmniCam playblast plus a separate art-directed reference image through
 the Monitor's generic video profile. It does not require motion layers. See
-[the tested setup and bundled assets](docs/LTX.md#layout-to-render).
+[the tested setup and bundled assets](docs/LTX.md#layout-to-render). To run it from a
+script, without opening ComfyUI, use the Comfy SDK launcher in
+[`examples/sdk/`](examples/sdk/README.md).
 
 ## What OmniCam will refuse to do
 
@@ -263,6 +270,12 @@ These are preflight results, not bugs:
   missing LTX install never blocks a Wan Camera compile.
 
 ## Agent integration
+
+The official **Comfy Agent** side panel builds a scene through the Director's
+`scene_edit` widget; it is not yet wired to the live Director API, with its
+preview. A versioned discovery contract, exact document/session targets,
+idempotent transaction recovery and a local example client prepare that future
+adapter. See [integration status and acceptance checks](docs/AGENT_INTEGRATION.md).
 
 - **Generic workflow automation:** the official Comfy MCP discovers and runs
   OmniCam's three nodes like any other ComfyUI node.
@@ -290,7 +303,7 @@ These are preflight results, not bugs:
 - [Security](docs/SECURITY.md) — managed files, upload limits, request boundaries.
 - [Agent Integration](docs/AGENT_INTEGRATION.md) — headless MCP vs. live Director Agent control.
 - [LTX-2.5](docs/LTX.md) — version matrix, weights, length/size rules, limits and licences.
-- [Comfy SDK launcher](examples/sdk/README.md) — run the LTX workflow from a script.
+- [Comfy SDK launcher](examples/sdk/README.md) — run the LTX-2.5 Layout to Render workflow from a script.
 
 ## License
 

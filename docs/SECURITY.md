@@ -13,6 +13,15 @@ paths relative to that managed root.
 
 ## OmniCam Agent v1 (`omnicam/agent/`)
 
+The read-only `/contract` and POST `/transaction/status` routes use the same
+loopback/header guard as external control. New registrations include document,
+graph, locator and runtime-instance identity; reconfigure retires the session.
+The bounded transaction journal retains outcomes for 120 seconds, including late
+replies after HTTP timeout, and rejects conflicting reuse of an id. These are
+ephemeral process-local results, never secrets or MotionScene metadata. A timeout
+does not imply rollback: clients must recover the outcome or reconcile the scene
+before issuing a fresh intent. See `docs/AGENT_INTEGRATION.md` for retention limits.
+
 See `docs/AGENT_INTEGRATION.md` for the full design. Security-relevant facts:
 
 - **Loopback-only external control.** `/majoor/omnicam/agent/v1/capabilities`,

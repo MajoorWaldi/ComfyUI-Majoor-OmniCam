@@ -39,8 +39,9 @@ AGENTS.md
 .template-contract.json
 docs/superpowers/
 
-# Standalone client script for a separate Python environment, not node code.
+# Standalone client scripts for a separate Python environment, not node code.
 examples/sdk/
+examples/agent/live_client.py
 
 # Developer-only asset acquisition and documentation.
 omnicam/assets/bootstrap/

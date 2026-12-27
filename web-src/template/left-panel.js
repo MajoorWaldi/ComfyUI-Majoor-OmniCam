@@ -28,7 +28,8 @@ function agentTabMarkup() {
   return `
     <div class="oc-left-body oc-assets" data-role="agent-tab" hidden>
       <div class="oc-asset-panel oc-agent-panel" data-role="agent-panel">
-        <p class="oc-asset-status hint" data-role="agent-hint">${t("Runs the language model connected to the Director's clip input.")}</p>
+        <p class="oc-asset-status hint oc-agent-feedback" data-role="agent-hint" role="status" aria-live="polite" aria-atomic="true">${t("Runs the language model connected to the Director's clip input.")}</p>
+        <div class="oc-agent-progress" data-role="agent-progress" role="progressbar" aria-label="${t("Planning...")}" aria-valuemin="0" aria-valuemax="100" hidden><div class="oc-agent-progress-fill"></div></div>
         <textarea class="oc-search oc-agent-describe" data-role="agent-describe" rows="5"
                   placeholder="${t('Describe the shot... ex: "the camera slowly orbits the character while zooming in on the face"')}"
                   aria-label="${t("Describe the shot")}"></textarea>

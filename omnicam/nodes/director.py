@@ -26,7 +26,10 @@ class MajoorOmniCamDirector(IO.ComfyNode):
             # The Agent panel runs the graph up to this node to plan a change.
             is_output_node=True,
             inputs=[
-                IO.String.Input("state_json", default="{}", multiline=True, advanced=True),
+                IO.String.Input(
+                    "state_json", default="{}", multiline=True, advanced=True,
+                    tooltip="Serialized OMNICAM_EDITOR_STATE v1, compiled to MotionScene. Live agents should discover /majoor/omnicam/agent/v1/contract and use validated Director transactions instead of replacing this JSON.",
+                ),
                 IO.String.Input("recording_path", default="", multiline=False, advanced=True),
                 IO.String.Input("card_asset", default="", multiline=False, advanced=True),
                 IO.Int.Input("width", default=1280, min=64, max=4096, step=8),
@@ -73,7 +76,7 @@ class MajoorOmniCamDirector(IO.ComfyNode):
                     "camera_info",
                     optional=True,
                     lazy=True,
-                    tooltip="Optional Load3D camera metadata imported into the canonical Director camera track.",
+                    tooltip="Optional Load3D camera metadata imported into the canonical Director camera track. Ignored when solved_scene is connected.",
                 ),
                 OMNICAM_MOTION_SCENE.Input(
                     "solved_scene",
@@ -174,10 +177,11 @@ class MajoorOmniCamDirector(IO.ComfyNode):
         if isinstance(solved_scene, dict):
             upstream_scene = MotionScene.from_dict(solved_scene)
             upstream_camera = next(
-                camera
-                for camera in upstream_scene.cameras
-                if camera.id == upstream_scene.playblast_camera_id
+                (camera for camera in upstream_scene.cameras if camera.id == upstream_scene.playblast_camera_id),
+                None,
             )
+            if upstream_camera is None:
+                raise ValueError(f"solved_scene has no camera '{upstream_scene.playblast_camera_id}' to import")
             upstream_track = upstream_camera.track.to_dict()
 
         # A connected Extractor is authoritative once per solve, never on every

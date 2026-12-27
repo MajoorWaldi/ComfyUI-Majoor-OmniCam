@@ -1,4 +1,4 @@
-import { P as d, c as _, y as k, S as w, C as W, g as v, E as u, F as x, s as K, a as M, G as z } from "./chunk-ChlLg3-z.js";
+import { P as d, c as _, y as k, S as w, C as W, g as v, E as u, F as x, s as K, a as M, G as z } from "./chunk-CYENgzTi.js";
 import { a as C } from "./chunk-eDH1quSt.js";
 const L = 360;
 function E({ containerWidth: e, otherColumnWidth: a = 0, resizeGutterWidth: o = 18, staticMax: r }) {
@@ -6,10 +6,10 @@ function E({ containerWidth: e, otherColumnWidth: a = 0, resizeGutterWidth: o = 
   const l = e - a - o - L;
   return Math.max(0, Math.min(r, l));
 }
-const N = 24;
-function R({ containerClientHeight: e, othersHeight: a, staticMax: o }) {
+const R = 24;
+function N({ containerClientHeight: e, othersHeight: a, staticMax: o }) {
   if (!Number.isFinite(e) || e <= 0) return o;
-  const r = e - a - N;
+  const r = e - a - R;
   return Math.max(0, Math.min(o, r));
 }
 const q = {
@@ -30,7 +30,7 @@ function A(e, a) {
     const o = e.root.querySelector(a.panelSelector), r = o?.closest(".oc-left-body");
     if (!r || !o) return a.bounds.max;
     const l = [...r.children].filter((c) => !c.hidden && c.offsetHeight > 0), i = parseFloat(getComputedStyle(r).rowGap) || 0, h = l.reduce((c, m) => m === o ? c : c + m.offsetHeight, 0) + Math.max(0, l.length - 1) * i;
-    return Math.max(a.bounds.min, R({
+    return Math.max(a.bounds.min, N({
       containerClientHeight: r.clientHeight,
       othersHeight: h,
       staticMax: a.bounds.max
@@ -52,7 +52,7 @@ function b(e) {
 function F(e) {
   e.state.outliner_height = d.outlinerHeight.default, e.state.preview_width = d.previewWidth.default, e.state.side_width = d.sideWidth.default, e.state.left_width = d.leftWidth.default, e.state.graph_height = d.graphHeight.default, e.state.assets_height = d.assetsHeight.default, e.state.agent_height = d.agentHeight.default, b(e), e.refreshCameraPreviews?.(), e.refreshGraph?.(), e.drawCurveEditor?.(), e.scheduleResizeAndRender?.(), e.refitNode?.(), e.scheduleSerialize?.(), e.setStatus?.(k("Layout reset to defaults"));
 }
-function D(e, a) {
+function T(e, a) {
   if (b(e), typeof ResizeObserver == "function") {
     const o = new ResizeObserver(() => b(e));
     o.observe(e.root), a?.addEventListener("abort", () => o.disconnect(), { once: !0 });
@@ -85,10 +85,13 @@ function D(e, a) {
     }, { signal: a });
   }
 }
+function B(e) {
+  e.directorRevision = (Number.isInteger(e.directorRevision) ? Math.max(0, e.directorRevision) : 0) + 1;
+}
 function S(e) {
   return e?.state?.cameras?.length || (e.state.cameras = [{ id: "camera_1", name: "Camera 1", color: "#4aa3ef", camera: v(e?.camera), keyframes: e?.state?.keyframes || [] }]), e.state.cameras.find((a) => a.id === e.state.active_camera_id) || e.state.cameras[0];
 }
-function B(e) {
+function I(e) {
   if (!e?.state?.cameras?.length)
     return S(e);
   if (e.state.playblast_camera_id === w) {
@@ -97,14 +100,14 @@ function B(e) {
   }
   return e.state.cameras.find((a) => a.id === e.state.playblast_camera_id) || S(e);
 }
-function I(e) {
+function P(e) {
   const a = S(e);
   a && (a.camera = v(e.camera), a.keyframes = e.state.keyframes, e.state.camera = v(e.camera));
 }
-function T(e) {
+function j(e) {
   if (e.disposed) return;
-  e.directorRevision = (Number.isInteger(e.directorRevision) ? Math.max(0, e.directorRevision) : 0) + 1, e.renderRevision = (e.renderRevision || 0) + 1, I(e);
-  const a = e.state.playblast_camera_id === w && W(e.state), o = B(e);
+  e.directorRevision = (Number.isInteger(e.directorRevision) ? Math.max(0, e.directorRevision) : 0) + 1, e.renderRevision = (e.renderRevision || 0) + 1, P(e);
+  const a = e.state.playblast_camera_id === w && W(e.state), o = I(e);
   e.recordingWidget && (a ? e.recordingWidget.value = e.state.sequence.recording_path || "" : (!e.state.cameras.some((i) => !!i.recording_path) && !o.recording_path && e.recordingWidget.value && (o.recording_path = String(e.recordingWidget.value)), e.recordingWidget.value = o.recording_path || "")), e.state.metadata = {
     ...e.state.metadata,
     playblast_camera_id: a ? w : o.id,
@@ -113,7 +116,7 @@ function T(e) {
   const r = { ...e.state, camera: v(o.camera), keyframes: o.keyframes };
   r.metadata = { ...r.metadata, motion_scene_fingerprint_live: u(e.state) }, e.stateWidget && (e.stateWidget.value = JSON.stringify(r)), e.widthWidget && (e.widthWidget.value = e.state.width), e.heightWidget && (e.heightWidget.value = e.state.height), e.fpsWidget && (e.fpsWidget.value = e.state.fps), e.durationWidget && (e.durationWidget.value = e.state.duration_frames / e.state.fps), e.modeWidget && (e.modeWidget.value = e.state.render_mode), e.cardWidget && (e.cardWidget.value = e.state.card_asset || ""), e.node.graph?.setDirtyCanvas?.(!0, !0), C(e.node);
 }
-function j(e) {
+function O(e) {
   for (const a of [e.widthWidget, e.heightWidget, e.fpsWidget, e.durationWidget, e.modeWidget]) {
     if (!a || a.__omnicamCallback) continue;
     const o = a.callback;
@@ -123,7 +126,7 @@ function j(e) {
     }, a.__omnicamCallback = !0;
   }
 }
-function O(e, a = !0) {
+function V(e, a = !0) {
   const o = e.state.duration_frames, r = e.state.fps;
   e.state.width = Number(e.widthWidget?.value || e.state.width), e.state.height = Number(e.heightWidget?.value || e.state.height), e.state.fps = Number(e.fpsWidget?.value || e.state.fps), e.state.duration_frames = Math.max(1, Math.round(Number(e.durationWidget?.value || 5) * e.state.fps));
   for (const t of e.state.cameras) {
@@ -222,7 +225,8 @@ function O(e, a = !0) {
   const p = l('[data-role="timeline-fps"]');
   p && (p.value = String(e.state.fps)), e.frame = _(e.frame, 0, e.state.duration_frames - 1), a && e.serialize(), (o !== e.state.duration_frames || r !== e.state.fps) && (e.computeAudioPeaks?.(), e.setFrame(e.frame, !1, !0), e.setStatus(`Timeline: ${e.state.duration_frames} frames · ${(e.state.duration_frames / e.state.fps).toFixed(2)} s`));
 }
-function V(e) {
+function G(e) {
+  B(e);
   let a = null;
   try {
     a = JSON.parse(e.stateWidget?.value || "{}");
@@ -234,7 +238,7 @@ function V(e) {
   for (const l of o) r.has(l) || e.removeObjectResources(l);
   e.timelineKeyframes().some((l) => l.frame === e.selectedKeyFrame) || (e.selectedKeyFrame = e.timelineKeyframes()[0]?.frame ?? null), e.camera = M(e.state, Math.min(e.frame, e.state.duration_frames - 1)), e.syncFromWidgets(!1), e.root.querySelector('[data-role="gizmo-space"]').value = e.state.gizmo_space, e.restoreAssets(), e.refreshKeys(), e.refreshObjects(), e.render(), e.history?.clear(), e.sceneBaseline = e.stateWidget?.value ?? e.sceneBaseline, e.sceneName = e.state.metadata?.scene_name || "";
 }
-const G = Object.freeze({
+const U = Object.freeze({
   viewport: 1,
   previews: 2,
   timeline: 4,
@@ -244,22 +248,23 @@ const G = Object.freeze({
   status: 64,
   all: 127
 });
-function U(e = 0, a = 0) {
+function $(e = 0, a = 0) {
   return (e | a) >>> 0;
 }
-function $(e, a) {
+function Y(e, a) {
   return (e & a) !== 0;
 }
 export {
-  G as U,
+  U,
   S as a,
-  D as b,
-  I as c,
-  j as d,
-  O as e,
-  $ as h,
-  U as m,
-  B as p,
-  V as r,
-  T as s
+  T as b,
+  P as c,
+  O as d,
+  V as e,
+  Y as h,
+  B as i,
+  $ as m,
+  I as p,
+  G as r,
+  j as s
 };

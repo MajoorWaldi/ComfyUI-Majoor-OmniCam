@@ -22,6 +22,7 @@ import {
   AGENT_ROUTES,
   AGENT_SCHEMA_VERSION,
 } from "./protocol.js";
+import { createSessionTarget } from "./session-target.js";
 
 const REGISTER_RETRY_MS = 5_000;
 
@@ -39,6 +40,7 @@ export const EXTERNAL_AGENT_OPERATIONS = Object.freeze([
   ASSET_INSTANTIATE_BY_ID,
   ASSET_PLACE_SET,
 ]);
+export const EXTERNAL_AGENT_QUERIES = Object.freeze([...DIRECTOR_QUERY_VALUES, ASSET_CATALOG_SEARCH]);
 
 async function postJson(api, path, payload) {
   const response = await api.fetchApi(path, {
@@ -76,6 +78,7 @@ function failureResult(ui, code, message) {
 }
 
 export function createDirectorAgentBridge(ui, node, api) {
+  let currentTarget = createSessionTarget(ui, node);
   let disposed = false;
   let sessionId = null;
   let sessionToken = null;
@@ -119,10 +122,14 @@ export function createDirectorAgentBridge(ui, node, api) {
         director_api: DIRECTOR_API_VERSION,
         revision: Number(ui.directorRevision || 0),
         operations: [...EXTERNAL_AGENT_OPERATIONS],
-        queries: [...DIRECTOR_QUERY_VALUES],
+        queries: [...EXTERNAL_AGENT_QUERIES],
+        target: currentTarget(),
       });
 
-      if (disposed || generation !== registrationGeneration) return;
+      if (disposed || generation !== registrationGeneration) {
+        await closeSessionBestEffort(result.session_id, result.session_token);
+        return;
+      }
 
       sessionId = result.session_id;
       sessionToken = result.session_token;
@@ -179,7 +186,7 @@ export function createDirectorAgentBridge(ui, node, api) {
     return ui.directorApi.query(query);
   }
 
-  async function runTransaction(tx) {
+  async function runTransaction(tx, expired = () => false) {
     if (!Number.isInteger(tx?.baseRevision) || tx.baseRevision < 0) {
       return failureResult(ui, "BASE_REVISION_REQUIRED", "External Agent transactions require baseRevision");
     }
@@ -188,6 +195,9 @@ export function createDirectorAgentBridge(ui, node, api) {
       return failureResult(ui, "OPERATION_NOT_ADVERTISED", `External Agent transactions cannot use operation: ${disallowed.type}`);
     }
     const operations = await resolveAgentOperations(ui, catalog, tx.operations || []);
+    if (expired()) {
+      return failureResult(ui, "REQUEST_EXPIRED", "The request expired before commit; query the current state before retrying");
+    }
     const result = ui.directorApi.execute({ ...tx, operations });
     // Unlike the Director UI's own synchronous callers, this reply is
     // serialized and posted back immediately -- await the same
@@ -219,11 +229,18 @@ export function createDirectorAgentBridge(ui, node, api) {
     if (Number(detail.schema_version) !== AGENT_SCHEMA_VERSION) return;
     if (detail.session_id !== sessionId) return;
     if (String(detail.node_id) !== String(node.id)) return;
+    if (detail.target && JSON.stringify(detail.target) !== JSON.stringify(currentTarget())) return;
+    // Capture routing before an await: a reconnect must not send this reply
+    // with the token of a different registration.
+    const replySession = sessionId;
+    const replyToken = sessionToken;
+    const expired = () => disposed || sessionId !== replySession
+      || (Number.isFinite(detail.deadline_ms) && Date.now() >= detail.deadline_ms);
 
     let result;
     try {
       if (detail.kind === "query") result = await answerQuery(detail.payload);
-      else if (detail.kind === "transaction") result = await runTransaction(detail.payload);
+      else if (detail.kind === "transaction") result = await runTransaction(detail.payload, expired);
       else result = failureResult(ui, "UNKNOWN_AGENT_REQUEST", `Unsupported Agent request kind: ${detail.kind}`);
     } catch (error) {
       result = failureResult(ui, error?.code || "INTERNAL", error?.message || "OmniCam Agent request failed");
@@ -231,8 +248,8 @@ export function createDirectorAgentBridge(ui, node, api) {
 
     try {
       await postJson(api, AGENT_ROUTES.reply, {
-        session_id: sessionId,
-        session_token: sessionToken,
+        session_id: replySession,
+        session_token: replyToken,
         request_id: detail.request_id,
         result,
       });
@@ -276,6 +293,15 @@ export function createDirectorAgentBridge(ui, node, api) {
   return {
     get sessionId() {
       return sessionId;
+    },
+
+    invalidateDocument() {
+      const oldId = sessionId;
+      const oldToken = sessionToken;
+      registrationGeneration += 1;
+      clearSession();
+      currentTarget = createSessionTarget(ui, node);
+      void closeSessionBestEffort(oldId, oldToken).finally(() => register());
     },
 
     dispose() {

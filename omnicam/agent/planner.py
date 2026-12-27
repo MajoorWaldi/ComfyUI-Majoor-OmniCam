@@ -68,11 +68,13 @@ def run_planner(
 ) -> PlannerResult:
     # The scene and the whole catalogue up front: searched one object at a time,
     # they would use up the steps before anything is built.
-    context = encode_planner_observation(_dispatch(session_id, "query", {"type": "scene.context"}))
+    scene = _dispatch(session_id, "query", {"type": "scene.context"})
+    context = encode_planner_observation(scene)
     conversation: list[dict] = [
         {"role": "system", "content": build_system_prompt(operations=operations, queries=queries)},
         {"role": "user", "content": f"The scene now, and the catalogue:\n{context}\n\nInstruction: {instruction}"},
     ]
+    observed_revision: int | None = scene.get("revision")
 
     for _step in range(max(1, max_planner_steps)):
         check_interrupted()
@@ -112,12 +114,17 @@ def run_planner(
                 })
                 continue
             observation = _dispatch(session_id, "query", action["query"])
+            revision = observation.get("revision")
+            if isinstance(revision, int) and not isinstance(revision, bool):
+                if observed_revision is not None and observed_revision != revision:
+                    raise AgentProtocolError("STALE_PLAN", "Director changed during planning; generate a new preview", 409)
+                observed_revision = revision
             conversation.append({"role": "assistant", "content": response})
             conversation.append({"role": "user", "content": encode_planner_observation(observation)})
             continue
 
         if action["type"] == "transaction":
-            base_revision = _current_revision(session_id)
+            base_revision = observed_revision if observed_revision is not None else _current_revision(session_id)
             transaction = {
                 "version": DIRECTOR_API_VERSION,
                 "id": f"plan_preview_{uuid.uuid4().hex}",
@@ -128,6 +135,8 @@ def run_planner(
             }
             preview = _dispatch(session_id, "transaction", transaction)
             if not preview.get("ok"):
+                if (preview.get("error") or {}).get("code") == "STALE_REVISION":
+                    raise AgentProtocolError("STALE_PLAN", "Director changed during planning; generate a new preview", 409)
                 conversation.append({"role": "assistant", "content": response})
                 conversation.append({
                     "role": "user",

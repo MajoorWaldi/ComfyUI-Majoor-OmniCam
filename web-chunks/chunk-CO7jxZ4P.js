@@ -1,17 +1,17 @@
-import { app as pn } from "../../scripts/app.js";
+import { app as mn } from "../../scripts/app.js";
 import { api as st } from "../../scripts/api.js";
-import { a as _e, c as G, J as be, K as Es, y as r, L as fn, M as Vo, N as qe, g as me, f as io, O as Ho, Q as Xe, R as Ms, U as co, T as oe, V as hn, W as Ts, X as As, Y as Ps, Z as Is, _ as zs, $ as Io, z as gr, a0 as un, a1 as zo, a2 as yt, a3 as bn, a4 as gn, b as lo, a5 as vn, h as yn, a6 as Fo, a7 as vo, a8 as vr, a9 as yr, aa as xn, u as xr, ab as Fs, ac as Ls, ad as Os, ae as wr, af as Ks, ag as Ds, ah as Rs, e as je, p as wn, o as kn, ai as kr, d as Le, aj as Ns, ak as Sn, t as qs, al as Bs, r as jn, am as Uo, an as Ws, ao as Vs, v as Hs, ap as Us, aq as Gs, ar as Xs, as as Go, at as Ys, au as Zs, av as Js, aw as Qs, ax as ei, ay as ti, az as ai, aA as oi, aB as ri, aC as ni, aD as si, aE as ii, aF as ci, aG as li, aH as di, aI as mi, aJ as pi, aK as fi, aL as hi, aM as ui, aN as bi, aO as gi, aP as vi, aQ as yi, aR as xi, aS as wi, aT as ki, aU as Si, aV as ji, aW as Ci, aX as $i, aY as _i, aZ as Ei, a_ as Mi, a$ as Ti, b0 as Ai, b1 as Pi, b2 as Ii, b3 as zi, b4 as Fi, b5 as Li, b6 as Oi, b7 as Ki, l as nt, b8 as Di, b9 as yo, ba as Ri, bb as Ni, bc as qi, bd as Bi, be as Wi, bf as Vi, bg as Hi, bh as Ne, bi as Ui, bj as Cn, G as Gi, S as Xo, bk as $n, bl as _n, bm as Yo, bn as Xi, bo as Yi, bp as Zi, E as Ji, bq as Ze, br as En, bs as Qi, bt as ec, bu as Sr, bv as Zo, bw as tc, bx as ac, by as oc, j as Mn, bz as rc, bA as nc, bB as sc, bC as ic, B as cc, bD as lc, bE as dc, bF as mc, bG as Tn, bH as pc, bI as fc, bJ as hc, bK as uc, bL as bc, bM as gc, bN as vc, bO as yc, bP as xc, bQ as wc, bR as kc, bS as Sc, bT as jc, bU as Cc, bV as $c, bW as _c, bX as Ec, bY as Mc, bZ as Tc, s as Ac } from "./chunk-ChlLg3-z.js";
-import { M as Pc, c as Jo, l as jr, s as Cr, a as $r, b as Ic, p as _r, d as zc, f as Fc, h as Lc, e as Qo, g as Oc, i as xo, S as An, j as Kc, C as Er, k as Dc, m as Rc, w as Nc, n as qc, o as Bc, q as Wc, r as Vc, t as Hc, u as Uc, v as Gc, x as Xc, E as Yc } from "./chunk-urqM0cFi.js";
-import { L as Zc, h as Jc, c as xt, i as zt, j as er, k as Qc, l as el, o as Mr, q as tl, t as al, u as ol, v as rl, w as nl, C as Tr, x as Pn, y as sl, z as il, A as cl, B as ll, D as In, E as dl, G as ml, H as pl, I as fl, J as hl, K as ul, M as bl, N as gl, O as vl, P as yl, Q as xl, R as wl } from "./chunk-BLZ5SQKO.js";
-import { S as kl, b as Sl, p as jl, u as Cl } from "./chunk-CgkOWhht.js";
-import { T as $l } from "./chunk-DU_f5RIJ.js";
-import { T as _l, R as El } from "./vendor-three-CzrtpTBu.js";
-import { b as Ml, p as zn, U as Ae, m as Tl, h as pt, a as Lo, c as Oo, d as Al, r as Pl, s as Il, e as zl } from "./chunk-CAg7F9rV.js";
-import { i as Fl } from "./chunk-eDH1quSt.js";
+import { a as _e, c as G, J as be, K as Ms, y as r, L as pn, M as Vo, N as qe, g as me, f as io, O as Ho, Q as Xe, R as Es, U as co, T as re, V as fn, W as Ts, X as As, Y as Ps, Z as Is, _ as zs, $ as Io, z as gr, a0 as hn, a1 as zo, a2 as yt, a3 as un, a4 as bn, b as lo, a5 as gn, h as vn, a6 as Fo, a7 as vo, a8 as vr, a9 as yr, aa as yn, u as xr, ab as Fs, ac as Ls, ad as Os, ae as wr, af as Ks, ag as Ds, ah as Ns, e as je, p as xn, o as wn, ai as Rs, d as De, aj as qs, ak as Bs, al as kn, t as Ws, am as Vs, r as Sn, an as Uo, ao as jn, ap as Hs, aq as Us, v as Gs, ar as Xs, as as Ys, at as Zs, au as Go, av as Js, aw as Qs, ax as ei, ay as ti, az as ai, aA as oi, aB as ri, aC as ni, aD as si, aE as ii, aF as ci, aG as li, aH as di, aI as mi, aJ as pi, aK as fi, aL as hi, aM as ui, aN as bi, aO as gi, aP as vi, aQ as yi, aR as xi, aS as wi, aT as ki, aU as Si, aV as ji, aW as Ci, aX as $i, aY as _i, aZ as Mi, a_ as Ei, a$ as Ti, b0 as Ai, b1 as Pi, b2 as Ii, b3 as zi, b4 as Fi, b5 as Li, b6 as Oi, b7 as Ki, b8 as Di, b9 as Ni, l as nt, ba as Ri, bb as yo, bc as qi, bd as Bi, be as Wi, bf as Vi, bg as Hi, bh as Ui, bi as Gi, bj as Re, bk as Xi, bl as Cn, G as Yi, S as Xo, bm as $n, bn as _n, bo as Yo, bp as Zi, bq as Ji, br as Qi, E as ec, bs as Ze, bt as Mn, bu as tc, bv as ac, bw as kr, bx as Zo, by as oc, bz as rc, bA as nc, j as En, bB as sc, bC as ic, bD as cc, bE as lc, B as dc, bF as mc, bG as pc, bH as fc, bI as Tn, bJ as hc, bK as uc, bL as bc, bM as gc, bN as vc, bO as yc, bP as xc, bQ as wc, bR as kc, bS as Sc, bT as jc, bU as Cc, bV as $c, bW as _c, bX as Mc, bY as Ec, bZ as Tc, b_ as Ac, b$ as Pc, s as Ic } from "./chunk-CYENgzTi.js";
+import { M as zc, c as Jo, l as Sr, s as jr, a as Cr, b as Fc, p as $r, d as Lc, f as Oc, h as Kc, e as Qo, g as Dc, n as Nc, i as xo, S as An, j as Rc, C as _r, k as qc, m as Bc, w as Wc, o as Vc, q as Hc, r as Uc, t as Gc, u as Xc, v as Yc, x as Zc, y as Jc, E as Qc } from "./chunk-DGnf6Qrx.js";
+import { L as el, h as tl, c as xt, i as zt, j as er, k as al, l as ol, o as Mr, q as rl, t as nl, u as sl, v as il, w as cl, C as Er, x as Pn, y as ll, z as dl, A as ml, B as pl, D as In, E as fl, G as hl, H as ul, I as bl, J as gl, K as vl, M as yl, N as xl, O as wl, P as kl, Q as Sl, R as jl } from "./chunk-DfqxKrpU.js";
+import { S as Cl, b as $l, p as _l, u as Ml } from "./chunk-BBO8TxJl.js";
+import { T as El } from "./chunk-DU_f5RIJ.js";
+import { T as Tl, R as Al } from "./vendor-three-CzrtpTBu.js";
+import { b as Pl, p as zn, U as Ae, m as Il, h as pt, a as Lo, c as Oo, d as zl, r as Fl, s as Ll, e as Ol } from "./chunk--6jypI2U.js";
+import { i as Kl } from "./chunk-eDH1quSt.js";
 function _t(e, t = 0) {
   return Math.sin(e * 1.7 + t * 3.1) * 0.5 + Math.sin(e * 3.3 + t * 5.7) * 0.3 + Math.sin(e * 7.9 + t * 11.3) * 0.2;
 }
-function Ar(e, { type: t = "handheld_subtle", intensity: a = 1, duration_frames: o = null, subdivide: n = !0 } = {}) {
+function Tr(e, { type: t = "handheld_subtle", intensity: a = 1, duration_frames: o = null, subdivide: n = !0 } = {}) {
   const s = Array.isArray(e) ? e : e?.keyframes || [];
   if (!s || s.length === 0) return s;
   const i = t === "crash", c = t === "turbulence", l = t === "handheld_heavy", d = t === "handheld", p = (i ? 0.35 : l ? 0.18 : c ? 0.12 : d ? 0.09 : 0.06) * a, f = (i ? 5 : l ? 2.8 : c ? 2 : d ? 1.4 : 0.9) * a, b = i ? 0.6 : c ? 0.45 : l ? 0.22 : d ? 0.16 : 0.12, m = s[s.length - 1]?.frame ?? 119, h = Math.max(m + 1, Number(o || (e?.duration_frames ?? m + 1))), v = i ? 3 : c ? 4 : l || d ? 6 : 8, u = Array.isArray(e) ? { keyframes: s, duration_frames: h } : e, w = new Set(s.map((x) => x.frame));
@@ -21,21 +21,21 @@ function Ar(e, { type: t = "handheld_subtle", intensity: a = 1, duration_frames:
     w.add(h - 1);
   }
   return [...w].sort((x, y) => x - y).map((x) => {
-    const y = _e(u, x), _ = _t(x * b, 1) * p, C = _t(x * b, 2) * p, T = _t(x * b, 3) * p * 0.5, M = _t(x * b, 4) * f, L = _t(x * b, 5) * (f * 0.35), D = [...y.position], A = [...y.target];
-    return D[0] += _, D[1] += C, D[2] += T, A[0] += _ * 0.35, A[1] += C * 0.35, {
+    const y = _e(u, x), $ = _t(x * b, 1) * p, C = _t(x * b, 2) * p, E = _t(x * b, 3) * p * 0.5, M = _t(x * b, 4) * f, O = _t(x * b, 5) * (f * 0.35), N = [...y.position], T = [...y.target];
+    return N[0] += $, N[1] += C, N[2] += E, T[0] += $ * 0.35, T[1] += C * 0.35, {
       frame: x,
       camera: {
         ...y,
-        position: D,
-        target: A,
+        position: N,
+        target: T,
         roll: (y.roll || 0) + M,
-        fov: G((y.fov || 35) + L, 10, 140)
+        fov: G((y.fov || 35) + O, 10, 140)
       },
       interpolation: "smooth"
     };
   });
 }
-function Ll(e, { duration_frames: t = 120, target: a = [0, 1.5, 0], radius: o = 6, height: n = 3.5 } = {}) {
+function Dl(e, { duration_frames: t = 120, target: a = [0, 1.5, 0], radius: o = 6, height: n = 3.5 } = {}) {
   const s = [], i = Math.max(2, t), [c, l, d] = a;
   if (e === "orbit_360") {
     const p = Math.max(17, Math.min(65, Math.ceil(i / 4) + 1));
@@ -92,21 +92,21 @@ function Ll(e, { duration_frames: t = 120, target: a = [0, 1.5, 0], radius: o = 
   );
   return s;
 }
-function Ol(e, t) {
+function Nl(e, t) {
   const a = t >= -1 && t <= 101;
   e.style.display = a ? "" : "none", a && (e.style.left = `${t}%`);
 }
 function Fn(e) {
   const t = be(e, e.frame);
   for (const a of [".oc-playhead-head", '[data-role="dope-playhead"]', ".oc-gdope-playhead", ".oc-sequence-playhead"])
-    for (const o of e.root.querySelectorAll(a)) Ol(o, t);
+    for (const o of e.root.querySelectorAll(a)) Nl(o, t);
 }
-function Kl(e, t, a) {
+function Rl(e, t, a) {
   if (t.length < 2) return;
   const o = a(t[0]), n = a(t[t.length - 1]), s = document.createElement("span");
   s.className = "oc-dope-rail", s.style.left = `${Math.max(0, Math.min(o, n))}%`, s.style.width = `${Math.max(0, Math.abs(n - o))}%`, e.appendChild(s);
 }
-function Dl(e, t, a, o, n) {
+function ql(e, t, a, o, n) {
   for (const s of a.frames) {
     const i = n(s);
     if (i < -5 || i > 105) continue;
@@ -141,7 +141,7 @@ function Dl(e, t, a, o, n) {
     }), t.appendChild(c);
   }
 }
-function Rl(e, t) {
+function Bl(e, t) {
   return [
     e.state.duration_frames,
     Number(e.timelineZoom) || 1,
@@ -154,26 +154,26 @@ function Ln(e) {
   if (!t) return;
   const a = new Set(e.dopeChannels || []);
   a.delete("camera");
-  const o = e.timelineKeyframes() || [], n = Es(o, a), s = Rl(e, n);
+  const o = e.timelineKeyframes() || [], n = Ms(o, a), s = Bl(e, n);
   if (t.dataset.signature !== s) {
     t.dataset.signature = s, t.replaceChildren();
     const i = (c) => be(e, c);
     for (const c of n) {
       const l = document.createElement("div");
-      l.className = "oc-dope-row", l.dataset.channel = c.id, l.style.setProperty("--channel-color", c.color), Kl(l, c.frames, i), Dl(e, l, c, o, i), t.appendChild(l);
+      l.className = "oc-dope-row", l.dataset.channel = c.id, l.style.setProperty("--channel-color", c.color), Rl(l, c.frames, i), ql(e, l, c, o, i), t.appendChild(l);
     }
   }
   for (const i of t.querySelectorAll(".oc-dope-key"))
     i.classList.toggle("at-playhead", Number(i.dataset.frame) === e.frame);
   Fn(e);
 }
-const wo = [1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1e3, 2e3, 5e3], On = 46, Pr = 5, Kn = 640;
+const wo = [1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1e3, 2e3, 5e3], On = 46, Ar = 5, Kn = 640;
 function Dn(e, t) {
   const a = t > 0 ? t : Kn, o = Math.max(2, Math.floor(a / On)), n = Math.max(1e-6, e / o);
   return wo.find((s) => s >= n) ?? wo[wo.length - 1];
 }
-function Nl(e, t) {
-  const a = Math.max(1, e.state.duration_frames - 1), o = G(Number(e.timelineZoom) || 1, 0.1, 50), n = Number(e.timelinePan) || 0, s = a / o, i = Dn(s, t), l = (i >= Pr ? i / Pr : 0) || i, d = [], p = Math.max(0, Math.floor(n / l) * l);
+function Wl(e, t) {
+  const a = Math.max(1, e.state.duration_frames - 1), o = G(Number(e.timelineZoom) || 1, 0.1, 50), n = Number(e.timelinePan) || 0, s = a / o, i = Dn(s, t), l = (i >= Ar ? i / Ar : 0) || i, d = [], p = Math.max(0, Math.floor(n / l) * l);
   for (let b = p; b <= a + 1e-6; b += l) {
     const m = Math.round(b), h = be(e, m);
     if (!(h < -1)) {
@@ -193,14 +193,14 @@ function Nl(e, t) {
   }
   return d;
 }
-function ql(e) {
+function Vl(e) {
   return e.clientWidth || e.parentElement?.clientWidth || Kn;
 }
-function Rn(e) {
+function Nn(e) {
   const t = e.root.querySelector('[data-role="ruler"]');
   if (!t) return;
   t.replaceChildren();
-  for (const o of Nl(e, ql(t))) {
+  for (const o of Wl(e, Vl(t))) {
     const n = document.createElement("span");
     if (n.className = o.major ? "oc-tick major" : "oc-tick", n.style.left = `${o.percent}%`, t.appendChild(n), !o.major) continue;
     const s = document.createElement("span");
@@ -212,13 +212,13 @@ function Rn(e) {
     o.className = "oc-playhead-head", o.style.left = `${a}%`, t.appendChild(o);
   }
 }
-function Bl(e, t) {
+function Hl(e, t) {
   const a = e.root.querySelector('[data-role="ruler"]');
   if (!a) return;
   let o = 0;
   const n = new ResizeObserver((c) => {
     const l = Math.round(c[0]?.contentRect.width ?? 0);
-    !l || l === o || (o = l, Rn(e));
+    !l || l === o || (o = l, Nn(e));
   });
   n.observe(a), t?.addEventListener("abort", () => n.disconnect(), { once: !0 });
   const s = (c) => {
@@ -233,20 +233,20 @@ function Bl(e, t) {
   const i = (c) => {
     a.dataset.scrubbing === "1" && (delete a.dataset.scrubbing, a.hasPointerCapture?.(c.pointerId) && a.releasePointerCapture(c.pointerId));
   };
-  a.addEventListener("pointerup", i, { signal: t }), a.addEventListener("pointercancel", i, { signal: t }), a.addEventListener("wheel", (c) => fn(e, c), { passive: !1, signal: t });
+  a.addEventListener("pointerup", i, { signal: t }), a.addEventListener("pointercancel", i, { signal: t }), a.addEventListener("wheel", (c) => pn(e, c), { passive: !1, signal: t });
 }
-const Wl = [1, 2, 2.5, 5, 10];
-function Vl(e, t = 5) {
+const Ul = [1, 2, 2.5, 5, 10];
+function Gl(e, t = 5) {
   const a = Math.abs(e) / Math.max(1, t);
   if (!(a > 0) || !Number.isFinite(a)) return 1;
   const o = 10 ** Math.floor(Math.log10(a)), n = a / o;
-  return (Wl.find((s) => s >= n) ?? 10) * o;
+  return (Ul.find((s) => s >= n) ?? 10) * o;
 }
-function Hl(e, t) {
+function Xl(e, t) {
   const a = Math.max(0, Math.min(4, Math.ceil(-Math.log10(t))));
   return e.toFixed(a);
 }
-function Ul(e, { left: t, right: a, top: o, width: n, graphWidth: s, graphHeight: i, height: c, timeMin: l, timeMax: d, totalDuration: p, xFor: f, frame: b }) {
+function Yl(e, { left: t, right: a, top: o, width: n, graphWidth: s, graphHeight: i, height: c, timeMin: l, timeMax: d, totalDuration: p, xFor: f, frame: b }) {
   const m = Dn(d - l, s);
   e.strokeStyle = "#222228", e.lineWidth = 1, e.fillStyle = "#6e727a", e.textAlign = "center";
   for (let v = Math.ceil(l / m) * m; v <= d; v += m) {
@@ -258,12 +258,12 @@ function Ul(e, { left: t, right: a, top: o, width: n, graphWidth: s, graphHeight
   const h = f(b);
   h >= t && h <= n - a && (e.fillStyle = "#a78bfa", e.fillText(String(b), h, c - 6)), e.textAlign = "left";
 }
-function Gl(e, { left: t, right: a, top: o, width: n, graphHeight: s, minimum: i, maximum: c, yFor: l }) {
-  const d = Vl(c - i, 4);
+function Zl(e, { left: t, right: a, top: o, width: n, graphHeight: s, minimum: i, maximum: c, yFor: l }) {
+  const d = Gl(c - i, 4);
   e.strokeStyle = "#222228", e.lineWidth = 1, e.fillStyle = "#6e727a";
   for (let p = Math.ceil(i / d) * d; p <= c; p += d) {
     const f = l(p);
-    f < o - 1 || f > o + s + 1 || (e.beginPath(), e.moveTo(t, f), e.lineTo(n - a, f), e.stroke(), e.fillText(Hl(p, d), 4, f + 3));
+    f < o - 1 || f > o + s + 1 || (e.beginPath(), e.moveTo(t, f), e.lineTo(n - a, f), e.stroke(), e.fillText(Xl(p, d), 4, f + 3));
   }
 }
 function tr(e, t) {
@@ -273,7 +273,7 @@ function tr(e, t) {
     y: (t.clientY - a.top) * n
   };
 }
-function Xl(e, t) {
+function Jl(e, t) {
   t.preventDefault(), t.stopPropagation();
   const a = t.currentTarget;
   a.focus({ preventScroll: !0 }), e.curveHover = null;
@@ -329,107 +329,107 @@ function Xl(e, t) {
     return { key: l, backing: d, startFrame: l.frame, startValue: s.point.channel.get(d) };
   })), a.setPointerCapture?.(t.pointerId);
 }
-function Yl(e, t) {
+function Ql(e, t) {
   const a = t.currentTarget, { x: o, y: n } = tr(a, t);
   if (e.curvePanDrag && t.pointerId === e.curvePanDrag.pointerId) {
     t.preventDefault();
-    const g = t.clientX - e.curvePanDrag.startX, x = t.clientY - e.curvePanDrag.startY, _ = Math.max(1, e.state.duration_frames - 1) / (Number(e.curveZoomX) || 1), C = Math.max(1, a.clientWidth - 58), T = a.clientHeight || 180, M = Math.max(1, T - 38);
-    e.curvePanX = e.curvePanDrag.origPanX - g / C * _, e.curvePanY = e.curvePanDrag.origPanY + x / M * 10 / (Number(e.curveZoom) || 1), e.drawCurveEditor();
+    const g = t.clientX - e.curvePanDrag.startX, x = t.clientY - e.curvePanDrag.startY, $ = Math.max(1, e.state.duration_frames - 1) / (Number(e.curveZoomX) || 1), C = Math.max(1, a.clientWidth - 58), E = a.clientHeight || 180, M = Math.max(1, E - 38);
+    e.curvePanX = e.curvePanDrag.origPanX - g / C * $, e.curvePanY = e.curvePanDrag.origPanY + x / M * 10 / (Number(e.curveZoom) || 1), e.drawCurveEditor();
     return;
   }
   if (e.curveScrub && t.pointerId === e.curveScrub.pointerId) {
     t.preventDefault();
-    const g = Math.max(1, e.state.duration_frames - 1), x = g / (Number(e.curveZoomX) || 1), y = Number(e.curvePanX) || 0, _ = Math.round(G(y + (o - 44) / Math.max(1, a.clientWidth - 58) * x, 0, g));
-    e.setFrame(_);
+    const g = Math.max(1, e.state.duration_frames - 1), x = g / (Number(e.curveZoomX) || 1), y = Number(e.curvePanX) || 0, $ = Math.round(G(y + (o - 44) / Math.max(1, a.clientWidth - 58) * x, 0, g));
+    e.setFrame($);
     return;
   }
   if (e.curveBoxSelect && t.pointerId === e.curveBoxSelect.pointerId) {
     t.preventDefault(), e.curveBoxSelect.currentX = o, e.curveBoxSelect.currentY = n;
-    const g = Math.min(e.curveBoxSelect.startX, o), x = Math.max(e.curveBoxSelect.startX, o), y = Math.min(e.curveBoxSelect.startY, n), _ = Math.max(e.curveBoxSelect.startY, n), C = (e.curveHitPoints || []).filter((M) => !M.handle && M.x >= g && M.x <= x && M.y >= y && M.y <= _).map((M) => M.key.frame), T = new Set(e.curveBoxSelect.additive ? e.curveBoxSelect.initial : []);
-    for (const M of C) T.add(M);
-    e.selectedKeyFrames = T, T.size && (e.selectedKeyFrame = [...T].at(-1)), e.updateKeyVisualState(), e.drawCurveEditor();
+    const g = Math.min(e.curveBoxSelect.startX, o), x = Math.max(e.curveBoxSelect.startX, o), y = Math.min(e.curveBoxSelect.startY, n), $ = Math.max(e.curveBoxSelect.startY, n), C = (e.curveHitPoints || []).filter((M) => !M.handle && M.x >= g && M.x <= x && M.y >= y && M.y <= $).map((M) => M.key.frame), E = new Set(e.curveBoxSelect.additive ? e.curveBoxSelect.initial : []);
+    for (const M of C) E.add(M);
+    e.selectedKeyFrames = E, E.size && (e.selectedKeyFrame = [...E].at(-1)), e.updateKeyVisualState(), e.drawCurveEditor();
     return;
   }
   if (!e.curveDrag || t.pointerId !== e.curveDrag.pointerId) {
-    const g = (e.curveHitPoints || []).map((L) => ({ point: L, distance: Math.hypot(o - L.x, n - L.y) })).sort((L, D) => L.distance - D.distance)[0], x = Math.max(1, e.state.duration_frames - 1), y = x / (Number(e.curveZoomX) || 1), _ = Number(e.curvePanX) || 0, C = Math.max(1, a.clientWidth - 58), T = G(Math.round(_ + (o - 44) / C * y), 0, x);
+    const g = (e.curveHitPoints || []).map((O) => ({ point: O, distance: Math.hypot(o - O.x, n - O.y) })).sort((O, N) => O.distance - N.distance)[0], x = Math.max(1, e.state.duration_frames - 1), y = x / (Number(e.curveZoomX) || 1), $ = Number(e.curvePanX) || 0, C = Math.max(1, a.clientWidth - 58), E = G(Math.round($ + (o - 44) / C * y), 0, x);
     let M = null;
     if (g && g.distance <= 14) {
-      const L = g.point, D = L.object ? L.key.transform || L.object : L.key.camera || L.key;
+      const O = g.point, N = O.object ? O.key.transform || O.object : O.key.camera || O.key;
       M = {
         x: o,
         y: n,
-        frame: L.key.frame,
-        channelName: L.channel.name,
-        value: L.channel.get(D),
-        isHandle: !!L.handle,
-        handleSide: L.handle
+        frame: O.key.frame,
+        channelName: O.channel.name,
+        value: O.channel.get(N),
+        isHandle: !!O.handle,
+        handleSide: O.handle
       };
-    } else n >= 20 && n <= 165 && o >= 44 && o <= a.clientWidth - 14 && (M = { x: o, y: n, frame: T });
+    } else n >= 20 && n <= 165 && o >= 44 && o <= a.clientWidth - 14 && (M = { x: o, y: n, frame: E });
     (!!e.curveHover != !!M || M && (e.curveHover?.frame !== M.frame || e.curveHover?.channelName !== M.channelName)) && (e.curveHover = M, e.drawCurveEditor());
     return;
   }
   if (e.curveHover = null, t.preventDefault(), t.stopPropagation(), !e.curveDrag.moved && Math.hypot(o - e.curveDrag.startX, n - e.curveDrag.startY) > 3 && (e.curveDrag.moved = !0), e.curveDrag.historyCheckpointed || (e.checkpoint?.(e.curveDrag.handle ? "Edit curve tangent" : "Edit curve"), e.curveDrag.historyCheckpointed = !0), e.curveDrag.handle) {
-    const g = e.curveDrag.key, x = e.curveDrag.channel, y = e.curveDrag.handle, _ = e.curveDrag.pixelPerSegment, C = e.curveDrag.valuePerPixel, T = e.curveDrag.keyX, M = e.curveDrag.keyY;
+    const g = e.curveDrag.key, x = e.curveDrag.channel, y = e.curveDrag.handle, $ = e.curveDrag.pixelPerSegment, C = e.curveDrag.valuePerPixel, E = e.curveDrag.keyX, M = e.curveDrag.keyY;
     g.interpolation !== "bezier" && (g.interpolation = "bezier"), g.tangents || (g.tangents = { mode: "auto", channels: {} }), g.tangents.channels || (g.tangents.channels = {});
-    const L = g.tangents.channels[x.id] || {}, D = L.mode || (g.tangents.mode === "aligned" ? "aligned" : "free"), A = {
+    const O = g.tangents.channels[x.id] || {}, N = O.mode || (g.tangents.mode === "aligned" ? "aligned" : "free"), T = {
       out_x: e.curveDrag.startHandles.out_x,
       out_y: e.curveDrag.startHandles.out_y,
       in_x: e.curveDrag.startHandles.in_x,
       in_y: e.curveDrag.startHandles.in_y,
-      ...L,
-      mode: D
+      ...O,
+      mode: N
     };
     if (y === "in") {
-      if (A.in_x = G((o - T) / Math.max(1, _), -0.99, -0.01), A.in_y = (M - n) * C, D === "aligned") {
-        const P = Math.hypot(A.in_x, A.in_y) || 1e-6, S = Math.hypot(e.curveDrag.startHandles.out_x, e.curveDrag.startHandles.out_y) || 1e-6;
-        A.out_x = -A.in_x / P * S, A.out_y = -A.in_y / P * S;
+      if (T.in_x = G((o - E) / Math.max(1, $), -0.99, -0.01), T.in_y = (M - n) * C, N === "aligned") {
+        const I = Math.hypot(T.in_x, T.in_y) || 1e-6, S = Math.hypot(e.curveDrag.startHandles.out_x, e.curveDrag.startHandles.out_y) || 1e-6;
+        T.out_x = -T.in_x / I * S, T.out_y = -T.in_y / I * S;
       }
-    } else if (A.out_x = G((o - T) / Math.max(1, _), 0.01, 0.99), A.out_y = (M - n) * C, D === "aligned") {
-      const P = Math.hypot(A.out_x, A.out_y) || 1e-6, S = Math.hypot(e.curveDrag.startHandles.in_x, e.curveDrag.startHandles.in_y) || 1e-6;
-      A.in_x = -A.out_x / P * S, A.in_y = -A.out_y / P * S;
+    } else if (T.out_x = G((o - E) / Math.max(1, $), 0.01, 0.99), T.out_y = (M - n) * C, N === "aligned") {
+      const I = Math.hypot(T.out_x, T.out_y) || 1e-6, S = Math.hypot(e.curveDrag.startHandles.in_x, e.curveDrag.startHandles.in_y) || 1e-6;
+      T.in_x = -T.out_x / I * S, T.in_y = -T.out_y / I * S;
     }
-    g.tangents.channels[x.id] = A, e.scheduleSerialize(), e.camera = _e(e.state, e.frame), e.applyObjectAnimationFrame(), e.render(), e.drawCurveEditor();
+    g.tangents.channels[x.id] = T, e.scheduleSerialize(), e.camera = _e(e.state, e.frame), e.applyObjectAnimationFrame(), e.render(), e.drawCurveEditor();
     return;
   }
   const s = e.curveDrag.top ?? 16, i = e.curveDrag.graphHeight ?? Math.max(1, (a.clientHeight || 180) - 38), c = e.curveDrag.minimum ?? -1, l = e.curveDrag.maximum ?? 1, d = l - (n - s) * (l - c) / Math.max(1, i), p = e.curveDrag.object ? e.curveDrag.key.transform || e.curveDrag.object : e.curveDrag.key.camera || e.curveDrag.key, f = e.curveDrag.lastFrame ?? Math.max(1, (e.state?.duration_frames || 100) - 1), b = e.curveDrag.graphWidth ?? Math.max(1, (a.clientWidth || 600) - 58), m = e.curveDrag.left ?? 44, h = f / (Number(e.curveZoomX) || 1), v = Number(e.curvePanX) || 0, u = G(Math.round(v + (o - m) / Math.max(1, b) * h), 0, f), w = !t.shiftKey && Math.abs(o - e.curveDrag.startX) > 8;
   if (e.curveDrag.group) {
     const g = d - e.curveDrag.startValue;
     let x = w ? u - e.curveDrag.startFrame : 0;
-    const y = new Set(e.curveDrag.group.map((C) => C.key)), _ = e.timelineKeyframes().filter((C) => !y.has(C)).map((C) => C.frame);
+    const y = new Set(e.curveDrag.group.map((C) => C.key)), $ = e.timelineKeyframes().filter((C) => !y.has(C)).map((C) => C.frame);
     if (x) {
       const C = f;
-      let T = 0;
+      let E = 0;
       if (x > 0) {
         let M = 1 / 0;
-        for (const L of e.curveDrag.group) {
-          M = Math.min(M, C - L.startFrame);
-          for (const D of _)
-            D > L.startFrame && (M = Math.min(M, D - 1 - L.startFrame));
+        for (const O of e.curveDrag.group) {
+          M = Math.min(M, C - O.startFrame);
+          for (const N of $)
+            N > O.startFrame && (M = Math.min(M, N - 1 - O.startFrame));
         }
-        T = Math.max(0, Math.min(x, M));
+        E = Math.max(0, Math.min(x, M));
       } else if (x < 0) {
         let M = 1 / 0;
-        for (const L of e.curveDrag.group) {
-          M = Math.min(M, L.startFrame - 0);
-          for (const D of _)
-            D < L.startFrame && (M = Math.min(M, L.startFrame - (D + 1)));
+        for (const O of e.curveDrag.group) {
+          M = Math.min(M, O.startFrame - 0);
+          for (const N of $)
+            N < O.startFrame && (M = Math.min(M, O.startFrame - (N + 1)));
         }
-        T = Math.min(0, Math.max(x, -Math.max(0, M)));
+        E = Math.min(0, Math.max(x, -Math.max(0, M)));
       }
       e.curveDrag.group.forEach((M) => {
-        M.key.frame = M.startFrame + T;
+        M.key.frame = M.startFrame + E;
       });
     }
     for (const C of e.curveDrag.group)
       e.curveDrag.channel.set(C.backing, C.startValue + g);
-    e.timelineKeyframes().sort((C, T) => C.frame - T.frame), e.selectedKeyFrames = new Set(e.curveDrag.group.map((C) => C.key.frame)), e.selectedKeyFrame = e.curveDrag.key.frame, e.editingKeyFrame = w ? null : e.curveDrag.key.frame, e.frame = e.curveDrag.key.frame;
+    e.timelineKeyframes().sort((C, E) => C.frame - E.frame), e.selectedKeyFrames = new Set(e.curveDrag.group.map((C) => C.key.frame)), e.selectedKeyFrame = e.curveDrag.key.frame, e.editingKeyFrame = w ? null : e.curveDrag.key.frame, e.frame = e.curveDrag.key.frame;
   } else if (e.curveDrag.channel.set(p, d), w) {
     const g = e.timelineKeyframes();
     let x = 0, y = f;
     for (const C of g)
       C !== e.curveDrag.key && (C.frame < e.curveDrag.startFrame && C.frame >= x && (x = C.frame + 1), C.frame > e.curveDrag.startFrame && C.frame <= y && (y = C.frame - 1));
-    const _ = G(u, x, y);
-    _ !== e.curveDrag.key.frame && (e.curveDrag.key.frame = _, e.selectedKeyFrame = _, e.selectedKeyFrames = /* @__PURE__ */ new Set([_]), e.frame = _, e.timelineKeyframes().sort((C, T) => C.frame - T.frame));
+    const $ = G(u, x, y);
+    $ !== e.curveDrag.key.frame && (e.curveDrag.key.frame = $, e.selectedKeyFrame = $, e.selectedKeyFrames = /* @__PURE__ */ new Set([$]), e.frame = $, e.timelineKeyframes().sort((C, E) => C.frame - E.frame));
   } else
     e.editingKeyFrame = e.curveDrag.key.frame, e.frame = e.curveDrag.key.frame;
   if (e.curveDrag.object) {
@@ -441,13 +441,13 @@ function Yl(e, t) {
   }
   e.scheduleSerialize(), e.render(), e.refreshKeyEditor(), e.drawCurveEditor();
 }
-function Zl(e, t) {
+function ed(e, t) {
   if (t.currentTarget.hasPointerCapture?.(t.pointerId) && t.currentTarget.releasePointerCapture(t.pointerId), e.curvePanDrag = null, e.curveScrub = null, e.curveBoxSelect = null, e.curveDrag) {
     const a = t.type === "pointercancel" || t.type === "lostpointercapture", o = e.curveDrag.historyCheckpointed, n = e.curveDrag.wasMultiSelected, s = e.curveDrag.moved, i = e.curveDrag.key;
     e.timelineKeyframes().sort((l, d) => l.frame - d.frame), e.editingKeyFrame = null, e.curveDrag = null, a && o ? e.undo?.() : n && !s && !t.shiftKey && e.selectKeyframe(i), e.serialize(), e.refreshKeys(), e.updateKeyVisualState(), e.drawCurveEditor();
   }
 }
-function Jl(e, t) {
+function td(e, t) {
   const a = e.timelineKeyframes(), o = e.selectedKeyFrames && e.selectedKeyFrames.size >= 2 ? e.selectedKeyFrames : null, n = o ? a.filter((i) => o.has(i.frame)) : [e.selectedKeyframe() || a.find((i) => i.frame === e.frame)].filter(Boolean);
   if (!n.length) return e.setStatus(r("Select a keyframe first"));
   e.checkpoint(n.length > 1 ? r("Interpolation on {n} keys").replace("{n}", n.length) : "Change interpolation");
@@ -463,7 +463,7 @@ function Jl(e, t) {
     i.classList.toggle("active", i.dataset.interp === t);
   e.selectedKeyFrame = n[0].frame, e.serialize(), e.refreshKeys(), e.refreshKeyEditor(), e.render(), e.drawCurveEditor(), e.setStatus(n.length > 1 ? r("{mode} interpolation on {n} keys").replace("{mode}", t.replace(/_/g, " ")).replace("{n}", n.length) : r("{value1} interpolation @ {value2}", { value1: t.replace(/_/g, " "), value2: n[0].frame }));
 }
-function Ql(e, t) {
+function ad(e, t) {
   e.curveChannelFilter = t;
   for (const a of e.root.querySelectorAll("[data-channel-filter]")) {
     const o = a.dataset.channelFilter === String(t);
@@ -471,7 +471,7 @@ function Ql(e, t) {
   }
   e.drawCurveEditor(), e.setStatus(t === "all" ? r("Showing all channels") : r("Solo channel {value1}", { value1: t }));
 }
-function ed(e, t) {
+function od(e, t) {
   if (!["auto", "vector", "free", "aligned", "flat"].includes(t)) return e.setStatus(r("Select a keyframe first"));
   const a = e.timelineKeyframes(), o = e.selectedKeyFrames && e.selectedKeyFrames.size >= 2 ? e.selectedKeyFrames : null, n = o ? a.filter((c) => o.has(c.frame)) : [e.selectedKeyframe()].filter(Boolean);
   if (!n.length) return e.setStatus(r("Select a keyframe first"));
@@ -492,13 +492,13 @@ function ed(e, t) {
     c.classList.toggle("active", c.dataset.tangent === t);
   e.selectedKeyFrame = n[0].frame, e.serialize(), e.refreshKeys(), e.render(), e.drawCurveEditor(), e.setStatus(n.length > 1 ? r("{mode} tangents on {n} keys").replace("{mode}", t).replace("{n}", n.length) : r("Tangent mode: {value1} @ {value2}", { value1: t, value2: n[0].frame }));
 }
-function td(e) {
+function rd(e) {
   e.showCurveHandles = !e.showCurveHandles;
   for (const t of e.root.querySelectorAll('[data-act="curve-handles"]'))
     t.classList.toggle("active", e.showCurveHandles), t.setAttribute("aria-pressed", String(e.showCurveHandles)), t.title = r("{value1} Bézier tangent handles", { value1: e.showCurveHandles ? "Hide" : "Show" });
   e.drawCurveEditor(), e.setStatus(r("Bézier handles {value1}", { value1: e.showCurveHandles ? "shown" : "hidden" }));
 }
-function ad(e, t) {
+function nd(e, t) {
   t.preventDefault(), t.stopPropagation();
   const a = t.deltaY < 0 ? 1.18 : 0.85;
   if (t.shiftKey) {
@@ -507,17 +507,17 @@ function ad(e, t) {
   } else t.altKey ? e.curvePanY = (Number(e.curvePanY) || 0) + (t.deltaY > 0 ? -1 : 1) / (Number(e.curveZoom) || 1) : t.ctrlKey ? e.curveZoomX = G((Number(e.curveZoomX) || 1) * a, 0.2, 30) : (e.curveZoom = G((Number(e.curveZoom) || 1) * a, 0.2, 30), e.curveZoomX = G((Number(e.curveZoomX) || 1) * a, 0.2, 30));
   e.drawCurveEditor(), e.setStatus(r("Curve zoom: {value1}%", { value1: (e.curveZoom * 100).toFixed(0) }));
 }
-function od(e, t) {
+function sd(e, t) {
   e.curveZoom = G((Number(e.curveZoom) || 1) * t, 0.2, 30), e.curveZoomX = G((Number(e.curveZoomX) || 1) * t, 0.2, 30), e.drawCurveEditor(), e.setStatus(r("Curve zoom: {value1}%", { value1: (e.curveZoom * 100).toFixed(0) }));
 }
-function rd(e, t) {
+function id(e, t) {
   t.preventDefault(), t.stopPropagation();
   const a = t.currentTarget, { x: o, y: n } = tr(a, t);
   if (n < 20) return;
   const s = Math.max(1, e.state.duration_frames - 1), i = s / (Number(e.curveZoomX) || 1), c = Number(e.curvePanX) || 0, l = Math.max(1, a.clientWidth - 58), d = G(Math.round(c + (o - 44) / l * i), 0, s);
   e.checkpoint?.("Insert keyframe"), e.setFrame(d), e.insertKeyframe(), e.selectedKeyFrame = d, e.selectedKeyFrames = /* @__PURE__ */ new Set([d]), e.updateKeyVisualState(), e.refreshKeys(), e.drawCurveEditor(), e.setStatus(r("Keyframe inserted @ F{frame}").replace("{frame}", d));
 }
-function Nn(e, { selectedOnly: t = !1 } = {}) {
+function Rn(e, { selectedOnly: t = !1 } = {}) {
   const a = Math.max(1, (e.state?.duration_frames ?? 120) - 1), o = e.timelineKeyframes() || [], n = e.timelineObject(), s = wt(e), i = e.selectedKeyFrames?.size ? [...e.selectedKeyFrames] : e.selectedKeyFrame != null ? [e.selectedKeyFrame] : [], c = i.length > 0, l = t || c && i.length < o.length ? o.filter((v) => i.includes(v.frame)) : o;
   if (!l.length) {
     e.curveZoom = 1, e.curveZoomX = 1, e.curvePanX = 0, e.curvePanY = 0, e.drawCurveEditor(), e.setStatus(r("Curve view fitted"));
@@ -538,22 +538,22 @@ function Nn(e, { selectedOnly: t = !1 } = {}) {
     }
   }
   if (m.length > 0) {
-    const v = Math.min(...m), u = Math.max(...m), w = Math.max(1e-4, u - v), g = (v + u) / 2, x = (A) => n ? io(n, A) : _e(e.state, A), y = [], _ = Math.max(1, Math.floor(a / 40));
-    for (let A = 0; A <= a; A += _) {
-      const P = x(A);
+    const v = Math.min(...m), u = Math.max(...m), w = Math.max(1e-4, u - v), g = (v + u) / 2, x = (T) => n ? io(n, T) : _e(e.state, T), y = [], $ = Math.max(1, Math.floor(a / 40));
+    for (let T = 0; T <= a; T += $) {
+      const I = x(T);
       for (const S of s) {
-        const E = S.sample ? S.sample(A) : S.get(P);
-        Number.isFinite(E) && y.push(E);
+        const _ = S.sample ? S.sample(T) : S.get(I);
+        Number.isFinite(_) && y.push(_);
       }
     }
-    let C = Math.min(...y), T = Math.max(...y);
-    (!Number.isFinite(C) || !Number.isFinite(T)) && (C = -1, T = 1), Math.abs(T - C) < 1e-6 && (C -= 1, T += 1);
-    const M = (T - C) * 0.1;
-    C -= M, T += M;
-    const L = T - C, D = (C + T) / 2;
-    if (l.length < o.length && w < L * 0.75) {
-      const A = w * 1.35;
-      e.curveZoom = G(L / A, 0.2, 30), e.curvePanY = g - D;
+    let C = Math.min(...y), E = Math.max(...y);
+    (!Number.isFinite(C) || !Number.isFinite(E)) && (C = -1, E = 1), Math.abs(E - C) < 1e-6 && (C -= 1, E += 1);
+    const M = (E - C) * 0.1;
+    C -= M, E += M;
+    const O = E - C, N = (C + E) / 2;
+    if (l.length < o.length && w < O * 0.75) {
+      const T = w * 1.35;
+      e.curveZoom = G(O / T, 0.2, 30), e.curvePanY = g - N;
     } else
       e.curveZoom = 1, e.curvePanY = 0;
   } else
@@ -562,8 +562,8 @@ function Nn(e, { selectedOnly: t = !1 } = {}) {
   const h = l.length < o.length ? r("Fitted to {n} selected keys").replace("{n}", l.length) : r("Curve view fitted");
   e.setStatus(h);
 }
-function nd(e) {
-  Nn(e);
+function cd(e) {
+  Rn(e);
 }
 function wt(e) {
   const t = e.root.querySelector('[data-role="curve-group"]')?.value || "camera";
@@ -657,7 +657,7 @@ function wt(e) {
   }
   return a;
 }
-function sd(e) {
+function ld(e) {
   const t = e.root.querySelector('[data-role="curve-canvas"]');
   if (!t) return;
   const a = t.clientWidth, o = t.clientHeight || 180;
@@ -666,18 +666,18 @@ function sd(e) {
   (t.width !== Math.round(a * n) || t.height !== Math.round(o * n)) && (t.width = Math.round(a * n), t.height = Math.round(o * n));
   const s = t.getContext("2d");
   s.setTransform(n, 0, 0, n, 0, 0), s.clearRect(0, 0, a, o);
-  const i = e.timelineObject(), c = e.timelineKeyframes(), l = wt(e), d = 44, p = 14, f = 16, b = 22, m = Math.max(1, a - d - p), h = Math.max(1, o - f - b), v = Math.max(1, e.state.duration_frames - 1), u = G(Number(e.curveZoomX) || 1, 0.1, 50), w = Number(e.curvePanX) || 0, g = v / u, x = w, y = w + g, _ = [], C = Math.max(1, Math.ceil(g / Math.max(80, m))), T = (I) => i ? io(i, I) : _e(e.state, I);
-  for (let I = 0; I <= v; I += C) _.push({ frame: I, value: T(I) });
-  _[_.length - 1]?.frame !== v && _.push({ frame: v, value: T(v) });
-  const M = _.flatMap((I) => l.map((U) => U.sample ? U.sample(I.frame) : U.get(I.value)));
-  let L = Math.min(...M), D = Math.max(...M);
-  (!Number.isFinite(L) || !Number.isFinite(D)) && (L = -1, D = 1), Math.abs(D - L) < 1e-6 && (L -= 1, D += 1);
-  const A = (D - L) * 0.1;
-  L -= A, D += A;
-  const P = G(Number(e.curveZoom) || 1, 0.1, 50), S = (D + L) / 2 + (Number(e.curvePanY) || 0), E = (D - L) / P;
-  L = S - E / 2, D = S + E / 2;
-  const K = (I) => d + (I - x) / Math.max(1e-6, y - x) * m, W = (I) => f + h * (D - I) / Math.max(1e-6, D - L);
-  if (s.fillStyle = "#111114", s.fillRect(0, 0, a, o), s.strokeStyle = "#222228", s.lineWidth = 1, s.font = "9px system-ui, -apple-system, sans-serif", s.fillStyle = "#6e727a", Ul(s, {
+  const i = e.timelineObject(), c = e.timelineKeyframes(), l = wt(e), d = 44, p = 14, f = 16, b = 22, m = Math.max(1, a - d - p), h = Math.max(1, o - f - b), v = Math.max(1, e.state.duration_frames - 1), u = G(Number(e.curveZoomX) || 1, 0.1, 50), w = Number(e.curvePanX) || 0, g = v / u, x = w, y = w + g, $ = [], C = Math.max(1, Math.ceil(g / Math.max(80, m))), E = (P) => i ? io(i, P) : _e(e.state, P);
+  for (let P = 0; P <= v; P += C) $.push({ frame: P, value: E(P) });
+  $[$.length - 1]?.frame !== v && $.push({ frame: v, value: E(v) });
+  const M = $.flatMap((P) => l.map((U) => U.sample ? U.sample(P.frame) : U.get(P.value)));
+  let O = Math.min(...M), N = Math.max(...M);
+  (!Number.isFinite(O) || !Number.isFinite(N)) && (O = -1, N = 1), Math.abs(N - O) < 1e-6 && (O -= 1, N += 1);
+  const T = (N - O) * 0.1;
+  O -= T, N += T;
+  const I = G(Number(e.curveZoom) || 1, 0.1, 50), S = (N + O) / 2 + (Number(e.curvePanY) || 0), _ = (N - O) / I;
+  O = S - _ / 2, N = S + _ / 2;
+  const D = (P) => d + (P - x) / Math.max(1e-6, y - x) * m, V = (P) => f + h * (N - P) / Math.max(1e-6, N - O);
+  if (s.fillStyle = "#111114", s.fillRect(0, 0, a, o), s.strokeStyle = "#222228", s.lineWidth = 1, s.font = "9px system-ui, -apple-system, sans-serif", s.fillStyle = "#6e727a", Yl(s, {
     left: d,
     right: p,
     top: f,
@@ -688,29 +688,29 @@ function sd(e) {
     timeMin: x,
     timeMax: y,
     totalDuration: v,
-    xFor: K,
+    xFor: D,
     frame: e.frame
-  }), Gl(s, { left: d, right: p, top: f, width: a, graphHeight: h, minimum: L, maximum: D, yFor: W }), L <= 0 && D >= 0) {
-    const I = W(0);
-    s.strokeStyle = "#383842", s.lineWidth = 1.2, s.beginPath(), s.moveTo(d, I), s.lineTo(a - p, I), s.stroke();
+  }), Zl(s, { left: d, right: p, top: f, width: a, graphHeight: h, minimum: O, maximum: N, yFor: V }), O <= 0 && N >= 0) {
+    const P = V(0);
+    s.strokeStyle = "#383842", s.lineWidth = 1.2, s.beginPath(), s.moveTo(d, P), s.lineTo(a - p, P), s.stroke();
   }
   e.curveHitPoints = [];
-  for (const I of l) {
-    s.strokeStyle = I.color, s.lineWidth = 2, s.beginPath();
+  for (const P of l) {
+    s.strokeStyle = P.color, s.lineWidth = 2, s.beginPath();
     let U = !1;
-    _.forEach(($) => {
-      const V = K($.frame), H = W(I.sample ? I.sample($.frame) : I.get($.value));
-      V >= d - 50 && V <= a - p + 50 && (U ? s.lineTo(V, H) : (s.moveTo(V, H), U = !0));
+    $.forEach((L) => {
+      const A = D(L.frame), H = V(P.sample ? P.sample(L.frame) : P.get(L.value));
+      A >= d - 50 && A <= a - p + 50 && (U ? s.lineTo(A, H) : (s.moveTo(A, H), U = !0));
     }), s.stroke();
-    for (const $ of c) {
-      const V = i ? $.transform || i : $.camera || $, H = K($.frame), J = W(I.get(V)), re = $.frame === e.selectedKeyFrame || e.selectedKeyFrames?.has($.frame);
-      re && (s.fillStyle = "rgba(242, 208, 107, 0.35)", s.beginPath(), s.arc(H, J, 8.5, 0, Math.PI * 2), s.fill()), s.fillStyle = re ? "#ffd75e" : I.color, s.strokeStyle = "#0d0d10", s.lineWidth = 1.6, s.beginPath(), s.arc(H, J, re ? 5.2 : 3.8, 0, Math.PI * 2), s.fill(), s.stroke(), e.curveHitPoints.push({
+    for (const L of c) {
+      const A = i ? L.transform || i : L.camera || L, H = D(L.frame), ae = V(P.get(A)), Q = L.frame === e.selectedKeyFrame || e.selectedKeyFrames?.has(L.frame);
+      Q && (s.fillStyle = "rgba(242, 208, 107, 0.35)", s.beginPath(), s.arc(H, ae, 8.5, 0, Math.PI * 2), s.fill()), s.fillStyle = Q ? "#ffd75e" : P.color, s.strokeStyle = "#0d0d10", s.lineWidth = 1.6, s.beginPath(), s.arc(H, ae, Q ? 5.2 : 3.8, 0, Math.PI * 2), s.fill(), s.stroke(), e.curveHitPoints.push({
         x: H,
-        y: J,
-        key: $,
-        channel: I,
-        minimum: L,
-        maximum: D,
+        y: ae,
+        key: L,
+        channel: P,
+        minimum: O,
+        maximum: N,
         timeMin: x,
         timeMax: y,
         graphHeight: h,
@@ -721,34 +721,34 @@ function sd(e) {
         object: i
       });
     }
-    if (e.showCurveHandles && !I.keyBased)
-      for (let $ = 0; $ < c.length; $++) {
-        const V = c[$], H = V.frame === e.selectedKeyFrame || e.selectedKeyFrames?.has(V.frame);
-        if (!(H || e.curveChannelFilter !== "all" || c.length <= 4) || V.interpolation !== "bezier") continue;
-        const re = i ? V.transform || i : V.camera || V, ee = K(V.frame), ie = W(I.get(re)), pe = c[$ - 1], ce = c[$ + 1], ge = Math.max(1, V.frame - (pe?.frame ?? V.frame - 1)), xe = Math.max(1, (ce?.frame ?? V.frame + 1) - V.frame), he = Ms(
-          V,
-          I.id,
+    if (e.showCurveHandles && !P.keyBased)
+      for (let L = 0; L < c.length; L++) {
+        const A = c[L], H = A.frame === e.selectedKeyFrame || e.selectedKeyFrames?.has(A.frame);
+        if (!(H || e.curveChannelFilter !== "all" || c.length <= 4) || A.interpolation !== "bezier") continue;
+        const Q = i ? A.transform || i : A.camera || A, J = D(A.frame), ie = V(P.get(Q)), pe = c[L - 1], ce = c[L + 1], ge = Math.max(1, A.frame - (pe?.frame ?? A.frame - 1)), xe = Math.max(1, (ce?.frame ?? A.frame + 1) - A.frame), he = Es(
+          A,
+          P.id,
           pe,
           ce,
-          (ae) => I.get(i ? ae.transform || i : ae.camera || V)
-        ), Ee = (D - L) / Math.max(1, h), we = m * xe / Math.max(1, g), ke = m * ge / Math.max(1, g), ue = [];
-        (pe || $ > 0) && ue.push({ side: "in", x: ee + he.in_x * ke, y: ie - he.in_y / Ee }), (ce || $ < c.length - 1 || c.length === 1) && ue.push({ side: "out", x: ee + he.out_x * we, y: ie - he.out_y / Ee });
-        for (const ae of ue) {
-          if (s.strokeStyle = I.color, s.lineWidth = H ? 1.5 : 1, s.beginPath(), s.moveTo(ee, ie), s.lineTo(ae.x, ae.y), s.stroke(), s.fillStyle = H ? "#2a2233" : "#171720", s.strokeStyle = H ? "#ffd75e" : I.color, s.lineWidth = H ? 2 : 1.2, s.beginPath(), ae.side === "in")
-            s.arc(ae.x, ae.y, H ? 5 : 3.8, 0, Math.PI * 2);
+          (oe) => P.get(i ? oe.transform || i : oe.camera || A)
+        ), Me = (N - O) / Math.max(1, h), we = m * xe / Math.max(1, g), ke = m * ge / Math.max(1, g), ue = [];
+        (pe || L > 0) && ue.push({ side: "in", x: J + he.in_x * ke, y: ie - he.in_y / Me }), (ce || L < c.length - 1 || c.length === 1) && ue.push({ side: "out", x: J + he.out_x * we, y: ie - he.out_y / Me });
+        for (const oe of ue) {
+          if (s.strokeStyle = P.color, s.lineWidth = H ? 1.5 : 1, s.beginPath(), s.moveTo(J, ie), s.lineTo(oe.x, oe.y), s.stroke(), s.fillStyle = H ? "#2a2233" : "#171720", s.strokeStyle = H ? "#ffd75e" : P.color, s.lineWidth = H ? 2 : 1.2, s.beginPath(), oe.side === "in")
+            s.arc(oe.x, oe.y, H ? 5 : 3.8, 0, Math.PI * 2);
           else {
             const Ce = H ? 4.5 : 3.2;
-            s.rect(ae.x - Ce, ae.y - Ce, Ce * 2, Ce * 2);
+            s.rect(oe.x - Ce, oe.y - Ce, Ce * 2, Ce * 2);
           }
           s.fill(), s.stroke(), e.curveHitPoints.push({
-            x: ae.x,
-            y: ae.y,
-            key: V,
-            keyX: ee,
+            x: oe.x,
+            y: oe.y,
+            key: A,
+            keyX: J,
             keyY: ie,
-            channel: I,
-            minimum: L,
-            maximum: D,
+            channel: P,
+            minimum: O,
+            maximum: N,
             timeMin: x,
             timeMax: y,
             top: f,
@@ -757,54 +757,54 @@ function sd(e) {
             graphWidth: m,
             lastFrame: v,
             object: i,
-            handle: ae.side,
-            pixelPerSegment: ae.side === "in" ? ke : we,
-            valuePerPixel: Ee,
+            handle: oe.side,
+            pixelPerSegment: oe.side === "in" ? ke : we,
+            valuePerPixel: Me,
             startHandles: { ...he }
           });
         }
       }
   }
   if (e.curveBoxSelect) {
-    const I = Math.min(e.curveBoxSelect.startX, e.curveBoxSelect.currentX), U = Math.min(e.curveBoxSelect.startY, e.curveBoxSelect.currentY), $ = Math.abs(e.curveBoxSelect.currentX - e.curveBoxSelect.startX), V = Math.abs(e.curveBoxSelect.currentY - e.curveBoxSelect.startY);
-    s.fillStyle = "rgba(56, 189, 248, 0.15)", s.fillRect(I, U, $, V), s.strokeStyle = "#38bdf8", s.lineWidth = 1, s.setLineDash([4, 4]), s.strokeRect(I, U, $, V), s.setLineDash([]);
+    const P = Math.min(e.curveBoxSelect.startX, e.curveBoxSelect.currentX), U = Math.min(e.curveBoxSelect.startY, e.curveBoxSelect.currentY), L = Math.abs(e.curveBoxSelect.currentX - e.curveBoxSelect.startX), A = Math.abs(e.curveBoxSelect.currentY - e.curveBoxSelect.startY);
+    s.fillStyle = "rgba(56, 189, 248, 0.15)", s.fillRect(P, U, L, A), s.strokeStyle = "#38bdf8", s.lineWidth = 1, s.setLineDash([4, 4]), s.strokeRect(P, U, L, A), s.setLineDash([]);
   }
-  const R = K(e.frame);
+  const R = D(e.frame);
   if (R >= d && R <= a - p && (s.strokeStyle = "#a78bfa", s.lineWidth = 1.5, s.beginPath(), s.moveTo(R, f), s.lineTo(R, f + h), s.stroke(), s.fillStyle = "#a78bfa", s.beginPath(), s.moveTo(R - 4, f), s.lineTo(R + 4, f), s.lineTo(R, f + 6), s.closePath(), s.fill()), e.curveDrag || e.curveHover) {
-    let I = "", U = "";
+    let P = "", U = "";
     if (e.curveDrag)
       if (e.curveDrag.handle) {
-        const $ = e.curveDrag.handle === "in" ? "In" : "Out";
-        I = `F${e.curveDrag.key.frame} · ${e.curveDrag.channel.name} (${$})`, U = "Tangent edit";
+        const L = e.curveDrag.handle === "in" ? "In" : "Out";
+        P = `F${e.curveDrag.key.frame} · ${e.curveDrag.channel.name} (${L})`, U = "Tangent edit";
       } else if (e.curveDrag.group && e.curveDrag.group.length > 1) {
-        const $ = e.curveDrag.key.frame - e.curveDrag.startFrame, V = e.curveDrag.channel.get(e.curveDrag.object ? e.curveDrag.key.transform : e.curveDrag.key.camera), H = V - e.curveDrag.startValue, J = $ >= 0 ? `+${$}` : `${$}`, re = H >= 0 ? `+${H.toFixed(2)}` : `${H.toFixed(2)}`;
-        I = `${e.curveDrag.group.length} keys · ΔF: ${J} · ΔVal: ${re}`, U = `${e.curveDrag.channel.name}: ${V.toFixed(2)}`;
+        const L = e.curveDrag.key.frame - e.curveDrag.startFrame, A = e.curveDrag.channel.get(e.curveDrag.object ? e.curveDrag.key.transform : e.curveDrag.key.camera), H = A - e.curveDrag.startValue, ae = L >= 0 ? `+${L}` : `${L}`, Q = H >= 0 ? `+${H.toFixed(2)}` : `${H.toFixed(2)}`;
+        P = `${e.curveDrag.group.length} keys · ΔF: ${ae} · ΔVal: ${Q}`, U = `${e.curveDrag.channel.name}: ${A.toFixed(2)}`;
       } else {
-        const $ = e.curveDrag.key.frame - e.curveDrag.startFrame, V = e.curveDrag.channel.get(e.curveDrag.object ? e.curveDrag.key.transform : e.curveDrag.key.camera), H = V - e.curveDrag.startValue, J = $ >= 0 ? `+${$}` : `${$}`, re = H >= 0 ? `+${H.toFixed(2)}` : `${H.toFixed(2)}`;
-        I = `F${e.curveDrag.key.frame} (${J}) · ${e.curveDrag.channel.name}: ${V.toFixed(2)} (${re})`;
+        const L = e.curveDrag.key.frame - e.curveDrag.startFrame, A = e.curveDrag.channel.get(e.curveDrag.object ? e.curveDrag.key.transform : e.curveDrag.key.camera), H = A - e.curveDrag.startValue, ae = L >= 0 ? `+${L}` : `${L}`, Q = H >= 0 ? `+${H.toFixed(2)}` : `${H.toFixed(2)}`;
+        P = `F${e.curveDrag.key.frame} (${ae}) · ${e.curveDrag.channel.name}: ${A.toFixed(2)} (${Q})`;
       }
     else if (e.curveHover)
       if (e.curveHover.channelName) {
-        const $ = Number.isFinite(e.curveHover.value) ? e.curveHover.value.toFixed(2) : "";
-        I = `F${e.curveHover.frame} · ${e.curveHover.channelName}: ${$}`, e.curveHover.isHandle && (U = `Handle ${e.curveHover.handleSide}`);
+        const L = Number.isFinite(e.curveHover.value) ? e.curveHover.value.toFixed(2) : "";
+        P = `F${e.curveHover.frame} · ${e.curveHover.channelName}: ${L}`, e.curveHover.isHandle && (U = `Handle ${e.curveHover.handleSide}`);
       } else
-        I = `Frame ${e.curveHover.frame}`;
-    if (I) {
+        P = `Frame ${e.curveHover.frame}`;
+    if (P) {
       s.save(), s.font = "11px system-ui, -apple-system, sans-serif";
-      const $ = s.measureText(I), V = U ? s.measureText(U) : { width: 0 }, H = Math.max($.width, V.width) + 16, J = U ? 32 : 20, re = a - p - H - 6, ee = f + 6;
-      s.fillStyle = "rgba(18, 18, 24, 0.88)", s.strokeStyle = "#38384a", s.lineWidth = 1, s.beginPath(), s.roundRect ? s.roundRect(re, ee, H, J, 4) : s.rect(re, ee, H, J), s.fill(), s.stroke(), s.fillStyle = "#e2e8f0", s.fillText(I, re + 8, ee + (U ? 13 : 14)), U && (s.fillStyle = "#94a3b8", s.font = "9.5px system-ui, -apple-system, sans-serif", s.fillText(U, re + 8, ee + 26)), s.restore();
+      const L = s.measureText(P), A = U ? s.measureText(U) : { width: 0 }, H = Math.max(L.width, A.width) + 16, ae = U ? 32 : 20, Q = a - p - H - 6, J = f + 6;
+      s.fillStyle = "rgba(18, 18, 24, 0.88)", s.strokeStyle = "#38384a", s.lineWidth = 1, s.beginPath(), s.roundRect ? s.roundRect(Q, J, H, ae, 4) : s.rect(Q, J, H, ae), s.fill(), s.stroke(), s.fillStyle = "#e2e8f0", s.fillText(P, Q + 8, J + (U ? 13 : 14)), U && (s.fillStyle = "#94a3b8", s.font = "9.5px system-ui, -apple-system, sans-serif", s.fillText(U, Q + 8, J + 26)), s.restore();
     }
   }
-  for (const I of e.root.querySelectorAll("[data-tangent-mode]")) {
-    const U = e.selectedKeyframe(), $ = U?.tangents?.channels?.[l[0]?.id]?.mode || U?.tangents?.mode || "auto";
-    I.classList.toggle("active", I.dataset.tangentMode === $);
+  for (const P of e.root.querySelectorAll("[data-tangent-mode]")) {
+    const U = e.selectedKeyframe(), L = U?.tangents?.channels?.[l[0]?.id]?.mode || U?.tangents?.mode || "auto";
+    P.classList.toggle("active", P.dataset.tangentMode === L);
   }
-  for (const I of e.root.querySelectorAll("[data-channel-filter]"))
-    I.classList.toggle("active", I.dataset.channelFilter === (e.curveChannelFilter || "all"));
-  for (const I of e.root.querySelectorAll("[data-curve-mode]"))
-    I.classList.toggle("active", I.dataset.curveMode === e.selectedKeyframe()?.interpolation);
+  for (const P of e.root.querySelectorAll("[data-channel-filter]"))
+    P.classList.toggle("active", P.dataset.channelFilter === (e.curveChannelFilter || "all"));
+  for (const P of e.root.querySelectorAll("[data-curve-mode]"))
+    P.classList.toggle("active", P.dataset.curveMode === e.selectedKeyframe()?.interpolation);
 }
-function Ir(e, { filter: t, label: a, color: o, title: n }) {
+function Pr(e, { filter: t, label: a, color: o, title: n }) {
   const s = document.createElement("button");
   if (s.type = "button", s.className = "curve-mode", s.dataset.channelFilter = t, s.title = n, o) {
     const i = document.createElement("span");
@@ -812,7 +812,7 @@ function Ir(e, { filter: t, label: a, color: o, title: n }) {
   }
   return s.appendChild(document.createTextNode(a)), s.addEventListener("click", () => e.setChannelFilter(t)), s;
 }
-function id(e) {
+function dd(e) {
   const t = e.curveChannelFilter;
   e.curveChannelFilter = "all";
   try {
@@ -824,17 +824,17 @@ function id(e) {
 function ar(e) {
   const t = e.root.querySelector('[data-role="curve-legend"]');
   if (!t) return;
-  const a = e.timelineObject(), o = a ? a.name || a.type : e.activeCameraTrack().name, n = id(e), s = `${o}\0${n.map((c) => `${c.id}:${c.color}`).join("|")}`;
+  const a = e.timelineObject(), o = a ? a.name || a.type : e.activeCameraTrack().name, n = dd(e), s = `${o}\0${n.map((c) => `${c.id}:${c.color}`).join("|")}`;
   if (t.dataset.signature !== s) {
     t.dataset.signature = s, t.replaceChildren();
     const c = document.createElement("span");
-    c.className = "oc-graph-legend-title", c.textContent = o, t.appendChild(c), t.appendChild(Ir(e, {
+    c.className = "oc-graph-legend-title", c.textContent = o, t.appendChild(c), t.appendChild(Pr(e, {
       filter: "all",
       label: r("All"),
       color: null,
       title: r("Show all curves in group")
     })), n.forEach((l, d) => {
-      t.appendChild(Ir(e, {
+      t.appendChild(Pr(e, {
         filter: String(d),
         label: r(l.name),
         color: l.color,
@@ -848,10 +848,10 @@ function ar(e) {
     c.classList.toggle("active", l), c.setAttribute("aria-pressed", String(l));
   }
 }
-const zr = ["#4aa3ef", "#f2a93b", "#48c774", "#b565d8", "#ec4899"];
+const Ir = ["#4aa3ef", "#f2a93b", "#48c774", "#b565d8", "#ec4899"];
 function qn(e, t) {
   const a = e.state.cameras.findIndex((n) => n.id === t), o = a >= 0 ? e.state.cameras[a] : null;
-  return { camera: o, color: o?.color || zr[Math.max(0, a) % zr.length] };
+  return { camera: o, color: o?.color || Ir[Math.max(0, a) % Ir.length] };
 }
 function gt(e) {
   e.scheduleSerialize(), e.refreshKeys(), e.refreshCameraSelectors(), e.render();
@@ -867,7 +867,7 @@ function Bn(e, t) {
   const o = t.querySelector(".oc-sequence-playhead");
   o && (o.style.left = `${be(e, e.frame)}%`);
 }
-function cd(e) {
+function md(e) {
   e.checkpoint("Auto-split shots"), e.state.sequence = {
     ...e.state.sequence || { recording_path: "" },
     enabled: !0,
@@ -878,20 +878,20 @@ function Ha(e, t, a, { disabled: o = !1 } = {}) {
   const n = document.createElement("button");
   return n.type = "button", n.className = "curve-mode", n.title = t, n.textContent = e, n.disabled = o, n.addEventListener("click", a), n;
 }
-function ld(e, t) {
+function pd(e, t) {
   const a = document.createElement("div");
   a.className = "oc-sequence-toolbar";
   const o = e.state.cameras.length < 2;
   if (a.appendChild(Ha(
     r("Auto-split shots"),
     r("Split the timeline evenly across every camera"),
-    () => cd(e),
+    () => md(e),
     { disabled: o }
   )), t.length && (a.appendChild(Ha(
     r("Split at playhead"),
     r("Cut the current shot in two at the playhead"),
     () => {
-      e.checkpoint("Split shot"), hn(e.state, e.frame, null) ? gt(e) : e.setStatus(r("Move the playhead inside a shot first"));
+      e.checkpoint("Split shot"), fn(e.state, e.frame, null) ? gt(e) : e.setStatus(r("Move the playhead inside a shot first"));
     },
     { disabled: o }
   )), a.appendChild(Ha(
@@ -910,7 +910,7 @@ function ld(e, t) {
   }
   return a;
 }
-function dd(e, t, a, o, n) {
+function fd(e, t, a, o, n) {
   t.preventDefault(), t.stopPropagation();
   try {
     a.setPointerCapture(t.pointerId);
@@ -930,7 +930,7 @@ function dd(e, t, a, o, n) {
   };
   a.addEventListener("pointermove", s), a.addEventListener("pointerup", i), a.addEventListener("pointercancel", i), a.addEventListener("lostpointercapture", i);
 }
-function md(e, t, a, o, n) {
+function hd(e, t, a, o, n) {
   t.preventDefault(), t.stopPropagation();
   const { camera: s } = qn(e, a.camera_id);
   e.contextMenu?.show(t, s?.name || r("Shot"), [
@@ -948,7 +948,7 @@ function md(e, t, a, o, n) {
       icon: "pi-arrows-h",
       disabled: e.frame <= a.start || e.frame > a.end,
       run: () => {
-        e.checkpoint("Split shot"), hn(e.state, e.frame, null) && gt(e);
+        e.checkpoint("Split shot"), fn(e.state, e.frame, null) && gt(e);
       }
     },
     {
@@ -962,19 +962,19 @@ function md(e, t, a, o, n) {
     }
   ]);
 }
-function pd(e, t, a, o) {
+function ud(e, t, a, o) {
   const { camera: n, color: s } = qn(e, t.camera_id), i = document.createElement("div");
   i.className = "oc-sequence-shot", i.dataset.cutIndex = String(a), i.style.left = `${be(e, t.start)}%`, i.style.width = `${Math.max(0.4, be(e, t.end + 1) - be(e, t.start))}%`, i.style.setProperty("--shot-color", s), n?.recording_path || i.classList.add("no-proxy"), i.title = r("{name} · F{start}-{end}").replace("{name}", n?.name || t.camera_id).replace("{start}", String(t.start)).replace("{end}", String(t.end));
   const c = document.createElement("span");
   if (c.className = "oc-sequence-name", c.textContent = n?.name || t.camera_id, i.appendChild(c), a > 0) {
     const l = document.createElement("span");
-    l.className = "oc-sequence-handle", l.title = r("Drag to trim the cut"), l.addEventListener("pointerdown", (d) => dd(e, d, l, o, a)), i.appendChild(l);
+    l.className = "oc-sequence-handle", l.title = r("Drag to trim the cut"), l.addEventListener("pointerdown", (d) => fd(e, d, l, o, a)), i.appendChild(l);
   }
-  return i.addEventListener("contextmenu", (l) => md(e, l, t, a, o.__cutCount)), i.addEventListener("pointerdown", () => {
+  return i.addEventListener("contextmenu", (l) => hd(e, l, t, a, o.__cutCount)), i.addEventListener("pointerdown", () => {
     e.root.querySelector('[data-role="graph-sequence"]')?.focus?.({ preventScroll: !0 });
   }), i;
 }
-function fd(e) {
+function bd(e) {
   const t = document.createElement("div");
   t.className = "oc-sequence-audio";
   const a = e.audioWaveformPeaks;
@@ -989,7 +989,7 @@ function fd(e) {
     const i = o.getContext("2d");
     if (!i) return;
     const c = Math.max(1, e.state.duration_frames - 1), l = Math.min(50, Math.max(0.1, Number(e.timelineZoom) || 1)), d = Number(e.timelinePan) || 0, p = c / l;
-    i.fillStyle = oe.warning;
+    i.fillStyle = re.warning;
     for (let f = 0; f < a.length; f++) {
       const m = (f / (a.length - 1) * c - d) / Math.max(1e-6, p) * n;
       if (m < -4 || m > n + 4) continue;
@@ -1006,26 +1006,26 @@ function Wn(e, t) {
     return;
   }
   const o = co(e.state);
-  t.replaceChildren(ld(e, o));
+  t.replaceChildren(pd(e, o));
   const n = document.createElement("div");
   n.className = "oc-sequence-tracks", n.dataset.role = "sequence-track", n.__cutCount = o.length;
   const s = document.createElement("div");
   if (s.className = "oc-sequence-lane", s.dataset.role = "sequence-lane", s.setAttribute("aria-label", r("Multi-camera edit")), o.length)
     for (const [c, l] of o.entries()) {
       const d = be(e, l.start);
-      be(e, l.end + 1) < -5 || d > 105 || s.appendChild(pd(e, l, c, n));
+      be(e, l.end + 1) < -5 || d > 105 || s.appendChild(ud(e, l, c, n));
     }
   else {
     const c = document.createElement("span");
     c.className = "oc-sequence-empty", c.textContent = e.state.cameras.length > 1 ? r("No shots yet. Auto-split hands each camera a slice of the timeline.") : r("Add a second camera, then Auto-split to cut between them."), s.appendChild(c);
   }
-  n.appendChild(s), n.appendChild(fd(e));
+  n.appendChild(s), n.appendChild(bd(e));
   const i = document.createElement("span");
   i.className = "oc-sequence-playhead", i.style.left = `${be(e, e.frame)}%`, n.appendChild(i), t.appendChild(n);
 }
-const hd = ['[data-act="curve-zoom-in"]', '[data-act="curve-zoom-out"]', '[data-act="curve-fit"]', '[data-act="curve-handles"]'], Fr = { curves: "Graph", dope: "Timeline", sequence: "Sequence" };
+const gd = ['[data-act="curve-zoom-in"]', '[data-act="curve-zoom-out"]', '[data-act="curve-fit"]', '[data-act="curve-handles"]'], zr = { curves: "Graph", dope: "Timeline", sequence: "Sequence" };
 function Ko(e, t) {
-  const a = t in Fr ? t : "dope";
+  const a = t in zr ? t : "dope";
   e.graphTab = a;
   for (const l of e.root.querySelectorAll("[data-graph-tab]")) {
     const d = l.dataset.graphTab === a;
@@ -1033,16 +1033,16 @@ function Ko(e, t) {
   }
   const o = e.root.querySelector('[data-role="curve-canvas"]'), n = e.root.querySelector('[data-role="dope-stage"]'), s = e.root.querySelector('[data-role="graph-sequence"]'), i = e.root.querySelector('[data-role="curve-legend"]'), c = e.root.querySelector('[data-role="graph-toolbar"]');
   o && (o.hidden = a !== "curves"), n && (n.hidden = a !== "dope"), s && (s.hidden = a !== "sequence"), i && (i.hidden = a !== "curves"), c && (c.hidden = a !== "curves");
-  for (const l of hd) {
+  for (const l of gd) {
     const d = e.root.querySelector(l);
     d && (d.disabled = a !== "curves");
   }
-  a === "sequence" ? (Wn(e, s), s?.focus?.({ preventScroll: !0 })) : a === "curves" && e.drawCurveEditor(), e.setStatus(r(Fr[a]));
+  a === "sequence" ? (Wn(e, s), s?.focus?.({ preventScroll: !0 })) : a === "curves" && e.drawCurveEditor(), e.setStatus(r(zr[a]));
 }
-function ud(e) {
+function vd(e) {
   e.graphTab === "sequence" && Wn(e, e.root.querySelector('[data-role="graph-sequence"]'));
 }
-function bd(e, t) {
+function yd(e, t) {
   const a = e.root.querySelector('[data-role="graph-tabs"]');
   a && a.addEventListener("keydown", (o) => {
     if (o.key === "ArrowLeft" || o.key === "ArrowRight") {
@@ -1059,7 +1059,7 @@ function bd(e, t) {
       n.preventDefault(), n.stopPropagation(), Ko(e, o.dataset.graphTab);
     }, { signal: t });
 }
-function gd(e) {
+function xd(e) {
   const t = e.root.querySelector('[data-role="keys"]');
   if (!t) return;
   t.innerHTML = "";
@@ -1067,13 +1067,13 @@ function gd(e) {
   if (e.audioWaveformPeaks && e.audioWaveformPeaks.length) {
     const g = document.createElement("canvas");
     g.className = "timeline-waveform", g.style.cssText = "position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;opacity:0.35", g.width = Math.max(1, t.clientWidth || 600), g.height = Math.max(1, t.clientHeight || 68);
-    const x = g.getContext("2d"), y = e.audioWaveformPeaks, _ = g.width, C = g.height, T = C / 2;
-    x.fillStyle = oe.warning;
+    const x = g.getContext("2d"), y = e.audioWaveformPeaks, $ = g.width, C = g.height, E = C / 2;
+    x.fillStyle = re.warning;
     for (let M = 0; M < y.length; M++) {
-      const D = (M / (y.length - 1) * n - l) / Math.max(1e-6, c) * _;
-      if (D >= -5 && D <= _ + 5) {
-        const A = y[M] * (C * 0.85);
-        x.fillRect(D, T - A / 2, Math.max(1, _ / y.length * s - 0.5), A);
+      const N = (M / (y.length - 1) * n - l) / Math.max(1e-6, c) * $;
+      if (N >= -5 && N <= $ + 5) {
+        const T = y[M] * (C * 0.85);
+        x.fillRect(N, E - T / 2, Math.max(1, $ / y.length * s - 0.5), T);
       }
     }
     t.appendChild(g);
@@ -1093,7 +1093,7 @@ function gd(e) {
   }
   if (o.length > 1) {
     const g = be(e, o[0].frame), x = be(e, o[o.length - 1].frame), y = document.createElement("span");
-    y.className = "oc-dope-rail", y.style.left = `${Math.min(g, x)}%`, y.style.width = `${Math.abs(x - g)}%`, y.style.setProperty("--channel-color", oe.typeCamera), t.appendChild(y);
+    y.className = "oc-dope-rail", y.style.left = `${Math.min(g, x)}%`, y.style.width = `${Math.abs(x - g)}%`, y.style.setProperty("--channel-color", re.typeCamera), t.appendChild(y);
   }
   const d = e.selectedKeyFrames || (e.selectedKeyFrame === null ? /* @__PURE__ */ new Set() : /* @__PURE__ */ new Set([e.selectedKeyFrame]));
   for (const g of o) {
@@ -1101,12 +1101,12 @@ function gd(e) {
     if (x < -5 || x > 105) continue;
     const y = document.createElement("button");
     y.type = "button", y.className = `key${g.frame === e.frame ? " at-playhead" : ""}${d.has(g.frame) ? " selected" : ""}${g.frame === e.editingKeyFrame ? " editing" : ""}`, y.dataset.keyFrame = String(g.frame), y.dataset.interp = g.interpolation || "ease", y.setAttribute("aria-label", r("{value1} keyframe at frame {value2}", { value1: a?.name || "Camera", value2: g.frame })), y.title = r("Frame {value1} · {value2} · Drag: Retime · Alt+Drag: Duplicate", { value1: g.frame, value2: g.interpolation }), y.style.left = `${x}%`;
-    const _ = document.createElement("span");
-    _.className = "key-label", _.textContent = String(g.frame), y.appendChild(_), y.addEventListener("pointerdown", (C) => {
+    const $ = document.createElement("span");
+    $.className = "key-label", $.textContent = String(g.frame), y.appendChild($), y.addEventListener("pointerdown", (C) => {
       if (C.preventDefault(), C.stopPropagation(), y.focus({ preventScroll: !0 }), C.altKey) {
         e.checkpoint("Duplicate keyframe");
-        const M = a ? { frame: g.frame, transform: qe(g.transform), interpolation: g.interpolation } : { frame: g.frame, camera: me(g.camera), interpolation: g.interpolation }, L = e.timelineKeyframes();
-        L.push(M), L.sort((D, A) => D.frame - A.frame), e.selectedKeyFrame = M.frame, e.selectedKeyFrames = /* @__PURE__ */ new Set([M.frame]), e.keyDrag = { key: M, box: t, isDuplicate: !0, historyCheckpointed: !0, moving: [{ key: M, startFrame: M.frame }], startPointerFrame: g.frame, startClientX: C.clientX, startClientY: C.clientY }, e.setFrame(M.frame, !1, !1), e.setStatus(r("Duplicating key from {value1}...", { value1: g.frame }));
+        const M = a ? { frame: g.frame, transform: qe(g.transform), interpolation: g.interpolation } : { frame: g.frame, camera: me(g.camera), interpolation: g.interpolation }, O = e.timelineKeyframes();
+        O.push(M), O.sort((N, T) => N.frame - T.frame), e.selectedKeyFrame = M.frame, e.selectedKeyFrames = /* @__PURE__ */ new Set([M.frame]), e.keyDrag = { key: M, box: t, isDuplicate: !0, historyCheckpointed: !0, moving: [{ key: M, startFrame: M.frame }], startPointerFrame: g.frame, startClientX: C.clientX, startClientY: C.clientY }, e.setFrame(M.frame, !1, !1), e.setStatus(r("Duplicating key from {value1}...", { value1: g.frame }));
         return;
       }
       if (C.shiftKey) {
@@ -1114,8 +1114,8 @@ function gd(e) {
         return;
       }
       e.selectedKeyFrames?.has(g.frame) || (e.selectedKeyFrames = /* @__PURE__ */ new Set([g.frame])), e.selectedKeyFrame = g.frame;
-      const T = e.timelineKeyframes().filter((M) => e.selectedKeyFrames.has(M.frame));
-      e.keyDrag = { key: g, box: t, historyCheckpointed: !1, moving: T.map((M) => ({ key: M, startFrame: M.frame })), startPointerFrame: g.frame, startClientX: C.clientX, startClientY: C.clientY }, e.setFrame(g.frame, !1, !1);
+      const E = e.timelineKeyframes().filter((M) => e.selectedKeyFrames.has(M.frame));
+      e.keyDrag = { key: g, box: t, historyCheckpointed: !1, moving: E.map((M) => ({ key: M, startFrame: M.frame })), startPointerFrame: g.frame, startClientX: C.clientX, startClientY: C.clientY }, e.setFrame(g.frame, !1, !1);
     }), y.addEventListener("click", (C) => {
       C.preventDefault(), C.stopPropagation(), !(C.shiftKey || e.suppressKeyClick) && e.selectKeyframe(g);
     }), t.appendChild(y);
@@ -1124,13 +1124,13 @@ function gd(e) {
   if (f) {
     f.replaceChildren();
     const g = document.createElement("span");
-    g.style.fontWeight = "700", e.selectedEntity === "object" && a ? (g.style.color = oe.typeReferenceCard, g.textContent = `📦 ${a.name || a.type}`, f.title = r("Currently animating object: {value1}", { value1: a.name || a.type })) : (g.style.color = oe.typeCamera, g.textContent = `🎥 ${p.name}`, f.title = r("Currently animating camera: {value1}", { value1: p.name })), f.append(g, document.createTextNode(` · ${o.length} key${o.length === 1 ? "" : "s"}`));
+    g.style.fontWeight = "700", e.selectedEntity === "object" && a ? (g.style.color = re.typeReferenceCard, g.textContent = `📦 ${a.name || a.type}`, f.title = r("Currently animating object: {value1}", { value1: a.name || a.type })) : (g.style.color = re.typeCamera, g.textContent = `🎥 ${p.name}`, f.title = r("Currently animating camera: {value1}", { value1: p.name })), f.append(g, document.createTextNode(` · ${o.length} key${o.length === 1 ? "" : "s"}`));
     const x = e.selectedKeyFrames?.size || 0;
     x > 1 && f.append(document.createTextNode(` · ${x} selected`));
-    const y = o.filter((_) => _.frame > e.state.duration_frames - 1).length;
+    const y = o.filter(($) => $.frame > e.state.duration_frames - 1).length;
     if (y) {
-      const _ = document.createElement("span");
-      _.className = "oc-dormant-keys", _.textContent = ` · ${y} beyond end`, _.title = r("Keys past the end of the timeline are kept. Lengthen the shot to reach them again."), f.append(_);
+      const $ = document.createElement("span");
+      $.className = "oc-dormant-keys", $.textContent = ` · ${y} beyond end`, $.title = r("Keys past the end of the timeline are kept. Lengthen the shot to reach them again."), f.append($);
     }
   }
   const b = e.root.querySelector('[data-role="key-count"]');
@@ -1145,8 +1145,8 @@ function gd(e) {
       x.type = "button", x.className = g.id === e.state.active_camera_id ? "selected" : "";
       const y = document.createElement("i");
       y.className = "pi pi-video";
-      const _ = document.createElement("span");
-      _.textContent = `${g.name} · ${g.keyframes.length} key${g.keyframes.length === 1 ? "" : "s"}${g.id === e.state.playblast_camera_id ? " · PLAYBLAST" : ""}`, x.append(y, _), x.addEventListener("click", () => {
+      const $ = document.createElement("span");
+      $.textContent = `${g.name} · ${g.keyframes.length} key${g.keyframes.length === 1 ? "" : "s"}${g.id === e.state.playblast_camera_id ? " · PLAYBLAST" : ""}`, x.append(y, $), x.addEventListener("click", () => {
         e.activateCamera(g.id), e.closeMenus();
       }), h.appendChild(x);
     }
@@ -1156,7 +1156,7 @@ function gd(e) {
   const u = e.root.querySelector('[data-role="preview-title"]');
   u && (u.textContent = `${p.name} · ${r("Frame")} ${e.frame}`);
   const w = e.root.querySelector('[data-role="inspector-camera-name"]');
-  w && (w.textContent = p.name), Rn(e), Ln(e), ar(e), ud(e), e.refreshCameraSelectors(), e.refreshKeyEditor(), e.updateEditState(), e.drawCurveEditor(), e.perf && (e.perf.timelineRefreshCount = (e.perf.timelineRefreshCount || 0) + 1);
+  w && (w.textContent = p.name), Nn(e), Ln(e), ar(e), vd(e), e.refreshCameraSelectors(), e.refreshKeyEditor(), e.updateEditState(), e.drawCurveEditor(), e.perf && (e.perf.timelineRefreshCount = (e.perf.timelineRefreshCount || 0) + 1);
 }
 class Vn {
   constructor(t = URL) {
@@ -1189,7 +1189,18 @@ async function or(e, { route: t, field: a = "file", file: o }) {
   if (!s.ok) throw new Error(await s.text());
   return s.json();
 }
-const vd = `
+const wd = `
+.majoor-omnicam .oc-agent-feedback[data-tone="info"]{color:#93c5fd}
+.majoor-omnicam .oc-agent-feedback[data-tone="success"]{color:#86efac}
+.majoor-omnicam .oc-agent-feedback[data-tone="warning"]{color:#fcd34d}
+.majoor-omnicam .oc-agent-feedback[data-tone="error"]{color:#fca5a5}
+.majoor-omnicam .oc-agent-progress{flex:0 0 6px;height:6px;width:100%;overflow:hidden;border-radius:4px;background:var(--oc-sunken);margin:4px 0 8px}
+.majoor-omnicam .oc-agent-progress[hidden]{display:none!important}
+.majoor-omnicam .oc-agent-progress-fill{height:100%;width:100%;background:#86efac;border-radius:inherit}
+.majoor-omnicam .oc-agent-progress[data-busy="true"] .oc-agent-progress-fill{width:35%;background:#93c5fd;animation:oc-agent-working 1.4s ease-in-out infinite}
+@keyframes oc-agent-working{from{transform:translateX(-100%)}to{transform:translateX(386%)}}
+@media(prefers-reduced-motion:reduce){.majoor-omnicam .oc-agent-progress[data-busy="true"] .oc-agent-progress-fill{animation:none;width:100%;background:repeating-linear-gradient(90deg,#93c5fd 0 8px,transparent 8px 16px)}}
+`, kd = `
       /* ---- bounded modal shell (Director only) ----------------------- */
       /* .majoor-omnicam alone is shared with Extractor/Monitor's own
          templates, so the bounded-height layout is scoped to the extra
@@ -1622,12 +1633,12 @@ const vd = `
       .majoor-omnicam .oc-pref-row select{width:180px;padding:4px 8px;border-radius:var(--oc-radius-sm);background:var(--oc-sunken);border:1px solid var(--oc-line);color:var(--oc-text);font-size:11.5px}
       .majoor-omnicam .oc-pref-footer{display:flex;align-items:center;gap:10px;padding:12px 16px;border-top:1px solid var(--oc-line);background:var(--oc-panel-2)}
       .majoor-omnicam .oc-pref-spacer{flex:1}
-`, yd = `
+`, Sd = `
       .majoor-omnicam .menu-section{display:flex;flex-direction:column;gap:5px}
       .majoor-omnicam[data-density="basic"] [data-density-min="animation"],
       .majoor-omnicam[data-density="basic"] [data-density-min="advanced"],
       .majoor-omnicam[data-density="animation"] [data-density-min="advanced"]{display:none !important}
-`, xd = `
+`, jd = `
       .majoor-omnicam .oc-drawer-toggle{display:none !important}
 
       @container (max-width:1120px){
@@ -1664,52 +1675,52 @@ const vd = `
         .majoor-omnicam .oc-drawer-toggle[data-act="toggle-inspector-panel"]{display:inline-grid !important}
         .majoor-omnicam .oc-stage{padding:0}
       }
-`, q = '.majoor-omnicam.oc-director[data-inline="true"]', wd = `
+`, B = '.majoor-omnicam.oc-director[data-inline="true"]', Cd = `
       .majoor-omnicam .oc-inline-bar{display:none}
-      ${q}>.oc-header,${q}>.top,${q}>.oc-footer,
-      ${q} .oc-left,${q} .oc-side,${q} .oc-left-resize,${q} .oc-side-resize,
-      ${q} .camera-view-row,${q} .oc-lower>.oc-resize-h,
-      ${q} .oc-graph-head,${q} .oc-graph-toolbar,${q} .oc-graph-resize,${q} .oc-graph-legend,
-      ${q} .oc-dope-labels,${q} .oc-dope-rows,${q} .motion-timeline,${q} .curve-canvas,${q} .oc-gsequence,
-      ${q} .motion-tools,${q} .vp-floating-transport,${q} .vp-hint,${q} .viewport-quick-bar,${q} .viewport-inspector,
-      ${q} .vp-corner,${q} [data-role=view-mode],
-      ${q} .vp-tool[data-transform-mode=scale],${q} .vp-tool[data-act=toggle-gizmo-space],
-      ${q} .vp-tool[data-act=toggle-spatial-snap],${q} .vp-tool[data-select-mode],${q} .vp-tool[data-act=toggle-inspector],
-      ${q} .vp-rail-divider,
-      ${q} [data-act=key-first],${q} [data-act=key-last],${q} [data-act=loop],${q} .oc-fps{display:none !important}
-      ${q}{border-radius:8px}
-      ${q}>.oc-body{display:flex;padding:0;gap:0}
-      ${q} .oc-stage{flex:1 1 auto;min-width:0;min-height:0;padding:0}
-      ${q} .viewport-wrap{min-height:0}
-      ${q}>.oc-dock{flex:0 0 auto;max-height:none;overflow:visible}
-      ${q} .oc-lower{display:block;padding:0 6px 6px}
-      ${q} .oc-timeline{border:none}
-      ${q} .oc-transport{gap:6px;padding:4px 0;min-height:0}
-      ${q} .oc-graph-body{display:block;padding:0}
-      ${q} .oc-dope-stage{height:auto;min-height:0;overflow:visible}
-      ${q} .oc-dope{--oc-ruler-h:20px;--oc-dope-row-h:22px;--oc-dope-gap:2px}
-      ${q} .oc-dope-body{grid-template-columns:minmax(0,1fr);padding:2px 0}
-      ${q} .oc-inline-bar{display:flex;position:absolute;z-index:6;left:50%;bottom:8px;transform:translateX(-50%);align-items:center;gap:6px;max-width:calc(100% - 16px);padding:4px 6px;border-radius:8px;background:rgba(10,12,16,.82);border:1px solid var(--oc-line)}
-      ${q} .oc-inline-bar select{max-width:150px;font-size:11px}
-      ${q} .oc-inline-bar label{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;font-size:11px;color:var(--oc-text)}
-      ${q} .oc-inline-angles{position:relative}
-      ${q} .oc-inline-angles>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border-radius:6px;border:1px solid var(--oc-line);font-size:11px}
-      ${q} .oc-inline-angles>summary::-webkit-details-marker{display:none}
-      ${q} .oc-inline-angle-grid{position:absolute;bottom:calc(100% + 6px);left:0;display:grid;grid-template-columns:repeat(2,minmax(84px,1fr));gap:4px;padding:6px;border-radius:8px;background:var(--oc-panel);border:1px solid var(--oc-line);box-shadow:0 8px 24px rgba(0,0,0,.45)}
-      ${q} .oc-inline-angle-grid>button{font-size:11px;padding:4px 6px;white-space:nowrap}
-      ${q} .oc-transport{flex-wrap:nowrap}
+      ${B}>.oc-header,${B}>.top,${B}>.oc-footer,
+      ${B} .oc-left,${B} .oc-side,${B} .oc-left-resize,${B} .oc-side-resize,
+      ${B} .camera-view-row,${B} .oc-lower>.oc-resize-h,
+      ${B} .oc-graph-head,${B} .oc-graph-toolbar,${B} .oc-graph-resize,${B} .oc-graph-legend,
+      ${B} .oc-dope-labels,${B} .oc-dope-rows,${B} .motion-timeline,${B} .curve-canvas,${B} .oc-gsequence,
+      ${B} .motion-tools,${B} .vp-floating-transport,${B} .vp-hint,${B} .viewport-quick-bar,${B} .viewport-inspector,
+      ${B} .vp-corner,${B} [data-role=view-mode],
+      ${B} .vp-tool[data-transform-mode=scale],${B} .vp-tool[data-act=toggle-gizmo-space],
+      ${B} .vp-tool[data-act=toggle-spatial-snap],${B} .vp-tool[data-select-mode],${B} .vp-tool[data-act=toggle-inspector],
+      ${B} .vp-rail-divider,
+      ${B} [data-act=key-first],${B} [data-act=key-last],${B} [data-act=loop],${B} .oc-fps{display:none !important}
+      ${B}{border-radius:8px}
+      ${B}>.oc-body{display:flex;padding:0;gap:0}
+      ${B} .oc-stage{flex:1 1 auto;min-width:0;min-height:0;padding:0}
+      ${B} .viewport-wrap{min-height:0}
+      ${B}>.oc-dock{flex:0 0 auto;max-height:none;overflow:visible}
+      ${B} .oc-lower{display:block;padding:0 6px 6px}
+      ${B} .oc-timeline{border:none}
+      ${B} .oc-transport{gap:6px;padding:4px 0;min-height:0}
+      ${B} .oc-graph-body{display:block;padding:0}
+      ${B} .oc-dope-stage{height:auto;min-height:0;overflow:visible}
+      ${B} .oc-dope{--oc-ruler-h:20px;--oc-dope-row-h:22px;--oc-dope-gap:2px}
+      ${B} .oc-dope-body{grid-template-columns:minmax(0,1fr);padding:2px 0}
+      ${B} .oc-inline-bar{display:flex;position:absolute;z-index:6;left:50%;bottom:8px;transform:translateX(-50%);align-items:center;gap:6px;max-width:calc(100% - 16px);padding:4px 6px;border-radius:8px;background:rgba(10,12,16,.82);border:1px solid var(--oc-line)}
+      ${B} .oc-inline-bar select{max-width:150px;font-size:11px}
+      ${B} .oc-inline-bar label{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;font-size:11px;color:var(--oc-text)}
+      ${B} .oc-inline-angles{position:relative}
+      ${B} .oc-inline-angles>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border-radius:6px;border:1px solid var(--oc-line);font-size:11px}
+      ${B} .oc-inline-angles>summary::-webkit-details-marker{display:none}
+      ${B} .oc-inline-angle-grid{position:absolute;bottom:calc(100% + 6px);left:0;display:grid;grid-template-columns:repeat(2,minmax(84px,1fr));gap:4px;padding:6px;border-radius:8px;background:var(--oc-panel);border:1px solid var(--oc-line);box-shadow:0 8px 24px rgba(0,0,0,.45)}
+      ${B} .oc-inline-angle-grid>button{font-size:11px;padding:4px 6px;white-space:nowrap}
+      ${B} .oc-transport{flex-wrap:nowrap}
       /* Narrow hosts (App Mode's side panel, a slim node): one row of view
          pills and one transport row. */
       @container (max-width:520px){
-        ${q} .vp-view[data-view=front],${q} .vp-view[data-view=right],${q} .vp-view[data-view=iso],
-        ${q} .oc-timecode,${q} [data-act=previous-frame],${q} [data-act=next-frame]{display:none !important}
-        ${q} .oc-inline-bar select{max-width:110px}
-        ${q} .oc-inline-bar{left:auto;right:6px;transform:none;max-width:calc(100% - 52px)}
-        ${q} .oc-transport{gap:3px}
-        ${q} .oc-transport .timeline-group{gap:2px}
+        ${B} .vp-view[data-view=front],${B} .vp-view[data-view=right],${B} .vp-view[data-view=iso],
+        ${B} .oc-timecode,${B} [data-act=previous-frame],${B} [data-act=next-frame]{display:none !important}
+        ${B} .oc-inline-bar select{max-width:110px}
+        ${B} .oc-inline-bar{left:auto;right:6px;transform:none;max-width:calc(100% - 52px)}
+        ${B} .oc-transport{gap:3px}
+        ${B} .oc-transport .timeline-group{gap:2px}
       }
-      ${q} .oc-frame-counter{white-space:nowrap}
-`, kd = `
+      ${B} .oc-frame-counter{white-space:nowrap}
+`, $d = `
       .majoor-omnicam{font:12px/1.35 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:var(--fg-color,var(--oc-text));background:var(--oc-panel);border:1px solid var(--oc-line);border-radius:10px;overflow:visible;user-select:none;container-type:inline-size}
       .majoor-omnicam *{box-sizing:border-box}
       .majoor-omnicam *::-webkit-scrollbar{width:6px;height:6px}
@@ -2119,11 +2130,11 @@ const vd = `
       .majoor-omnicam .oc-motion-editor .oc-btn{font-size:11px;padding:3px 8px}
       @container (max-width:700px){.majoor-omnicam .top{overflow-x:auto;overflow-y:hidden}.majoor-omnicam .viewport-quick-bar{right:10px;max-width:calc(100% - 20px)}.majoor-omnicam .selection-mode-group button span{display:none}.majoor-omnicam .viewport-tally-banner{top:82px;max-width:calc(100% - 24px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.majoor-omnicam .hud{top:108px;right:10px;max-width:calc(100% - 20px);overflow:hidden;text-overflow:ellipsis}.majoor-omnicam .viewport-inspector{top:auto;bottom:10px;width:min(250px,calc(100% - 20px));max-height:42%}.majoor-omnicam .timeline-toolbar{overflow-x:auto;flex-wrap:nowrap}.majoor-omnicam .timeline-summary{display:none}}
       @container (max-width:460px){.majoor-omnicam .viewport-wrap{min-height:360px}.majoor-omnicam .camera-preview-strip[data-layout="2"],.majoor-omnicam .camera-preview-strip[data-layout="4"]{grid-auto-flow:row;grid-template-columns:1fr;grid-auto-columns:100%}.majoor-omnicam .menu-panel{width:min(240px,calc(100cqw - 24px))}}
-`, Sd = kl + kd + vd + Zc + yd + xd + wd;
-function jd() {
+`, _d = Cl + $d + kd + el + Sd + jd + Cd + wd;
+function Md() {
   return `
     <div class="oc-header">
-      ${Sl("OmniCam Director")}
+      ${$l("OmniCam Director")}
       <span class="oc-header-spacer"></span>
       <details class="toolbar-menu oc-overflow" data-menu="output">
         <summary title="${r("Output & diagnostics")}"><i class="pi pi-ellipsis-h"></i></summary>
@@ -2150,7 +2161,7 @@ function jd() {
       <span class="oc-status-pill" data-role="status" role="status" aria-live="polite" aria-atomic="true"><span class="oc-status-dot"></span>${r("Ready")}</span>
     </div>`;
 }
-function Cd() {
+function Ed() {
   return `
     <div class="oc-footer">
       <span class="oc-status-badge" data-role="status-indicator">
@@ -2175,12 +2186,13 @@ function Cd() {
       </details>
     </div>`;
 }
-const $d = '<svg class="oc-add-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/><path d="M2 12h20"/></svg>', _d = '<svg class="oc-add-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 16-9 5-9-5V8l9-5 9 5v8z"/><path d="m3.27 6.96 8.73 4.84 8.73-4.84"/><path d="M12 22V12"/></svg>', Ed = '<svg class="oc-add-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 20h20L12 2z"/><path d="M12 2v18"/></svg>', Md = '<svg class="oc-add-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>', Td = '<svg class="oc-add-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5.76.76 1.23 1.52 1.41 2.5"/></svg>', Ad = '<svg class="oc-add-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 8-4 4-8-8 4-4z"/><path d="M7 11L2 16l6 6 5-5"/><path d="M18 19l4 2"/><path d="M21 16l2 2"/></svg>', Pd = '<svg class="oc-add-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 8-6 4 6 4V8z"/><rect width="14" height="12" x="2" y="6" rx="2"/></svg>', Id = '<svg class="oc-add-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14h6v6H4z"/><circle cx="17" cy="7" r="3"/><path d="m6 3 4 7H2z"/></svg>';
-function zd() {
+const Td = '<svg class="oc-add-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/><path d="M2 12h20"/></svg>', Ad = '<svg class="oc-add-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 16-9 5-9-5V8l9-5 9 5v8z"/><path d="m3.27 6.96 8.73 4.84 8.73-4.84"/><path d="M12 22V12"/></svg>', Pd = '<svg class="oc-add-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 20h20L12 2z"/><path d="M12 2v18"/></svg>', Id = '<svg class="oc-add-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>', zd = '<svg class="oc-add-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5.76.76 1.23 1.52 1.41 2.5"/></svg>', Fd = '<svg class="oc-add-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 8-4 4-8-8 4-4z"/><path d="M7 11L2 16l6 6 5-5"/><path d="M18 19l4 2"/><path d="M21 16l2 2"/></svg>', Ld = '<svg class="oc-add-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 8-6 4 6 4V8z"/><rect width="14" height="12" x="2" y="6" rx="2"/></svg>', Od = '<svg class="oc-add-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14h6v6H4z"/><circle cx="17" cy="7" r="3"/><path d="m6 3 4 7H2z"/></svg>';
+function Kd() {
   return `
     <div class="oc-left-body oc-assets" data-role="agent-tab" hidden>
       <div class="oc-asset-panel oc-agent-panel" data-role="agent-panel">
-        <p class="oc-asset-status hint" data-role="agent-hint">${r("Runs the language model connected to the Director's clip input.")}</p>
+        <p class="oc-asset-status hint oc-agent-feedback" data-role="agent-hint" role="status" aria-live="polite" aria-atomic="true">${r("Runs the language model connected to the Director's clip input.")}</p>
+        <div class="oc-agent-progress" data-role="agent-progress" role="progressbar" aria-label="${r("Planning...")}" aria-valuemin="0" aria-valuemax="100" hidden><div class="oc-agent-progress-fill"></div></div>
         <textarea class="oc-search oc-agent-describe" data-role="agent-describe" rows="5"
                   placeholder="${r('Describe the shot... ex: "the camera slowly orbits the character while zooming in on the face"')}"
                   aria-label="${r("Describe the shot")}"></textarea>
@@ -2199,7 +2211,7 @@ function zd() {
       </div>
     </div>`;
 }
-function Fd() {
+function Dd() {
   return `
     <div class="oc-left-body oc-assets" data-role="assets-tab" hidden>
       <div class="oc-asset-panel" data-role="assets-panel">
@@ -2223,7 +2235,7 @@ function Fd() {
       </div>
     </div>`;
 }
-function Ld() {
+function Nd() {
   return `
     <aside class="oc-left" data-role="scene-panel" aria-label="${r("Scene")}">
       <div class="oc-left-tabs" data-role="left-tabs" role="tablist">
@@ -2249,28 +2261,28 @@ function Ld() {
           <div class="menu-panel oc-add-menu-panel">
             <div class="oc-add-header">${r("Add object")}</div>
             <button type="button" class="oc-add-menu-item" data-object-type="sphere">
-              ${$d} <span>${r("Sphere")}</span>
+              ${Td} <span>${r("Sphere")}</span>
             </button>
             <button type="button" class="oc-add-menu-item" data-object-type="cube">
-              ${_d} <span>${r("Cube")}</span>
+              ${Ad} <span>${r("Cube")}</span>
             </button>
             <button type="button" class="oc-add-menu-item" data-object-type="pyramid">
-              ${Ed} <span>${r("Pyramide")}</span>
+              ${Pd} <span>${r("Pyramide")}</span>
             </button>
             <button type="button" class="oc-add-menu-item" data-object-type="sun_light">
-              ${Md} <span>${r("Sun light")}</span>
+              ${Id} <span>${r("Sun light")}</span>
             </button>
             <button type="button" class="oc-add-menu-item" data-object-type="point_light">
-              ${Td} <span>${r("Point light")}</span>
+              ${zd} <span>${r("Point light")}</span>
             </button>
             <button type="button" class="oc-add-menu-item" data-object-type="spot_light">
-              ${Ad} <span>${r("Spot light")}</span>
+              ${Fd} <span>${r("Spot light")}</span>
             </button>
             <button type="button" class="oc-add-menu-item" data-act="add-camera">
-              ${Pd} <span>${r("Camera")}</span>
+              ${Ld} <span>${r("Camera")}</span>
             </button>
             <div class="oc-add-menu-item oc-has-submenu" tabindex="0">
-              ${Id} <span>${r("Assets")}</span>
+              ${Od} <span>${r("Assets")}</span>
               <i class="pi pi-chevron-right oc-submenu-arrow"></i>
               <div class="oc-add-submenu">
                 <button type="button" class="oc-add-menu-item" data-object-type="card"><i class="pi pi-image"></i> <span>${r("Card")}</span></button>
@@ -2306,11 +2318,11 @@ function Ld() {
       <div class="oc-resize-v" data-role="outliner-resize" role="separator" aria-orientation="horizontal" tabindex="0"
            title="${r("Drag to resize the outliner — double-click to reset")}" aria-label="${r("Resize the outliner")}"></div>
       </div>
-      ${Fd()}
-      ${zd()}
+      ${Dd()}
+      ${Kd()}
     </aside>`;
 }
-function Od() {
+function Rd() {
   return `
     <div class="inspector-tab-content oc-side-body" data-tab-panel="scene">
       <div class="oc-card" data-role="object-panel">
@@ -2448,7 +2460,7 @@ function Od() {
       </div>
     </div>`;
 }
-function Kd() {
+function qd() {
   return `
     <div class="inspector-tab-content oc-side-body motion-panel" data-tab-panel="motion" hidden>
 
@@ -2532,8 +2544,8 @@ function Kd() {
       </div>
     </div>`;
 }
-function Dd() {
-  const e = Jc.map((t) => `<button data-lens="${t}">${t}mm</button>`).join("");
+function Bd() {
+  const e = tl.map((t) => `<button data-lens="${t}">${t}mm</button>`).join("");
   return `
     <div class="inspector-tab-content oc-side-body" data-tab-panel="camera" hidden>
       <div class="oc-card">
@@ -2659,7 +2671,7 @@ function Dd() {
       </details>
     </div>`;
 }
-function Rd() {
+function Wd() {
   return `
     <div class="inspector-tab-content oc-side-body" data-tab-panel="display" hidden>
       <div class="oc-card key-editor" data-role="key-editor" data-empty="true">
@@ -2756,7 +2768,7 @@ function Rd() {
       </div>
     </div>`;
 }
-function Nd() {
+function Vd() {
   return `
     <div class="inspector-tab-content oc-side-body" data-tab-panel="health" data-density-min="animation" hidden>
       <div class="oc-card oc-health">
@@ -2773,7 +2785,7 @@ function Nd() {
       </div>
     </div>`;
 }
-function qd() {
+function Hd() {
   return `
     <div class="viewport-inspector oc-side" data-role="viewport-inspector">
       <div class="oc-inspector-head oc-side-tabs">
@@ -2783,14 +2795,14 @@ function qd() {
         <button class="oc-mode-btn inspector-tab" data-inspector-mode="shot" data-tab="display" aria-pressed="false">${r("Shot")}</button>
         <button class="oc-mode-btn inspector-tab" data-inspector-mode="health" data-tab="health" data-density-min="animation" aria-pressed="false">${r("Health")}</button>
       </div>
-      ${Od()}
-      ${Kd()}
-      ${Dd()}
       ${Rd()}
-      ${Nd()}
+      ${qd()}
+      ${Bd()}
+      ${Wd()}
+      ${Vd()}
     </div>`;
 }
-function Bd() {
+function Ud() {
   return `
     <div class="oc-preview camera-view-row" data-role="camera-view-row">
       <div class="oc-preview-head">
@@ -2800,7 +2812,7 @@ function Bd() {
       <div class="camera-preview-strip" data-role="camera-previews"></div>
     </div>`;
 }
-function Wd() {
+function Gd() {
   return `
     <div class="row timeline-toolbar oc-transport">
       <div class="timeline-group" title="${r("Playback Transport")}">
@@ -2850,7 +2862,7 @@ function Wd() {
       </details>
     </div>`;
 }
-function Vd() {
+function Xd() {
   return `
     <div class="oc-dope">
       <div class="oc-dope-body">
@@ -2869,7 +2881,7 @@ function Vd() {
       <input class="oc-scrub oc-sr-only" data-role="scrub" type="range" min="0" max="119" value="0" aria-label="${r("Scrub the timeline")}">
     </div>`;
 }
-function Hd() {
+function Yd() {
   return `
     <div class="oc-graph-head">
       <span class="oc-graph-tabs" data-role="graph-tabs">
@@ -2880,7 +2892,7 @@ function Hd() {
       <span class="hint">${r("MMB/Alt-drag: Pan · Scroll: Zoom · Box Select: Drag · Drag Point: Retime/Value · Right-click: Menu")}</span>
     </div>`;
 }
-function Ud() {
+function Zd() {
   return `
     <div class="curve-toolbar oc-graph-toolbar" data-role="graph-toolbar" data-density-min="animation" hidden>
       <select data-role="curve-group" title="${r("Choose the animated channels displayed in the graph")}">
@@ -2943,22 +2955,22 @@ function Ud() {
       </details>
     </div>`;
 }
-function Gd() {
+function Jd() {
   return `
     <div class="oc-lower">
-      ${Bd()}
+      ${Ud()}
       <div class="oc-resize-h" data-role="preview-resize" role="separator" aria-orientation="vertical" tabindex="0"
            title="${r("Drag to resize the camera view — double-click to reset")}" aria-label="${r("Resize the camera view")}"></div>
       <div class="timeline oc-timeline">
-        ${Wd()}
+        ${Gd()}
         <div class="curve-editor">
-          ${Hd()}
-          ${Ud()}
+          ${Yd()}
+          ${Zd()}
           <div class="oc-graph-body">
             <div class="oc-graph-legend" data-role="curve-legend" hidden></div>
             <div class="oc-graph-stage">
               <div class="oc-dope-stage" data-role="dope-stage">
-                ${Vd()}
+                ${Xd()}
                 <div class="motion-timeline" data-role="motion-timeline" aria-label="${r("Motion track timeline")}"></div>
               </div>
               <canvas class="curve-canvas" data-role="curve-canvas" tabindex="-1" hidden title="${r("Drag a key point vertically or drag tangent handles on either side. Scroll to zoom. Right-click for curve actions.")}"></canvas>
@@ -2971,7 +2983,7 @@ function Gd() {
       </div>
     </div>`;
 }
-function Xd() {
+function Qd() {
   return `
     <details class="toolbar-menu" data-menu="file"><summary><i class="pi pi-folder"></i> ${r("Scene")} <i class="pi pi-chevron-down"></i></summary><div class="menu-panel">
       <div class="menu-title">${r("Scene Library")}</div>
@@ -2987,7 +2999,7 @@ function Xd() {
       <button data-act="first-last-frames" title="${r("Saves both frames to the ComfyUI input folder, ready for Load Image and first/last-frame models")}"><i class="pi pi-images"></i> ${r("First & Last Frames")}</button>
     </div></details>`;
 }
-function Yd() {
+function em() {
   return `
     <details class="toolbar-menu" data-menu="scene"><summary><i class="pi pi-box"></i> ${r("Viewport")} <i class="pi pi-chevron-down"></i></summary><div class="menu-panel">
       <div class="menu-title">${r("Upstream Sync & Imports")}</div>
@@ -3036,7 +3048,7 @@ function Yd() {
       </div>
     </div></details>`;
 }
-function Zd() {
+function tm() {
   return `
     <details class="toolbar-menu" data-menu="camera"><summary><i class="pi pi-video"></i> <span data-role="camera-summary">${r("Cameras")}</span> <i class="pi pi-chevron-down"></i></summary><div class="menu-panel">
       <div class="menu-title">${r("Animated cameras")}</div>
@@ -3090,7 +3102,7 @@ function Zd() {
       <button data-act="reset-camera"><i class="pi pi-refresh"></i> ${r("Reset Camera")}</button>
     </div></details>`;
 }
-function Jd() {
+function am() {
   return `
     <details class="toolbar-menu" data-menu="view"><summary><i class="pi pi-compass"></i> ${r("View")} <i class="pi pi-chevron-down"></i></summary><div class="menu-panel">
       <div class="menu-title">${r("Navigation & Selection")}</div>
@@ -3126,7 +3138,7 @@ function Jd() {
       <button data-act="reset-layout" title="${r("Restore every resizable panel to its default size")}"><i class="pi pi-table"></i> ${r("Reset Layout")}</button>
     </div></details>`;
 }
-function Qd() {
+function om() {
   return `
     <details class="toolbar-menu" data-menu="display"><summary><i class="pi pi-eye"></i> ${r("Display")} <i class="pi pi-chevron-down"></i></summary><div class="menu-panel">
       <div class="menu-title">${r("Composition Guides & Mini-Map")}</div>
@@ -3183,16 +3195,16 @@ function Qd() {
       </select></label>
     </div></details>`;
 }
-function em() {
+function rm() {
   return `
     <div class="top">
       <button class="icon-button oc-drawer-toggle" data-act="toggle-scene-panel" title="${r("Outliner")}" aria-pressed="false"><i class="pi pi-bars"></i></button>
       <div class="oc-dcc-menubar">
-        ${Xd()}
-        ${Yd()}
-        ${Zd()}
-        ${Jd()}
         ${Qd()}
+        ${em()}
+        ${tm()}
+        ${am()}
+        ${om()}
       </div>
       <input data-role="file" type="file" accept="image/*,video/*" hidden>
       <input data-role="model-file" type="file" accept=".glb,.obj,.fbx,.stl,.ply" hidden>
@@ -3219,7 +3231,7 @@ function em() {
       <button class="oc-playblast" data-act="record" title="${r("Record the video for the model")}"><span class="oc-playblast-dot"></span>${r("Playblast")}</button>
     </div>`;
 }
-const tm = [
+const nm = [
   ["front", "Front"],
   ["front_left_three_quarter", "Front 3/4 L"],
   ["front_right_three_quarter", "Front 3/4 R"],
@@ -3229,8 +3241,8 @@ const tm = [
   ["top", "Top"],
   ["low", "Low"]
 ];
-function am() {
-  const e = tm.map(([t, a]) => `<button type="button" data-camera-preset="${t}">${r(a)}</button>`).join("");
+function sm() {
+  const e = nm.map(([t, a]) => `<button type="button" data-camera-preset="${t}">${r(a)}</button>`).join("");
   return `
     <div class="oc-inline-bar" role="toolbar" aria-label="${r("Quick camera controls")}">
       <details class="oc-inline-angles" data-role="quick-camera">
@@ -3248,7 +3260,7 @@ function am() {
       </label>
     </div>`;
 }
-function om() {
+function im() {
   return `
     <div class="vp-rail" role="toolbar" aria-label="${r("Viewport tools")}">
       <button class="vp-tool" data-act="clear-selection" title="${r("Select Object Tool (Q)")}"><i class="pi pi-arrow-up-left"></i></button>
@@ -3286,7 +3298,7 @@ function om() {
       <button class="vp-tool" data-act="toggle-inspector" title="${r("Toggle Inspector Panel (N)")}"><i class="pi pi-ellipsis-h"></i></button>
     </div>`;
 }
-function rm() {
+function cm() {
   return `
     <div class="vp-pills" role="group" aria-label="${r("Quick viewport views")}">
       <div class="vp-quick-views">
@@ -3311,7 +3323,7 @@ function rm() {
       <select class="vp-pill vp-pill-select" data-role="active-camera-select" title="${r("Switch Active Camera")}"></select>
     </div>`;
 }
-function nm() {
+function lm() {
   return `
     <div class="motion-tools" role="toolbar" aria-label="${r("Motion track tools")}">
       <button class="active" data-motion-tool="select" aria-pressed="true" title="${r("Select motion track")}"><i class="pi pi-arrow-up-left"></i></button>
@@ -3321,7 +3333,7 @@ function nm() {
       <button data-motion-tool="erase" aria-pressed="false" title="${r("Erase motion track")}"><i class="pi pi-eraser"></i></button>
     </div>`;
 }
-function sm() {
+function dm() {
   return `
     <div class="viewport-wrap">
       <canvas tabindex="0" role="img" aria-label="${r("3D scene viewport. Drag to orbit, scroll to zoom, F to frame the selection, right-click for the context menu.")}"></canvas>
@@ -3353,8 +3365,8 @@ function sm() {
         <button type="button" class="ei-dismiss" data-act="dismiss-extractor-camera" title="${r("Dismiss")}" aria-label="${r("Dismiss")}"><i class="pi pi-times"></i></button>
       </div>
 
-      ${rm()}
-      ${nm()}
+      ${cm()}
+      ${lm()}
 
       <div class="vp-corner">
         <div class="vp-overlay-group" role="group" aria-label="${r("Quick Overlays")}">
@@ -3386,8 +3398,8 @@ function sm() {
         <button class="vp-tool" data-act="toggle-fullscreen" title="${r("Toggle Fullscreen Viewport")}"><i class="pi pi-window-maximize"></i></button>
       </div>
 
-      ${om()}
-      ${am()}
+      ${im()}
+      ${sm()}
 
       <svg class="vp-axis" data-role="viewport-axis" viewBox="0 0 52 52" width="52" height="52"
            aria-label="${r("World axis navigation")}" role="group">
@@ -3409,27 +3421,27 @@ function sm() {
 function Hn() {
   const e = document.createElement("div");
   e.className = "majoor-omnicam oc-director", e.innerHTML = `
-    <style>${Sd}</style>
-    ${jd()}
-    ${em()}
+    <style>${_d}</style>
+    ${Md()}
+    ${rm()}
     <div class="oc-body">
-      ${Ld()}
+      ${Nd()}
       <div class="oc-resize-h oc-left-resize" data-role="left-resize" role="separator" aria-orientation="vertical" tabindex="0"
            title="${r("Drag to resize the scene panel — double-click to reset")}" aria-label="${r("Resize scene panel")}"></div>
-      <div class="oc-stage">${sm()}</div>
+      <div class="oc-stage">${dm()}</div>
       <div class="oc-resize-h oc-side-resize" data-role="side-resize" role="separator" aria-orientation="vertical" tabindex="0"
            title="${r("Drag to resize the side panel — double-click to reset")}" aria-label="${r("Resize side panel")}"></div>
-      ${qd()}
+      ${Hd()}
     </div>
     <div class="oc-dock">
-      ${Gd()}
+      ${Jd()}
     </div>
-    ${Cd()}`;
+    ${Ed()}`;
   const t = document.createElement("div");
   return t.className = "context-menu", t.dataset.role = "context-menu", t.setAttribute("role", "menu"), t.hidden = !0, e.appendChild(t), e;
 }
 const mo = Object.freeze(["all", "character", "animal", "prop", "environment", "vehicle"]);
-function Lr(e = {}) {
+function Fr(e = {}) {
   const t = String(e.kind || "all").toLowerCase();
   return {
     kind: mo.includes(t) ? t : "all",
@@ -3437,8 +3449,8 @@ function Lr(e = {}) {
     search: String(e.search || "").trim().toLowerCase()
   };
 }
-const im = 120;
-function cm(e) {
+const mm = 120;
+function pm(e) {
   const t = /* @__PURE__ */ new Set(), a = {
     items: [],
     byId: /* @__PURE__ */ new Map(),
@@ -3446,8 +3458,8 @@ function cm(e) {
     total: 0,
     missing: 0,
     offset: 0,
-    limit: im,
-    filter: Lr({}),
+    limit: mm,
+    filter: Fr({}),
     loading: !1,
     error: null,
     loaded: !1
@@ -3477,7 +3489,7 @@ function cm(e) {
       return a.byId.get(i) || null;
     },
     setFilter(i) {
-      return a.filter = Lr({ ...a.filter, ...i }), a.offset = 0, this.refresh();
+      return a.filter = Fr({ ...a.filter, ...i }), a.offset = 0, this.refresh();
     },
     refresh() {
       return s(async () => {
@@ -3533,16 +3545,16 @@ function rr(e) {
       return e;
   }
 }
-const lm = (e) => e >= 10 ? e.toFixed(0) : e.toFixed(e >= 1 ? 1 : 2);
-function dm(e) {
+const fm = (e) => e >= 10 ? e.toFixed(0) : e.toFixed(e >= 1 ? 1 : 2);
+function hm(e) {
   if (e.kind === "set") return r("{n} objects, placed as one group").replace("{n}", e.pieces);
   if (e.available === !1) return r("The model file is missing");
-  const t = e.base_size || [1, 1, 1], o = t.some((s) => Number(s) !== 1) ? `${t.map((s) => lm(Number(s))).join(" × ")} m` : r("Size unknown"), n = (e.animations || []).map((s) => s.name).join(", ");
+  const t = e.base_size || [1, 1, 1], o = t.some((s) => Number(s) !== 1) ? `${t.map((s) => fm(Number(s))).join(" × ")} m` : r("Size unknown"), n = (e.animations || []).map((s) => s.name).join(", ");
   return n ? `${o} · ${n}` : o;
 }
-function mm(e) {
+function um(e) {
   if (!e) return "";
-  const t = `<p class="oc-asset-facts hint">${Fe(dm(e))}</p>`;
+  const t = `<p class="oc-asset-facts hint">${Fe(hm(e))}</p>`;
   if (e.source !== "user") return `<strong class="oc-asset-title">${Fe(e.name)}</strong>${t}`;
   const a = mo.filter((o) => o !== "all").map((o) => `<option value="${o}"${o === e.kind ? " selected" : ""}>${Fe(rr(o))}</option>`).join("");
   return `<div class="oc-asset-edit">
@@ -3551,7 +3563,7 @@ function mm(e) {
       <button type="button" class="icon-button" data-asset-act="asset-remove" title="${r("Remove from the library")}" aria-label="${r("Remove from the library")}"><i class="pi pi-trash"></i></button>
     </div>${t}`;
 }
-function pm({ max: e = 2e3 } = {}) {
+function bm({ max: e = 2e3 } = {}) {
   const t = /* @__PURE__ */ new Map();
   return {
     get size() {
@@ -3583,7 +3595,7 @@ function pm({ max: e = 2e3 } = {}) {
     }
   };
 }
-function fm() {
+function gm() {
   const e = /* @__PURE__ */ new Map();
   let t = Promise.resolve(), a = 0;
   return {
@@ -3611,9 +3623,9 @@ function fm() {
     }
   };
 }
-const hm = 256;
-function Or(e = {}) {
-  const { THREE: t, GLTFLoader: a, FBXLoader: o, size: n = hm } = e;
+const vm = 256;
+function Lr(e = {}) {
+  const { THREE: t, GLTFLoader: a, FBXLoader: o, size: n = vm } = e;
   if (!t || !a)
     return { render: async () => null, dispose() {
     } };
@@ -3647,15 +3659,15 @@ function Or(e = {}) {
       Array.isArray(u) ? u.forEach((w) => w.dispose?.()) : u?.dispose?.();
     }), h;
   }, b = async ({ url: m, format: h, position: v, rotation: u, size: w, clip: g }) => {
-    const { model: x, clips: y } = await p(m, h), _ = new t.Box3().setFromObject(x), C = _.getSize(new t.Vector3()), T = _.getCenter(new t.Vector3()), M = Pc / Math.max(C.x, C.y, C.z, 1e-6);
-    x.scale.multiplyScalar(M), x.position.set(-T.x * M, -_.min.y * M, -T.z * M);
-    const L = y.find((A) => A.name === g);
-    if (L) {
-      const A = new t.AnimationMixer(x);
-      A.clipAction(L).play(), A.setTime(0);
+    const { model: x, clips: y } = await p(m, h), $ = new t.Box3().setFromObject(x), C = $.getSize(new t.Vector3()), E = $.getCenter(new t.Vector3()), M = zc / Math.max(C.x, C.y, C.z, 1e-6);
+    x.scale.multiplyScalar(M), x.position.set(-E.x * M, -$.min.y * M, -E.z * M);
+    const O = y.find((T) => T.name === g);
+    if (O) {
+      const T = new t.AnimationMixer(x);
+      T.clipAction(O).play(), T.setTime(0);
     }
-    const D = new t.Group();
-    return D.add(x), D.position.set(...v), D.rotation.set(...u.map((A) => A * Math.PI / 180)), D.scale.set(...w), D;
+    const N = new t.Group();
+    return N.add(x), N.position.set(...v), N.rotation.set(...u.map((T) => T * Math.PI / 180)), N.scale.set(...w), N;
   };
   return {
     async render(m, h = "glb") {
@@ -3681,7 +3693,7 @@ function Or(e = {}) {
     }
   };
 }
-async function um() {
+async function ym() {
   const [e, t, a] = await Promise.all([
     import("./chunk-DU_f5RIJ.js").then((o) => o.T),
     import("./vendor-three-CzrtpTBu.js").then((o) => o.as),
@@ -3689,12 +3701,12 @@ async function um() {
   ]);
   return { THREE: e, GLTFLoader: t.GLTFLoader, FBXLoader: a.FBXLoader };
 }
-function bm(e) {
+function xm(e) {
   const [t, a] = String(e).split(","), o = /:(.*?);/.exec(t)?.[1] || "image/webp", n = atob(a || ""), s = new Uint8Array(n.length);
   for (let i = 0; i < n.length; i += 1) s[i] = n.charCodeAt(i);
   return new Blob([s], { type: o });
 }
-const gm = Object.freeze({
+const wm = Object.freeze({
   character: "pi-user",
   prop: "pi-box",
   environment: "pi-building",
@@ -3703,14 +3715,14 @@ const gm = Object.freeze({
   helper: "pi-compass",
   set: "pi-images"
 });
-function vm(e, t = {}) {
+function km(e, t = {}) {
   return ["all", "set", ...mo.slice(1)].map((a) => {
     const o = rr(a), n = a === "all" || a === "set" ? "" : ` <span class="oc-asset-kind-n">${Number(t[a] || 0)}</span>`;
     return `<button type="button" class="oc-asset-kind${a === (e || "all") ? " active" : ""}" data-asset-kind="${a}">${Fe(o)}${n}</button>`;
   }).join("");
 }
-function ym(e, { selected: t = !1, thumbUrl: a = "" } = {}) {
-  const o = gm[e.kind] || "pi-box", n = e.kind === "character" && un(e.rig) === "rigged" ? `<span class="oc-asset-badge">${r("RIGGED")}</span>` : "", s = e.available === !1, i = a ? `<img class="oc-asset-thumb" src="${Fe(a)}" alt="" loading="lazy">` : `<span class="oc-asset-thumb oc-asset-thumb--glyph"><i class="pi ${o}"></i></span>`;
+function Sm(e, { selected: t = !1, thumbUrl: a = "" } = {}) {
+  const o = wm[e.kind] || "pi-box", n = e.kind === "character" && hn(e.rig) === "rigged" ? `<span class="oc-asset-badge">${r("RIGGED")}</span>` : "", s = e.available === !1, i = a ? `<img class="oc-asset-thumb" src="${Fe(a)}" alt="" loading="lazy">` : `<span class="oc-asset-thumb oc-asset-thumb--glyph"><i class="pi ${o}"></i></span>`;
   return `<button type="button" class="oc-asset-card${t ? " selected" : ""}${s ? " missing" : ""}" data-asset-id="${Fe(e.id)}" title="${Fe(e.name)}">
     ${i}
     <span class="oc-asset-name">${Fe(e.name)}</span>
@@ -3718,13 +3730,13 @@ function ym(e, { selected: t = !1, thumbUrl: a = "" } = {}) {
     ${n}
   </button>`;
 }
-function xm(e, { selectedId: t = "", thumbUrls: a = {} } = {}) {
-  return !e || !e.length ? `<p class="oc-asset-empty">${r("No assets match this filter.")}</p>` : e.map((o) => ym(o, {
+function jm(e, { selectedId: t = "", thumbUrls: a = {} } = {}) {
+  return !e || !e.length ? `<p class="oc-asset-empty">${r("No assets match this filter.")}</p>` : e.map((o) => Sm(o, {
     selected: o.id === t,
     thumbUrl: a[o.id] || ""
   })).join("");
 }
-function Kr(e) {
+function Or(e) {
   if (!e || !e.closest) return null;
   const t = e.closest("[data-asset-kind]");
   if (t) return { action: "filter-kind", kind: t.dataset.assetKind };
@@ -3735,15 +3747,15 @@ function Kr(e) {
   const n = e.closest("[data-asset-id]");
   return n ? { action: "card", assetId: n.dataset.assetId } : null;
 }
-function wm(e, t = {}) {
-  const a = e.root, o = t.fetchApi || ((z, N) => (e.api || e.app?.api).fetchApi(z, N)), n = t.apiClient || Jo({ fetchApi: o }), s = t.store || cm(n), i = pm(), c = t.previewQueue || fm(), l = e.api || e.app?.api || null;
+function Cm(e, t = {}) {
+  const a = e.root, o = t.fetchApi || ((z, q) => (e.api || e.app?.api).fetchApi(z, q)), n = t.apiClient || Jo({ fetchApi: o }), s = t.store || pm(n), i = bm(), c = t.previewQueue || gm(), l = e.api || e.app?.api || null;
   let d = t.thumbnailRenderer || null, p = null;
   const f = /* @__PURE__ */ new Set();
   function b() {
-    return d ? Promise.resolve(d) : (p || (p = um().then((z) => d = Or(z)).catch(() => d = Or({}))), p);
+    return d ? Promise.resolve(d) : (p || (p = ym().then((z) => d = Lr(z)).catch(() => d = Lr({}))), p);
   }
   function m(z) {
-    return gr(l, zc(z));
+    return gr(l, Lc(z));
   }
   function h(z) {
     return z.thumbnail ? gr(l, `omnicam/library/${z.thumbnail} [input]`) : "";
@@ -3751,16 +3763,16 @@ function wm(e, t = {}) {
   function v() {
     for (const z of s.state.items) {
       if (z.kind === "helper" || !z.file || z.available === !1 || i.get(z.id) || z.thumbnail || f.has(z.id)) continue;
-      const N = m(z);
-      N && c.enqueue(z.id, async () => {
-        const fe = await (await b()).render(N, z.format || "glb");
+      const q = m(z);
+      q && c.enqueue(z.id, async () => {
+        const fe = await (await b()).render(q, z.format || "glb");
         if (!fe) {
           f.add(z.id);
           return;
         }
         if (i.set(z.id, fe), ce(), !(z.source && z.source !== "user"))
           try {
-            const $e = await n.uploadThumbnail(z.id, bm(fe));
+            const $e = await n.uploadThumbnail(z.id, xm(fe));
             $e?.asset && s.upsert($e.asset);
           } catch {
           }
@@ -3768,86 +3780,86 @@ function wm(e, t = {}) {
     }
   }
   function u() {
-    for (const z of jr())
+    for (const z of Sr())
       i.get(z.id) || f.has(z.id) || c.enqueue(z.id, async () => {
         f.add(z.id);
-        const N = await b(), se = await s.resolve(Cr(z.id)), fe = await N.renderGroup($r(z, se, { seed: "preview" }).slice(1).map(($e) => {
-          const { position: at, rotation: ct, size: ot, format: lt } = Ic($e.asset, { ...$e, idSeed: $e.id });
+        const q = await b(), se = await s.resolve(jr(z.id)), fe = await q.renderGroup(Cr(z, se, { seed: "preview" }).slice(1).map(($e) => {
+          const { position: at, rotation: ct, size: ot, format: lt } = Fc($e.asset, { ...$e, idSeed: $e.id });
           return { url: m($e.asset), format: lt, position: at, rotation: ct, size: ot, clip: $e.motion?.clip_id };
         }));
         i.set(z.id, fe), ce();
       }).catch(() => {
       });
   }
-  const w = (z) => a.querySelector(`[data-role="${z}"]`), g = w("assets-panel"), x = w("asset-grid"), y = w("asset-kinds"), _ = w("asset-search"), C = w("asset-status"), T = w("asset-import-file"), M = w("asset-details"), L = a.querySelector('[data-asset-act="asset-cleanup"]'), D = w("scene-tab"), A = w("assets-tab"), P = w("agent-tab"), S = a.querySelector('[data-asset-view="agent"]'), E = { assets: A, agent: P };
-  let K = "", W = !1, R = null, I = !0, U = !0, $ = "scene", V = 0;
-  function H(z, { sticky: N = !1 } = {}) {
-    C && (!N && V > Date.now() || (C.textContent = z || "", V = N ? Date.now() + 9e3 : 0));
+  const w = (z) => a.querySelector(`[data-role="${z}"]`), g = w("assets-panel"), x = w("asset-grid"), y = w("asset-kinds"), $ = w("asset-search"), C = w("asset-status"), E = w("asset-import-file"), M = w("asset-details"), O = a.querySelector('[data-asset-act="asset-cleanup"]'), N = w("scene-tab"), T = w("assets-tab"), I = w("agent-tab"), S = a.querySelector('[data-asset-view="agent"]'), _ = { assets: T, agent: I };
+  let D = "", V = !1, R = null, P = !0, U = !0, L = "scene", A = 0;
+  function H(z, { sticky: q = !1 } = {}) {
+    C && (!q && A > Date.now() || (C.textContent = z || "", A = q ? Date.now() + 9e3 : 0));
   }
-  const J = () => W ? jr(_?.value) : s.state.items, re = () => J().find((z) => z.id === K) || null;
-  function ee() {
-    M && !M.contains(document.activeElement) && (M.innerHTML = mm(re()));
+  const ae = () => V ? Sr($?.value) : s.state.items, Q = () => ae().find((z) => z.id === D) || null;
+  function J() {
+    M && !M.contains(document.activeElement) && (M.innerHTML = um(Q()));
   }
   function ie(z) {
-    if (K = z, ee(), !!x)
-      for (const N of x.querySelectorAll(".oc-asset-card"))
-        N.classList.toggle("selected", N.dataset.assetId === z);
+    if (D = z, J(), !!x)
+      for (const q of x.querySelectorAll(".oc-asset-card"))
+        q.classList.toggle("selected", q.dataset.assetId === z);
   }
   let pe = !1;
   function ce() {
-    y && (y.innerHTML = vm(W ? "set" : s.state.filter.kind, s.state.kinds));
-    const z = J();
+    y && (y.innerHTML = km(V ? "set" : s.state.filter.kind, s.state.kinds));
+    const z = ae();
     if (x) {
-      const N = {};
+      const q = {};
       for (const se of z) {
         const fe = i.get(se.id) || h(se);
-        fe && (N[se.id] = fe);
+        fe && (q[se.id] = fe);
       }
-      x.innerHTML = xm(z, { selectedId: K, thumbUrls: N });
+      x.innerHTML = jm(z, { selectedId: D, thumbUrls: q });
     }
-    if (ee(), L && (L.hidden = !s.state.missing), !pe) {
+    if (J(), O && (O.hidden = !s.state.missing), !pe) {
       pe = !0;
       try {
-        W ? u() : v();
+        V ? u() : v();
       } finally {
         pe = !1;
       }
     }
-    s.state.error ? H(s.state.error.message) : s.state.loading ? H(r("Loading assets...")) : H(W ? r("{n} sets").replace("{n}", z.length) : r("{n} of {total} assets").replace("{n}", s.state.items.length).replace("{total}", s.state.total)), ge();
+    s.state.error ? H(s.state.error.message) : s.state.loading ? H(r("Loading assets...")) : H(V ? r("{n} sets").replace("{n}", z.length) : r("{n} of {total} assets").replace("{n}", s.state.items.length).replace("{total}", s.state.total)), ge();
   }
   function ge() {
-    W || s.state.error || !x?.clientHeight || x.scrollTop + x.clientHeight > x.scrollHeight - 240 && s.loadMore();
+    V || s.state.error || !x?.clientHeight || x.scrollTop + x.clientHeight > x.scrollHeight - 240 && s.loadMore();
   }
   async function xe(z) {
     H(r("Loading assets..."), { sticky: !0 });
     try {
-      const N = await s.resolve(Cr(z.id)), se = e.webgl?.getOrbitTarget?.() || e.camera?.target, fe = $r(z, N, {
-        point: _r({ orbitTarget: se }),
-        yaw: Fc(e.camera?.position, e.camera?.target),
+      const q = await s.resolve(jr(z.id)), se = e.webgl?.getOrbitTarget?.() || e.camera?.target, fe = Cr(z, q, {
+        point: $r({ orbitTarget: se }),
+        yaw: Oc(e.camera?.position, e.camera?.target),
         seed: Date.now().toString(36)
       });
-      Ee(z.name, [...fe, ...Lc(e, fe)]);
-    } catch (N) {
-      e.setStatus?.(N.message || r("Could not add the asset"));
+      Me(z.name, [...fe, ...Kc(e, fe)]);
+    } catch (q) {
+      e.setStatus?.(q.message || r("Could not add the asset"));
     }
-    V = 0, ce();
+    A = 0, ce();
   }
   function he(z) {
     if (!z) return;
     if (z.kind === "set") return void xe(z);
     if (z.available === !1) return void H(r("The model file is missing"), { sticky: !0 });
-    const N = _r({
+    const q = $r({
       groundHit: e.webgl?.orbitGroundHit?.(),
       orbitTarget: e.webgl?.getOrbitTarget?.() || e.camera?.target
     });
-    Ee(z.name, [{ type: "asset.instantiate", asset: z, point: N }]);
+    Me(z.name, [{ type: "asset.instantiate", asset: z, point: q }]);
   }
-  function Ee(z, N) {
+  function Me(z, q) {
     const se = e.directorApi?.execute({
       version: 1,
       id: `tx_instantiate_${Date.now().toString(36)}`,
       description: r("Add asset"),
-      operations: N
+      operations: q
     });
     if (!se?.ok) {
       e.setStatus?.(se?.error?.message || r("Could not add the asset"));
@@ -3857,27 +3869,27 @@ function wm(e, t = {}) {
     fe && (e.selectedEntity = "object", e.selectedObjectId = fe, e.selectedObjectIds = /* @__PURE__ */ new Set([fe]), e.selectedKeyFrame = null), e.restoreAssets?.(), e.refreshObjects?.(), e.refreshInspector?.(), e.render?.(), e.setStatus?.(r("{name} added").replace("{name}", z));
   }
   async function we(z) {
-    for (const N of z) await ke(N);
+    for (const q of z) await ke(q);
   }
   async function ke(z) {
     H(r("Importing {name}...").replace("{name}", z.name));
     try {
-      const N = await n.importModel(z, { kind: mo.slice(1).includes(s.state.filter.kind) ? s.state.filter.kind : "prop", name: z.name.replace(/\.[^.]+$/, "") });
-      N.asset && s.upsert(N.asset), H(r("Imported {name}").replace("{name}", N.asset?.name || z.name), { sticky: !0 });
-    } catch (N) {
-      H(`${z.name}: ${N.message || r("Import failed")}`, { sticky: !0 });
+      const q = await n.importModel(z, { kind: mo.slice(1).includes(s.state.filter.kind) ? s.state.filter.kind : "prop", name: z.name.replace(/\.[^.]+$/, "") });
+      q.asset && s.upsert(q.asset), H(r("Imported {name}").replace("{name}", q.asset?.name || z.name), { sticky: !0 });
+    } catch (q) {
+      H(`${z.name}: ${q.message || r("Import failed")}`, { sticky: !0 });
     }
   }
   async function ue(z) {
     try {
-      const { asset: N } = await n.patch(K, z);
-      s.upsert(N), z.kind && s.refresh();
-    } catch (N) {
-      H(N.message, { sticky: !0 });
+      const { asset: q } = await n.patch(D, z);
+      s.upsert(q), z.kind && s.refresh();
+    } catch (q) {
+      H(q.message, { sticky: !0 });
     }
   }
-  async function ae() {
-    const z = re();
+  async function oe() {
+    const z = Q();
     if (!(!z || !await xt(
       e,
       r("Remove from the library"),
@@ -3898,58 +3910,58 @@ function wm(e, t = {}) {
     }
   }
   function We(z) {
-    z === "agent" && !Io() && (z = "scene"), $ = z, D && (D.hidden = z !== "scene");
-    for (const [N, se] of Object.entries(E))
-      se && (se.hidden = N !== z);
-    for (const N of a.querySelectorAll("[data-asset-view]"))
-      N.classList.toggle("active", N.dataset.assetView === z);
-    z === "assets" && I && (I = !1, s.refresh()), z === "agent" && U && (U = !1, t.onAgentFirstOpen?.());
+    z === "agent" && !Io() && (z = "scene"), L = z, N && (N.hidden = z !== "scene");
+    for (const [q, se] of Object.entries(_))
+      se && (se.hidden = q !== z);
+    for (const q of a.querySelectorAll("[data-asset-view]"))
+      q.classList.toggle("active", q.dataset.assetView === z);
+    z === "assets" && P && (P = !1, s.refresh()), z === "agent" && U && (U = !1, t.onAgentFirstOpen?.());
   }
   function Ve() {
     const z = Io();
-    S && (S.hidden = !z), !z && $ === "agent" && We("scene");
+    S && (S.hidden = !z), !z && L === "agent" && We("scene");
   }
   function Pe(z) {
-    const N = Kr(z.target);
-    if (N) {
-      if (N.action === "switch-view") return We(N.view);
-      if (N.action === "filter-kind")
-        return W = N.kind === "set", x.scrollTop = 0, W ? ce() : void s.setFilter({ kind: N.kind });
-      if (N.action === "asset-add") return he(re());
-      if (N.action === "asset-remove") return void ae();
-      if (N.action === "asset-cleanup") return void Ce();
-      if (N.action === "asset-import")
-        return T?.click();
-      N.action === "card" && ie(N.assetId);
+    const q = Or(z.target);
+    if (q) {
+      if (q.action === "switch-view") return We(q.view);
+      if (q.action === "filter-kind")
+        return V = q.kind === "set", x.scrollTop = 0, V ? ce() : void s.setFilter({ kind: q.kind });
+      if (q.action === "asset-add") return he(Q());
+      if (q.action === "asset-remove") return void oe();
+      if (q.action === "asset-cleanup") return void Ce();
+      if (q.action === "asset-import")
+        return E?.click();
+      q.action === "card" && ie(q.assetId);
     }
   }
   function He(z) {
-    const N = Kr(z.target);
-    N?.action === "card" && he(J().find((se) => se.id === N.assetId));
+    const q = Or(z.target);
+    q?.action === "card" && he(ae().find((se) => se.id === q.assetId));
   }
   function Ue() {
-    clearTimeout(R), R = setTimeout(() => s.setFilter({ search: _.value }), 200);
+    clearTimeout(R), R = setTimeout(() => s.setFilter({ search: $.value }), 200);
   }
   function et(z) {
-    const N = z.target.dataset?.assetField, se = z.target.value.trim();
-    N && se && ue({ [N]: se });
+    const q = z.target.dataset?.assetField, se = z.target.value.trim();
+    q && se && ue({ [q]: se });
   }
   function tt(z) {
-    const N = [...z.target.files || []];
-    z.target.value = "", we(N);
+    const q = [...z.target.files || []];
+    z.target.value = "", we(q);
   }
   const it = s.subscribe(ce);
-  return g?.addEventListener("click", Pe), g?.addEventListener("dblclick", He), a.querySelector('[data-role="left-tabs"]')?.addEventListener("click", Pe), _?.addEventListener("input", Ue), T?.addEventListener("change", tt), M?.addEventListener("change", et), x?.addEventListener("scroll", ge, { passive: !0 }), ce(), Ve(), {
+  return g?.addEventListener("click", Pe), g?.addEventListener("dblclick", He), a.querySelector('[data-role="left-tabs"]')?.addEventListener("click", Pe), $?.addEventListener("input", Ue), E?.addEventListener("change", tt), M?.addEventListener("change", et), x?.addEventListener("scroll", ge, { passive: !0 }), ce(), Ve(), {
     store: s,
     switchView: We,
     syncAgentAvailability: Ve,
     refresh: () => s.refresh(),
     dispose() {
-      it(), clearTimeout(R), g?.removeEventListener("click", Pe), g?.removeEventListener("dblclick", He), a.querySelector('[data-role="left-tabs"]')?.removeEventListener("click", Pe), _?.removeEventListener("input", Ue), T?.removeEventListener("change", tt), M?.removeEventListener("change", et), x?.removeEventListener("scroll", ge), c.clear(), d?.dispose?.(), i.clear();
+      it(), clearTimeout(R), g?.removeEventListener("click", Pe), g?.removeEventListener("dblclick", He), a.querySelector('[data-role="left-tabs"]')?.removeEventListener("click", Pe), $?.removeEventListener("input", Ue), E?.removeEventListener("change", tt), M?.removeEventListener("change", et), x?.removeEventListener("scroll", ge), c.clear(), d?.dispose?.(), i.clear();
     }
   };
 }
-function km(e, t = {}) {
+function $m(e, t = {}) {
   const a = t.container || e.root?.querySelector(".viewport-wrap") || e.root, o = document.createElement("div");
   o.className = "oc-label-layer", o.setAttribute("aria-hidden", "true"), a?.appendChild(o);
   const n = [];
@@ -3974,22 +3986,22 @@ function km(e, t = {}) {
     const b = e.webgl.canvas, m = b && (b.clientWidth || b.getBoundingClientRect?.().width) || 1, h = b && (b.clientHeight || b.getBoundingClientRect?.().height) || 1, v = c(), u = Number(e.frame) || 0, w = Array.isArray(e.state?.objects) ? e.state.objects : [];
     let g = 0;
     for (const x of w) {
-      if (!bn(x, { mode: s.mode, selectedIds: v })) continue;
-      const y = gn(x, s.content);
+      if (!un(x, { mode: s.mode, selectedIds: v })) continue;
+      const y = bn(x, s.content);
       if (!y) continue;
-      const _ = lo(w, x, u) || {
+      const $ = lo(w, x, u) || {
         position: x.position,
         size: x.size
       }, C = e.webgl.projectWorldToScreen(
-        vn(_, x.type, x.annotation?.anchor),
+        gn($, x.type, x.annotation?.anchor),
         m,
         h
       );
       if (!C || C.behind) continue;
-      const T = i(g);
-      g += 1, T.hidden = !1, T.textContent = y, T.style.transform = `translate(-50%, -100%) translate(${Math.round(C.x)}px, ${Math.round(C.y)}px)`;
+      const E = i(g);
+      g += 1, E.hidden = !1, E.textContent = y, E.style.transform = `translate(-50%, -100%) translate(${Math.round(C.x)}px, ${Math.round(C.y)}px)`;
       const M = s.content === "annotation" ? x.annotation?.color : "";
-      T.style.setProperty("--oc-label-accent", M || ""), T.classList.toggle("is-annotation", s.content === "annotation" && !!M);
+      E.style.setProperty("--oc-label-accent", M || ""), E.classList.toggle("is-annotation", s.content === "annotation" && !!M);
     }
     for (let x = g; x < n.length; x += 1) n[x].hidden = !0;
   }
@@ -4012,7 +4024,7 @@ function km(e, t = {}) {
     }
   };
 }
-function Sm(e) {
+function _m(e) {
   const t = (a) => e.webgl?.getModelBoneNames?.(a) || [];
   return {
     /** Bones + a best-effort auto-map + completeness for one object. */
@@ -4025,7 +4037,7 @@ function Sm(e) {
         rigProfile: o?.character?.rig_profile || null,
         boneNames: n,
         autoMap: s,
-        autoMapStatus: un({ bone_map: s })
+        autoMapStatus: hn({ bone_map: s })
       };
     },
     /** The source bone name a canonical joint maps to, per the supplied map. */
@@ -4045,7 +4057,7 @@ function Sm(e) {
     /** Preview a motion clip on the loaded model (viewport only -- the durable
      * state write goes through the Semantic API). */
     setMotion(a, o) {
-      const n = yn(o);
+      const n = vn(o);
       return n ? !!(e.webgl?.applyMotionClip?.(a, n) ?? !0) : !1;
     },
     /** Sample the live bone rotations at the current frame, mapped to canonical
@@ -4055,16 +4067,16 @@ function Sm(e) {
     }
   };
 }
-function Dr(e) {
+function Kr(e) {
   return String(e ?? "").replace(/[&<>"']/g, (t) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[t]);
 }
-function jm(e, t) {
+function Mm(e, t) {
   const a = (o) => [`<option value="">${r("— unmapped —")}</option>`].concat(
     e.map(
-      (n) => `<option value="${Dr(n)}"${n === o ? " selected" : ""}>${Dr(n)}</option>`
+      (n) => `<option value="${Kr(n)}"${n === o ? " selected" : ""}>${Kr(n)}</option>`
     )
   ).join("");
-  return xn.map((o) => {
+  return yn.map((o) => {
     const n = t[o] || "", s = n && e.includes(n);
     return `<label class="oc-rig-row${s ? " ok" : ""}" data-joint="${o}">
       <span class="oc-rig-joint">${o}</span>
@@ -4073,7 +4085,7 @@ function jm(e, t) {
     </label>`;
   }).join("");
 }
-function Cm(e, t = {}) {
+function Em(e, t = {}) {
   const a = e.root, o = t.apiClient || Jo({
     fetchApi: (w, g) => (e.api || e.app?.api).fetchApi(w, g)
   }), n = a.querySelector('[data-role="rig-mapper"]');
@@ -4089,7 +4101,7 @@ function Cm(e, t = {}) {
     vo(l) ? (i.textContent = r("Humanoid v1 ✓ — all 22 joints mapped"), i.dataset.state = "ok") : (i.textContent = r("Incomplete — {n} joint(s) unmapped").replace("{n}", w.length), i.dataset.state = "warn");
   }
   function b() {
-    s && (s.innerHTML = jm(p(), l)), f();
+    s && (s.innerHTML = Mm(p(), l)), f();
   }
   function m() {
     const w = e.selectedObject?.(), g = w?.asset_kind === "character";
@@ -4139,7 +4151,7 @@ function Cm(e, t = {}) {
     }
   };
 }
-function $m(e, t = {}) {
+function Tm(e, t = {}) {
   const a = t.container || e.root?.querySelector(".viewport-wrap") || e.root, o = document.createElement("div");
   o.className = "oc-rig-overlay", a?.appendChild(o);
   const n = /* @__PURE__ */ new Map();
@@ -4157,7 +4169,7 @@ function $m(e, t = {}) {
     }
     o.hidden = !1;
     const { objectId: l, boneMap: d, selectedJoint: p } = c, f = e.characterRuntime, b = /* @__PURE__ */ new Set(), m = e.webgl.canvas, h = m && (m.clientWidth || m.getBoundingClientRect?.().width) || 1, v = m && (m.clientHeight || m.getBoundingClientRect?.().height) || 1;
-    for (const u of xn) {
+    for (const u of yn) {
       const w = d?.[u];
       if (!w) continue;
       const g = f?.getJointWorldTransform?.(l, u, d) || e.webgl.resolveModelBone?.(l, w);
@@ -4176,10 +4188,10 @@ function $m(e, t = {}) {
     }
   };
 }
-const _m = /[^a-z0-9_-]+/g;
-function Em(e, t = {}) {
+const Am = /[^a-z0-9_-]+/g;
+function Pm(e, t = {}) {
   const a = e.root, o = t.apiClient || Jo({
-    fetchApi: (S, E) => (e.api || e.app?.api).fetchApi(S, E)
+    fetchApi: (S, _) => (e.api || e.app?.api).fetchApi(S, _)
   }), n = a.querySelector('[data-role="pose-editor"]');
   if (!n) return { sync() {
   }, update() {
@@ -4189,41 +4201,41 @@ function Em(e, t = {}) {
   let p = null, f = !1, b = /* @__PURE__ */ new Map();
   const m = () => e.state?.objects?.find((S) => S.id === p) || null, h = () => e.rigMapper?.boneMap && Object.keys(e.rigMapper.boneMap).length ? e.rigMapper.boneMap : null, v = () => e.subSelection?.type === "character_joint" && e.subSelection.objectId === p ? e.subSelection.jointId : null;
   function u(S) {
-    const E = xr({ ...S, preset_id: S.id });
-    return { id: S.id, name: S.name || S.id, root_offset: E.root_offset, joints: E.joints };
+    const _ = xr({ ...S, preset_id: S.id });
+    return { id: S.id, name: S.name || S.id, root_offset: _.root_offset, joints: _.joints };
   }
   function w(S) {
-    const E = b.get(S?.pose?.preset_id) || null;
-    return Ls({ preset: E, overrides: S?.pose }).joints;
+    const _ = b.get(S?.pose?.preset_id) || null;
+    return Ls({ preset: _, overrides: S?.pose }).joints;
   }
   function g() {
     const S = m();
     !S?.character || !h() || e.webgl?.applyCharacterPose?.(p, h(), f || S.character.pose?.joints ? w(S.character) : {});
   }
   function x() {
-    const S = v(), E = f && !!S;
-    if (c && (c.hidden = !E), !E) return;
+    const S = v(), _ = f && !!S;
+    if (c && (c.hidden = !_), !_) return;
     l && (l.textContent = S);
-    const K = m(), W = w(K?.character)[S] || [0, 0, 0, 1], R = Os(W);
-    d.forEach((I, U) => {
-      I && document.activeElement !== I && (I.value = String(Math.round(R[U] * 100) / 100));
+    const D = m(), V = w(D?.character)[S] || [0, 0, 0, 1], R = Os(V);
+    d.forEach((P, U) => {
+      P && document.activeElement !== P && (P.value = String(Math.round(R[U] * 100) / 100));
     });
   }
   function y() {
-    const S = m(), E = !!S?.character?.motion;
-    if (i && (i.classList.toggle("active", f), i.disabled = E, i.title = E ? r("Clear the motion clip to edit the pose") : r("Toggle FK pose editing")), s) {
-      const K = [["neutral", r("Standing Neutral")]].concat([...b.values()].filter((R) => R.id !== "neutral").map((R) => [R.id, R.name || R.id])), W = K.map((R) => R.join(":")).join("|");
-      s.dataset.sig !== W && (s.dataset.sig = W, s.replaceChildren(...K.map(([R, I]) => {
+    const S = m(), _ = !!S?.character?.motion;
+    if (i && (i.classList.toggle("active", f), i.disabled = _, i.title = _ ? r("Clear the motion clip to edit the pose") : r("Toggle FK pose editing")), s) {
+      const D = [["neutral", r("Standing Neutral")]].concat([...b.values()].filter((R) => R.id !== "neutral").map((R) => [R.id, R.name || R.id])), V = D.map((R) => R.join(":")).join("|");
+      s.dataset.sig !== V && (s.dataset.sig = V, s.replaceChildren(...D.map(([R, P]) => {
         const U = document.createElement("option");
-        return U.value = R, U.textContent = I, U;
+        return U.value = R, U.textContent = P, U;
       }))), document.activeElement !== s && (s.value = S?.character?.pose?.preset_id || "neutral");
     }
     x(), g();
   }
-  async function _() {
+  async function $() {
     try {
       const S = await o.listPoses();
-      b = new Map((S.poses || []).filter((E) => E?.id).map((E) => [E.id, u(E)]));
+      b = new Map((S.poses || []).filter((_) => _?.id).map((_) => [_.id, u(_)]));
     } catch {
       b = /* @__PURE__ */ new Map();
     }
@@ -4232,88 +4244,88 @@ function Em(e, t = {}) {
   function C() {
     const S = v();
     if (!S) return;
-    const E = d.map((R) => Number(R?.value) || 0), K = Fs(E), W = e.directorApi?.execute({
+    const _ = d.map((R) => Number(R?.value) || 0), D = Fs(_), V = e.directorApi?.execute({
       version: 1,
       id: `tx_pose_${Date.now().toString(36)}`,
       description: "Pose joint",
-      operations: [{ type: "character.set_joint_rotation", objectId: p, joint: S, rotation: K }]
+      operations: [{ type: "character.set_joint_rotation", objectId: p, joint: S, rotation: D }]
     });
-    W && !W.ok && e.setStatus?.(W.error?.message || r("Could not set the joint")), y();
+    V && !V.ok && e.setStatus?.(V.error?.message || r("Could not set the joint")), y();
   }
-  function T() {
-    const S = s?.value || "neutral", E = b.get(S) || xr({ preset_id: S });
+  function E() {
+    const S = s?.value || "neutral", _ = b.get(S) || xr({ preset_id: S });
     e.directorApi?.execute({
       version: 1,
       id: `tx_preset_${Date.now().toString(36)}`,
       description: "Pose preset",
-      operations: [{ type: "character.set_pose", objectId: p, pose: { preset_id: S, root_offset: E.root_offset, joints: {} } }]
+      operations: [{ type: "character.set_pose", objectId: p, pose: { preset_id: S, root_offset: _.root_offset, joints: {} } }]
     }), y();
   }
   async function M() {
     const S = m();
     if (!S?.character) return;
-    const E = (await zt(e, r("Save Pose"), r("Pose name"), ""))?.trim();
-    if (!E || e.disposed) return;
-    const K = E.toLowerCase().replace(_m, "-").replace(/^-+|-+$/g, "").slice(0, 60) || "pose";
+    const _ = (await zt(e, r("Save Pose"), r("Pose name"), ""))?.trim();
+    if (!_ || e.disposed) return;
+    const D = _.toLowerCase().replace(Am, "-").replace(/^-+|-+$/g, "").slice(0, 60) || "pose";
     try {
-      const W = await o.savePose({
-        id: K,
-        name: E,
+      const V = await o.savePose({
+        id: D,
+        name: _,
         profile: "omnicam_humanoid_v1",
         root_offset: S.character.pose?.root_offset || [0, 0, 0],
         joints: w(S.character)
       });
-      b.set(W.pose.id, u(W.pose)), e.setStatus?.(r("Pose saved: {name}").replace("{name}", E)), y();
-    } catch (W) {
-      e.setStatus?.(W.message || r("Could not save the pose"));
+      b.set(V.pose.id, u(V.pose)), e.setStatus?.(r("Pose saved: {name}").replace("{name}", _)), y();
+    } catch (V) {
+      e.setStatus?.(V.message || r("Could not save the pose"));
     }
   }
-  function L() {
+  function O() {
     const S = m();
     !S?.character || S.character.motion || (f = !f, !f && e.subSelection?.type === "character_joint" && (e.subSelection = null), y(), e.rigOverlay?.update?.());
   }
-  function D(S) {
+  function N(S) {
     f && (e.subSelection = { type: "character_joint", objectId: p, jointId: S }, y(), e.rigOverlay?.update?.());
   }
-  const A = $m(e, {
-    onPick: D,
+  const T = Tm(e, {
+    onPick: N,
     isActive: () => f && p && h() ? { objectId: p, boneMap: h(), selectedJoint: v() } : null
   });
-  e.rigOverlay = A;
-  function P() {
-    const S = e.selectedObject?.(), E = S?.asset_kind === "character";
-    if (n.hidden = !E, !E) {
-      f && (f = !1), p = null, A.update();
+  e.rigOverlay = T;
+  function I() {
+    const S = e.selectedObject?.(), _ = S?.asset_kind === "character";
+    if (n.hidden = !_, !_) {
+      f && (f = !1), p = null, T.update();
       return;
     }
-    S.id !== p && (p = S.id, f = !1, e.subSelection?.type === "character_joint" && (e.subSelection = null), b.size || _()), y(), A.update();
+    S.id !== p && (p = S.id, f = !1, e.subSelection?.type === "character_joint" && (e.subSelection = null), b.size || $()), y(), T.update();
   }
-  s?.addEventListener("change", T), i?.addEventListener("click", L), n.querySelector('[data-pose-act="save"]')?.addEventListener("click", M);
+  s?.addEventListener("change", E), i?.addEventListener("click", O), n.querySelector('[data-pose-act="save"]')?.addEventListener("click", M);
   for (const S of d)
     S?.addEventListener("change", C), S?.addEventListener("input", C);
-  return _(), {
-    sync: P,
+  return $(), {
+    sync: I,
     update() {
-      A.update(), g();
+      T.update(), g();
     },
     get editing() {
       return f;
     },
     dispose() {
-      A.dispose(), s?.removeEventListener("change", T), i?.removeEventListener("click", L);
+      T.dispose(), s?.removeEventListener("change", E), i?.removeEventListener("click", O);
       for (const S of d)
         S?.removeEventListener("change", C), S?.removeEventListener("input", C);
     }
   };
 }
-function Rr(e, t) {
+function Dr(e, t) {
   const a = document.createElement("option");
   return a.value = e, a.textContent = t, a;
 }
 function ko(e, t) {
   e && document.activeElement !== e && (e.value = String(t));
 }
-function Mm(e) {
+function Im(e) {
   const t = e.root?.querySelector('[data-role="motion-editor"]');
   if (!t) return { sync() {
   }, dispose() {
@@ -4323,7 +4335,7 @@ function Mm(e) {
   const f = () => e.state?.objects?.find((g) => g.id === d) || null, b = () => e.modelInfoById?.get(d)?.animationNames || [];
   function m() {
     const g = o?.value || "";
-    return g ? yn({
+    return g ? vn({
       clip_id: g,
       start_frame: Number(n?.value) || 0,
       end_frame: Number(s?.value) || 0,
@@ -4335,11 +4347,11 @@ function Mm(e) {
   function h() {
     const g = m(), x = wr(f()?.character?.motion);
     g ? x[p] = g : x.splice(p, 1);
-    const [y, ..._] = x, C = y ? { ...y, then: _ } : null, T = C ? { type: "character.set_motion", objectId: d, motion: C } : { type: "character.clear_motion", objectId: d }, M = e.directorApi?.execute({
+    const [y, ...$] = x, C = y ? { ...y, then: $ } : null, E = C ? { type: "character.set_motion", objectId: d, motion: C } : { type: "character.clear_motion", objectId: d }, M = e.directorApi?.execute({
       version: 1,
       id: `tx_motion_${Date.now().toString(36)}`,
       description: "Character motion",
-      operations: [T]
+      operations: [E]
     });
     M && !M.ok && e.setStatus?.(M.error?.message || r("Could not set the motion")), e.poseEditor?.sync?.(), v();
   }
@@ -4350,14 +4362,14 @@ function Mm(e) {
     if (o) {
       const C = x.join("|");
       o.dataset.sig !== C && (o.dataset.sig = C, o.replaceChildren(
-        Rr("", x.length ? r("No motion (static)") : r("No clips in this model")),
-        ...x.map((T) => Rr(T, T))
+        Dr("", x.length ? r("No motion (static)") : r("No clips in this model")),
+        ...x.map((E) => Dr(E, E))
       )), document.activeElement !== o && (o.value = y?.clip_id || ""), o.disabled = !x.length;
     }
     ko(n, y?.start_frame ?? 0), ko(s, y?.end_frame ?? 0), ko(i, y?.speed ?? 1), c && document.activeElement !== c && (c.checked = y ? y.loop !== !1 : !0);
-    const _ = !!y;
-    for (const C of [n, s, i, c]) C && (C.disabled = !_);
-    l && (l.disabled = !_);
+    const $ = !!y;
+    for (const C of [n, s, i, c]) C && (C.disabled = !$);
+    l && (l.disabled = !$);
   }
   function u() {
     const g = f(), x = e.rigMapper?.boneMap;
@@ -4399,32 +4411,64 @@ function Mm(e) {
     }
   };
 }
-function Ke(e, t) {
+function Oe(e, t) {
   return [...e.querySelectorAll(`[data-role="${t}"]`)];
 }
 function Un(e) {
   return {
     status: e.querySelector('[data-role="status"]'),
     time: e.querySelector('[data-role="time"]'),
-    frames: Ke(e, "frame"),
-    scrubs: Ke(e, "scrub"),
-    cameraFov: Ke(e, "camera-fov"),
-    cameraRoll: Ke(e, "camera-roll"),
-    cameraFocal: Ke(e, "camera-focal"),
-    viewportZoom: Ke(e, "viewport-zoom"),
-    cameraType: Ke(e, "camera-type"),
-    cameraNear: Ke(e, "camera-near"),
-    cameraFar: Ke(e, "camera-far")
+    frames: Oe(e, "frame"),
+    scrubs: Oe(e, "scrub"),
+    cameraFov: Oe(e, "camera-fov"),
+    cameraRoll: Oe(e, "camera-roll"),
+    cameraFocal: Oe(e, "camera-focal"),
+    viewportZoom: Oe(e, "viewport-zoom"),
+    cameraType: Oe(e, "camera-type"),
+    cameraNear: Oe(e, "camera-near"),
+    cameraFar: Oe(e, "camera-far")
   };
 }
-const Tm = /* @__PURE__ */ new Set(["translate", "rotate", "scale"]), Am = /* @__PURE__ */ new Set(["world", "local"]), De = 180 / Math.PI;
+function zm(e, t) {
+  const a = e.pointerDown, o = e.pointerMove, n = e.pointerUp;
+  if (!a || !o || !n) return () => {
+  };
+  let s = null;
+  return e.pointerDown = function(i) {
+    const c = this.dragging;
+    if (a.call(this, i), !c && this.dragging && this.mode === "scale" && this.axis === "XYZ" && i) {
+      const l = t.getBoundingClientRect();
+      s = {
+        x: i.x,
+        y: i.y,
+        width: l.width,
+        height: l.height,
+        object: this.object,
+        scale: this.object.scale.clone()
+      };
+    }
+  }, e.pointerMove = function(i) {
+    if (!s || !this.dragging || this.mode !== "scale" || this.axis !== "XYZ" || this.object !== s.object)
+      return o.call(this, i);
+    if (!i || i.button !== -1) return;
+    const c = ((i.x - s.x) * s.width + (i.y - s.y) * s.height) / 2;
+    if (!Number.isFinite(c)) return;
+    let l = Math.exp(Math.max(-20, Math.min(20, c * 0.01)));
+    this.scaleSnap && (l = Math.max(this.scaleSnap, Math.round(l / this.scaleSnap) * this.scaleSnap)), this.object.scale.copy(s.scale).multiplyScalar(l), this.dispatchEvent({ type: "change" }), this.dispatchEvent({ type: "objectChange" });
+  }, e.pointerUp = function(i) {
+    n.call(this, i), this.dragging || (s = null);
+  }, () => {
+    s = null, e.pointerDown = a, e.pointerMove = o, e.pointerUp = n;
+  };
+}
+const Fm = /* @__PURE__ */ new Set(["translate", "rotate", "scale"]), Lm = /* @__PURE__ */ new Set(["world", "local"]), Ke = 180 / Math.PI;
 function Nr(e) {
   return [e.x, e.y, e.z];
 }
-function Pm(e) {
-  return [e.x * De, e.y * De, e.z * De];
+function Om(e) {
+  return [e.x * Ke, e.y * Ke, e.z * Ke];
 }
-function Im({
+function Km({
   THREE: e,
   camera: t,
   domElement: a,
@@ -4436,130 +4480,130 @@ function Im({
   controlsFactory: l,
   anchorFactory: d
 } = {}) {
-  const p = d ? d() : new e.Object3D(), f = l ? l(t, a) : new _l(t, a);
-  let b = null;
-  o?.add && (b = typeof f.getHelper == "function" ? f.getHelper() : f, o.add(b), o.add(p));
-  let m = null, h = null, v = !1, u = null, w = [0, 0, 0];
-  function g() {
+  const p = d ? d() : new e.Object3D(), f = l ? l(t, a) : new Tl(t, a), b = zm(f, a);
+  let m = null;
+  o?.add && (m = typeof f.getHelper == "function" ? f.getHelper() : f, o.add(m), o.add(p));
+  let h = null, v = null, u = !1, w = null, g = [0, 0, 0];
+  function x() {
     return {
       position: Nr(p.position),
-      rotationDeg: Pm(p.rotation),
+      rotationDeg: Om(p.rotation),
       scale: Nr(p.scale)
     };
   }
-  function x($) {
-    p.position.set(...$.position), p.rotation.set(
-      $.rotationDeg[0] / De,
-      $.rotationDeg[1] / De,
-      $.rotationDeg[2] / De
-    ), p.scale.set(...$.scale);
+  function y(A) {
+    p.position.set(...A.position), p.rotation.set(
+      A.rotationDeg[0] / Ke,
+      A.rotationDeg[1] / Ke,
+      A.rotationDeg[2] / Ke
+    ), p.scale.set(...A.scale);
   }
-  function y($) {
-    return (($ + 180) % 360 + 360) % 360 - 180;
+  function $(A) {
+    return ((A + 180) % 360 + 360) % 360 - 180;
   }
-  function _($) {
-    if (!h) return { position: [0, 0, 0], rotationDeg: [0, 0, 0], scaleFactors: [1, 1, 1] };
-    const V = $.rotationDeg.map((H, J) => {
-      const re = u ? u[J] : h.rotationDeg[J];
-      return w[J] += y(H - re), w[J];
+  function C(A) {
+    if (!v) return { position: [0, 0, 0], rotationDeg: [0, 0, 0], scaleFactors: [1, 1, 1] };
+    const H = A.rotationDeg.map((ae, Q) => {
+      const J = w ? w[Q] : v.rotationDeg[Q];
+      return g[Q] += $(ae - J), g[Q];
     });
-    return u = $.rotationDeg, {
-      position: $.position.map((H, J) => H - h.position[J]),
-      rotationDeg: V,
-      scaleFactors: $.scale.map((H, J) => h.scale[J] === 0 ? 1 : H / h.scale[J])
+    return w = A.rotationDeg, {
+      position: A.position.map((ae, Q) => ae - v.position[Q]),
+      rotationDeg: H,
+      scaleFactors: A.scale.map((ae, Q) => v.scale[Q] === 0 ? 1 : ae / v.scale[Q])
     };
   }
-  function C() {
-    h = g(), u = null, w = [0, 0, 0], n?.({ targetSpec: m });
-  }
-  function T() {
-    if (!h) return;
-    const $ = g();
-    s?.({
-      targetSpec: m,
-      position: $.position,
-      rotationDeg: $.rotationDeg,
-      scale: $.scale,
-      delta: _($)
-    });
+  function E() {
+    v = x(), w = null, g = [0, 0, 0], n?.({ targetSpec: h });
   }
   function M() {
-    if (!h) return;
-    const $ = g();
+    if (!v) return;
+    const A = x();
+    s?.({
+      targetSpec: h,
+      position: A.position,
+      rotationDeg: A.rotationDeg,
+      scale: A.scale,
+      delta: C(A)
+    });
+  }
+  function O() {
+    if (!v) return;
+    const A = x();
     i?.({
-      targetSpec: m,
-      position: $.position,
-      rotationDeg: $.rotationDeg,
-      scale: $.scale,
-      delta: _($),
+      targetSpec: h,
+      position: A.position,
+      rotationDeg: A.rotationDeg,
+      scale: A.scale,
+      delta: C(A),
       cancelled: !1
-    }), h = null;
+    }), v = null;
   }
-  function L($) {
-    v = !!$?.value, c?.(v);
+  function N(A) {
+    u = !!A?.value, c?.(u);
   }
-  f.addEventListener?.("mouseDown", C), f.addEventListener?.("objectChange", T), f.addEventListener?.("mouseUp", M), f.addEventListener?.("dragging-changed", L);
-  function D($) {
-    m = $, p.position.set(...$.position || [0, 0, 0]);
-    const V = $.rotation || [0, 0, 0];
-    p.rotation.set(V[0] / De, V[1] / De, V[2] / De), p.scale.set(...$.scale || [1, 1, 1]), f.attach(p), f.visible = !0;
-  }
-  function A() {
-    m = null, h = null, f.detach(), f.visible = !1;
-  }
-  function P($) {
-    "camera" in f && (f.camera = $);
-  }
-  function S($) {
-    if (!Tm.has($)) throw new Error(`createTransformControlsAdapter: unknown mode "${$}"`);
-    f.setMode ? f.setMode($) : f.mode = $;
-  }
-  function E($) {
-    if (!Am.has($)) throw new Error(`createTransformControlsAdapter: unknown space "${$}"`);
-    f.space = $;
-  }
-  function K($) {
-    f.setTranslationSnap ? f.setTranslationSnap($) : f.translationSnap = $;
-  }
-  function W($) {
-    f.setRotationSnap ? f.setRotationSnap($) : f.rotationSnap = $;
-  }
-  function R($) {
-    f.setScaleSnap ? f.setScaleSnap($) : f.scaleSnap = $;
+  f.addEventListener?.("mouseDown", E), f.addEventListener?.("objectChange", M), f.addEventListener?.("mouseUp", O), f.addEventListener?.("dragging-changed", N);
+  function T(A) {
+    h = A, p.position.set(...A.position || [0, 0, 0]);
+    const H = A.rotation || [0, 0, 0];
+    p.rotation.set(H[0] / Ke, H[1] / Ke, H[2] / Ke), p.scale.set(...A.scale || [1, 1, 1]), f.attach(p), f.visible = !0;
   }
   function I() {
-    if (!h) return;
-    const $ = h;
-    h = null, u = null, w = [0, 0, 0], x($), s?.({
-      targetSpec: m,
-      position: $.position,
-      rotationDeg: $.rotationDeg,
-      scale: $.scale,
+    h = null, v = null, f.detach(), f.visible = !1;
+  }
+  function S(A) {
+    "camera" in f && (f.camera = A);
+  }
+  function _(A) {
+    if (!Fm.has(A)) throw new Error(`createTransformControlsAdapter: unknown mode "${A}"`);
+    f.setMode ? f.setMode(A) : f.mode = A;
+  }
+  function D(A) {
+    if (!Lm.has(A)) throw new Error(`createTransformControlsAdapter: unknown space "${A}"`);
+    f.space = A;
+  }
+  function V(A) {
+    f.setTranslationSnap ? f.setTranslationSnap(A) : f.translationSnap = A;
+  }
+  function R(A) {
+    f.setRotationSnap ? f.setRotationSnap(A) : f.rotationSnap = A;
+  }
+  function P(A) {
+    f.setScaleSnap ? f.setScaleSnap(A) : f.scaleSnap = A;
+  }
+  function U() {
+    if (!v) return;
+    const A = v;
+    v = null, w = null, g = [0, 0, 0], y(A), s?.({
+      targetSpec: h,
+      position: A.position,
+      rotationDeg: A.rotationDeg,
+      scale: A.scale,
       delta: { position: [0, 0, 0], rotationDeg: [0, 0, 0], scaleFactors: [1, 1, 1] }
     }), i?.({
-      targetSpec: m,
-      position: $.position,
-      rotationDeg: $.rotationDeg,
-      scale: $.scale,
+      targetSpec: h,
+      position: A.position,
+      rotationDeg: A.rotationDeg,
+      scale: A.scale,
       delta: { position: [0, 0, 0], rotationDeg: [0, 0, 0], scaleFactors: [1, 1, 1] },
       cancelled: !0
     }), f.pointerUp?.(null);
   }
-  function U() {
-    f.removeEventListener?.("mouseDown", C), f.removeEventListener?.("objectChange", T), f.removeEventListener?.("mouseUp", M), f.removeEventListener?.("dragging-changed", L), o?.remove && b && o.remove(b), o?.remove && o.remove(p), f.dispose?.(), m = null, h = null;
+  function L() {
+    f.removeEventListener?.("mouseDown", E), f.removeEventListener?.("objectChange", M), f.removeEventListener?.("mouseUp", O), f.removeEventListener?.("dragging-changed", N), o?.remove && m && o.remove(m), o?.remove && o.remove(p), b(), f.dispose?.(), h = null, v = null;
   }
   return {
-    attach: D,
-    detach: A,
-    setCamera: P,
-    setMode: S,
-    setSpace: E,
-    setTranslationSnap: K,
-    setRotationSnap: W,
-    setScaleSnap: R,
-    cancelDrag: I,
-    dispose: U,
-    isDragging: () => v,
+    attach: T,
+    detach: I,
+    setCamera: S,
+    setMode: _,
+    setSpace: D,
+    setTranslationSnap: V,
+    setRotationSnap: R,
+    setScaleSnap: P,
+    cancelDrag: U,
+    dispose: L,
+    isDragging: () => u,
     // True whenever the pointer currently hovers (or is dragging) a visible
     // handle -- `controls.axis` is kept live by TransformControls' own
     // continuous pointermove hover listener, independent of whether a drag
@@ -4568,7 +4612,7 @@ function Im({
     isHoveringHandle: () => !!f.axis
   };
 }
-const zm = /* @__PURE__ */ new Set([
+const Dm = /* @__PURE__ */ new Set([
   "object",
   "camera",
   "camera_target",
@@ -4577,12 +4621,12 @@ const zm = /* @__PURE__ */ new Set([
   "camera_path",
   "path_point_target"
 ]);
-function Fm(e, { controlsFactory: t, anchorFactory: a } = {}) {
+function Nm(e, { controlsFactory: t, anchorFactory: a } = {}) {
   let o = null, n = null, s = !1, i = null, c = !1;
   function l(S) {
     if (!o) return;
-    const E = S || e.state.spatial_snap_mode === "grid";
-    o.setTranslationSnap(E ? Math.max(0.01, Number(e.state.spatial_grid_size) || 0.5) : null), o.setRotationSnap(E ? Math.PI / 12 : null), o.setScaleSnap(E ? 0.1 : null);
+    const _ = S || e.state.spatial_snap_mode === "grid";
+    o.setTranslationSnap(_ ? Math.max(0.01, Number(e.state.spatial_grid_size) || 0.5) : null), o.setRotationSnap(_ ? Math.PI / 12 : null), o.setScaleSnap(_ ? 0.1 : null);
   }
   function d(S) {
     c = !!(S.ctrlKey || S.metaKey), o?.isDragging?.() && l(c);
@@ -4594,8 +4638,8 @@ function Fm(e, { controlsFactory: t, anchorFactory: a } = {}) {
     s && (s = !1, window.removeEventListener("keydown", d, !0), window.removeEventListener("keyup", d, !0));
   }
   function b() {
-    return o || (!e.webgl || !e.interactionElement ? null : (o = Im({
-      THREE: $l,
+    return o || (!e.webgl || !e.interactionElement ? null : (o = Km({
+      THREE: El,
       camera: e.webgl.activeCamera,
       domElement: e.interactionElement,
       scene: e.webgl.scene,
@@ -4603,7 +4647,7 @@ function Fm(e, { controlsFactory: t, anchorFactory: a } = {}) {
       anchorFactory: a,
       onDragStart: m,
       onTransform: x,
-      onDragEnd: T,
+      onDragEnd: E,
       onDraggingChanged: (S) => {
         e.transformControlsDragging = S;
       }
@@ -4613,13 +4657,13 @@ function Fm(e, { controlsFactory: t, anchorFactory: a } = {}) {
     if (S) {
       if (l(c), S.type === "object") {
         e.checkpoint("Transform object");
-        const E = Rs(e), K = (E.length ? E : [S.object]).map((R) => ({
+        const _ = Ns(e), D = (_.length ? _ : [S.object]).map((R) => ({
           object: R,
           transform: qe(R)
         }));
-        for (const R of K) e.beginObjectEdit(R.object);
-        const W = K.reduce((R, I) => je(R, I.transform.position), [0, 0, 0]).map((R) => R / K.length);
-        n = { type: "object", group: K, pivot: W };
+        for (const R of D) e.beginObjectEdit(R.object);
+        const V = D.reduce((R, P) => je(R, P.transform.position), [0, 0, 0]).map((R) => R / D.length);
+        n = { type: "object", group: D, pivot: V };
         return;
       }
       if (S.type === "camera") {
@@ -4628,138 +4672,141 @@ function Fm(e, { controlsFactory: t, anchorFactory: a } = {}) {
       }
       if (S.type === "camera_target") {
         e.checkpoint("Move camera target"), e.beginCameraEdit();
-        const E = e.activeCameraTrack?.(), K = !!E?.target_object_id;
+        const _ = e.activeCameraTrack?.(), D = !!_?.target_object_id;
         n = {
           type: "camera_target",
-          tracking: K,
-          base: K ? [...E.target_offset || [0, 0, 0]] : [...e.camera.target]
+          tracking: D,
+          base: D ? [..._.target_offset || [0, 0, 0]] : [...e.camera.target]
         };
         return;
       }
       if (S.type === "camera_path") {
-        const E = S.track;
-        if (!E || E.locked || !(E.keyframes?.length >= 1)) return;
+        const _ = S.track;
+        if (!_ || _.locked || !(_.keyframes?.length >= 1)) return;
         e.checkpoint("Transform camera path"), n = {
           type: "camera_path",
-          trackId: E.id,
-          origin: wn(E.keyframes),
-          baseKeys: E.keyframes.map((K) => ({ ...K, camera: me(K.camera) }))
+          trackId: _.id,
+          origin: xn(_.keyframes),
+          baseKeys: _.keyframes.map((D) => ({ ...D, camera: me(D.camera) }))
         };
         return;
       }
       if (S.type === "path_point" || S.type === "path_group") {
-        const E = S.track;
-        if (!E || E.locked) return;
-        const K = S.type === "path_point" ? [S.frame] : S.frames;
+        const _ = S.track;
+        if (!_ || _.locked) return;
+        const D = S.type === "path_point" ? [S.frame] : S.frames;
         e.checkpoint(S.type === "path_point" ? "Transform path point" : "Transform path selection"), n = {
           type: S.type,
-          trackId: E.id,
+          trackId: _.id,
           origin: S.position,
-          selectedFrames: new Set(K),
-          baseKeys: E.keyframes.map((W) => ({ ...W, camera: me(W.camera) })),
-          lookAtActive: kn(E, e.state.objects)
+          selectedFrames: new Set(D),
+          baseKeys: _.keyframes.map((V) => ({ ...V, camera: me(V.camera) })),
+          lookAtActive: wn(_, e.state.objects)
         };
         return;
       }
       if (S.type === "path_point_target") {
-        const E = S.track;
-        if (!E || E.locked || S.readOnly) return;
+        const _ = S.track;
+        if (!_ || _.locked || S.readOnly) return;
         e.checkpoint("Move camera path target"), n = {
           type: "path_point_target",
-          trackId: E.id,
+          trackId: _.id,
           frame: S.frame,
-          baseKeys: E.keyframes.map((K) => ({ ...K, camera: me(K.camera) }))
+          baseKeys: _.keyframes.map((D) => ({ ...D, camera: me(D.camera) }))
         };
       }
     }
   }
   function h(S) {
-    const E = e.state.gizmo_mode;
-    return E === "translate" ? { mode: E, delta: S.position } : E === "scale" ? { mode: E, origin: n.origin, factors: S.scaleFactors } : { mode: E, origin: n.origin, rotationDeg: S.rotationDeg };
+    const _ = e.state.gizmo_mode;
+    return _ === "translate" ? { mode: _, delta: S.position } : _ === "scale" ? { mode: _, origin: n.origin, factors: S.scaleFactors } : { mode: _, origin: n.origin, rotationDeg: S.rotationDeg };
   }
   function v(S) {
     S.id === e.state.active_camera_id && (e.state.keyframes = S.keyframes), e.camera = _e(S, e.frame, e.state.objects), S.camera = me(e.camera), e.refreshKeys();
   }
   function u(S) {
-    const E = e.state.cameras.find((K) => K.id === n.trackId);
-    E && (E.keyframes = Sn(n.baseKeys, h(S)), v(E));
+    const _ = e.state.cameras.find((D) => D.id === n.trackId);
+    _ && (_.keyframes = kn(n.baseKeys, h(S)), v(_));
   }
   function w(S) {
-    const E = e.state.cameras.find((W) => W.id === n.trackId);
-    if (!E) return;
-    const K = { ...h(S), lookAtActive: n.lookAtActive };
-    E.keyframes = qs(n.baseKeys, n.selectedFrames, K), v(E);
+    const _ = e.state.cameras.find((V) => V.id === n.trackId);
+    if (!_) return;
+    const D = { ...h(S), lookAtActive: n.lookAtActive };
+    _.keyframes = Ws(n.baseKeys, n.selectedFrames, D), v(_);
   }
   function g(S) {
-    const E = e.state.cameras.find((K) => K.id === n.trackId);
-    E && (E.keyframes = Bs(n.baseKeys, [n.frame], { delta: S.position }), v(E));
+    const _ = e.state.cameras.find((D) => D.id === n.trackId);
+    _ && (_.keyframes = Vs(n.baseKeys, [n.frame], { delta: S.position }), v(_));
   }
   function x({ delta: S }) {
-    n && (n.type === "object" ? y(S) : n.type === "camera" ? _(S) : n.type === "camera_target" ? C(S) : n.type === "camera_path" ? u(S) : n.type === "path_point" || n.type === "path_group" ? w(S) : n.type === "path_point_target" && g(S), e.render());
+    n && (n.type === "object" ? y(S) : n.type === "camera" ? $(S) : n.type === "camera_target" ? C(S) : n.type === "camera_path" ? u(S) : n.type === "path_point" || n.type === "path_group" ? w(S) : n.type === "path_point_target" && g(S), e.render());
   }
   function y(S) {
-    const { group: E, pivot: K } = n, W = e.state.gizmo_mode;
-    for (const R of E)
-      if (W === "translate")
+    const { group: _, pivot: D } = n, V = e.state.gizmo_mode;
+    for (const R of _)
+      if (V === "translate")
         R.object.position = je(R.transform.position, S.position);
-      else if (W === "rotate")
-        R.object.position = je(K, kr(Le(R.transform.position, K), S.rotationDeg)), R.object.rotation = je(R.transform.rotation, S.rotationDeg);
-      else if (W === "scale") {
-        const I = Le(R.transform.position, K);
-        R.object.position = je(K, I.map((U, $) => U * S.scaleFactors[$])), R.object.size = R.transform.size.map((U, $) => Math.max(0.01, U * S.scaleFactors[$]));
+      else if (V === "rotate")
+        if (_.length > 1) {
+          const P = Rs(R.transform, D, S.rotationDeg);
+          R.object.position = P.position, R.object.rotation = P.rotation;
+        } else R.object.rotation = je(R.transform.rotation, S.rotationDeg);
+      else if (V === "scale") {
+        const P = De(R.transform.position, D);
+        R.object.position = je(D, P.map((U, L) => U * S.scaleFactors[L])), R.object.size = R.transform.size.map((U, L) => Math.max(0.01, U * S.scaleFactors[L]));
       }
-    for (const R of E) e.commitObjectEdit(R.object);
+    for (const R of _) e.commitObjectEdit(R.object);
   }
-  function _(S) {
+  function $(S) {
     if (e.state.gizmo_mode === "translate")
       e.camera.position = je(n.position, S.position);
     else {
-      const E = Le(n.target, n.position);
-      e.camera.target = je(n.position, kr(E, S.rotationDeg));
+      const _ = De(n.target, n.position);
+      e.camera.target = je(n.position, qs(_, S.rotationDeg));
     }
     e.commitCameraEdit();
   }
   function C(S) {
-    const E = je(n.base, S.position);
-    n.tracking ? Ns(e, E) : e.camera.target = E, e.commitCameraEdit();
+    const _ = je(n.base, S.position);
+    n.tracking ? Bs(e, _) : e.camera.target = _, e.commitCameraEdit();
   }
-  function T({ cancelled: S }) {
+  function E({ cancelled: S }) {
     if (!n) return;
-    const E = n.type;
-    S ? (e.undo(), (E === "camera" || E === "camera_target") && e.finishCameraEdit()) : E === "camera" || E === "camera_target" ? e.finishCameraEdit() : (e.editingKeyFrame = null, e.updateKeyVisualState?.(), e.drawCurveEditor?.()), n = null, e.refreshInspector(), e.render();
+    const _ = n.type;
+    S ? (e.undo(), (_ === "camera" || _ === "camera_target") && e.finishCameraEdit()) : _ === "camera" || _ === "camera_target" ? e.finishCameraEdit() : (e.editingKeyFrame = null, e.updateKeyVisualState?.(), e.drawCurveEditor?.()), n = null, e.refreshInspector(), e.render();
   }
   function M() {
     if (!e.webgl || !e.interactionElement) return;
-    const S = yt(e) ? null : Ds(e), E = e.state.gizmo_mode || "translate", K = !!S && !S.readOnly && zm.has(S.type) && S.allowedModes.includes(E);
-    if (i = K ? S.type : null, !K) {
+    const S = yt(e) ? null : Ds(e), _ = e.state.gizmo_mode || "translate", D = !!S && !S.readOnly && Dm.has(S.type) && S.allowedModes.includes(_);
+    if (i = D ? S.type : null, !D) {
       o?.detach();
       return;
     }
-    b() && (o.isDragging() || (o.setCamera(e.webgl.activeCamera), o.setMode(E), o.setSpace(e.state.gizmo_space === "local" ? "local" : "world"), o.attach(S)));
+    b() && (o.isDragging() || (o.setCamera(e.webgl.activeCamera), o.setMode(_), o.setSpace(e.state.gizmo_space === "local" ? "local" : "world"), o.attach(S)));
   }
-  function L() {
+  function O() {
     return !!o?.isHoveringHandle?.();
   }
-  function D() {
+  function N() {
     o?.cancelDrag();
   }
-  function A() {
+  function T() {
     return i;
   }
-  function P() {
+  function I() {
     f(), o?.dispose(), o = null, n = null, i = null;
   }
-  return { sync: M, isPointerOverHandle: L, cancelDrag: D, currentLiveType: A, dispose: P };
+  return { sync: M, isPointerOverHandle: O, cancelDrag: N, currentLiveType: T, dispose: I };
 }
-function Lm(e, t) {
+function Rm(e, t) {
   e.checkpoint(`Apply preset: ${t}`);
-  const a = e.activeCameraTrack(), o = Ll(t, {
+  const a = e.activeCameraTrack(), o = Dl(t, {
     duration_frames: e.state.duration_frames,
     target: e.camera.target || [0, 1.5, 0]
   });
   a.keyframes = o, a.id === e.state.active_camera_id && (e.state.keyframes = o), e.serialize(), e.refreshKeys(), e.setFrame(0, !0), e.render(), e.setStatus(`Preset applied: ${t}`);
 }
-function Om(e, t) {
+function qm(e, t) {
   e.checkpoint(`Apply camera shake: ${t}`);
   const a = e.activeCameraTrack();
   (!a.keyframes || a.keyframes.length === 0) && (a.keyframes = [
@@ -4769,13 +4816,13 @@ function Om(e, t) {
   const o = e.resolveSelectedFrames ? e.resolveSelectedFrames() : [...e.selectedKeyFrames || []].sort((s, i) => s - i);
   let n;
   if (o.length >= 2) {
-    const s = o[0], i = o.at(-1), c = (a.keyframes || []).filter((f) => f.frame < s), l = (a.keyframes || []).filter((f) => f.frame > i), d = (a.keyframes || []).filter((f) => f.frame >= s && f.frame <= i), p = Ar({ keyframes: d, duration_frames: i + 1 }, { type: t, intensity: 1, duration_frames: i + 1 });
+    const s = o[0], i = o.at(-1), c = (a.keyframes || []).filter((f) => f.frame < s), l = (a.keyframes || []).filter((f) => f.frame > i), d = (a.keyframes || []).filter((f) => f.frame >= s && f.frame <= i), p = Tr({ keyframes: d, duration_frames: i + 1 }, { type: t, intensity: 1, duration_frames: i + 1 });
     n = [...c, ...p, ...l].sort((f, b) => f.frame - b.frame);
   } else
-    n = Ar(a, { type: t, intensity: 1, duration_frames: e.state.duration_frames });
+    n = Tr(a, { type: t, intensity: 1, duration_frames: e.state.duration_frames });
   a.keyframes = n, a.id === e.state.active_camera_id && (e.state.keyframes = n), e.serialize(), e.refreshKeys(), e.render(), e.setStatus(o.length >= 2 ? `Camera shake applied on selection: ${t}` : `Camera shake applied: ${t}`);
 }
-function Km(e, t) {
+function Bm(e, t) {
   e.checkpoint(`Apply blocking scene: ${t}`);
   const a = e.state.duration_frames || 120, o = e.activeCameraTrack();
   t === "foreground_reveal" ? (e.state.objects = [
@@ -4821,7 +4868,7 @@ function Km(e, t) {
     { frame: a - 1, camera: { position: [0, 1.4, 3.2], target: [0, 1, 0], fov: 35, roll: 0, camera_type: "perspective", zoom: 1, near: 0.01, far: 1e4 }, interpolation: "smooth" }
   ]), o.id === e.state.active_camera_id && (e.state.keyframes = o.keyframes), e.serialize(), e.refreshObjects(), e.refreshKeys(), e.setFrame(0, !0), e.render(), e.setStatus(`Blocking scene set: ${t.replace("_", " ")}`);
 }
-const Dm = Object.freeze([
+const Wm = Object.freeze([
   "custom",
   "constant",
   "ease_in",
@@ -4841,7 +4888,7 @@ function Gn(e) {
     ...t.references ? { references: structuredClone(t.references) } : {}
   }));
 }
-function Rm(e, t) {
+function Vm(e, t) {
   const a = e?.camera?.position || [0, 0, 0], o = t?.camera?.position || [0, 0, 0];
   return Math.hypot(
     Number(o[0] || 0) - Number(a[0] || 0),
@@ -4849,29 +4896,29 @@ function Rm(e, t) {
     Number(o[2] || 0) - Number(a[2] || 0)
   );
 }
-function Nm(e) {
+function Hm(e) {
   const t = [...e || []].sort((n, s) => n.frame - s.frame);
   if (!t.length) return [];
   const a = [0];
   for (let n = 1; n < t.length; n += 1)
-    a.push(a[n - 1] + Rm(t[n - 1], t[n]));
+    a.push(a[n - 1] + Vm(t[n - 1], t[n]));
   const o = a.at(-1) || 0;
   return o <= 1e-9 ? t.map((n, s) => t.length <= 1 ? 0 : s / (t.length - 1)) : a.map((n) => n / o);
 }
-function qm(e, t) {
+function Um(e, t) {
   const a = Math.max(0, Math.min(1, Number(e) || 0));
   return t === "ease_in" ? 1.75 - 1.5 * a : t === "ease_out" ? 0.25 + 1.5 * a : t === "ease_in_out" ? 0.25 + 1.5 * Math.abs(2 * a - 1) : 1;
 }
-function Bm(e, { preset: t = "constant", strength: a = 1 } = {}) {
+function Gm(e, { preset: t = "constant", strength: a = 1 } = {}) {
   const o = Gn(e).sort((i, c) => i.frame - c.frame);
-  if (t === "custom" || !Dm.includes(t)) return o;
-  const n = Math.max(0, Math.min(1, Number(a) || 0)), s = Nm(o);
+  if (t === "custom" || !Wm.includes(t)) return o;
+  const n = Math.max(0, Math.min(1, Number(a) || 0)), s = Hm(o);
   return o.map((i, c) => {
-    const l = Xe(i), d = qm(s[c], t), p = l + (d - l) * n;
+    const l = Xe(i), d = Um(s[c], t), p = l + (d - l) * n;
     return Ho(i, p);
   });
 }
-function Wm(e, {
+function Xm(e, {
   preset: t = "custom",
   strength: a = 1,
   startFrame: o = null,
@@ -4883,7 +4930,7 @@ function Wm(e, {
   if (t !== "custom" && i <= 0) return { ok: !0, keys: s };
   if (!["custom", "constant"].includes(t) && s.length < 3)
     return { ok: !1, reason: "needs_timing_anchor" };
-  const c = t === "custom" ? s : Bm(s, { preset: t, strength: i }), l = o == null ? c[0].frame : Number(o), d = n == null ? c.at(-1).frame : Number(n), p = jn(c, { startFrame: l, endFrame: d });
+  const c = t === "custom" ? s : Gm(s, { preset: t, strength: i }), l = o == null ? c[0].frame : Number(o), d = n == null ? c.at(-1).frame : Number(n), p = Sn(c, { startFrame: l, endFrame: d });
   return p.ok ? { ok: !0, keys: p.keys } : p;
 }
 function po(e) {
@@ -4896,7 +4943,7 @@ function po(e) {
     apply: e.root.querySelector('[data-act="time-remap-apply"]')
   };
 }
-function Mt(e) {
+function Et(e) {
   const t = po(e);
   if (!t.group || !t.wrap) return;
   t.group.value === "timing" && e.timelineObject?.() && (t.group.value = "position", e.setStatus?.(r("Timing remap is camera-only.")));
@@ -4908,11 +4955,11 @@ function Mt(e) {
     o.disabled = a;
   t.strengthOut && t.strength && (t.strengthOut.textContent = `${t.strength.value}%`), t.strength && t.preset && (t.strength.disabled = t.preset.value === "custom");
 }
-function Vm(e) {
+function Ym(e) {
   const t = po(e), a = e.activeCameraTrack?.();
   if (!a || a.locked)
     return e.setStatus?.(a?.locked ? r("Camera is locked") : r("No active camera")), !1;
-  const o = a.keyframes || [], n = Wm(o, {
+  const o = a.keyframes || [], n = Xm(o, {
     preset: t.preset?.value || "custom",
     strength: (Number(t.strength?.value) || 0) / 100
   });
@@ -4922,15 +4969,15 @@ function Vm(e) {
   }
   return e.checkpoint?.("Camera time remap"), a.keyframes = n.keys, e.state.keyframes = n.keys, e.smoothingBaseline = null, e.keySimplifyBaseline = null, e.syncActiveCameraTrack?.(), e.serialize?.(), e.refreshKeys?.(), e.refreshKeyEditor?.(), e.drawCurveEditor?.(), e.setFrame?.(e.frame, !1, !1), e.setStatus?.(r("Camera time remap applied.")), !0;
 }
-function Hm(e, t) {
+function Zm(e, t) {
   const a = po(e);
-  a.wrap && (a.preset?.addEventListener("change", () => Mt(e), { signal: t }), a.strength?.addEventListener("input", () => Mt(e), { signal: t }), a.apply?.addEventListener("click", () => Vm(e), { signal: t }), Mt(e));
+  a.wrap && (a.preset?.addEventListener("change", () => Et(e), { signal: t }), a.strength?.addEventListener("input", () => Et(e), { signal: t }), a.apply?.addEventListener("click", () => Ym(e), { signal: t }), Et(e));
 }
-function Um(e) {
+function Jm(e) {
   const t = po(e);
-  return t.group ? e.timelineObject?.() ? (e.setStatus?.(r("Timing remap is camera-only.")), !1) : (Ko(e, "curves"), t.group.value = "timing", t.group.dispatchEvent(new Event("change", { bubbles: !0 })), ar(e), Mt(e), e.drawCurveEditor?.(), e.setStatus?.(r("Inspecting camera timing.")), !0) : !1;
+  return t.group ? e.timelineObject?.() ? (e.setStatus?.(r("Timing remap is camera-only.")), !1) : (Ko(e, "curves"), t.group.value = "timing", t.group.dispatchEvent(new Event("change", { bubbles: !0 })), ar(e), Et(e), e.drawCurveEditor?.(), e.setStatus?.(r("Inspecting camera timing.")), !0) : !1;
 }
-const qr = ["#4aa3ef", "#f2a93b", "#48c774", "#b565d8", "#ec4899"], Ye = [4, 8, 12, 20, 35, 60, 100];
+const Rr = ["#4aa3ef", "#f2a93b", "#48c774", "#b565d8", "#ec4899"], Ye = [4, 8, 12, 20, 35, 60, 100];
 function kt(e) {
   return e._minimapState || (e._minimapState = {
     rangeIndex: -1,
@@ -4942,10 +4989,10 @@ function kt(e) {
     drag: null
   }), e._minimapState;
 }
-function Gm(e) {
+function Qm(e) {
   return e <= -1 ? "#38bdf8" : e <= 0.2 ? "#2dd4bf" : e <= 2.2 ? "#4ade80" : e <= 5 ? "#facc15" : e <= 10 ? "#fb923c" : "#f43f5e";
 }
-function Xm(e) {
+function ep(e) {
   return `${e > 0 ? "+" : ""}${e.toFixed(1)}m`;
 }
 function fo(e, t, a) {
@@ -4953,13 +5000,13 @@ function fo(e, t, a) {
   const o = kt(e), n = o.expanded ? 220 : 138, s = Math.min(n, Math.max(80, Math.min(t, a) - 20));
   if (s * 2 > Math.min(t, a)) return null;
   const i = 10, c = Math.max(0, t - s - i), l = Math.max(0, a - s - i), d = e.viewportCamera(), p = d?.position || [0, 1.5, 5], f = d?.target || [0, 0, 0], b = e.activeCameraTrack?.(), m = e.state.cameras?.length ? e.state.cameras : b ? [b] : [], h = m.flatMap(
-    (_) => (_.keyframes || []).map((C) => C.camera?.position).filter(Boolean)
+    ($) => ($.keyframes || []).map((C) => C.camera?.position).filter(Boolean)
   );
   let v = 12;
   if (o.rangeIndex >= 0 && o.rangeIndex < Ye.length)
     v = Ye[o.rangeIndex];
   else {
-    const _ = Math.max(
+    const $ = Math.max(
       Math.abs(p[0] || 0),
       Math.abs(p[2] || 0),
       Math.abs(f[0] || 0),
@@ -4967,7 +5014,7 @@ function fo(e, t, a) {
       ...h.flatMap((C) => [Math.abs(C[0] || 0), Math.abs(C[2] || 0)]),
       4
     );
-    v = Math.max(6, Math.ceil((_ + 1.5) / 4) * 4);
+    v = Math.max(6, Math.ceil(($ + 1.5) / 4) * 4);
   }
   const u = c + s / 2, w = l + s / 2, g = s / 2 - 12, x = g / v, y = o.centerMode === "camera" ? [p[0] || 0, p[2] || 0] : [0, 0];
   return {
@@ -4996,66 +5043,66 @@ function Do(e, t, a) {
   const o = (t - e.cx) / e.scale, n = (a - e.cy) / e.scale;
   return [e.worldCenterX + o, e.worldCenterZ + n];
 }
-function Ym(e, t, a, o) {
+function tp(e, t, a, o) {
   const n = fo(e, a, o);
   if (!n) return;
-  const { rx: s, ry: i, radarSize: c, cx: l, cy: d, innerRadius: p, range: f, scale: b, camPos: m, camTgt: h, cameras: v, activeTrack: u } = n, w = kt(e), g = e.state.active_camera_id || u?.id, x = (ee, ie) => Xn(n, ee, ie);
+  const { rx: s, ry: i, radarSize: c, cx: l, cy: d, innerRadius: p, range: f, scale: b, camPos: m, camTgt: h, cameras: v, activeTrack: u } = n, w = kt(e), g = e.state.active_camera_id || u?.id, x = (J, ie) => Xn(n, J, ie);
   t.save(), t.beginPath(), typeof t.roundRect == "function" ? t.roundRect(s, i, c, c, 10) : t.rect(s, i, c, c), t.clip(), t.fillStyle = "rgba(11, 15, 25, 0.90)", t.fillRect(s, i, c, c);
   const y = t.createRadialGradient(l, d, 2, l, d, p);
   y.addColorStop(0, "rgba(0, 210, 211, 0.06)"), y.addColorStop(1, "rgba(0, 0, 0, 0)"), t.fillStyle = y, t.fillRect(s, i, c, c), t.strokeStyle = "rgba(0, 210, 211, 0.38)", t.lineWidth = 1.2, t.strokeRect(s, i, c, c);
-  const _ = [0.33, 0.66, 1];
+  const $ = [0.33, 0.66, 1];
   t.strokeStyle = "rgba(0, 210, 211, 0.12)", t.lineWidth = 1;
-  for (const ee of _) {
-    const ie = p * ee;
-    t.beginPath(), t.arc(l, d, ie, 0, Math.PI * 2), t.stroke(), c >= 120 && (t.font = "8px monospace", t.fillStyle = "rgba(0, 210, 211, 0.35)", t.textAlign = "left", t.fillText(`${Math.round(f * ee)}m`, l + ie + 2, d - 2));
+  for (const J of $) {
+    const ie = p * J;
+    t.beginPath(), t.arc(l, d, ie, 0, Math.PI * 2), t.stroke(), c >= 120 && (t.font = "8px monospace", t.fillStyle = "rgba(0, 210, 211, 0.35)", t.textAlign = "left", t.fillText(`${Math.round(f * J)}m`, l + ie + 2, d - 2));
   }
   t.strokeStyle = "rgba(255, 255, 255, 0.10)", t.beginPath(), t.moveTo(s + 6, d), t.lineTo(s + c - 6, d), t.moveTo(l, i + 6), t.lineTo(l, i + c - 6), t.stroke(), t.font = "bold 9px sans-serif", t.textAlign = "center", t.textBaseline = "middle", t.fillStyle = "#f43f5e", t.fillText("N", l, i + 9), t.fillStyle = "rgba(255, 255, 255, 0.4)", t.fillText("S", l, i + c - 9), t.fillText("W", s + 9, d), t.fillText("E", s + c - 9, d);
-  for (const ee of e.state.objects || []) {
-    if (ee.enabled === !1) continue;
-    const ie = Uo(e.state.objects, ee).position || [0, 0, 0], [pe, ce] = x(ie[0], ie[2]);
+  for (const J of e.state.objects || []) {
+    if (J.enabled === !1) continue;
+    const ie = Uo(e.state.objects, J).position || [0, 0, 0], [pe, ce] = x(ie[0], ie[2]);
     if (pe < s + 3 || pe > s + c - 3 || ce < i + 3 || ce > i + c - 3) continue;
-    const ge = e.selectedObjectId === ee.id || e.selectedObjectIds?.has?.(ee.id);
-    if (t.save(), t.translate(pe, ce), ee.type === "card") {
-      const xe = (ee.rotation?.[1] || 0) * Math.PI / 180;
+    const ge = e.selectedObjectId === J.id || e.selectedObjectIds?.has?.(J.id);
+    if (t.save(), t.translate(pe, ce), J.type === "card") {
+      const xe = (J.rotation?.[1] || 0) * Math.PI / 180;
       t.rotate(-xe), t.fillStyle = ge ? "#a855f7" : "#38bdf8", t.fillRect(-4, -1.2, 8, 2.4), t.strokeStyle = ge ? "#ffffff" : "rgba(255,255,255,0.6)", t.lineWidth = 1, t.strokeRect(-4, -1.2, 8, 2.4);
-    } else if (ee.type === "light") {
+    } else if (J.type === "light") {
       t.fillStyle = ge ? "#a855f7" : "#fbbf24", t.beginPath(), t.arc(0, 0, 3, 0, Math.PI * 2), t.fill(), t.strokeStyle = "#fbbf24", t.lineWidth = 1;
       for (let xe = 0; xe < 4; xe++) {
         const he = xe * Math.PI / 2;
         t.beginPath(), t.moveTo(Math.cos(he) * 4, Math.sin(he) * 4), t.lineTo(Math.cos(he) * 6, Math.sin(he) * 6), t.stroke();
       }
     } else
-      t.fillStyle = ge ? "#a855f7" : ee.type === "human" ? "#ec4899" : "#f59e0b", t.beginPath(), t.arc(0, 0, 2.8, 0, Math.PI * 2), t.fill();
+      t.fillStyle = ge ? "#a855f7" : J.type === "human" ? "#ec4899" : "#f59e0b", t.beginPath(), t.arc(0, 0, 2.8, 0, Math.PI * 2), t.fill();
     ge && (t.strokeStyle = "#a855f7", t.lineWidth = 1.2, t.beginPath(), t.arc(0, 0, 6, 0, Math.PI * 2), t.stroke()), t.restore();
   }
-  for (let ee = 0; ee < v.length; ee++) {
-    const ie = v[ee], pe = ie.keyframes || [], ce = ie.id === g, ge = ie.color || qr[ee % qr.length];
+  for (let J = 0; J < v.length; J++) {
+    const ie = v[J], pe = ie.keyframes || [], ce = ie.id === g, ge = ie.color || Rr[J % Rr.length];
     t.save(), t.strokeStyle = ge, t.globalAlpha = ce ? 0.95 : 0.4, t.lineWidth = ce ? 2 : 1, t.setLineDash(ce ? [] : [2, 2]), t.beginPath();
     let xe = !1;
-    const he = pe[0]?.frame, Ee = pe[pe.length - 1]?.frame;
-    for (let we = he; Number.isFinite(we) && we <= Ee; we++) {
+    const he = pe[0]?.frame, Me = pe[pe.length - 1]?.frame;
+    for (let we = he; Number.isFinite(we) && we <= Me; we++) {
       const ke = _e(ie, we, e.state.objects)?.position;
       if (!Array.isArray(ke)) continue;
-      const [ue, ae] = x(ke[0], ke[2]);
-      xe ? t.lineTo(ue, ae) : (t.moveTo(ue, ae), xe = !0);
+      const [ue, oe] = x(ke[0], ke[2]);
+      xe ? t.lineTo(ue, oe) : (t.moveTo(ue, oe), xe = !0);
     }
     xe && t.stroke(), t.restore(), t.save();
     for (const we of pe) {
       const ke = we.camera?.position;
       if (!ke) continue;
-      const [ue, ae] = x(ke[0], ke[2]);
-      if (ue < s + 4 || ue > s + c - 4 || ae < i + 4 || ae > i + c - 4) continue;
+      const [ue, oe] = x(ke[0], ke[2]);
+      if (ue < s + 4 || ue > s + c - 4 || oe < i + 4 || oe > i + c - 4) continue;
       const Ce = we.frame === e.frame && ce;
-      t.fillStyle = Ce ? "#ffffff" : ge, t.globalAlpha = ce ? 0.95 : 0.6, t.beginPath(), t.moveTo(ue, ae - 3), t.lineTo(ue + 3, ae), t.lineTo(ue, ae + 3), t.lineTo(ue - 3, ae), t.closePath(), t.fill(), Ce && (t.strokeStyle = "#00d2d3", t.lineWidth = 1.2, t.stroke());
+      t.fillStyle = Ce ? "#ffffff" : ge, t.globalAlpha = ce ? 0.95 : 0.6, t.beginPath(), t.moveTo(ue, oe - 3), t.lineTo(ue + 3, oe), t.lineTo(ue, oe + 3), t.lineTo(ue - 3, oe), t.closePath(), t.fill(), Ce && (t.strokeStyle = "#00d2d3", t.lineWidth = 1.2, t.stroke());
     }
     t.restore();
   }
-  const [C, T] = x(m[0] || 0, m[2] || 0), [M, L] = x(h[0] || 0, h[2] || 0), D = 8, A = G(C, s + D, s + c - D), P = G(T, i + D, i + c - D), S = G(M, s + D, s + c - D), E = G(L, i + D, i + c - D), K = m[1] || 0, W = Gm(K), R = Xm(K);
-  t.strokeStyle = "rgba(255, 255, 255, 0.40)", t.lineWidth = 1, t.setLineDash([3, 3]), t.beginPath(), t.moveTo(A, P), t.lineTo(S, E), t.stroke(), t.setLineDash([]), t.fillStyle = "#ffffff", t.beginPath(), t.arc(S, E, 2.5, 0, Math.PI * 2), t.fill(), t.strokeStyle = "rgba(255, 255, 255, 0.7)", t.lineWidth = 1, t.beginPath(), t.arc(S, E, 4.5, 0, Math.PI * 2), t.stroke();
-  const I = h[0] - m[0], U = h[2] - m[2], $ = Math.atan2(U, I), H = (e.viewportCamera().fov || 35) * Math.PI / 360, J = G(24 * (b / (p / 8)), 16, 38), re = t.createRadialGradient(A, P, 2, A, P, J);
-  re.addColorStop(0, W + "55"), re.addColorStop(1, W + "08"), t.fillStyle = re, t.strokeStyle = W, t.lineWidth = 1.2, t.beginPath(), t.moveTo(A, P), t.lineTo(A + Math.cos($ - H) * J, P + Math.sin($ - H) * J), t.arc(A, P, J, $ - H, $ + H), t.closePath(), t.fill(), t.stroke(), t.fillStyle = W + "44", t.beginPath(), t.arc(A, P, 6.5, 0, Math.PI * 2), t.fill(), t.fillStyle = W, t.beginPath(), t.arc(A, P, 3.5, 0, Math.PI * 2), t.fill(), t.strokeStyle = "#ffffff", t.lineWidth = 1.5, t.beginPath(), t.moveTo(A, P), t.lineTo(A + Math.cos($) * 7, P + Math.sin($) * 7), t.stroke(), Zm(e, t, n, W, R, $, Math.hypot(I, U)), w.hover && Jm(t, n, w.hover), t.restore();
+  const [C, E] = x(m[0] || 0, m[2] || 0), [M, O] = x(h[0] || 0, h[2] || 0), N = 8, T = G(C, s + N, s + c - N), I = G(E, i + N, i + c - N), S = G(M, s + N, s + c - N), _ = G(O, i + N, i + c - N), D = m[1] || 0, V = Qm(D), R = ep(D);
+  t.strokeStyle = "rgba(255, 255, 255, 0.40)", t.lineWidth = 1, t.setLineDash([3, 3]), t.beginPath(), t.moveTo(T, I), t.lineTo(S, _), t.stroke(), t.setLineDash([]), t.fillStyle = "#ffffff", t.beginPath(), t.arc(S, _, 2.5, 0, Math.PI * 2), t.fill(), t.strokeStyle = "rgba(255, 255, 255, 0.7)", t.lineWidth = 1, t.beginPath(), t.arc(S, _, 4.5, 0, Math.PI * 2), t.stroke();
+  const P = h[0] - m[0], U = h[2] - m[2], L = Math.atan2(U, P), H = (e.viewportCamera().fov || 35) * Math.PI / 360, ae = G(24 * (b / (p / 8)), 16, 38), Q = t.createRadialGradient(T, I, 2, T, I, ae);
+  Q.addColorStop(0, V + "55"), Q.addColorStop(1, V + "08"), t.fillStyle = Q, t.strokeStyle = V, t.lineWidth = 1.2, t.beginPath(), t.moveTo(T, I), t.lineTo(T + Math.cos(L - H) * ae, I + Math.sin(L - H) * ae), t.arc(T, I, ae, L - H, L + H), t.closePath(), t.fill(), t.stroke(), t.fillStyle = V + "44", t.beginPath(), t.arc(T, I, 6.5, 0, Math.PI * 2), t.fill(), t.fillStyle = V, t.beginPath(), t.arc(T, I, 3.5, 0, Math.PI * 2), t.fill(), t.strokeStyle = "#ffffff", t.lineWidth = 1.5, t.beginPath(), t.moveTo(T, I), t.lineTo(T + Math.cos(L) * 7, I + Math.sin(L) * 7), t.stroke(), ap(e, t, n, V, R, L, Math.hypot(P, U)), w.hover && op(t, n, w.hover), t.restore();
 }
-function Zm(e, t, a, o, n, s, i) {
+function ap(e, t, a, o, n, s, i) {
   const { rx: c, ry: l, radarSize: d } = a, p = kt(e);
   t.fillStyle = "rgba(15, 23, 42, 0.75)", t.fillRect(c, l, d, 18), t.strokeStyle = "rgba(0, 210, 211, 0.2)", t.lineWidth = 1, t.beginPath(), t.moveTo(c, l + 18), t.lineTo(c + d, l + 18), t.stroke(), t.font = "bold 9px sans-serif", t.fillStyle = "#00d2d3", t.textAlign = "left", t.textBaseline = "middle", t.fillText("RADAR", c + 6, l + 9);
   const f = l + 3, b = 12;
@@ -5070,7 +5117,7 @@ function Zm(e, t, a, o, n, s, i) {
 function Ua(e, t, a, o, n, s, i) {
   e.fillStyle = i ? "rgba(0, 210, 211, 0.35)" : "rgba(255, 255, 255, 0.10)", e.fillRect(t, a, o, n), e.strokeStyle = i ? "#00d2d3" : "rgba(255, 255, 255, 0.20)", e.lineWidth = 1, e.strokeRect(t, a, o, n), e.font = "bold 8px sans-serif", e.fillStyle = i ? "#ffffff" : "rgba(255, 255, 255, 0.75)", e.textAlign = "center", e.textBaseline = "middle", e.fillText(s, t + o / 2, a + n / 2);
 }
-function Jm(e, t, a) {
+function op(e, t, a) {
   if (!a || !a.text) return;
   const { rx: o, ry: n, radarSize: s } = t;
   e.font = "9px sans-serif";
@@ -5105,7 +5152,7 @@ function Zn(e, t, a, o) {
   }
   return null;
 }
-function Qm(e, t, a, o) {
+function rp(e, t, a, o) {
   if (!e.state.show_radar || t.button != null && t.button !== 0 || t.altKey || t.ctrlKey || t.metaKey || e.isNavigatingFly || e.cameraPathDraw) return !1;
   const n = fo(e, e.canvas.width, e.canvas.height);
   if (!n) return !1;
@@ -5139,7 +5186,7 @@ function Qm(e, t, a, o) {
   }
   return e.setFrame?.(e.frame, !1, !1), e.render?.(), !0;
 }
-function ep(e, t, a, o) {
+function np(e, t, a, o) {
   if (!e.state.show_radar || e.drag || e.boxSelection || e.gizmoDrag || e.keyDrag || e.cameraPathDraw || e.pathDrag || e.timelineDrag || e.curveDrag)
     return !1;
   const n = fo(e, e.canvas.width, e.canvas.height);
@@ -5165,7 +5212,7 @@ function So(e, t) {
   const a = e._minimapState;
   return !a || !a.drag ? !1 : (e.commitCameraEdit?.(), a.drag = null, e.interactionElement?.style && (e.interactionElement.style.cursor = "default"), e.render?.(), !0);
 }
-function tp(e, t, a, o) {
+function sp(e, t, a, o) {
   if (!e.state.show_radar) return !1;
   const n = fo(e, e.canvas.width, e.canvas.height);
   if (!n) return !1;
@@ -5176,44 +5223,44 @@ function tp(e, t, a, o) {
   const l = kt(e), d = Math.sign(t.deltaY || 0);
   return l.rangeIndex === -1 && (l.rangeIndex = Ye.findIndex((p) => p >= n.range), l.rangeIndex < 0 && (l.rangeIndex = 2)), d > 0 ? l.rangeIndex = Math.min(Ye.length - 1, l.rangeIndex + 1) : d < 0 && (l.rangeIndex = Math.max(0, l.rangeIndex - 1)), e.render?.(), !0;
 }
-function ap(e, t = {}) {
+function ip(e, t = {}) {
   if (!e) return () => {
   };
   const a = e.tagName === "INPUT" ? e : e.querySelector("input[type='number']");
   if (!a) return () => {
   };
   const o = t.step || parseFloat(a.step) || 0.1, n = t.shiftMultiplier ?? 0.1, s = t.ctrlMultiplier ?? 10;
-  let i = !1, c = 0, l = 0, d = !1;
-  const p = (m) => {
-    m.button === 0 && (m.target === a && document.activeElement === a || (c = m.clientX, l = parseFloat(a.value) || 0, d = !1, window.addEventListener("mousemove", f), window.addEventListener("mouseup", b)));
-  }, f = (m) => {
-    const h = m.clientX - c;
-    if (!d && Math.abs(h) < 3)
+  let i = !1, c = 0, l = 0, d = !1, p = null;
+  const f = (h) => {
+    h.button === 0 && (h.target === a && document.activeElement === a || (c = h.clientX, l = parseFloat(a.value) || 0, p = jn([h.clientX]), d = !1, window.addEventListener("mousemove", b), window.addEventListener("mouseup", m)));
+  }, b = (h) => {
+    const v = h.clientX - c;
+    if (!d && Math.abs(v) < 3)
       return;
-    d || (d = !0, i = !0, document.body.style.cursor = "ew-resize", a.blur()), m.preventDefault();
-    let v = 1;
-    m.shiftKey ? v = n : (m.ctrlKey || m.metaKey) && (v = s);
-    const u = h * o * v;
-    let w = l + u;
-    const g = Math.max(1, (o * v).toString().split(".")[1]?.length || 1);
-    w = parseFloat(w.toFixed(g));
-    const x = parseFloat(a.min), y = parseFloat(a.max);
-    isNaN(x) || (w = Math.max(x, w)), isNaN(y) || (w = Math.min(y, w)), parseFloat(a.value) !== w && (a.value = w, a.dispatchEvent(new Event("input", { bubbles: !0 })));
-  }, b = () => {
-    window.removeEventListener("mousemove", f), window.removeEventListener("mouseup", b), i && (i = !1, document.body.style.cursor = "", a.dispatchEvent(new Event("change", { bubbles: !0 })));
+    d || (d = !0, i = !0, document.body.style.cursor = "ew-resize", a.blur()), h.preventDefault();
+    let u = 1;
+    h.shiftKey ? u = n : (h.ctrlKey || h.metaKey) && (u = s);
+    const w = p([h.clientX], o * u)[0];
+    let g = l + w;
+    const x = Math.max(1, (o * u).toString().split(".")[1]?.length || 1);
+    g = parseFloat(g.toFixed(x));
+    const y = parseFloat(a.min), $ = parseFloat(a.max);
+    isNaN(y) || (g = Math.max(y, g)), isNaN($) || (g = Math.min($, g)), parseFloat(a.value) !== g && (a.value = g, a.dispatchEvent(new Event("input", { bubbles: !0 })));
+  }, m = () => {
+    window.removeEventListener("mousemove", b), window.removeEventListener("mouseup", m), i && (i = !1, document.body.style.cursor = "", a.dispatchEvent(new Event("change", { bubbles: !0 })));
   };
-  return e.addEventListener("mousedown", p), () => {
-    e.removeEventListener("mousedown", p), window.removeEventListener("mousemove", f), window.removeEventListener("mouseup", b), i && (document.body.style.cursor = "");
+  return e.addEventListener("mousedown", f), () => {
+    e.removeEventListener("mousedown", f), window.removeEventListener("mousemove", b), window.removeEventListener("mouseup", m), i && (document.body.style.cursor = "");
   };
 }
-function op(e) {
+function cp(e) {
   if (!e) return [];
   const t = [], a = e.querySelectorAll(".oc-axis, .oc-scrub-field, .oc-field-row.is-scrub");
   for (const o of a)
-    t.push(ap(o));
+    t.push(ip(o));
   return t;
 }
-function Br(e) {
+function qr(e) {
   const t = e.querySelector(":scope > .menu-panel");
   if (!t) return;
   const a = e.getBoundingClientRect(), o = t.offsetWidth || 240;
@@ -5222,11 +5269,11 @@ function Br(e) {
   const i = Math.min(a.bottom + 5, window.innerHeight - 4);
   Object.assign(t.style, { position: "fixed", top: `${i}px`, left: `${s}px`, right: "auto" });
 }
-function rp(e) {
+function lp(e) {
   const t = e.querySelector(":scope > .menu-panel");
   t && (t.style.position = "", t.style.top = "", t.style.left = "", t.style.right = "");
 }
-function np(e, t, a) {
+function dp(e, t, a) {
   for (const m of ["object-x", "object-y", "object-z", "object-px", "object-py", "object-pz", "object-rx", "object-ry", "object-rz", "object-sx", "object-sy", "object-sz", "object-intensity", "object-cone-angle", "object-penumbra", "object-cast-shadow"])
     for (const h of e.root.querySelectorAll(`[data-role="${m}"]`))
       h.addEventListener("input", () => e.updateSelectedObject(), { signal: a }), h.addEventListener("change", () => e.updateSelectedObject(), { signal: a });
@@ -5241,9 +5288,9 @@ function np(e, t, a) {
     const m = e.selectedObject?.();
     if (!m || m.locked) return;
     e.checkpoint?.("Edit labels");
-    const h = Vs(t('[data-role="object-tags"]')?.value || "");
+    const h = Us(t('[data-role="object-tags"]')?.value || "");
     h.length ? m.tags = h : delete m.tags;
-    const v = String(t('[data-role="object-annotation"]')?.value || "").trim(), u = v ? Hs({
+    const v = String(t('[data-role="object-annotation"]')?.value || "").trim(), u = v ? Gs({
       text: v,
       color: t('[data-role="object-annotation-color"]')?.value,
       anchor: t('[data-role="object-annotation-anchor"]')?.value,
@@ -5257,8 +5304,8 @@ function np(e, t, a) {
     e.durationWidget && Number(e.durationWidget.value) !== Number(m.target.value) && e.checkpoint("Change duration"), e.durationWidget && (e.durationWidget.value = Number(m.target.value)), e.durationManuallySet = !0, e.syncFromWidgets();
   }, { signal: a }), t('[data-role="timeline-fps"]')?.addEventListener("change", (m) => {
     e.fpsWidget && Number(e.fpsWidget.value) !== Number(m.target.value) && e.checkpoint("Change FPS"), e.fpsWidget && (e.fpsWidget.value = Number(m.target.value)), e.syncFromWidgets();
-  }, { signal: a }), Bl(e, a), bd(e, a), Hm(e, a), t('[data-role="curve-group"]')?.addEventListener("change", () => {
-    e.setChannelFilter("all"), ar(e), Mt(e), e.drawCurveEditor();
+  }, { signal: a }), Hl(e, a), yd(e, a), Zm(e, a), t('[data-role="curve-group"]')?.addEventListener("change", () => {
+    e.setChannelFilter("all"), ar(e), Et(e), e.drawCurveEditor();
   }, { signal: a }), t('[data-act="curve-handles"]')?.addEventListener("click", () => e.toggleCurveHandles(), { signal: a });
   for (const m of e.root.querySelectorAll("[data-curve-mode]"))
     m.addEventListener("click", () => e.setCurveInterpolation(m.dataset.curveMode), { signal: a });
@@ -5269,7 +5316,7 @@ function np(e, t, a) {
   const n = t('[data-role="curve-canvas"]');
   n && (n.addEventListener("pointerdown", (m) => e.onCurvePointerDown(m), { signal: a }), n.addEventListener("pointermove", (m) => e.onCurvePointerMove(m), { signal: a }), n.addEventListener("pointerup", (m) => e.onCurvePointerUp(m), { signal: a }), n.addEventListener("pointercancel", (m) => e.onCurvePointerUp(m), { signal: a }), n.addEventListener("pointerleave", () => {
     e.curveHover = null, e.drawCurveEditor();
-  }, { signal: a }), n.addEventListener("dblclick", (m) => e.onCurveDoubleClick?.(m), { signal: a }), n.addEventListener("wheel", (m) => ad(e, m), { passive: !1, signal: a })), t('[data-act="curve-zoom-in"]')?.addEventListener("click", () => e.zoomCurve(1.25), { signal: a }), t('[data-act="curve-zoom-out"]')?.addEventListener("click", () => e.zoomCurve(0.8), { signal: a }), t('[data-act="curve-fit"]')?.addEventListener("click", () => e.resetCurveZoom(), { signal: a }), t('[data-role="key-frame"]')?.addEventListener("change", (m) => e.retimeSelectedKey(Number(m.target.value)), { signal: a });
+  }, { signal: a }), n.addEventListener("dblclick", (m) => e.onCurveDoubleClick?.(m), { signal: a }), n.addEventListener("wheel", (m) => nd(e, m), { passive: !1, signal: a })), t('[data-act="curve-zoom-in"]')?.addEventListener("click", () => e.zoomCurve(1.25), { signal: a }), t('[data-act="curve-zoom-out"]')?.addEventListener("click", () => e.zoomCurve(0.8), { signal: a }), t('[data-act="curve-fit"]')?.addEventListener("click", () => e.resetCurveZoom(), { signal: a }), t('[data-role="key-frame"]')?.addEventListener("change", (m) => e.retimeSelectedKey(Number(m.target.value)), { signal: a });
   for (const m of ["key-interp", "key-px", "key-py", "key-pz", "key-tx", "key-ty", "key-tz", "key-fov", "key-roll", "key-zoom", "key-near", "key-far", "key-camera-type", "key-timing-weight"])
     t(`[data-role="${m}"]`)?.addEventListener("change", () => e.updateSelectedKey(), { signal: a });
   t('[data-act="redistribute-key-timing"]')?.addEventListener("click", () => e.redistributeActiveCameraTiming(), { signal: a });
@@ -5337,10 +5384,10 @@ function np(e, t, a) {
     }, { signal: a });
   for (const m of e.root.querySelectorAll(".toolbar-menu"))
     m.addEventListener("toggle", () => {
-      m.open ? (e.closeMenus(m), Br(m)) : rp(m);
+      m.open ? (e.closeMenus(m), qr(m)) : lp(m);
     }, { signal: a });
   document.addEventListener("scroll", () => {
-    for (const m of e.root.querySelectorAll(".toolbar-menu[open]")) Br(m);
+    for (const m of e.root.querySelectorAll(".toolbar-menu[open]")) qr(m);
   }, { capture: !0, signal: a });
   const c = (m, h) => {
     const v = m instanceof HTMLElement ? m.closest(".scene-item") : null;
@@ -5351,7 +5398,7 @@ function np(e, t, a) {
         if (e.finishCameraEdit(), e.selectedObjectIds ||= /* @__PURE__ */ new Set(), h.ctrlKey || h.metaKey)
           e.selectedObjectIds.has(u.id) ? e.selectedObjectIds.delete(u.id) : e.selectedObjectIds.add(u.id), e.outlinerAnchorId = u.id;
         else if (h.shiftKey && e.outlinerAnchorId && e.state.objects.some((g) => g.id === e.outlinerAnchorId)) {
-          const g = e.state.objects.map((_) => _.id), x = g.indexOf(e.outlinerAnchorId), y = g.indexOf(u.id);
+          const g = e.state.objects.map(($) => $.id), x = g.indexOf(e.outlinerAnchorId), y = g.indexOf(u.id);
           e.selectedObjectIds = new Set(g.slice(Math.min(x, y), Math.max(x, y) + 1));
         } else
           e.selectedObjectIds = /* @__PURE__ */ new Set([u.id]), e.outlinerAnchorId = u.id;
@@ -5380,10 +5427,10 @@ function np(e, t, a) {
     h instanceof HTMLElement && h.closest(".context-menu, [data-role='context-menu']") || (!(h instanceof Node) || !e.root.contains(h)) && (e.closeMenus(), e.exitKeyEdit(!0));
   }, { capture: !0, signal: a }), e.root.addEventListener("mousedown", (m) => m.stopPropagation(), { signal: a }), e.root.addEventListener("contextmenu", (m) => e.onContextMenu(m), { signal: a }), e.interactionElement?.addEventListener("pointerdown", (m) => {
     const h = e.interactionElement.getBoundingClientRect(), v = (m.clientX - h.left) * e.canvas.width / Math.max(1, h.width), u = (m.clientY - h.top) * e.canvas.height / Math.max(1, h.height);
-    Qm(e, m, v, u) || e.onPointerDown(m);
+    rp(e, m, v, u) || e.onPointerDown(m);
   }, { signal: a }), e.interactionElement?.addEventListener("pointermove", (m) => {
     const h = e.interactionElement.getBoundingClientRect(), v = (m.clientX - h.left) * e.canvas.width / Math.max(1, h.width), u = (m.clientY - h.top) * e.canvas.height / Math.max(1, h.height);
-    ep(e, m, v, u) || e.onPointerMove(m);
+    np(e, m, v, u) || e.onPointerMove(m);
   }, { signal: a }), e.interactionElement?.addEventListener("pointerup", (m) => {
     So(e) || e.onPointerUp(m);
   }, { signal: a }), e.interactionElement?.addEventListener("pointercancel", (m) => {
@@ -5394,8 +5441,8 @@ function np(e, t, a) {
     e.insertPathKeyAtCursor?.(m) || e.setTargetAtCursor(m);
   }, { signal: a }), e.interactionElement?.addEventListener("wheel", (m) => {
     const h = e.interactionElement.getBoundingClientRect(), v = (m.clientX - h.left) * e.canvas.width / Math.max(1, h.width), u = (m.clientY - h.top) * e.canvas.height / Math.max(1, h.height);
-    tp(e, m, v, u) || e.onWheel(m);
-  }, { passive: !1, signal: a }), e.root.addEventListener("wheel", jl(e.root), { signal: a }), window.addEventListener("pointermove", (m) => {
+    sp(e, m, v, u) || e.onWheel(m);
+  }, { passive: !1, signal: a }), e.root.addEventListener("wheel", _l(e.root), { signal: a }), window.addEventListener("pointermove", (m) => {
     e.keyDrag && e.onPointerMove(m);
   }, { capture: !0, signal: a }), window.addEventListener("pointerup", (m) => {
     e.keyDrag && e.onPointerUp(m);
@@ -5403,34 +5450,34 @@ function np(e, t, a) {
     e.keyDrag && e.onPointerUp(m);
   }, { capture: !0, signal: a });
   const l = t('[data-role="dope-tracks"]');
-  l && (l.addEventListener("pointerdown", (m) => e.onTimelinePointerDown(m), { signal: a }), l.addEventListener("pointermove", (m) => e.onTimelinePointerMove(m), { signal: a }), l.addEventListener("pointerup", (m) => e.onTimelinePointerUp(m), { signal: a }), l.addEventListener("pointercancel", (m) => e.onTimelinePointerUp(m), { signal: a }), l.addEventListener("wheel", (m) => fn(e, m), { passive: !1, signal: a }));
+  l && (l.addEventListener("pointerdown", (m) => e.onTimelinePointerDown(m), { signal: a }), l.addEventListener("pointermove", (m) => e.onTimelinePointerMove(m), { signal: a }), l.addEventListener("pointerup", (m) => e.onTimelinePointerUp(m), { signal: a }), l.addEventListener("pointercancel", (m) => e.onTimelinePointerUp(m), { signal: a }), l.addEventListener("wheel", (m) => pn(e, m), { passive: !1, signal: a }));
   const d = (m) => {
-    const h = Us(m.composedPath?.()[0] || m.target);
+    const h = Xs(m.composedPath?.()[0] || m.target);
     h && (e.lastKeyZone = h);
   };
   e.root.addEventListener("focusin", d, { signal: a }), e.root.addEventListener("pointerdown", d, { capture: !0, signal: a }), e.root.addEventListener("focusout", (m) => {
-    e.modalTransform && !e.root.contains(m.relatedTarget) && (Ws(e), e.render());
+    e.modalTransform && !e.root.contains(m.relatedTarget) && (Hs(e), e.render());
   }, { signal: a });
   const p = new ResizeObserver(() => {
     e.scheduleResizeAndRender();
   }), f = e.root.querySelector(".viewport-wrap");
   f && p.observe(f), e.resizeObserver = p;
-  const b = op(e.root);
+  const b = cp(e.root);
   a && a.addEventListener("abort", () => {
     for (const m of b) m();
   }), e.updateEditState();
 }
-const sp = "🔘", Wr = [
+const mp = "🔘", Br = [
   { id: "nav", label: () => r("Navigation & Controls"), icon: "pi-compass" },
   { id: "view", label: () => r("Display & Viewport"), icon: "pi-eye" },
   { id: "time", label: () => r("Timeline & Keys"), icon: "pi-clock" },
   { id: "defaults", label: () => r("Defaults & Pipeline"), icon: "pi-sliders-h" }
 ];
-function ip(e, t) {
+function pp(e, t) {
   Go.find((o) => o.id === e)?.onChange?.(t);
 }
-function cp(e) {
-  const t = Ki(e.id, e.defaultValue), a = `pref_${e.id.replace(/[^a-zA-Z0-9]/g, "_")}`;
+function fp(e) {
+  const t = Ni(e.id, e.defaultValue), a = `pref_${e.id.replace(/[^a-zA-Z0-9]/g, "_")}`;
   if (e.type === "boolean")
     return `
       <div class="oc-pref-row toggle-row" title="${e.tooltip || ""}">
@@ -5469,23 +5516,21 @@ function cp(e) {
   }
   return "";
 }
-function lp(e) {
+function hp(e) {
   const t = new Map(Go.map((o) => [o.id, o]));
   return ({
     nav: [
-      Mi,
-      Ti,
       Ai,
       Pi,
       Ii,
       zi,
       Fi,
       Li,
-      Oi
+      Oi,
+      Ki,
+      Di
     ],
     view: [
-      fi,
-      hi,
       ui,
       bi,
       gi,
@@ -5499,20 +5544,20 @@ function lp(e) {
       Ci,
       $i,
       _i,
-      Ei
+      Mi,
+      Ei,
+      Ti
     ],
     time: [
-      si,
-      ii,
       ci,
       li,
       di,
       mi,
-      pi
+      pi,
+      fi,
+      hi
     ],
     defaults: [
-      Ys,
-      Zs,
       Js,
       Qs,
       ei,
@@ -5520,14 +5565,16 @@ function lp(e) {
       ai,
       oi,
       ri,
-      ni
+      ni,
+      si,
+      ii
     ]
   }[e] || []).map((o) => t.get(o)).filter(Boolean);
 }
-function dp() {
-  return `<span class="oc-pref-emoji" aria-hidden="true">${sp}</span> ${r("OmniCam Preferences")}`;
+function up() {
+  return `<span class="oc-pref-emoji" aria-hidden="true">${mp}</span> ${r("OmniCam Preferences")}`;
 }
-function mp(e) {
+function bp(e) {
   const t = e.root.querySelector(".oc-modal-backdrop");
   if (t) {
     t.querySelector(".oc-pref-dialog")?.focus();
@@ -5537,20 +5584,20 @@ function mp(e) {
   a.className = "oc-modal-backdrop", a.setAttribute("role", "dialog"), a.setAttribute("aria-modal", "true"), a.setAttribute("aria-label", r("OmniCam Preferences")), a.innerHTML = `
     <div class="oc-modal-dialog oc-pref-dialog" tabindex="-1">
       <div class="oc-pref-header">
-        <div class="oc-pref-title">${dp()}</div>
+        <div class="oc-pref-title">${up()}</div>
         <button type="button" class="icon-button oc-pref-close" title="${r("Close")}"><i class="pi pi-times"></i></button>
       </div>
       <div class="oc-pref-tabs">
-        ${Wr.map((n, s) => `
+        ${Br.map((n, s) => `
           <button type="button" class="oc-pref-tab ${s === 0 ? "active" : ""}" data-tab="${n.id}">
             <i class="pi ${n.icon}"></i> <span>${n.label()}</span>
           </button>
         `).join("")}
       </div>
       <div class="oc-pref-content">
-        ${Wr.map((n, s) => `
+        ${Br.map((n, s) => `
           <div class="oc-pref-pane ${s === 0 ? "active" : ""}" data-pane="${n.id}">
-            ${lp(n.id).map(cp).join("")}
+            ${hp(n.id).map(fp).join("")}
           </div>
         `).join("")}
       </div>
@@ -5587,9 +5634,9 @@ function mp(e) {
       l && (l.textContent = String(c));
     } else
       c = s.value;
-    Gs(i, c), ip(i, c);
+    Ys(i, c), pp(i, c);
   }), a.querySelector('[data-pref-act="reset-defaults"]')?.addEventListener("click", () => {
-    Xs();
+    Zs();
     for (const n of Go) {
       const s = a.querySelector(`[data-setting-id="${n.id}"]`);
       if (!s) continue;
@@ -5605,7 +5652,7 @@ function mp(e) {
     e.setStatus?.(r("Preferences reset to defaults"));
   }), e.root.appendChild(a), a.querySelector(".oc-modal-dialog")?.focus();
 }
-function pp(e, t, a) {
+function gp(e, t, a) {
   for (const o of e.root.querySelectorAll('[data-act="play"]'))
     o.addEventListener("click", () => e.togglePlay(), { signal: a });
   for (const o of e.root.querySelectorAll('[data-act="key"]'))
@@ -5679,7 +5726,7 @@ function pp(e, t, a) {
     }, { signal: a });
   for (const o of e.root.querySelectorAll('[data-act="open-preferences"]'))
     o.addEventListener("click", () => {
-      e.closeMenus(), mp(e);
+      e.closeMenus(), bp(e);
     }, { signal: a });
   for (const o of e.root.querySelectorAll("[data-object-type]"))
     o.addEventListener("click", () => {
@@ -5694,34 +5741,34 @@ function pp(e, t, a) {
       e.applyCameraShake(o.dataset.shake), e.closeMenus();
     }, { signal: a });
 }
-const fp = ["position", "target"], hp = ["fov", "zoom"], up = ["roll"], bp = ["position", "size"], gp = ["rotation"];
-function Ro(e) {
+const vp = ["position", "target"], yp = ["fov", "zoom"], xp = ["roll"], wp = ["position", "size"], kp = ["rotation"];
+function No(e) {
   return ((e + 540) % 360 + 360) % 360 - 180;
 }
-function Vr(e, t, a, o) {
+function Wr(e, t, a, o) {
   const n = [0, 1, 2].map((s) => Number(e[s] || 0) + (Number(a[s] || 0) - Number(e[s] || 0)) * o);
   return Array.isArray(t) ? [0, 1, 2].map((s) => (2 * n[s] + Number(t[s] || 0)) / 3) : n;
 }
-function vp(e, t, a, o) {
+function Sp(e, t, a, o) {
   const n = Number(e || 0) + (Number(a || 0) - Number(e || 0)) * o;
   return t == null ? n : (2 * n + Number(t || 0)) / 3;
 }
-function Hr(e, t, a, o) {
-  const n = Ro(Number(a || 0) - Number(e || 0)), s = Number(e || 0) + n * o;
+function Vr(e, t, a, o) {
+  const n = No(Number(a || 0) - Number(e || 0)), s = Number(e || 0) + n * o;
   if (t == null) return s;
-  const i = Ro(Number(t || 0) - s);
+  const i = No(Number(t || 0) - s);
   return s + i / 3;
 }
-function Ur(e, t, a) {
+function Hr(e, t, a) {
   return e.map((o, n) => o + (t[n] - o) * a);
 }
-function yp(e, t, a) {
+function jp(e, t, a) {
   return e + (t - e) * a;
 }
-function Gr(e, t, a) {
-  return e + Ro(t - e) * a;
+function Ur(e, t, a) {
+  return e + No(t - e) * a;
 }
-function xp(e, t) {
+function Cp(e, t) {
   const a = (e || []).map((n) => ({
     ...n,
     ...n.camera ? { camera: { ...n.camera } } : {}
@@ -5730,48 +5777,48 @@ function xp(e, t) {
   for (let n = 1; n < a.length - 1; n++) {
     const s = e[n - 1], i = e[n], c = e[n + 1], l = c.frame - s.frame, d = l !== 0 ? (i.frame - s.frame) / l : 0.5;
     if (i.camera) {
-      for (const p of fp) {
+      for (const p of vp) {
         const f = s.camera?.[p], b = i.camera?.[p], m = c.camera?.[p];
         if (Array.isArray(f) && Array.isArray(m) && Array.isArray(b)) {
+          const h = Wr(f, b, m, d);
+          a[n].camera[p] = Hr(b.map(Number), h, o);
+        }
+      }
+      for (const p of yp) {
+        const f = s.camera?.[p], b = i.camera?.[p], m = c.camera?.[p];
+        if (f != null && m != null && b != null) {
+          const h = Sp(f, b, m, d);
+          a[n].camera[p] = jp(Number(b), h, o);
+        }
+      }
+      for (const p of xp) {
+        const f = s.camera?.[p], b = i.camera?.[p], m = c.camera?.[p];
+        if (f != null && m != null && b != null) {
           const h = Vr(f, b, m, d);
-          a[n].camera[p] = Ur(b.map(Number), h, o);
-        }
-      }
-      for (const p of hp) {
-        const f = s.camera?.[p], b = i.camera?.[p], m = c.camera?.[p];
-        if (f != null && m != null && b != null) {
-          const h = vp(f, b, m, d);
-          a[n].camera[p] = yp(Number(b), h, o);
-        }
-      }
-      for (const p of up) {
-        const f = s.camera?.[p], b = i.camera?.[p], m = c.camera?.[p];
-        if (f != null && m != null && b != null) {
-          const h = Hr(f, b, m, d);
-          a[n].camera[p] = Gr(Number(b), h, o);
+          a[n].camera[p] = Ur(Number(b), h, o);
         }
       }
     }
     if (Array.isArray(i.position) && Array.isArray(s.position) && Array.isArray(c.position)) {
-      for (const p of bp) {
+      for (const p of wp) {
         const f = s[p], b = i[p], m = c[p];
         if (Array.isArray(f) && Array.isArray(m) && Array.isArray(b)) {
-          const h = Vr(f, b, m, d);
-          a[n][p] = Ur(b.map(Number), h, o);
+          const h = Wr(f, b, m, d);
+          a[n][p] = Hr(b.map(Number), h, o);
         }
       }
-      for (const p of gp) {
+      for (const p of kp) {
         const f = s[p], b = i[p], m = c[p];
         if (Array.isArray(f) && Array.isArray(m) && Array.isArray(b)) {
-          const h = [0, 1, 2].map((v) => Hr(f[v], b[v], m[v], d));
-          a[n][p] = b.map((v, u) => Gr(Number(v), h[u], o));
+          const h = [0, 1, 2].map((v) => Vr(f[v], b[v], m[v], d));
+          a[n][p] = b.map((v, u) => Ur(Number(v), h[u], o));
         }
       }
     }
   }
   return a;
 }
-function wp(e) {
+function $p(e) {
   return (e || []).map((t) => ({
     ...t,
     ...t.camera ? {
@@ -5786,8 +5833,8 @@ function wp(e) {
     ...Array.isArray(t.size) ? { size: [...t.size] } : {}
   }));
 }
-const kp = 0.05, Sp = 5e-3, jp = 0.5;
-function Cp(e, t) {
+const _p = 0.05, Mp = 5e-3, Ep = 0.5;
+function Tp(e, t) {
   const a = e.root;
   if (!a) return;
   const o = (n) => {
@@ -5797,37 +5844,37 @@ function Cp(e, t) {
     const i = s.querySelector("input[type=number]");
     if (!i || i.disabled || i.readOnly) return;
     n.preventDefault(), n.stopPropagation();
-    const c = n.clientX, l = parseFloat(i.value) || 0, d = parseFloat(i.getAttribute("step")) || 0.1, p = i.hasAttribute("min") ? parseFloat(i.getAttribute("min")) : -1 / 0, f = i.hasAttribute("max") ? parseFloat(i.getAttribute("max")) : 1 / 0;
-    let b = !1, m = !1;
+    const c = n.clientX, l = parseFloat(i.value) || 0, d = jn([n.clientX]), p = parseFloat(i.getAttribute("step")) || 0.1, f = i.hasAttribute("min") ? parseFloat(i.getAttribute("min")) : -1 / 0, b = i.hasAttribute("max") ? parseFloat(i.getAttribute("max")) : 1 / 0;
+    let m = !1, h = !1;
     if (s.classList.add("scrubbing"), document.body.style.cursor = "ew-resize", s.setPointerCapture)
       try {
         s.setPointerCapture(n.pointerId);
       } catch {
       }
-    const h = (u) => {
-      const w = u.clientX - c;
-      if (Math.abs(w) > 2 && (b = !0), !b) return;
-      m || (e.checkpoint?.("Scrub axis"), m = !0);
-      let g = kp;
-      u.shiftKey ? g = Sp : (u.ctrlKey || u.metaKey) && (g = jp);
-      const x = d * g * 20;
-      let y = l + w * x;
-      y = Math.max(p, Math.min(f, y));
-      const _ = d >= 1 ? 0 : d >= 0.1 ? 1 : 2;
-      i.value = y.toFixed(_), i.dispatchEvent(new Event("input", { bubbles: !0 })), i.dispatchEvent(new Event("change", { bubbles: !0 }));
-    }, v = (u) => {
-      if (s.classList.remove("scrubbing"), document.body.style.cursor = "", s.removeEventListener("pointermove", h), s.removeEventListener("pointerup", v), s.removeEventListener("pointercancel", v), s.releasePointerCapture)
+    const v = (w) => {
+      const g = w.clientX - c;
+      if (Math.abs(g) > 2 && (m = !0), !m) return;
+      h || (e.checkpoint?.("Scrub axis"), h = !0);
+      let x = _p;
+      w.shiftKey ? x = Mp : (w.ctrlKey || w.metaKey) && (x = Ep);
+      const y = p * x * 20;
+      let $ = l + d([w.clientX], y)[0];
+      $ = Math.max(f, Math.min(b, $));
+      const C = Math.min(8, Math.max(0, Math.ceil(-Math.log10(Math.abs(y))))), E = $.toFixed(C);
+      Number(i.value) !== Number(E) && (i.value = E, i.dispatchEvent(new Event("input", { bubbles: !0 })), i.dispatchEvent(new Event("change", { bubbles: !0 })));
+    }, u = (w) => {
+      if (s.classList.remove("scrubbing"), document.body.style.cursor = "", s.removeEventListener("pointermove", v), s.removeEventListener("pointerup", u), s.removeEventListener("pointercancel", u), s.releasePointerCapture)
         try {
-          s.releasePointerCapture(u.pointerId);
+          s.releasePointerCapture(w.pointerId);
         } catch {
         }
-      b && (e.serialize?.(), e.render?.());
+      m && (e.serialize?.(), e.render?.());
     };
-    s.addEventListener("pointermove", h), s.addEventListener("pointerup", v), s.addEventListener("pointercancel", v);
+    s.addEventListener("pointermove", v), s.addEventListener("pointerup", u), s.addEventListener("pointercancel", u);
   };
   a.addEventListener("pointerdown", o, { signal: t });
 }
-function $p(e, t) {
+function Ap(e, t) {
   const a = e.root;
   a && a.addEventListener("click", (o) => {
     const n = o.target.closest('[data-act="reset-vector"]');
@@ -5861,18 +5908,18 @@ function Jn(e) {
   const l = t.querySelector('[data-role="hud-cam-lens"]');
   l && o?.fov != null && (l.textContent = `${er(o.fov)}mm`);
   const d = t.querySelector('[data-role="hud-cam-fov"]');
-  d && o?.fov != null && (d.textContent = Qc(o.fov));
+  d && o?.fov != null && (d.textContent = al(o.fov));
   const p = t.querySelector('[data-role="hud-cam-dist"]');
   if (p)
     if (o?.target && Array.isArray(o.target) && Array.isArray(o.position)) {
-      const h = nt(Le(o.position, o.target));
+      const h = nt(De(o.position, o.target));
       p.textContent = `Tgt: ${h.toFixed(2)}m`;
     } else
       p.textContent = "Free";
   const f = t.querySelector('[data-role="hud-roll-reset"]'), b = t.querySelector('[data-role="hud-roll-val"]'), m = Number(o?.roll || 0);
   f && (Math.abs(m) > 0.05 ? (f.hidden = !1, b && (b.textContent = `${m > 0 ? "+" : ""}${m.toFixed(1)}°`)) : f.hidden = !0);
 }
-function _p(e) {
+function Pp(e) {
   const t = e.root.querySelector('[data-role="floating-transport"]');
   if (!t) return;
   const a = e.root.classList.contains("oc-fullscreen");
@@ -5917,7 +5964,7 @@ function ze(e) {
   const p = e.root.querySelector('[data-role="shading-mode-select"]'), f = typeof document < "u" && document.activeElement === p;
   p && !f && (p.value = e.state.render_mode);
 }
-function Ep(e, t) {
+function Ip(e, t) {
   for (const o of e.root.querySelectorAll('[data-act="toggle-camera-lock"]'))
     o.addEventListener("click", (n) => {
       n.stopPropagation(), e.checkpoint?.("Toggle camera lock"), e.state.camera_lock = !e.state.camera_lock, e.serialize?.(), Jn(e), e.setStatus?.(e.state.camera_lock ? r("Camera View locked") : r("Camera View unlocked"));
@@ -5998,17 +6045,17 @@ function Ep(e, t) {
   for (const o of e.root.querySelectorAll('[data-act="ft-add-key"]'))
     o.addEventListener("click", () => e.insertKeyframe?.(), { signal: t });
 }
-const Xr = Math.PI / 180, Yr = 180 / Math.PI;
-function Mp(e) {
+const Gr = Math.PI / 180, Xr = 180 / Math.PI;
+function zp(e) {
   const [t, a, o] = e.position, [n, s, i] = e.target, c = t - n, l = a - s, d = o - i, p = Math.max(1e-6, Math.hypot(c, l, d));
   return {
-    azimuth: Math.atan2(c, d) * Yr,
-    elevation: Math.asin(l / p) * Yr,
+    azimuth: Math.atan2(c, d) * Xr,
+    elevation: Math.asin(l / p) * Xr,
     distance: p
   };
 }
-function Tp(e, t) {
-  const a = Number(t.azimuth) * Xr, o = Number(t.elevation) * Xr, n = Math.max(1e-3, Number(t.distance)), s = [...e.target], i = Math.cos(o);
+function Fp(e, t) {
+  const a = Number(t.azimuth) * Gr, o = Number(t.elevation) * Gr, n = Math.max(1e-3, Number(t.distance)), s = [...e.target], i = Math.cos(o);
   return {
     ...e,
     target: s,
@@ -6019,7 +6066,7 @@ function Tp(e, t) {
     ]
   };
 }
-const Ap = Object.freeze({
+const Lp = Object.freeze({
   front: { azimuth: 0 },
   front_right_three_quarter: { azimuth: 45 },
   right_profile: { azimuth: 90 },
@@ -6031,10 +6078,10 @@ const Ap = Object.freeze({
   top: { elevation: 75 },
   low: { elevation: -20 }
 });
-function Pp(e, t) {
+function Op(e, t) {
   const a = e.root.querySelector('[data-role="camera-focal"]'), o = e.root.querySelector('[data-role="camera-fov"]'), n = e.root.querySelector('[data-role="camera-sensor-preset"]');
   !a || !o || (n && n.addEventListener("change", () => {
-    const s = el[n.value];
+    const s = ol[n.value];
     if (s && a) {
       const i = Mr(a.value, s.height);
       o.value = String(Math.round(i * 100) / 100), o.dispatchEvent(new Event("input", { bubbles: !0 }));
@@ -6046,34 +6093,34 @@ function Pp(e, t) {
     document.activeElement !== a && (a.value = er(o.value));
   }, { signal: t }));
 }
-function Ip(e, t) {
-  for (const a of e.root.querySelectorAll('[data-role="quick-camera"]')) zp(e, a, t);
+function Kp(e, t) {
+  for (const a of e.root.querySelectorAll('[data-role="quick-camera"]')) Dp(e, a, t);
 }
-function zp(e, t, a) {
+function Dp(e, t, a) {
   t.addEventListener("click", (o) => {
     const n = o.target.closest("[data-camera-preset]");
     if (!n) return;
-    const s = Ap[n.dataset.cameraPreset];
+    const s = Lp[n.dataset.cameraPreset];
     if (!s || !e.camera) return;
-    const i = Tp(e.camera, { ...Mp(e.camera), ...s });
+    const i = Fp(e.camera, { ...zp(e.camera), ...s });
     e.checkpoint(`Camera preset: ${n.dataset.cameraPreset}`), e.beginCameraEdit() && (e.camera.position = [...i.position], e.camera.target = [...i.target], e.commitCameraEdit(), e.finishCameraEdit(), e.refreshInspector(), e.render());
   }, { signal: a });
 }
-function Fp(e, t) {
+function Np(e, t) {
   const a = e.root.querySelector('[data-role="path-smoothing"]'), o = e.root.querySelector('[data-role="path-smoothing-value"]');
   if (!a) return;
   const n = () => {
     o && (o.textContent = `${a.value}%`);
-  }, s = (i) => (e.smoothingBaseline?.cameraId !== i.id && (e.smoothingBaseline = { cameraId: i.id, keys: wp(i.keyframes) }), e.smoothingBaseline.keys);
+  }, s = (i) => (e.smoothingBaseline?.cameraId !== i.id && (e.smoothingBaseline = { cameraId: i.id, keys: $p(i.keyframes) }), e.smoothingBaseline.keys);
   a.addEventListener("input", n, { signal: t }), a.addEventListener("change", () => {
     const i = e.activeCameraTrack();
     if (!i) return;
     e.checkpoint("Path smoothing");
-    const c = Number(a.value) / 100, l = xp(s(i), c);
+    const c = Number(a.value) / 100, l = Cp(s(i), c);
     i.keyframes = l, e.state.keyframes = l, e.state.path_smoothing = c, e.syncActiveCameraTrack(), e.refreshKeys(), e.setFrame(e.frame, !1, !1), e.setStatus(c > 0 ? r("Path smoothing set to {percent}%").replace("{percent}", String(a.value)) : r("Path smoothing cleared"));
   }, { signal: t }), n();
 }
-function Lp(e, t) {
+function Rp(e, t) {
   const a = e.root.querySelector('[data-role="key-simplify"]'), o = e.root.querySelector('[data-role="key-simplify-value"]'), n = e.root.querySelector('[data-role="key-op-scope"]'), s = () => e.selectedEntity === "object" && e.selectedObjectId ? "object" : "camera", i = () => s() === "object" ? e.selectedObjectId : e.state.active_camera_id, c = () => s() === "object" ? e.state.objects.find((l) => l.id === e.selectedObjectId)?.keyframes || [] : e.activeCameraTrack().keyframes || [];
   if (a) {
     const l = () => {
@@ -6099,13 +6146,13 @@ function Lp(e, t) {
     e.simplifyActiveKeys({ mode: "clean", scope: n?.value || "camera" }), e.keySimplifyBaseline = null;
   }, { signal: t });
 }
-function Op(e, t) {
+function qp(e, t) {
   const a = e.root.querySelector('[data-role="outliner-search"]');
   a && a.addEventListener("input", () => {
     e.outlinerFilter = a.value.trim().toLowerCase(), e.refreshObjects();
   }, { signal: t });
 }
-function Kp(e, t) {
+function Bp(e, t) {
   const a = [...e.root.querySelectorAll("[data-dope-channel]")];
   if (a.length) {
     e.dopeChannels = new Set(a.filter((o) => o.checked).map((o) => o.dataset.dopeChannel));
@@ -6115,14 +6162,14 @@ function Kp(e, t) {
       }, { signal: t });
   }
 }
-function Dp(e, t) {
+function Wp(e, t) {
   e.root.querySelector('[data-act="import-extractor-camera"]')?.addEventListener("click", () => {
-    tl(e);
+    rl(e);
   }, { signal: t }), e.root.querySelector('[data-act="dismiss-extractor-camera"]')?.addEventListener("click", () => {
-    al(e);
+    nl(e);
   }, { signal: t });
 }
-function Rp(e, t) {
+function Vp(e, t) {
   e.root.querySelector('[data-act="toggle-fullscreen"]')?.addEventListener("click", () => {
     const a = e.root.classList.toggle("oc-fullscreen");
     e.node?.setDirtyCanvas?.(!0, !0), e.scheduleResizeAndRender?.(), e.setStatus(a ? r("Viewport maximized") : r("Viewport restored"));
@@ -6136,8 +6183,8 @@ function Rp(e, t) {
       n.currentTarget.setAttribute("aria-pressed", String(s));
     }, { signal: t });
 }
-const Ga = () => import("./chunk-DdA9h3UQ.js");
-function Np(e, t) {
+const Ga = () => import("./chunk-DqlkLuah.js");
+function Hp(e, t) {
   Ga().then(({ loadExchangeFormats: o }) => o(e, t)), e.root.querySelector('[data-act="import-camera"]')?.addEventListener("click", async () => {
     (await Ga()).pickCameraFile(e);
   }, { signal: t }), e.root.querySelector('[data-act="export-camera"]')?.addEventListener("click", async () => {
@@ -6147,13 +6194,13 @@ function Np(e, t) {
     o.target.value = "", await (await Ga()).importCameraFile(e, n);
   }, { signal: t });
 }
-function qp(e, t) {
+function Up(e, t) {
   const a = e.root.querySelector('[data-role="health-profile"]');
   if (!a) return;
   const o = () => {
     yo(e), e.refreshKeys();
   };
-  Di().then((n) => {
+  Ri().then((n) => {
     if (e.abortController?.signal.aborted) return;
     if (!Array.isArray(n?.profiles) || n.profiles.length === 0) {
       e.motionProfiles = null, yo(e);
@@ -6168,7 +6215,7 @@ function qp(e, t) {
     const s = n.target.closest('[data-act="health-smooth-zone"]');
     if (s) {
       const l = Number(s.dataset.zoneStart), d = Number(s.dataset.zoneEnd);
-      Ri(e, l, d);
+      qi(e, l, d);
       return;
     }
     const i = n.target.closest("[data-zone-start]");
@@ -6177,19 +6224,19 @@ function qp(e, t) {
       return;
     }
     const c = n.target.closest("[data-act]")?.dataset.act;
-    c === "health-slow" ? Ni(e) : c === "health-smooth" ? qi(e) : c === "health-recenter" ? Bi(e) : c === "health-timing" && Um(e);
+    c === "health-slow" ? Bi(e) : c === "health-smooth" ? Wi(e) : c === "health-recenter" ? Vi(e) : c === "health-timing" && Jm(e);
   }, { signal: t });
   for (const n of e.root.querySelectorAll('[data-tab="health"]'))
     n.addEventListener("click", () => yo(e), { signal: t });
 }
-function Bp(e, t) {
+function Gp(e, t) {
   const a = e.root.querySelector('[data-role="outliner-filter-chips"]');
   a && a.addEventListener("click", (o) => {
     const n = o.target.closest(".oc-chip");
     n && (e.outlinerCategoryFilter = n.dataset.filter || "all", e.refreshObjects());
   }, { signal: t });
 }
-function Wp(e, t) {
+function Xp(e, t) {
   const a = e.root.querySelector('[data-role="key-editor"]');
   if (!a) return;
   a.addEventListener("click", (n) => {
@@ -6206,25 +6253,25 @@ function Wp(e, t) {
     e.setKeyTangentMode(o.value);
   }, { signal: t });
 }
-function Vp(e, t) {
+function Yp(e, t) {
   const a = e.root.querySelector('[data-role="outliner-batch-bar"]');
   a && a.addEventListener("click", (o) => {
     const n = o.target.closest("[data-act]");
     n && (n.dataset.act === "batch-toggle-visibility" ? e.toggleSelectedObjects?.() : n.dataset.act === "batch-toggle-lock" ? e.lockSelectedObjects?.() : n.dataset.act === "batch-duplicate" ? e.duplicateSelectedObjects?.() : n.dataset.act === "batch-delete" ? e.deleteSelectedObjects?.() : n.dataset.act === "batch-deselect" && e.deselectAll?.());
   }, { signal: t });
 }
-function Hp(e, t) {
-  Np(e, t), Pp(e, t), Ip(e, t), Fp(e, t), Lp(e, t), Op(e, t), Bp(e, t), Vp(e, t), Wp(e, t), Cp(e, t), $p(e, t), Kp(e, t), Rp(e, t), Ep(e, t), Dp(e, t), qp(e, t);
+function Zp(e, t) {
+  Hp(e, t), Op(e, t), Kp(e, t), Np(e, t), Rp(e, t), qp(e, t), Gp(e, t), Yp(e, t), Xp(e, t), Tp(e, t), Ap(e, t), Bp(e, t), Vp(e, t), Ip(e, t), Wp(e, t), Up(e, t);
 }
-const Zr = {
+const Yr = {
   low: { shadows: !0, shadowSize: 1024, toneExposure: 0.9, renderScale: 1 },
   balanced: { shadows: !0, shadowSize: 2048, toneExposure: 0.95, renderScale: 1.25 },
   high: { shadows: !0, shadowSize: 4096, toneExposure: 1, renderScale: 1.5 }
 }, Qn = "balanced", jo = "#121212";
 function nr(e) {
-  return Zr[e] || Zr[Qn];
+  return Yr[e] || Yr[Qn];
 }
-function Up(e, t = "#1b1f2b", a = "#151822", o = "#1e2330", n = "#161922", s = "#111319") {
+function Jp(e, t = "#1b1f2b", a = "#151822", o = "#1e2330", n = "#161922", s = "#111319") {
   const i = document.createElement("canvas");
   i.width = 8, i.height = 256;
   const c = i.getContext("2d"), l = c.createLinearGradient(0, 0, 0, i.height);
@@ -6232,7 +6279,7 @@ function Up(e, t = "#1b1f2b", a = "#151822", o = "#1e2330", n = "#161922", s = "
   const d = new e.CanvasTexture(i);
   return d.mapping = e.EquirectangularReflectionMapping, d.colorSpace = e.SRGBColorSpace, d.needsUpdate = !0, d;
 }
-function Gp(e) {
+function Qp(e) {
   const t = document.createElement("canvas");
   t.width = t.height = 256;
   const a = t.getContext("2d"), o = a.createRadialGradient(128, 128, 0, 128, 128, 128);
@@ -6240,7 +6287,7 @@ function Gp(e) {
   const n = new e.CanvasTexture(t);
   return n.colorSpace = e.SRGBColorSpace, n.needsUpdate = !0, n;
 }
-function Vb(e, t, a = Qn) {
+function Yb(e, t, a = Qn) {
   const o = nr(a), n = new e.Group();
   n.name = "omnicam-studio";
   const s = new e.DirectionalLight(16774892, 2.2);
@@ -6253,7 +6300,7 @@ function Vb(e, t, a = Qn) {
   l.position.set(-3, 6, -8), n.add(l);
   const d = new e.HemisphereLight(2633792, 1184794, 0.55);
   n.add(d);
-  const p = Gp(e), f = new e.Mesh(
+  const p = Qp(e), f = new e.Mesh(
     new e.PlaneGeometry(180, 180),
     new e.MeshStandardMaterial({
       color: 1447970,
@@ -6270,9 +6317,9 @@ function Vb(e, t, a = Qn) {
     new e.ShadowMaterial({ opacity: 0.38, transparent: !0, depthWrite: !1 })
   );
   b.rotation.x = -Math.PI / 2, b.position.y = -1e-3, b.receiveShadow = !0, b.name = "omnicam-shadow-catcher", n.add(b);
-  const m = new e.FogExp2(1250588, 8e-3), h = Up(e), v = new e.PMREMGenerator(t);
+  const m = new e.FogExp2(1250588, 8e-3), h = Jp(e), v = new e.PMREMGenerator(t);
   v.compileEquirectangularShader();
-  const u = new El(), w = v.fromScene(u, 0.04).texture;
+  const u = new Al(), w = v.fromScene(u, 0.04).texture;
   return u.traverse((g) => {
     g.geometry?.dispose?.();
     const x = Array.isArray(g.material) ? g.material : [g.material];
@@ -6297,18 +6344,18 @@ function Vb(e, t, a = Qn) {
     }
   };
 }
-function Hb(e, t, a) {
+function Zb(e, t, a) {
   const o = nr(a);
   return e.quality = a, e.key.shadow.mapSize.set(o.shadowSize, o.shadowSize), e.key.shadow.map?.dispose(), e.key.shadow.map = null, t.toneMappingExposure = o.toneExposure, o;
 }
-function Ub(e, t, a, o, n) {
+function Jb(e, t, a, o, n) {
   o.group.visible = n, t.environment = n ? o.environment : null, t.background = n ? o.sky : new e.Color(1184274), t.fog = n ? o.fog : null, a.toneMapping = n ? e.ACESFilmicToneMapping : e.NoToneMapping, a.toneMappingExposure = n ? nr(o.quality).toneExposure : 1, t.traverse((s) => {
     s.material && (s.material.needsUpdate = !0);
   });
 }
-const Xp = 7368816, Yp = 0.4;
-function Gb(e, t, a, o, n) {
-  if (n && (t.background = new e.Color(Xp)), t.fog = o && !n ? a.fog : null, t.environmentIntensity = n ? Yp : 1, a.clay === n) return;
+const ef = 7368816, tf = 0.4;
+function Qb(e, t, a, o, n) {
+  if (n && (t.background = new e.Color(ef)), t.fog = o && !n ? a.fog : null, t.environmentIntensity = n ? tf : 1, a.clay === n) return;
   a.clay = n;
   const s = [a.key.color, a.fill.color, a.rim.color, a.bounce.color, a.bounce.groundColor, a.catcher.material.color];
   a.colors ||= s.map((i) => i.getHex()), s.forEach((i, c) => {
@@ -6318,12 +6365,12 @@ function Gb(e, t, a, o, n) {
 function sr(e, t) {
   t && (e.checkpoint?.("Toggle object lock"), t.locked = !t.locked, e.serialize?.(), e.refreshObjects?.(), e.refreshInspector?.(), e.render?.());
 }
-function Zp(e) {
+function af(e) {
   if (!e?.reconstruction) return null;
   const t = e.reconstruction.confidence != null ? Number(e.reconstruction.confidence) : 1;
   let a = "low", o = "Low";
   t >= 0.75 ? (a = "high", o = "High") : t >= 0.45 && (a = "medium", o = "Medium");
-  const n = e.reconstruction, s = n.provider || "Reconstructed", i = Math.round(t * 100), c = ol(e), l = c.length ? `
+  const n = e.reconstruction, s = n.provider || "Reconstructed", i = Math.round(t * 100), c = sl(e), l = c.length ? `
 ` + c.map(([p, f]) => `${p}: ${f}`).join(`
 `) : "", d = `${s} • ${o} (${i}%)${l}`;
   return {
@@ -6335,24 +6382,24 @@ function Zp(e) {
     role: String(n.role || "")
   };
 }
-function Jp(e) {
+function of(e) {
   return e?.reconstruction_appearance || "source_texture";
 }
-function Xb(e, t) {
-  return e?.reconstruction ? Jp(t) === "source_texture" ? "textured" : "neutral" : null;
+function eg(e, t) {
+  return e?.reconstruction ? of(t) === "source_texture" ? "textured" : "neutral" : null;
 }
-function Qp(e, t) {
+function rf(e, t) {
   e && (e.state || (e.state = {}), e.state.reconstruction_appearance = t === "source_texture" ? "source_texture" : "neutral", e.serialize?.(), e.render?.());
 }
 function Xa(e, t, a, o = 300) {
   const n = globalThis.performance?.now?.() ?? Date.now();
   e._groupedCheckpointAt ||= {}, (!Number.isFinite(e._groupedCheckpointAt[t]) || n - e._groupedCheckpointAt[t] > o) && e.checkpoint(a), e._groupedCheckpointAt[t] = n;
 }
-function ef(e, t, a) {
+function nf(e, t, a) {
   const o = e.root.querySelector('[data-role="viewport-axis"]');
   if (o) {
     const s = (i) => {
-      const c = i.target.closest?.("[data-axis], [data-axis-center]") || i.target, l = c.getAttribute("data-axis"), d = Hi(l?.toLowerCase(), e.state.view_mode);
+      const c = i.target.closest?.("[data-axis], [data-axis-center]") || i.target, l = c.getAttribute("data-axis"), d = Gi(l?.toLowerCase(), e.state.view_mode);
       d ? (i.preventDefault(), e.setViewMode(d)) : c.hasAttribute("data-axis-center") && (i.preventDefault(), e.frameTarget());
     };
     o.addEventListener("click", s, { signal: a }), o.addEventListener("keydown", (i) => {
@@ -6361,10 +6408,10 @@ function ef(e, t, a) {
   }
   for (const s of e.root.querySelectorAll('[data-role="guide-capture-style"]'))
     s.addEventListener("change", (i) => {
-      e.state.guide_capture_style !== i.target.value && e.checkpoint("Change model video"), e.state.guide_capture_style = i.target.value, e.serialize(), Wi(e);
+      e.state.guide_capture_style !== i.target.value && e.checkpoint("Change model video"), e.state.guide_capture_style = i.target.value, e.serialize(), Hi(e);
     }, { signal: a });
   for (const s of e.root.querySelectorAll('[data-act="toggle-model-preview"]'))
-    s.addEventListener("click", () => Vi(e), { signal: a });
+    s.addEventListener("click", () => Ui(e), { signal: a });
   for (const s of e.root.querySelectorAll('[data-role="frame"]'))
     s.addEventListener("change", (i) => e.setFrame(Number(i.target.value)), { signal: a });
   for (const s of e.root.querySelectorAll('[data-role="scrub"]'))
@@ -6566,7 +6613,7 @@ function ef(e, t, a) {
     }, { signal: a });
   for (const s of e.root.querySelectorAll('[data-role="reconstruction-appearance"]'))
     s.addEventListener("change", (i) => {
-      Qp(e, i.target.value);
+      rf(e, i.target.value);
     }, { signal: a });
   for (const s of e.root.querySelectorAll('[data-role="object-color"]'))
     s.addEventListener("input", (i) => {
@@ -6589,18 +6636,18 @@ function ef(e, t, a) {
     }, { signal: a });
   for (const s of e.root.querySelectorAll("[data-lens]"))
     s.addEventListener("click", () => {
-      rl(e, Number(s.dataset.lens));
+      il(e, Number(s.dataset.lens));
     }, { signal: a });
   for (const s of e.root.querySelectorAll("[data-blocking-scene]"))
     s.addEventListener("click", () => {
-      Km(e, s.dataset.blockingScene), e.closeMenus();
+      Bm(e, s.dataset.blockingScene), e.closeMenus();
     }, { signal: a });
   for (const s of e.root.querySelectorAll('[data-role="show-radar"]'))
     s.addEventListener("change", (i) => {
       e.state.show_radar !== i.target.checked && e.checkpoint("Toggle radar"), e.state.show_radar = i.target.checked, e.scheduleSerialize(), e.render(), e.setStatus(`Radar Mini-Map: ${i.target.checked ? "ON" : "OFF"}`);
     }, { signal: a });
 }
-const tf = 32, af = 0.025, of = 0.05, to = 1e-6, rf = ["top", "bottom", "front", "back", "left", "right"], nf = {
+const sf = 32, cf = 0.025, lf = 0.05, to = 1e-6, df = ["top", "bottom", "front", "back", "left", "right"], mf = {
   top: "y",
   bottom: "y",
   front: "z",
@@ -6608,7 +6655,7 @@ const tf = 32, af = 0.025, of = 0.05, to = 1e-6, rf = ["top", "bottom", "front",
   left: "x",
   right: "x"
 }, ao = { x: 0, y: 1, z: 2 };
-function No(e, t, a) {
+function Ro(e, t, a) {
   return Math.max(t, Math.min(a, e));
 }
 function ir(e, t) {
@@ -6618,16 +6665,16 @@ function ir(e, t) {
     (t[2] || 0) - (e[2] || 0)
   );
 }
-function sf(e) {
+function pf(e) {
   let t = 0;
   for (let a = 1; a < e.length; a++) t += ir(e[a - 1], e[a]);
   return t;
 }
 function qo(e) {
-  const t = Math.max(0, Math.round(Number(e?.duration_frames) || 1) - 1), a = Array.isArray(e?.playback_range) ? e.playback_range : [0, t], o = No(Math.round(Number(a[0]) || 0), 0, t), n = No(Math.round(Number(a[1]) || t), 0, t);
+  const t = Math.max(0, Math.round(Number(e?.duration_frames) || 1) - 1), a = Array.isArray(e?.playback_range) ? e.playback_range : [0, t], o = Ro(Math.round(Number(a[0]) || 0), 0, t), n = Ro(Math.round(Number(a[1]) || t), 0, t);
   return o <= n ? [o, n] : [n, o];
 }
-function cf(e, t) {
+function ff(e, t) {
   if (t <= 2) return [e[0], e.at(-1)].map((i) => [...i]);
   const a = [0];
   for (let i = 1; i < e.length; i++)
@@ -6639,7 +6686,7 @@ function cf(e, t) {
   for (let i = 0; i < t; i++) {
     const c = o * i / (t - 1);
     for (; s < a.length - 1 && a[s] < c; ) s += 1;
-    const l = a[s - 1], d = a[s], p = No((c - l) / Math.max(to, d - l), 0, 1), f = e[s - 1], b = e[s];
+    const l = a[s - 1], d = a[s], p = Ro((c - l) / Math.max(to, d - l), 0, 1), f = e[s - 1], b = e[s];
     n.push([
       f[0] + (b[0] - f[0]) * p,
       f[1] + (b[1] - f[1]) * p,
@@ -6656,11 +6703,11 @@ function ts(e, t) {
   const a = Math.hypot(e[0] || 0, e[1] || 0, e[2] || 0);
   return a < to ? [...t] : [e[0] / a, e[1] / a, e[2] / a];
 }
-function lf(e, t, a, o) {
+function hf(e, t, a, o) {
   const n = e[Math.max(0, t - 1)], s = e[Math.min(e.length - 1, t + 1)], i = [s[0] - n[0], s[1] - n[1], s[2] - n[2]];
   return o === "y" ? es(i, a) : ts(i, a);
 }
-function df(e, t, a, o) {
+function uf(e, t, a, o) {
   if (o === "y") {
     const s = Math.max(
       0.25,
@@ -6679,14 +6726,14 @@ function df(e, t, a, o) {
     e[2] + t[2] * n
   ];
 }
-function mf(e) {
+function bf(e) {
   const [t, a] = e.range, o = a - t;
   if (o < 1) return [];
   const n = e.seedPoint ? [e.seedPoint, ...e.points] : e.points;
   if (n.length < 2) return [];
-  const s = Math.min(tf, n.length, o + 1);
+  const s = Math.min(sf, n.length, o + 1);
   if (s < 2) return [];
-  const i = cf(n, s);
+  const i = ff(n, s);
   if (i.length < 2) return [];
   const c = e.sourceCamera, l = [
     c.target[0] - c.position[0],
@@ -6694,8 +6741,8 @@ function mf(e) {
     c.target[2] - c.position[2]
   ], d = e.planeAxis === "y" ? es(l) : ts(l, [0, 0, -1]), p = e.seedPoint ? 1 : 0, f = [];
   for (let m = p; m < i.length; m++) {
-    const h = i[m], v = lf(i, m, d, e.planeAxis), u = me(c);
-    u.position = [...h], u.target = df(h, v, l, e.planeAxis), f.push({
+    const h = i[m], v = hf(i, m, d, e.planeAxis), u = me(c);
+    u.position = [...h], u.target = uf(h, v, l, e.planeAxis), f.push({
       frame: Math.round(t + o * m / (i.length - 1)),
       camera: u,
       interpolation: "smooth"
@@ -6704,7 +6751,7 @@ function mf(e) {
   const b = f.filter((m, h, v) => h === 0 || m.frame > v[h - 1].frame);
   return b.length < 3 ? b : Qo(b, b.map((m) => m.frame), "camera");
 }
-function pf(e) {
+function gf(e) {
   const t = new Set((e.cameras || []).map((o) => o.name));
   let a = 1;
   for (; t.has(`Drawn Camera ${a}`); ) a += 1;
@@ -6727,7 +6774,7 @@ function Pt(e) {
   const n = e.interactionElement;
   n?.style && (a ? (n.dataset.cameraPathDraw = "true", n.style.cursor = "crosshair") : n.dataset?.cameraPathDraw && (delete n.dataset.cameraPathDraw, n.style.cursor = ""));
 }
-function Jr(e, t = {}) {
+function Zr(e, t = {}) {
   if (e.cameraPathDraw?.active) return !0;
   const a = t.mode === "extend" ? "extend" : "new", o = e.activeCameraTrack?.(), n = me(e.camera || o?.camera);
   if (!n?.position || !n?.target) return !1;
@@ -6743,8 +6790,8 @@ function Jr(e, t = {}) {
     let w = Math.max(v, m.frame + Math.max(6, Math.min(u, 240)));
     w <= m.frame && (w = m.frame + 24), w > h && (l = w + 1), w > v && (d = w), c = [m.frame, w];
   } else
-    rf.includes(e.state.view_mode) || e.setViewMode?.("top"), c = qo(e.state);
-  const p = nf[e.state.view_mode] ?? null, f = s ? [...s] : [...n.position];
+    df.includes(e.state.view_mode) || e.setViewMode?.("top"), c = qo(e.state);
+  const p = mf[e.state.view_mode] ?? null, f = s ? [...s] : [...n.position];
   return e.cameraPathDraw = {
     active: !0,
     drawing: !1,
@@ -6768,26 +6815,26 @@ function cr(e, t) {
   if (!o.every(Number.isFinite)) return !1;
   a.planeAxis && (o[ao[a.planeAxis]] = a.anchor[ao[a.planeAxis]]);
   const n = a.points.at(-1);
-  return n && ir(n, o) < af ? !1 : (a.points.push(o), !0);
+  return n && ir(n, o) < cf ? !1 : (a.points.push(o), !0);
 }
-function Re(e) {
+function Ne(e) {
   const t = e.cameraPathDraw;
   return t?.active ? (as(e, t), e.cameraPathDraw = null, Pt(e), e.setStatus?.(r("Draw Camera Path cancelled")), e.render?.(), !0) : !1;
 }
-function ff(e) {
+function vf(e) {
   const t = e.cameraPathDraw;
   if (!t?.active) return null;
   as(e, t);
   const a = t.seedPoint ? [t.seedPoint, ...t.points] : t.points;
-  if (a.length < 2 || sf(a) < of || t.range[1] <= t.range[0])
-    return Re(e), e.setStatus?.(r("Camera path needs at least two distinct points")), null;
-  const o = mf(t);
+  if (a.length < 2 || pf(a) < lf || t.range[1] <= t.range[0])
+    return Ne(e), e.setStatus?.(r("Camera path needs at least two distinct points")), null;
+  const o = bf(t);
   if (o.length < (t.mode === "extend" ? 1 : 2))
-    return Re(e), null;
+    return Ne(e), null;
   if (t.mode === "extend") {
     const c = e.state.cameras.find((p) => p.id === t.appendTrackId);
     if (!c)
-      return Re(e), null;
+      return Ne(e), null;
     e.checkpoint?.("Extend camera path"), t.wantDuration && (e.state.duration_frames = Math.max(Number(e.state.duration_frames) || 0, t.wantDuration)), t.wantRangeEnd != null && Array.isArray(e.state.playback_range) && (e.state.playback_range = [e.state.playback_range[0], Math.max(e.state.playback_range[1], t.wantRangeEnd)]);
     const l = new Map((c.keyframes || []).map((p) => [p.frame, p]));
     for (const p of o) l.set(p.frame, p);
@@ -6795,10 +6842,10 @@ function ff(e) {
     return c.keyframes = d, c.id === e.state.active_camera_id && (e.state.keyframes = d), e.cameraPreviewSignature = "", e.cameraPathDraw = null, Pt(e), e.activateCamera?.(c.id), e.setFrame?.(o[0].frame), e.serialize?.(), e.refreshKeys?.(), e.render?.(), e.setStatus?.(r("Camera path extended")), c.id;
   }
   e.checkpoint?.("Draw camera path");
-  const n = nl(e.state), s = e.state.cameras.length, i = {
+  const n = cl(e.state), s = e.state.cameras.length, i = {
     id: n,
-    name: pf(e.state),
-    color: Tr[s % Tr.length],
+    name: gf(e.state),
+    color: Er[s % Er.length],
     camera: me(o[0].camera),
     keyframes: o,
     target_object_id: null,
@@ -6809,7 +6856,7 @@ function ff(e) {
 function oo(e) {
   e.preventDefault?.(), e.stopPropagation?.(), e.stopImmediatePropagation?.();
 }
-function hf(e, t) {
+function yf(e, t) {
   const a = e.interactionElement.getBoundingClientRect();
   return [
     (t.clientX - a.left) * e.canvas.width / Math.max(1, a.width),
@@ -6819,8 +6866,8 @@ function hf(e, t) {
 function lr(e, t) {
   const a = e.cameraPathDraw, o = e.viewportCamera?.();
   if (!a || !o) return null;
-  const n = Ui(
-    hf(e, t),
+  const n = Xi(
+    yf(e, t),
     o,
     a.anchor,
     e.canvas.width,
@@ -6828,26 +6875,26 @@ function lr(e, t) {
   );
   return n?.every(Number.isFinite) ? (a.planeAxis && (n[ao[a.planeAxis]] = a.anchor[ao[a.planeAxis]]), n) : null;
 }
-function uf(e, t) {
+function xf(e, t) {
   const a = e.cameraPathDraw;
-  return a?.active ? t.button === 2 && !t.altKey ? (oo(t), e.cameraPathSuppressContextMenuUntil = Date.now() + 1e3, Re(e), !0) : t.button !== 0 || t.altKey || t.ctrlKey || t.metaKey || t.shiftKey ? !1 : (oo(t), e.closeMenus?.(), e.interactionElement.focus?.({ preventScroll: !0 }), e.interactionElement.setPointerCapture?.(t.pointerId), a.drawing = !0, a.pointerId = t.pointerId, a.points = [], cr(e, lr(e, t)), Pt(e), e.requestRender?.("camera-path-draw"), !0) : !1;
+  return a?.active ? t.button === 2 && !t.altKey ? (oo(t), e.cameraPathSuppressContextMenuUntil = Date.now() + 1e3, Ne(e), !0) : t.button !== 0 || t.altKey || t.ctrlKey || t.metaKey || t.shiftKey ? !1 : (oo(t), e.closeMenus?.(), e.interactionElement.focus?.({ preventScroll: !0 }), e.interactionElement.setPointerCapture?.(t.pointerId), a.drawing = !0, a.pointerId = t.pointerId, a.points = [], cr(e, lr(e, t)), Pt(e), e.requestRender?.("camera-path-draw"), !0) : !1;
 }
-function bf(e, t) {
+function wf(e, t) {
   const a = e.cameraPathDraw;
   return !a?.active || !a.drawing || a.pointerId !== t.pointerId ? !1 : (oo(t), cr(e, lr(e, t)) && e.requestRender?.("camera-path-draw"), !0);
 }
-function gf(e, t) {
+function kf(e, t) {
   const a = e.cameraPathDraw;
-  return !a?.active || !a.drawing || a.pointerId !== t.pointerId ? !1 : (oo(t), t.type === "pointercancel" || t.type === "lostpointercapture" ? (Re(e), !0) : (cr(e, lr(e, t)), a.drawing = !1, ff(e), !0));
+  return !a?.active || !a.drawing || a.pointerId !== t.pointerId ? !1 : (oo(t), t.type === "pointercancel" || t.type === "lostpointercapture" ? (Ne(e), !0) : (cr(e, lr(e, t)), a.drawing = !1, vf(e), !0));
 }
-function vf(e) {
+function Sf(e) {
   const t = e.cameraPathDraw;
   if (!t?.active || e.recording) return;
   const a = e.viewportCamera?.();
   if (!a || !e.ctx) return;
   const o = t.seedPoint && t.points[0] !== t.seedPoint ? [t.seedPoint, ...t.points] : t.points;
   if (!o.length) return;
-  const n = o.map((c) => Ne(c, a, e.canvas.width, e.canvas.height)).filter((c) => c && Number.isFinite(c[0]) && Number.isFinite(c[1]));
+  const n = o.map((c) => Re(c, a, e.canvas.width, e.canvas.height)).filter((c) => c && Number.isFinite(c[0]) && Number.isFinite(c[1]));
   if (!n.length) return;
   const s = globalThis.getComputedStyle?.(e.root)?.getPropertyValue("--oc-accent")?.trim() || "#8b7de3", i = e.ctx;
   i.save(), i.strokeStyle = s, i.fillStyle = s, i.lineWidth = 2, i.setLineDash([7, 5]), i.beginPath(), i.moveTo(n[0][0], n[0][1]);
@@ -6857,19 +6904,19 @@ function vf(e) {
     i.beginPath(), i.arc(c[0], c[1], 4, 0, Math.PI * 2), i.fill();
   i.restore();
 }
-function yf(e, t) {
+function jf(e, t) {
   for (const a of e.root.querySelectorAll('[data-act="draw-camera-path"]'))
     a.addEventListener("click", () => {
-      e.cameraPathDraw?.active ? Re(e) : Jr(e);
+      e.cameraPathDraw?.active ? Ne(e) : Zr(e);
     }, { signal: t });
   for (const a of e.root.querySelectorAll('[data-act="draw-camera-path-extend"]'))
     a.addEventListener("click", () => {
-      e.cameraPathDraw?.active ? Re(e) : Jr(e, { mode: "extend" });
+      e.cameraPathDraw?.active ? Ne(e) : Zr(e, { mode: "extend" });
     }, { signal: t });
   for (const a of e.root.querySelectorAll('[data-act="camera-path-presets"]'))
     a.addEventListener("click", () => e.openCameraPathPresetPicker(), { signal: t });
   e.root.addEventListener("contextmenu", (a) => {
-    !(Date.now() <= Number(e.cameraPathSuppressContextMenuUntil || 0)) && !e.cameraPathDraw?.active || (a.preventDefault(), a.stopPropagation(), a.stopImmediatePropagation?.(), e.cameraPathSuppressContextMenuUntil = 0, e.cameraPathDraw?.active && Re(e));
+    !(Date.now() <= Number(e.cameraPathSuppressContextMenuUntil || 0)) && !e.cameraPathDraw?.active || (a.preventDefault(), a.stopPropagation(), a.stopImmediatePropagation?.(), e.cameraPathSuppressContextMenuUntil = 0, e.cameraPathDraw?.active && Ne(e));
   }, { capture: !0, signal: t });
 }
 const Ja = "/majoor/omnicam/scenes";
@@ -6883,12 +6930,12 @@ function Qa(e, t, a) {
 }
 function dr(e, t, { name: a = "", status: o } = {}) {
   const n = t && typeof t == "object" ? t : Cn(), s = { ...n, metadata: { ...n.metadata || {}, scene_name: a || "" } };
-  e.stateWidget && (e.stateWidget.value = JSON.stringify(s)), e.widthWidget && s.width != null && (e.widthWidget.value = s.width), e.heightWidget && s.height != null && (e.heightWidget.value = s.height), e.fpsWidget && s.fps != null && (e.fpsWidget.value = s.fps), e.durationWidget && s.fps && s.duration_frames != null && (e.durationWidget.value = s.duration_frames / s.fps), e.modeWidget && s.render_mode != null && (e.modeWidget.value = Gi(s.render_mode)), e.cardWidget && (e.cardWidget.value = s.card_asset || ""), e.restoreFromWidgets(), e.sceneName = a || "", e.state && (e.state.metadata = { ...e.state.metadata, scene_name: e.sceneName }), e.serialize?.(), e.sceneBaseline = e.stateWidget?.value ?? JSON.stringify(s), e.refreshCameraPreviews?.(), e.syncUpstreamInputs?.(), e.setStatus?.(o || r("Scene loaded"));
+  e.stateWidget && (e.stateWidget.value = JSON.stringify(s)), e.widthWidget && s.width != null && (e.widthWidget.value = s.width), e.heightWidget && s.height != null && (e.heightWidget.value = s.height), e.fpsWidget && s.fps != null && (e.fpsWidget.value = s.fps), e.durationWidget && s.fps && s.duration_frames != null && (e.durationWidget.value = s.duration_frames / s.fps), e.modeWidget && s.render_mode != null && (e.modeWidget.value = Yi(s.render_mode)), e.cardWidget && (e.cardWidget.value = s.card_asset || ""), e.restoreFromWidgets(), e.sceneName = a || "", e.state && (e.state.metadata = { ...e.state.metadata, scene_name: e.sceneName }), e.serialize?.(), e.sceneBaseline = e.stateWidget?.value ?? JSON.stringify(s), e.refreshCameraPreviews?.(), e.syncUpstreamInputs?.(), e.setStatus?.(o || r("Scene loaded"));
 }
-async function xf(e) {
+async function Cf(e) {
   await xt(e, r("New Scene"), r("Start a new scene? Unsaved changes will be lost.")) && dr(e, Cn(), { name: "", status: r("New scene") });
 }
-async function wf(e) {
+async function $f(e) {
   if (!e.sceneBaseline) {
     e.setStatus?.(r("Nothing to revert to"));
     return;
@@ -6908,7 +6955,7 @@ async function wf(e) {
   const o = a?.metadata?.scene_name || os(e);
   dr(e, a, { name: o, status: r("Scene reset to last save") });
 }
-async function kf(e) {
+async function _f(e) {
   const t = os(e) || r("Untitled"), a = await zt(e, r("Save Scene"), r("Scene name"), t);
   if (a == null) return;
   const o = String(a).trim();
@@ -6938,7 +6985,7 @@ async function kf(e) {
     console.error("[OmniCam] scene save failed", i), e.setStatus?.(r("Scene save failed: {error}").replace("{error}", String(i?.message || i).slice(0, 120)));
   }
 }
-async function Sf(e) {
+async function Mf(e) {
   let t;
   try {
     const n = await Qa(e, Ja);
@@ -6958,7 +7005,7 @@ async function Sf(e) {
     items: t.map((n) => ({
       id: n.slug,
       label: n.name || n.slug,
-      sublabel: jf(n.modified)
+      sublabel: Ef(n.modified)
     })),
     onDelete: async (n) => {
       const s = await Qa(e, `${Ja}/${encodeURIComponent(n)}`, { method: "DELETE" });
@@ -6978,7 +7025,7 @@ async function Sf(e) {
       console.error("[OmniCam] scene open failed", n), e.setStatus?.(r("Scene open failed: {error}").replace("{error}", String(n?.message || n).slice(0, 120)));
     }
 }
-function jf(e) {
+function Ef(e) {
   if (!Number.isFinite(e)) return "";
   try {
     return new Date(e * 1e3).toLocaleString();
@@ -6994,16 +7041,16 @@ function Ya(e, t, a, o) {
       });
     }, { signal: t });
 }
-function Cf(e, t) {
-  Ya(e, t, e.root.querySelectorAll('[data-act="scene-new"]'), () => xf(e)), Ya(e, t, e.root.querySelectorAll('[data-act="scene-open"]'), () => Sf(e)), Ya(e, t, e.root.querySelectorAll('[data-act="scene-save"]'), () => kf(e)), Ya(e, t, e.root.querySelectorAll('[data-act="scene-reset"]'), () => wf(e));
+function Tf(e, t) {
+  Ya(e, t, e.root.querySelectorAll('[data-act="scene-new"]'), () => Cf(e)), Ya(e, t, e.root.querySelectorAll('[data-act="scene-open"]'), () => Mf(e)), Ya(e, t, e.root.querySelectorAll('[data-act="scene-save"]'), () => _f(e)), Ya(e, t, e.root.querySelectorAll('[data-act="scene-reset"]'), () => $f(e));
 }
-const $f = 11, _f = 3, ft = 16, Ef = 30, Bo = "#e6e8ec", Mf = "#9aa1ac";
-function Tf({ durationFrames: e, keyframes: t = [], cuts: a = [], limit: o = $f }) {
+const Af = 11, Pf = 3, ft = 16, If = 30, Bo = "#e6e8ec", zf = "#9aa1ac";
+function Ff({ durationFrames: e, keyframes: t = [], cuts: a = [], limit: o = Af }) {
   const n = Math.max(0, Math.round(e) - 1), s = [0, n, ...t.map((c) => c.frame), ...a.map((c) => c.start)].map(Math.round).filter((c) => c >= 0 && c <= n), i = [...new Set(s)].sort((c, l) => c - l);
   return i.length <= o ? i : Array.from({ length: o }, (c, l) => i[Math.round(l * (i.length - 1) / (o - 1))]);
 }
-function Af(e, t, a) {
-  const o = e + 1, n = Math.min(_f, o), s = Math.ceil(o / n), i = [t + ft, a + Ef + ft];
+function Lf(e, t, a) {
+  const o = e + 1, n = Math.min(Pf, o), s = Math.ceil(o / n), i = [t + ft, a + If + ft];
   return {
     width: ft + n * i[0],
     height: ft + s * i[1],
@@ -7013,14 +7060,14 @@ function Af(e, t, a) {
     }))
   };
 }
-function Pf(e, t, a) {
+function Of(e, t, a) {
   const { position: o, size: n, rotation: s } = lo(e, t, a), i = (s?.[1] || 0) * Math.PI / 180, [c, l] = [Math.cos(i), Math.sin(i)];
   return [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([d, p]) => {
     const f = d * Math.abs(n[0]) / 2, b = p * Math.abs(n[2]) / 2;
     return [o[0] + f * c + b * l, o[2] - f * l + b * c];
   });
 }
-function If(e, t, a, o = 28) {
+function Kf(e, t, a, o = 28) {
   const n = e.map((f) => f[0]), s = e.map((f) => f[1]), [i, c, l, d] = [Math.min(...n), Math.max(...n), Math.min(...s), Math.max(...s)], p = Math.min(
     (t - 2 * o) / Math.max(1, c - i),
     (a - 2 * o) / Math.max(1, d - l)
@@ -7030,14 +7077,14 @@ function If(e, t, a, o = 28) {
     a / 2 + (b - (l + d) / 2) * p
   ];
 }
-function zf(e, { objects: t, stills: a, path: o, width: n, height: s }) {
-  const i = t.filter((m) => m.enabled !== !1 && !["null", "ground", "sun_light", "point_light", "spot_light"].includes(m.type)), c = a[0]?.frame || 0, l = i.map((m) => ({ object: m, corners: Pf(t, m, c) })), d = (m) => [m[0], m[2]], p = a.map((m) => d(m.camera.position)), f = If([...p, ...o.map(d), ...l.flatMap((m) => m.corners), [0, 0]], n, s), b = (m) => m.forEach((h, v) => {
+function Df(e, { objects: t, stills: a, path: o, width: n, height: s }) {
+  const i = t.filter((m) => m.enabled !== !1 && !["null", "ground", "sun_light", "point_light", "spot_light"].includes(m.type)), c = a[0]?.frame || 0, l = i.map((m) => ({ object: m, corners: Of(t, m, c) })), d = (m) => [m[0], m[2]], p = a.map((m) => d(m.camera.position)), f = Kf([...p, ...o.map(d), ...l.flatMap((m) => m.corners), [0, 0]], n, s), b = (m) => m.forEach((h, v) => {
     const [u, w] = f(h);
     v ? e.lineTo(u, w) : e.moveTo(u, w);
   });
   e.save(), e.fillStyle = "#1b1e24", e.fillRect(0, 0, n, s), e.lineWidth = 1.5, e.font = "12px system-ui, sans-serif", e.textAlign = "center", e.textBaseline = "middle";
   for (const { object: m, corners: h } of l) {
-    e.beginPath(), b(h), e.closePath(), e.fillStyle = "#3a404b", e.strokeStyle = Mf, e.fill(), e.stroke();
+    e.beginPath(), b(h), e.closePath(), e.fillStyle = "#3a404b", e.strokeStyle = zf, e.fill(), e.stroke();
     const [v, u] = f(d(lo(t, m, c).position));
     e.fillStyle = Bo, e.fillText(String(m.name || m.id).slice(0, 18), v, u);
   }
@@ -7046,13 +7093,13 @@ function zf(e, { objects: t, stills: a, path: o, width: n, height: s }) {
     e.beginPath(), e.moveTo(v, u), e.lineTo(v + (w - v) / x * 24, u + (g - u) / x * 24), e.stroke(), e.beginPath(), e.arc(v, u, 9, 0, Math.PI * 2), e.fillStyle = "#4aa3ef", e.fill(), e.fillStyle = "#0d1117", e.fillText(String(h + 1), v, u);
   }), e.restore();
 }
-function Ff(e, { layout: t, stills: a, objects: o, path: n, cellWidth: s, cellHeight: i, planLabel: c }) {
+function Nf(e, { layout: t, stills: a, objects: o, path: n, cellWidth: s, cellHeight: i, planLabel: c }) {
   e.fillStyle = "#101216", e.fillRect(0, 0, t.width, t.height), e.font = "14px system-ui, sans-serif", e.textBaseline = "top", a.forEach((p, f) => {
     const { x: b, y: m } = t.cells[f];
     e.drawImage(p.image, b, m, s, i), e.fillStyle = Bo, e.fillText(`${f + 1}  ${p.caption}`, b, m + i + 8);
   });
   const { x: l, y: d } = t.cells[a.length];
-  e.save(), e.translate(l, d), zf(e, { objects: o, stills: a, path: n, width: s, height: i }), e.restore(), e.fillStyle = Bo, e.fillText(c, l, d + i + 8);
+  e.save(), e.translate(l, d), Df(e, { objects: o, stills: a, path: n, width: s, height: i }), e.restore(), e.fillStyle = Bo, e.fillText(c, l, d + i + 8);
 }
 function mr(e, { inline: t = !1 } = {}) {
   const a = { width: e.canvas.width, height: e.canvas.height }, o = e.state.playblast_resolution || "output", n = t && o === "viewport" ? "output" : o;
@@ -7060,7 +7107,7 @@ function mr(e, { inline: t = !1 } = {}) {
   const s = n === "half" ? 0.5 : n === "double" ? 2 : 1, i = Math.max(16, Math.round(Number(e.state.width) || a.width)), c = Math.max(16, Math.round(Number(e.state.height) || a.height)), d = Math.min(s, 3840 / Math.max(i * s, c * s)), p = (f) => Math.max(2, Math.round(f * d / 2) * 2);
   return { width: p(i), height: p(c) };
 }
-const Co = 480, Qr = 48;
+const Co = 480, Jr = 48;
 async function pr(e, t) {
   e.stopPlay(), $n(e);
   const a = e.frame, o = [e.canvas.width, e.canvas.height], n = mr(e, { inline: !0 });
@@ -7083,33 +7130,33 @@ function rs(e) {
     e.toBlob((o) => o ? t(o) : a(new Error("PNG encoding failed")), "image/png");
   });
 }
-async function Lf(e, t, a) {
+async function Rf(e, t, a) {
   const o = new FormData();
   o.append("image", await rs(t), a), o.append("type", "input");
   const n = await e.fetchApi("/upload/image", { method: "POST", body: o });
   if (!n.ok) throw new Error(`HTTP ${n.status}`);
   return (await n.json()).name;
 }
-function Of(e, t) {
+function qf(e, t) {
   const a = document.createElement("a");
   a.href = URL.createObjectURL(e), a.download = t, a.click(), setTimeout(() => URL.revokeObjectURL(a.href), 1e4);
 }
-async function Kf(e) {
+async function Bf(e) {
   const t = e.state.duration_frames - 1, a = await pr(e, t > 0 ? [0, t] : [0]), o = [];
   for (const [n, s] of a.entries())
-    o.push(await Lf(e.api, s.image, n ? "omnicam_last_frame.png" : "omnicam_first_frame.png"));
+    o.push(await Rf(e.api, s.image, n ? "omnicam_last_frame.png" : "omnicam_first_frame.png"));
   return e.setStatus(r("Saved to the ComfyUI input folder: {value1}", { value1: o.join(", ") })), o;
 }
 async function ns(e) {
-  const t = e.state.playblast_camera_id === Xo, a = e.activeCameraTrack(), o = Tf({
+  const t = e.state.playblast_camera_id === Xo, a = e.activeCameraTrack(), o = Ff({
     durationFrames: e.state.duration_frames,
     keyframes: t ? [] : a.keyframes,
     cuts: t ? co(e.state) : []
   }), n = await pr(e, o);
   for (const d of n)
-    d.caption = `F${d.frame} · ${(d.frame / e.state.fps).toFixed(2)} s · ${Math.round(sl(d.camera.fov))} mm`;
-  const s = t ? n.map((d) => d.camera.position) : Df(e, a), i = Math.round(Co * n[0].image.height / n[0].image.width), c = Af(n.length, Co, i), l = document.createElement("canvas");
-  return l.width = c.width, l.height = c.height, Ff(l.getContext("2d"), {
+    d.caption = `F${d.frame} · ${(d.frame / e.state.fps).toFixed(2)} s · ${Math.round(ll(d.camera.fov))} mm`;
+  const s = t ? n.map((d) => d.camera.position) : Wf(e, a), i = Math.round(Co * n[0].image.height / n[0].image.width), c = Lf(n.length, Co, i), l = document.createElement("canvas");
+  return l.width = c.width, l.height = c.height, Nf(l.getContext("2d"), {
     layout: c,
     stills: n,
     path: s,
@@ -7119,21 +7166,21 @@ async function ns(e) {
     planLabel: r("Top-down plan")
   }), { sheet: l, stills: n };
 }
-function Df(e, t) {
+function Wf(e, t) {
   const a = Math.max(1, e.state.duration_frames - 1);
-  return Array.from({ length: Qr }, (o, n) => _e(t, n * a / (Qr - 1), e.state.objects).position);
+  return Array.from({ length: Jr }, (o, n) => _e(t, n * a / (Jr - 1), e.state.objects).position);
 }
-async function Rf(e) {
+async function Vf(e) {
   const { sheet: t, stills: a } = await ns(e);
-  Of(await rs(t), "omnicam_storyboard.png"), e.setStatus(r("Storyboard ready: {value1} stills", { value1: a.length }));
+  qf(await rs(t), "omnicam_storyboard.png"), e.setStatus(r("Storyboard ready: {value1} stills", { value1: a.length }));
 }
-function Nf(e, t) {
+function Hf(e, t) {
   for (const a of e.root.querySelectorAll("[data-shot]"))
     a.addEventListener("click", () => {
-      const o = Oc(e, a.dataset.shot);
+      const o = Dc(e, a.dataset.shot);
       e.closeMenus(), o.error === "locked" ? e.setStatus(r("{value1} is locked", { value1: o.name })) : o.error ? e.setStatus(r("Add or select an object to frame first")) : e.setStatus(r("{shot} on {name}", { shot: a.textContent.trim(), name: o.subject.name || o.subject.id }));
     }, { signal: t });
-  for (const [a, o] of [['[data-act="storyboard"]', Rf], ['[data-act="first-last-frames"]', Kf]])
+  for (const [a, o] of [['[data-act="storyboard"]', Vf], ['[data-act="first-last-frames"]', Bf]])
     for (const n of e.root.querySelectorAll(a))
       n.addEventListener("click", async () => {
         if (e.closeMenus(), !e.recording)
@@ -7144,19 +7191,19 @@ function Nf(e, t) {
           }
       }, { signal: t });
 }
-const qf = ["world_point", "object_point", "camera_field"], en = 40;
-function Bf(e) {
+const Uf = ["world_point", "object_point", "camera_field"], Qr = 40;
+function Gf(e) {
   return (e.keys || []).map((t) => ({ x: t.x, y: t.y, t: t.time_seconds }));
 }
-function Wf(e, t, a) {
+function Xf(e, t, a) {
   const o = Math.max(1, Number(e.fps) || 24), n = e.width || 1280, s = e.height || 720, i = [];
-  for (let c = 0; c <= en; c += 1) {
-    const l = a * c / en, d = Yo(e, t.source, l * o, n, s);
+  for (let c = 0; c <= Qr; c += 1) {
+    const l = a * c / Qr, d = Yo(e, t.source, l * o, n, s);
     d && i.push({ x: d.x, y: d.y, t: l });
   }
   return i;
 }
-function Vf(e, t) {
+function Yf(e, t) {
   if (!e.length) return null;
   if (t <= e[0].t) return e[0];
   if (t >= e[e.length - 1].t) return e[e.length - 1];
@@ -7172,7 +7219,7 @@ function ss(e, t, a) {
   let s = e.width, i = e.height;
   return n > o ? s = i * o : i = s / o, { x: (e.width - s) / 2, y: (e.height - i) / 2, w: s, h: i };
 }
-function Hf(e) {
+function Zf(e) {
   const t = e.root.querySelector('[data-role="motion-preview"]');
   if (!t || t.closest("[data-tab-panel]")?.hidden) return;
   const o = t.getBoundingClientRect();
@@ -7189,26 +7236,26 @@ function Hf(e) {
   let h = 0;
   for (const u of e.state.motion_layers || []) {
     if (u.enabled === !1) continue;
-    const w = qf.includes(u.source_kind), g = w ? Wf(e.state, u, b) : Bf(u);
+    const w = Uf.includes(u.source_kind), g = w ? Xf(e.state, u, b) : Gf(u);
     if (!g.length) continue;
     h += 1;
     const x = u.id === e.state.selected_motion_layer_id;
-    if (c.strokeStyle = x ? "#ffcc4d" : "rgba(65,217,197,0.6)", c.lineWidth = (x ? 2.4 : 1.5) * n, c.beginPath(), g.forEach((_, C) => {
-      const T = d(_.x), M = p(_.y);
-      C ? c.lineTo(T, M) : c.moveTo(T, M);
+    if (c.strokeStyle = x ? "#ffcc4d" : "rgba(65,217,197,0.6)", c.lineWidth = (x ? 2.4 : 1.5) * n, c.beginPath(), g.forEach(($, C) => {
+      const E = d($.x), M = p($.y);
+      C ? c.lineTo(E, M) : c.moveTo(E, M);
     }), c.stroke(), !w) {
       c.fillStyle = x ? "#ffcc4d" : "#41d9c5";
-      for (const _ of g)
-        c.beginPath(), c.arc(d(_.x), p(_.y), (x ? 3.4 : 2.4) * n, 0, Math.PI * 2), c.fill();
+      for (const $ of g)
+        c.beginPath(), c.arc(d($.x), p($.y), (x ? 3.4 : 2.4) * n, 0, Math.PI * 2), c.fill();
     }
-    const y = Vf(g, m);
+    const y = Yf(g, m);
     y && (c.fillStyle = x ? "#ffcc4d" : "#41d9c5", c.strokeStyle = "#fff", c.lineWidth = 1.4 * n, c.beginPath(), c.arc(d(y.x), p(y.y), 4.4 * n, 0, Math.PI * 2), c.fill(), c.stroke());
   }
   c.strokeStyle = "rgba(255,255,255,0.16)", c.lineWidth = 1, c.strokeRect(l.x + 0.5, l.y + 0.5, l.w - 1, l.h - 1), c.restore();
   const v = e.root.querySelector('[data-role="motion-preview-empty"]');
   v && (v.hidden = h > 0);
 }
-function Uf(e, t) {
+function Jf(e, t) {
   const a = e.root.querySelector('[data-role="motion-preview"]');
   a && a.addEventListener("click", (o) => {
     const n = a.getBoundingClientRect();
@@ -7216,7 +7263,7 @@ function Uf(e, t) {
     const s = ss(a, e.state.width || 1280, e.state.height || 720), i = a.width / n.width, c = {
       x: ((o.clientX - n.left) * i - s.x) / Math.max(1, s.w),
       y: ((o.clientY - n.top) * i - s.y) / Math.max(1, s.h)
-    }, l = Xi(e.state.motion_layers, c, 0.09);
+    }, l = Zi(e.state.motion_layers, c, 0.09);
     l && (e.state.selected_motion_layer_id = l.id, e.render());
   }, { signal: t });
 }
@@ -7224,15 +7271,15 @@ function Se(e, t, a, o = "value") {
   for (const n of e.querySelectorAll(`[data-role="${t}"]`))
     n !== a && (n[o] = a[o]);
 }
-function Gf(e) {
+function Qf(e) {
   e.abortController = new AbortController();
   const t = e.abortController.signal, a = (o) => e.root.querySelector(o);
-  Yi(e, t), Zi(e, t), Uf(e, t), pp(e, a, t), ef(e, a, t), Ml(e, t), yf(e, t), Cf(e, t), Nf(e, t), np(e, a, t), Hp(e, t);
+  Ji(e, t), Qi(e, t), Jf(e, t), gp(e, a, t), nf(e, a, t), Pl(e, t), jf(e, t), Tf(e, t), Hf(e, t), dp(e, a, t), Zp(e, t);
 }
-function Xf(e, t) {
+function eh(e, t) {
   return Object.defineProperty(e, "omnicamMetrics", { value: Object.freeze({ ...t }), enumerable: !0 }), e;
 }
-function Yf(e, t) {
+function th(e, t) {
   const a = t?.omnicamMetrics || {}, o = Number(a.fps) || Number(e.state.fps), n = Number(a.requestedFrames) || Number(e.state.duration_frames), s = Number(a.width) || Number(e.canvas.width), i = Number(a.height) || Number(e.canvas.height), c = e.state.playblast_camera_id === Xo ? co(e.state).map((l) => ({ camera_id: l.camera_id, start_frame: l.start, end_frame: l.end })) : [];
   return {
     format: "majoor.omnicam.playblast.v1",
@@ -7251,7 +7298,7 @@ function Yf(e, t) {
     // edit has moved on since this file was recorded. Computed from `ui.state`
     // as it stands right now -- recording holds the panel locked, so this is
     // the state that produced the pixels above.
-    motion_scene_fingerprint: Ji(e.state),
+    motion_scene_fingerprint: ec(e.state),
     // The material/lighting recipe these pixels were actually recorded with
     // (Guide Capture Style, decoupled from Viewport Shading / render_mode).
     // "auto" is stored as-is: Monitor is the one place "auto" resolution is
@@ -7259,8 +7306,8 @@ function Yf(e, t) {
     guide_style: e.state.guide_capture_style
   };
 }
-function Zf(e, t) {
-  const a = Yf(e, t);
+function ah(e, t) {
+  const a = th(e, t);
   return e.state.metadata = { ...e.state.metadata || {}, playblast: a }, a;
 }
 let $o = null, _o = null;
@@ -7271,24 +7318,24 @@ function Je(e, t) {
   const n = a / o, s = Number(e.size?.[1]) || 3, i = Math.round(s * n * 1e3) / 1e3, c = Number(e.size?.[0]) || 2;
   return Math.abs(c - i) > 1e-3 ? (e.size = [i, s, Number(e.size?.[2]) || 0.01], !0) : !1;
 }
-function Jf(e = 512, t = 768) {
+function oh(e = 512, t = 768) {
   if (typeof document > "u" || !document.createElement)
     return null;
   const a = document.createElement("canvas");
   a.width = e, a.height = t;
   const o = a.getContext("2d");
   if (!o) return a;
-  const n = (A, P, S, E, K) => {
-    typeof o.roundRect == "function" ? (o.beginPath(), o.roundRect(A, P, S, E, K)) : (o.beginPath(), o.moveTo(A + K, P), o.lineTo(A + S - K, P), o.quadraticCurveTo(A + S, P, A + S, P + K), o.lineTo(A + S, P + E - K), o.quadraticCurveTo(A + S, P + E, A + S - K, P + E), o.lineTo(A + K, P + E), o.quadraticCurveTo(A, P + E, A, P + E - K), o.lineTo(A, P + K), o.quadraticCurveTo(A, P, A + K, P), o.closePath());
+  const n = (T, I, S, _, D) => {
+    typeof o.roundRect == "function" ? (o.beginPath(), o.roundRect(T, I, S, _, D)) : (o.beginPath(), o.moveTo(T + D, I), o.lineTo(T + S - D, I), o.quadraticCurveTo(T + S, I, T + S, I + D), o.lineTo(T + S, I + _ - D), o.quadraticCurveTo(T + S, I + _, T + S - D, I + _), o.lineTo(T + D, I + _), o.quadraticCurveTo(T, I + _, T, I + _ - D), o.lineTo(T, I + D), o.quadraticCurveTo(T, I, T + D, I), o.closePath());
   }, s = o.createLinearGradient(0, 0, e, t);
   s.addColorStop(0, "#0b0f17"), s.addColorStop(0.5, "#141b27"), s.addColorStop(1, "#0a0e16"), o.fillStyle = s, o.fillRect(0, 0, e, t);
   const i = e / 2, c = t * 0.42, l = o.createRadialGradient(i, c, 20, i, c, e * 0.65);
   l.addColorStop(0, "rgba(56, 189, 248, 0.16)"), l.addColorStop(0.45, "rgba(30, 41, 59, 0.35)"), l.addColorStop(1, "rgba(10, 14, 22, 0)"), o.fillStyle = l, o.fillRect(0, 0, e, t), o.save(), o.strokeStyle = "rgba(148, 163, 184, 0.07)", o.lineWidth = 1;
   const d = 32;
-  for (let A = d; A < e; A += d)
-    o.beginPath(), o.moveTo(A, 0), o.lineTo(A, t), o.stroke();
-  for (let A = d; A < t; A += d)
-    o.beginPath(), o.moveTo(0, A), o.lineTo(e, A), o.stroke();
+  for (let T = d; T < e; T += d)
+    o.beginPath(), o.moveTo(T, 0), o.lineTo(T, t), o.stroke();
+  for (let T = d; T < t; T += d)
+    o.beginPath(), o.moveTo(0, T), o.lineTo(e, T), o.stroke();
   typeof o.setLineDash == "function" && o.setLineDash([4, 6]), o.strokeStyle = "rgba(56, 189, 248, 0.12)", o.beginPath(), o.moveTo(e / 3, 0), o.lineTo(e / 3, t), o.moveTo(e * 2 / 3, 0), o.lineTo(e * 2 / 3, t), o.moveTo(0, t / 3), o.lineTo(e, t / 3), o.moveTo(0, t * 2 / 3), o.lineTo(e, t * 2 / 3), o.stroke(), typeof o.setLineDash == "function" && o.setLineDash([]), o.restore(), o.save(), o.strokeStyle = "#38bdf8", o.lineWidth = 2.5;
   const p = 24, f = 28;
   o.beginPath(), o.moveTo(p, p + f), o.lineTo(p, p), o.lineTo(p + f, p), o.stroke(), o.beginPath(), o.moveTo(e - p - f, p), o.lineTo(e - p, p), o.lineTo(e - p, p + f), o.stroke(), o.beginPath(), o.moveTo(p, t - p - f), o.lineTo(p, t - p), o.lineTo(p + f, t - p), o.stroke(), o.beginPath(), o.moveTo(e - p - f, t - p), o.lineTo(e - p, t - p), o.lineTo(e - p, t - p - f), o.stroke(), o.restore();
@@ -7304,18 +7351,18 @@ function Jf(e = 512, t = 768) {
     { label: "1.0m", y: w },
     { label: "0.5m", y: t * 0.82 }
   ];
-  for (const A of x)
-    o.fillText(A.label, g - 12, A.y + 3), o.strokeStyle = "rgba(148, 163, 184, 0.35)", o.lineWidth = 1, o.beginPath(), o.moveTo(g - 8, A.y), o.lineTo(g, A.y), o.stroke();
+  for (const T of x)
+    o.fillText(T.label, g - 12, T.y + 3), o.strokeStyle = "rgba(148, 163, 184, 0.35)", o.lineWidth = 1, o.beginPath(), o.moveTo(g - 8, T.y), o.lineTo(g, T.y), o.stroke();
   o.restore(), o.save();
-  const y = 180, _ = 28, C = i - y / 2, T = p + 10;
-  n(C, T, y, _, 14), o.fillStyle = "rgba(15, 23, 42, 0.9)", o.fill(), o.strokeStyle = "rgba(56, 189, 248, 0.45)", o.lineWidth = 1.2, o.stroke(), o.fillStyle = "#38bdf8", o.beginPath(), o.arc(C + 18, T + _ / 2, 4, 0, Math.PI * 2), o.fill(), o.fillStyle = "#f1f5f9", o.font = "bold 11px system-ui, -apple-system, sans-serif", o.textAlign = "left", o.fillText("SUBJECT PROXY", C + 30, T + 18), o.restore(), o.save(), o.textAlign = "center", o.fillStyle = "#f8fafc", o.font = "bold 22px system-ui, -apple-system, sans-serif", o.fillText("SUBJECT CARD", i, t * 0.73), o.fillStyle = "#94a3b8", o.font = "italic 13px system-ui, -apple-system, sans-serif", o.fillText("No input image connected", i, t * 0.775);
-  const M = t * 0.85, L = 250, D = 32;
-  return n(i - L / 2, M - D / 2, L, D, 6), o.fillStyle = "rgba(30, 41, 59, 0.75)", o.fill(), o.strokeStyle = "rgba(56, 189, 248, 0.3)", o.lineWidth = 1, o.stroke(), o.fillStyle = "#38bdf8", o.font = "12px system-ui, -apple-system, sans-serif", o.fillText("Connect IMAGE node or load file", i, M + 4), o.strokeStyle = "rgba(56, 189, 248, 0.3)", o.lineWidth = 1.5, o.strokeRect(1, 1, e - 2, t - 2), o.restore(), a;
+  const y = 180, $ = 28, C = i - y / 2, E = p + 10;
+  n(C, E, y, $, 14), o.fillStyle = "rgba(15, 23, 42, 0.9)", o.fill(), o.strokeStyle = "rgba(56, 189, 248, 0.45)", o.lineWidth = 1.2, o.stroke(), o.fillStyle = "#38bdf8", o.beginPath(), o.arc(C + 18, E + $ / 2, 4, 0, Math.PI * 2), o.fill(), o.fillStyle = "#f1f5f9", o.font = "bold 11px system-ui, -apple-system, sans-serif", o.textAlign = "left", o.fillText("SUBJECT PROXY", C + 30, E + 18), o.restore(), o.save(), o.textAlign = "center", o.fillStyle = "#f8fafc", o.font = "bold 22px system-ui, -apple-system, sans-serif", o.fillText("SUBJECT CARD", i, t * 0.73), o.fillStyle = "#94a3b8", o.font = "italic 13px system-ui, -apple-system, sans-serif", o.fillText("No input image connected", i, t * 0.775);
+  const M = t * 0.85, O = 250, N = 32;
+  return n(i - O / 2, M - N / 2, O, N, 6), o.fillStyle = "rgba(30, 41, 59, 0.75)", o.fill(), o.strokeStyle = "rgba(56, 189, 248, 0.3)", o.lineWidth = 1, o.stroke(), o.fillStyle = "#38bdf8", o.font = "12px system-ui, -apple-system, sans-serif", o.fillText("Connect IMAGE node or load file", i, M + 4), o.strokeStyle = "rgba(56, 189, 248, 0.3)", o.lineWidth = 1.5, o.strokeRect(1, 1, e - 2, t - 2), o.restore(), a;
 }
 function is(e = 512, t = 768) {
-  return $o || ($o = Jf(e, t)), $o;
+  return $o || ($o = oh(e, t)), $o;
 }
-function Yb(e) {
+function tg(e) {
   if (!e) return null;
   if (_o) return _o;
   const t = is();
@@ -7323,7 +7370,7 @@ function Yb(e) {
   const a = new e.CanvasTexture(t);
   return a.colorSpace = e.SRGBColorSpace, a.needsUpdate = !0, a.userData.omnicamSharedResource = !0, _o = a, a;
 }
-function tn(e, t, { frameCount: a = 0, fps: o = 0 } = {}) {
+function en(e, t, { frameCount: a = 0, fps: o = 0 } = {}) {
   const n = Math.round(Number(t?.videoWidth || t?.naturalWidth) || 0), s = Math.round(Number(t?.videoHeight || t?.naturalHeight) || 0), i = Math.round(Number(o) || Number(e.state?.fps) || Number(e.fpsWidget?.value) || 24), c = Number(t?.duration) > 0 ? Math.round(Number(t.duration) * i) : 0, l = Math.round(Number(a) || c || 0);
   if (!n || !s) return !1;
   const d = t?.currentSrc || t?.src || t;
@@ -7331,7 +7378,7 @@ function tn(e, t, { frameCount: a = 0, fps: o = 0 } = {}) {
   const p = e.state?.objects?.find((f) => f.id === "subject");
   return p && Je(p, t), !0;
 }
-const rt = 1024 * 1024, Qf = Object.freeze({
+const rt = 1024 * 1024, rh = Object.freeze({
   card: 128 * rt,
   // MAX_CARD_BYTES
   model: 256 * rt,
@@ -7342,24 +7389,24 @@ const rt = 1024 * 1024, Qf = Object.freeze({
   // background stills go through the card/asset route
   audio: 128 * rt
   // no upload, but decodeAudioData still buffers it all
-}), an = 2e3;
-function on(e) {
+}), tn = 2e3;
+function an(e) {
   return `${(e / rt).toFixed(e >= 10 * rt ? 0 : 1)} MB`;
 }
 function Ft(e, t) {
-  const a = Qf[t];
+  const a = rh[t];
   if (!e || !a) return null;
   const o = Number(e.size);
-  return !Number.isFinite(o) || o <= a ? null : `${e.name || "File"} is ${on(o)}; the maximum is ${on(a)}.`;
+  return !Number.isFinite(o) || o <= a ? null : `${e.name || "File"} is ${an(o)}; the maximum is ${an(a)}.`;
 }
-function eh(e) {
-  return Number(e) <= an ? null : `${e} frames selected; a background sequence is limited to ${an}.`;
+function nh(e) {
+  return Number(e) <= tn ? null : `${e} frames selected; a background sequence is limited to ${tn}.`;
 }
-function th(e) {
+function sh(e) {
   const t = e.audioElement;
   return !t || t.paused || !Number.isFinite(t.currentTime) ? null : Math.round(t.currentTime * Math.max(1, e.state.fps));
 }
-function Eo(e, t) {
+function Mo(e, t) {
   const a = e.audioElement;
   if (!a) return;
   const o = Math.max(0, t / Math.max(1, e.state.fps));
@@ -7369,7 +7416,7 @@ function Eo(e, t) {
     } catch {
     }
 }
-function ah(e) {
+function ih(e) {
   if (e.playing) return eo(e);
   e.playing = !0;
   for (const p of e.root.querySelectorAll('[data-act="play"]')) {
@@ -7379,13 +7426,13 @@ function ah(e) {
   }
   const t = e.state.playback_range, a = t ? t[0] : 0, o = t ? t[1] : e.state.duration_frames - 1;
   let n = e.frame >= o || e.frame < a ? a : e.frame, s = null;
-  e.audioElement && (Eo(e, n), Promise.resolve(e.audioElement.play()).catch(() => {
+  e.audioElement && (Mo(e, n), Promise.resolve(e.audioElement.play()).catch(() => {
   }));
   const i = 1e3 / e.state.fps;
   let c = performance.now(), l = 0;
   const d = (p) => {
     if (!e.playing) return;
-    const f = th(e);
+    const f = sh(e);
     if (f === null) {
       for (l += p - c, c = p; l >= i; )
         if (l -= i, n += 1, n > o) {
@@ -7394,8 +7441,8 @@ function ah(e) {
         }
     } else if (c = p, l = 0, n = f, n > o) {
       if (!e.state.loop_playback) return void eo(e);
-      n = a, Eo(e, a);
-    } else n < a && (n = a, Eo(e, a));
+      n = a, Mo(e, a);
+    } else n < a && (n = a, Mo(e, a));
     n !== s && (s = n, e.setFrame(n, !0, !1)), e.playTimer = requestAnimationFrame(d);
   };
   e.playTimer = requestAnimationFrame(d);
@@ -7451,7 +7498,7 @@ function cs(e) {
   }
   e.audioWaveformPeaks = l, e.refreshKeys();
 }
-async function oh(e, { load: t = () => import("./vendor-mediabunny-CZ5VNE-V.js") } = {}) {
+async function ch(e, { load: t = () => import("./vendor-mediabunny-CZ5VNE-V.js") } = {}) {
   const { ALL_FORMATS: a, AudioSampleSink: o, BlobSource: n, Input: s } = await t(), c = await new s({ formats: a, source: new n(e) }).getPrimaryAudioTrack();
   if (!c) return null;
   const l = [];
@@ -7471,7 +7518,7 @@ async function oh(e, { load: t = () => import("./vendor-mediabunny-CZ5VNE-V.js")
     f.set(m, b), b += m.length;
   return { data: f, sampleRate: p };
 }
-function rh(e) {
+function lh(e) {
   return Number.isFinite(e.duration) && e.duration > 0 ? Promise.resolve() : new Promise((t) => {
     const a = () => {
       e.removeEventListener("loadedmetadata", a), e.removeEventListener("error", a), t();
@@ -7479,7 +7526,7 @@ function rh(e) {
     e.addEventListener("loadedmetadata", a), e.addEventListener("error", a);
   });
 }
-async function nh(e, t, { decode: a = oh } = {}) {
+async function dh(e, t, { decode: a = ch } = {}) {
   if (!t) return;
   const o = Ft(t, "audio");
   if (o) {
@@ -7489,7 +7536,7 @@ async function nh(e, t, { decode: a = oh } = {}) {
   ro(e);
   try {
     const n = URL.createObjectURL(t), s = new Audio();
-    s.preload = "auto", s.src = n, e.audioObjectUrl = n, e.audioElement = s, await rh(s), e.audioDuration = Number.isFinite(s.duration) ? s.duration : 0;
+    s.preload = "auto", s.src = n, e.audioObjectUrl = n, e.audioElement = s, await lh(s), e.audioDuration = Number.isFinite(s.duration) ? s.duration : 0;
     try {
       e.audioSamples = await a(t);
     } catch {
@@ -7512,10 +7559,10 @@ function no(e) {
     } catch {
     }
 }
-function sh(e) {
+function mh(e) {
   e && typeof e == "object" && Tt.set(e, (Tt.get(e) || 0) + 1);
 }
-function ih(e) {
+function ph(e) {
   if (!e || typeof e != "object") return;
   const t = Tt.get(e) || 0;
   if (t > 1) {
@@ -7526,9 +7573,9 @@ function ih(e) {
 }
 function Lt(e, t) {
   const a = e.cardMediaById.get(t);
-  a && (e.cardMediaById.delete(t), e.cardMediaAssetById?.delete?.(t), t === "subject" && e.cardMedia === a && (e.cardMedia = null), ih(a));
+  a && (e.cardMediaById.delete(t), e.cardMediaAssetById?.delete?.(t), t === "subject" && e.cardMedia === a && (e.cardMedia = null), ph(a));
 }
-function ch(e) {
+function fh(e) {
   for (const t of [...e.cardMediaById?.keys?.() || []]) Lt(e, t);
 }
 function Qe(e, t, a, o = !1, n = "") {
@@ -7542,7 +7589,7 @@ function Qe(e, t, a, o = !1, n = "") {
     t === "subject" && (e.cardMedia = a);
     return;
   }
-  s && s !== a && Lt(e, t), o && ds.add(a), sh(a), e.cardMediaAssetById ||= /* @__PURE__ */ new Map(), e.cardMediaById.set(t, a), e.cardMediaAssetById.set(t, n || a?.__omnicamAsset || "");
+  s && s !== a && Lt(e, t), o && ds.add(a), mh(a), e.cardMediaAssetById ||= /* @__PURE__ */ new Map(), e.cardMediaById.set(t, a), e.cardMediaAssetById.set(t, n || a?.__omnicamAsset || "");
   try {
     a.__omnicamAsset = n || a.__omnicamAsset || "";
   } catch {
@@ -7594,7 +7641,7 @@ async function ps(e, t, a, o = () => !0, n = null) {
   }
   return e.disposed ? null : (e.render(), e.cardMediaById.get(t.id) || null);
 }
-async function lh(e, t) {
+async function hh(e, t) {
   if (!vt?.fetchApi || !/\.(mp4|mov|webm|mkv|m4v|avi)(?:\s|$)/i.test(e)) return null;
   const a = await vt.fetchApi("/majoor/omnicam/extractor/source", {
     method: "POST",
@@ -7608,7 +7655,7 @@ function ht(e, t = "") {
   const a = String(e || ""), o = a.match(/\s+\[(input|output|temp)\]$/), n = o ? a.slice(0, o.index) : a, s = o?.[1] || "input";
   return `${t && !n.includes("/") && !n.includes("\\") ? `${t}/${n}` : n} [${s}]`;
 }
-function dh(e) {
+function uh(e) {
   const t = (e.assetRestoreGeneration || 0) + 1;
   e.assetRestoreGeneration = t;
   const a = () => !e.disposed && e.assetRestoreGeneration === t;
@@ -7631,7 +7678,7 @@ function dh(e) {
     o.type === "glb" || o.type === "model" ? e.modelUrlsById.set(o.id, n) : o.type === "card" && e.cardMediaAssetById?.get?.(o.id) !== o.asset && e.loadMediaUrl(o, n, a);
   }
 }
-function mh(e, t) {
+function bh(e, t) {
   e.modelInfoById.set(t.id, t);
   const a = e.state.objects.find((o) => o.id === t.id);
   if (t.error) {
@@ -7640,7 +7687,7 @@ function mh(e, t) {
   }
   a && (a.load_error = null), a?.animation_index && e.webgl?.selectAnimation(t.id, a.animation_index), t.id === e.selectedObjectId && e.refreshInspector(), !t.meshes && !t.points && t.bones ? e.setStatus(r("{value1} animation only: {value2} bones, no mesh · skeleton preview", { value1: t.format.toUpperCase(), value2: t.bones })) : e.setStatus(r("{value1} loaded: {value2} mesh{value3}, {value4} vertices", { value1: t.format.toUpperCase(), value2: t.meshes, value3: t.meshes === 1 ? "" : "es", value4: t.vertices }));
 }
-async function ph(e, t) {
+async function gh(e, t) {
   if (!t) return;
   const a = t.name.split(".").pop()?.toLowerCase();
   if (!["glb", "obj", "fbx", "stl", "ply"].includes(a)) return e.setStatus(r("Supported scenes: GLB, OBJ, FBX, STL, PLY. Convert ABC first."));
@@ -7675,7 +7722,7 @@ async function ph(e, t) {
     console.error("[OmniCam] model upload failed", c), s.load_error = r("Not saved to the ComfyUI input folder: this model will be missing after a reload."), e.serialize(), e.refreshObjects(), e.setStatus(r("{format} shown locally, but the upload failed — it will not survive a reload.").replace("{format}", a.toUpperCase()));
   }
 }
-async function fh(e, t) {
+async function vh(e, t) {
   if (!t) return;
   const a = Ft(t, "card");
   if (a) return e.setStatus(a);
@@ -7709,7 +7756,7 @@ async function fh(e, t) {
     }
   }
 }
-function hh(e, t) {
+function yh(e, t) {
   e.executionReferences = Array.isArray(t?.images) ? t.images : [];
   const a = e.root.querySelector('[data-role="reference-select"]');
   if (a.innerHTML = "", e.executionReferences.forEach((o, n) => {
@@ -7722,7 +7769,7 @@ function hh(e, t) {
   }
   e.state.reference_index = G(e.state.reference_index || 0, 0, e.executionReferences.length - 1), a.value = String(e.state.reference_index), e.serialize(), e.loadSelectedReference();
 }
-function uh(e) {
+function xh(e) {
   const t = e.executionReferences[e.state.reference_index];
   if (!t) return;
   const a = new Image();
@@ -7733,7 +7780,7 @@ function uh(e) {
     o && Je(o, a), e.render(), e.setStatus(r("Upstream media refreshed"));
   }, a.src = vt.apiURL(`/view?${new URLSearchParams(t).toString()}`);
 }
-async function bh(e) {
+async function wh(e) {
   if (!e.node || !e.node.graph) return;
   const a = (e.upstreamSyncId || 0) + 1;
   e.upstreamSyncId = a, e.upstreamFetchController?.abort();
@@ -7745,7 +7792,7 @@ async function bh(e) {
   let c = !1, l = !1;
   const d = /* @__PURE__ */ new Set();
   for (const [f, b] of i.entries()) {
-    const m = String(b.name || "").toLowerCase(), h = Fl(e.node, f);
+    const m = String(b.name || "").toLowerCase(), h = Kl(e.node, f);
     if (h) {
       if (m === "image" || m === "video") {
         c = !0;
@@ -7753,29 +7800,29 @@ async function bh(e) {
           (u) => ["image", "image_path", "upload", "file", "filename", "video", "video_path"].includes(String(u.name).toLowerCase())
         );
         if (v && v.value) {
-          const u = String(v.value), w = /\.(mp4|mov|webm|mkv|m4v|avi)(?:\s|$)/i.test(u), g = h.widgets?.find((_) => String(_.name).toLowerCase() === "subfolder")?.value || "", x = Ze(ht(u, g)), y = e.state.objects.find((_) => _.id === "subject");
+          const u = String(v.value), w = /\.(mp4|mov|webm|mkv|m4v|avi)(?:\s|$)/i.test(u), g = h.widgets?.find(($) => String($.name).toLowerCase() === "subfolder")?.value || "", x = Ze(ht(u, g)), y = e.state.objects.find(($) => $.id === "subject");
           if (y) {
-            const _ = await ps(e, y, x, n, w);
+            const $ = await ps(e, y, x, n, w);
             if (!n()) return;
             y.asset = ht(u, g);
             let C = null;
             if (w)
               try {
-                C = await lh(u, o.signal);
-              } catch (T) {
-                if (T?.name === "AbortError") return;
-                console.warn("Failed to describe upstream video:", T);
+                C = await hh(u, o.signal);
+              } catch (E) {
+                if (E?.name === "AbortError") return;
+                console.warn("Failed to describe upstream video:", E);
               }
-            n() && tn(e, _, {
+            n() && en(e, $, {
               fps: C?.fps,
               frameCount: w ? C?.frame_count : 1
             }), e.upstreamImageConnected = !0, s = !0, e.setStatus(r("Upstream {value1}: {value2}", { value1: w ? "video" : "image", value2: u }));
           }
         } else {
-          const u = Cl(h);
+          const u = Ml(h);
           if (u) {
             u instanceof HTMLVideoElement && u.paused && u.play().catch(() => {
-            }), Qe(e, "subject", u, !1, u.currentSrc || u.src || ""), tn(e, u, { frameCount: u instanceof HTMLVideoElement ? 0 : 1 });
+            }), Qe(e, "subject", u, !1, u.currentSrc || u.src || ""), en(e, u, { frameCount: u instanceof HTMLVideoElement ? 0 : 1 });
             const w = e.state.objects.find((g) => g.id === "subject");
             w && Je(w, u), e.upstreamImageConnected = !0, s = !0, e.render(), e.setStatus(u instanceof HTMLVideoElement ? r("Upstream video preview synced") : r("Upstream image preview synced"));
           }
@@ -7793,8 +7840,8 @@ async function bh(e) {
             if (x.ok) {
               const y = await x.blob();
               if (!n()) return;
-              const _ = new File([y], u, { type: y.type || "audio/wav" });
-              await e.loadAudioFile(_), e.upstreamAudioConnected = !0, s = !0, e.setStatus(r("Upstream audio: {value1}", { value1: u }));
+              const $ = new File([y], u, { type: y.type || "audio/wav" });
+              await e.loadAudioFile($), e.upstreamAudioConnected = !0, s = !0, e.setStatus(r("Upstream audio: {value1}", { value1: u }));
             }
           } catch (x) {
             if (x?.name === "AbortError") return;
@@ -7811,8 +7858,8 @@ async function bh(e) {
           if (["glb", "gltf", "obj", "fbx", "stl", "ply"].includes(w)) {
             const g = h.widgets?.find((C) => String(C.name).toLowerCase() === "subfolder")?.value || "", x = Ze(ht(u, g)), y = `upstream_scene_${h.id}`;
             d.add(y);
-            let _ = e.state.objects.find((C) => C.id === y);
-            _ ? (_.asset = ht(u, g), _.format = w === "gltf" ? "glb" : w) : (_ = {
+            let $ = e.state.objects.find((C) => C.id === y);
+            $ ? ($.asset = ht(u, g), $.format = w === "gltf" ? "glb" : w) : ($ = {
               id: y,
               type: "model",
               format: w === "gltf" ? "glb" : w,
@@ -7824,7 +7871,7 @@ async function bh(e) {
               keyframes: [],
               enabled: !0,
               asset: ht(u, g)
-            }, e.state.objects.push(_)), e.modelUrlsById.set(y, x), e.serialize(), e.refreshObjects(), e.render(), s = !0, e.setStatus(r("Upstream 3D model: {value1}", { value1: u }));
+            }, e.state.objects.push($)), e.modelUrlsById.set(y, x), e.serialize(), e.refreshObjects(), e.render(), s = !0, e.setStatus(r("Upstream 3D model: {value1}", { value1: u }));
           }
         }
       }
@@ -7846,13 +7893,13 @@ async function bh(e) {
       (f) => !p.some((b) => b.id === f.id)
     ), e.refreshObjects(), s = !0, e.setStatus(r("Upstream 3D scene disconnected · model removed"));
   }
-  il(e) && (s = !0), s && (e.serialize(), e.render());
+  dl(e) && (s = !0), s && (e.serialize(), e.render());
 }
-const gh = ["video/mp4;codecs=avc1.42E01E", "video/webm;codecs=vp9", "video/webm;codecs=vp8", "video/webm"], rn = { low: 3e6, balanced: 6e6, high: 12e6 };
-function vh(e) {
-  return rn[e] || rn.balanced;
+const kh = ["video/mp4;codecs=avc1.42E01E", "video/webm;codecs=vp9", "video/webm;codecs=vp8", "video/webm"], on = { low: 3e6, balanced: 6e6, high: 12e6 };
+function Sh(e) {
+  return on[e] || on.balanced;
 }
-async function yh({
+async function jh({
   canvas: e,
   fps: t,
   frameCount: a,
@@ -7868,10 +7915,10 @@ async function yh({
   const p = e.captureStream(t);
   let f;
   try {
-    for (const x of gh)
+    for (const x of kh)
       if (!(s.isTypeSupported && !s.isTypeSupported(x)))
         try {
-          f = new s(p, { mimeType: x, videoBitsPerSecond: vh(n) });
+          f = new s(p, { mimeType: x, videoBitsPerSecond: Sh(n) });
           break;
         } catch {
         }
@@ -7902,27 +7949,27 @@ async function yh({
     };
     d?.(w);
     const g = new Blob(b, { type: f.mimeType || "video/webm" });
-    return Xf(g, w);
+    return eh(g, w);
   } finally {
     f?.state === "recording" && f.stop(), p.getTracks().forEach((b) => b.stop());
   }
 }
-async function xh(e, t) {
+async function Ch(e, t) {
   const a = t.type.startsWith("video/mp4") ? "mp4" : "webm", o = new FormData();
   o.append("video", t, `omnicam_playblast.${a}`);
   const n = await e.fetchApi("/majoor/omnicam/upload_playblast", { method: "POST", body: o });
   if (!n.ok) throw new Error(await n.text());
   return n.json();
 }
-async function wh(e) {
+async function $h(e) {
   await Promise.all([...e].filter((t) => t instanceof HTMLVideoElement && t.seeking).map((t) => ms(t, ["seeked", "error"], { timeout: 5e3 }).catch(() => {
   })));
 }
 async function Wo(e) {
-  await wh(e.cardMediaById.values());
+  await $h(e.cardMediaById.values());
 }
 async function fs(e) {
-  return yh({
+  return jh({
     canvas: e.canvas,
     fps: e.state.fps,
     frameCount: e.state.duration_frames,
@@ -7932,8 +7979,8 @@ async function fs(e) {
   });
 }
 async function hs(e, t) {
-  const a = await xh(st, t);
-  if (Zf(e, t), e.state.playblast_camera_id === Xo)
+  const a = await Ch(st, t);
+  if (ah(e, t), e.state.playblast_camera_id === Xo)
     e.state.sequence = { ...e.state.sequence || {}, recording_path: a.path };
   else {
     const n = e.state.cameras.find((s) => s.id === e.state.playblast_camera_id);
@@ -7943,7 +7990,7 @@ async function hs(e, t) {
   const o = r("Playblast ready: {value1}", { value1: a.name });
   return e.setStatus(o), o;
 }
-async function kh(e, { inline: t = !1 } = {}) {
+async function _h(e, { inline: t = !1 } = {}) {
   if (e.recording) return { ok: !1, message: "" };
   e.stopPlay(), $n(e), e.recording = !0, e.root.classList.add("recording"), e.setStatus(r("Encoding the video…"));
   const a = e.frame, o = e.canvas.width, n = e.canvas.height, s = mr(e, { inline: t });
@@ -7952,7 +7999,7 @@ async function kh(e, { inline: t = !1 } = {}) {
   try {
     await _n(e, Wo);
     let c = null;
-    const l = e.root.querySelector('[data-role="encoder"]').value, { encodeDeterministicPlayblast: d, supportsDeterministicEncoding: p } = await import("./chunk-Ba0c4K8P.js");
+    const l = e.root.querySelector('[data-role="encoder"]').value, { encodeDeterministicPlayblast: d, supportsDeterministicEncoding: p } = await import("./chunk-CDAzQtw3.js");
     l !== "realtime" && await p(e.canvas.width, e.canvas.height) && (c = await d(e.canvas, e.state.duration_frames, e.state.fps, async (f) => {
       e.setFrame(f, !0), e.setStatus(r("Encoding frame {value1}/{value2}…", { value1: f + 1, value2: e.state.duration_frames })), e.runtime?.dispatchEvent(new CustomEvent("playblastprogress", { detail: { frame: f + 1, total: e.state.duration_frames } })), await Wo(e), await new Promise((b) => requestAnimationFrame(b));
     }, e.abortController?.signal, e.state.playblast_quality)), c || (e.setStatus(r("WebCodecs unavailable; recording realtime fallback…")), c = await fs(e)), e.setFrame(a), i = { ok: !0, message: await hs(e, c) };
@@ -7961,10 +8008,10 @@ async function kh(e, { inline: t = !1 } = {}) {
   } finally {
     e.recording = !1, e.root.classList.remove("recording"), (e.canvas.width !== o || e.canvas.height !== n) && (e.canvas.width = o, e.canvas.height = n), e.resizeCanvas?.(), e.setFrame(a);
   }
-  return i;
+  return Nc(e, i.message, i.ok ? "success" : "error"), i;
 }
 let It = null;
-function Sh({ api: e }) {
+function Mh({ api: e }) {
   It = e;
 }
 async function us(e) {
@@ -7986,7 +8033,7 @@ async function so(e) {
 function fr(e) {
   return e.backgroundRequestId = (e.backgroundRequestId || 0) + 1, e.backgroundRequestId;
 }
-async function jh(e, t) {
+async function Eh(e, t) {
   if (!t) return;
   const a = Ft(t, "image");
   if (a) {
@@ -8010,9 +8057,9 @@ async function jh(e, t) {
     e.setStatus(`Failed to load BG image: ${s.message || s}`);
   }
 }
-async function Ch(e, t) {
+async function Th(e, t) {
   if (!t || !t.length) return;
-  const a = eh(t.length);
+  const a = nh(t.length);
   if (a) {
     e.setStatus(a);
     return;
@@ -8043,35 +8090,35 @@ async function Ch(e, t) {
     e.setStatus(`Failed to load BG sequence: ${i.message || i}`);
   }
 }
-function $h(e) {
+function Ah(e) {
   fr(e), e.checkpoint?.("Clear background"), e.state.viewport_bg_image = "", e.state.viewport_bg_sequence = [], e.viewportBgImage = null, e.viewportBgSequenceImages = [], e.serialize(), e.render(), e.setStatus("Background cleared");
 }
-function _h(e) {
+function Ph(e) {
   const t = zo(e.state?.metadata?.viewport_labels);
   if (t.mode === "off") return;
   const a = Array.isArray(e.state?.objects) ? e.state.objects : [], o = e.viewportCamera(), n = e.ctx, s = e.canvas.width, i = e.canvas.height, c = G(i / 720, 0.75, 4), l = Number(e.frame) || 0, d = e.selectedObjectIds instanceof Set && e.selectedObjectIds.size ? e.selectedObjectIds : new Set([e.selectedObjectId].filter(Boolean));
   n.save(), n.font = `${Math.round(12 * c)}px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif`, n.textBaseline = "alphabetic";
   for (const p of a) {
-    if (p.enabled === !1 || !bn(p, { mode: t.mode, selectedIds: d })) continue;
-    const f = gn(p, t.content);
+    if (p.enabled === !1 || !un(p, { mode: t.mode, selectedIds: d })) continue;
+    const f = bn(p, t.content);
     if (!f) continue;
-    const b = lo(a, p, l) || { position: p.position, size: p.size }, m = p.annotation?.anchor || "top", h = vn(b, p.type, m);
+    const b = lo(a, p, l) || { position: p.position, size: p.size }, m = p.annotation?.anchor || "top", h = gn(b, p.type, m);
     let v, u;
     if (e.webgl?.projectWorldToScreen && e.webgl.activeCamera) {
-      const L = e.webgl.projectWorldToScreen(h, s, i);
-      if (!L || L.behind) continue;
-      v = L.x, u = L.y;
+      const O = e.webgl.projectWorldToScreen(h, s, i);
+      if (!O || O.behind) continue;
+      v = O.x, u = O.y;
     } else {
-      const L = Ne(h, o, s, i);
-      if (!L) continue;
-      v = L[0], u = L[1];
+      const O = Re(h, o, s, i);
+      if (!O) continue;
+      v = O[0], u = O[1];
     }
-    const w = t.content === "annotation" && p.annotation?.color || "", g = 6 * c, x = 4 * c, _ = n.measureText(f).width + g * 2, C = 12 * c + x * 2, T = Math.round(v - _ / 2), M = Math.round(u - C - 6 * c);
-    n.fillStyle = "rgba(16,17,22,0.88)", Eh(n, T, M, _, C, 4 * c), n.fill(), w && (n.strokeStyle = w, n.lineWidth = Math.max(1, 1.5 * c), n.stroke()), n.fillStyle = w ? "#f3f4f6" : "#e6e6ec", n.fillText(f, T + g, M + C - x - 2 * c);
+    const w = t.content === "annotation" && p.annotation?.color || "", g = 6 * c, x = 4 * c, $ = n.measureText(f).width + g * 2, C = 12 * c + x * 2, E = Math.round(v - $ / 2), M = Math.round(u - C - 6 * c);
+    n.fillStyle = "rgba(16,17,22,0.88)", Ih(n, E, M, $, C, 4 * c), n.fill(), w && (n.strokeStyle = w, n.lineWidth = Math.max(1, 1.5 * c), n.stroke()), n.fillStyle = w ? "#f3f4f6" : "#e6e6ec", n.fillText(f, E + g, M + C - x - 2 * c);
   }
   n.restore();
 }
-function Eh(e, t, a, o, n, s) {
+function Ih(e, t, a, o, n, s) {
   if (typeof e.roundRect == "function") {
     e.beginPath(), e.roundRect(t, a, o, n, s);
     return;
@@ -8080,26 +8127,26 @@ function Eh(e, t, a, o, n, s) {
   e.beginPath(), e.moveTo(t + i, a), e.arcTo(t + o, a, t + o, a + n, i), e.arcTo(t + o, a + n, t, a + n, i), e.arcTo(t, a + n, t, a, i), e.arcTo(t, a, t + o, a, i), e.closePath();
 }
 function ne(e, t, a, o = "#5a5a5a", n = 1) {
-  const s = e.viewportCamera(), i = Ne(t, s, e.canvas.width, e.canvas.height), c = Ne(a, s, e.canvas.width, e.canvas.height);
+  const s = e.viewportCamera(), i = Re(t, s, e.canvas.width, e.canvas.height), c = Re(a, s, e.canvas.width, e.canvas.height);
   !i || !c || (e.ctx.strokeStyle = o, e.ctx.lineWidth = n, e.ctx.beginPath(), e.ctx.moveTo(i[0], i[1]), e.ctx.lineTo(c[0], c[1]), e.ctx.stroke());
 }
-function Mh(e) {
+function zh(e) {
   for (let t = -60; t <= 60; t += 1) {
     const a = t === 0, o = a ? "#6f6f6f" : "#353535";
     ne(e, [t, 0, -60], [t, 0, 60], o, a ? 1.6 : 1), ne(e, [-60, 0, t], [60, 0, t], o, a ? 1.6 : 1);
   }
 }
-function Th(e) {
+function Fh(e) {
   const t = e.state.point_density || "balanced", a = e.state.point_spread || "all_views", o = e.state.point_color || null, n = `${t}|${a}|${o}`;
-  return e._pointFieldCache?.key !== n && (e._pointFieldCache = { key: n, ...Qi(t, a, o) }), e._pointFieldCache;
+  return e._pointFieldCache?.key !== n && (e._pointFieldCache = { key: n, ...tc(t, a, o) }), e._pointFieldCache;
 }
-const Ah = 600;
-function Ph(e) {
-  const { points: t, colors: a } = Th(e);
+const Lh = 600;
+function Oh(e) {
+  const { points: t, colors: a } = Fh(e);
   if (!t.length) return;
-  const o = e.viewportCamera(), n = e.canvas.width, s = e.canvas.height, i = t.length / 3, c = 3 * Math.max(1, Math.ceil(i / Ah)), l = /* @__PURE__ */ new Map();
+  const o = e.viewportCamera(), n = e.canvas.width, s = e.canvas.height, i = t.length / 3, c = 3 * Math.max(1, Math.ceil(i / Lh)), l = /* @__PURE__ */ new Map();
   for (let d = 0; d < t.length; d += c) {
-    const p = Ne([t[d], t[d + 1], t[d + 2]], o, n, s);
+    const p = Re([t[d], t[d + 1], t[d + 2]], o, n, s);
     if (!p) continue;
     const f = G(Math.round(5 / Math.sqrt(p[2])), 1, 4), b = `${Math.round(a[d] * 255)},${Math.round(a[d + 1] * 255)},${Math.round(a[d + 2] * 255)}|${f}`;
     let m = l.get(b);
@@ -8112,7 +8159,7 @@ function Ph(e) {
     e.ctx.fill();
   }
 }
-function Ih(e, t) {
+function Kh(e, t) {
   const [a, o, n] = t.size || [1, 1, 1], [s, i, c] = t.position || [0, 0, 0], l = [
     [-1, -1, -1],
     [1, -1, -1],
@@ -8138,7 +8185,7 @@ function Ih(e, t) {
   ];
   for (const [p, f] of d) ne(e, l[p], l[f], "#a0a0a0", 1.4);
 }
-function zh(e, t) {
+function Dh(e, t) {
   const [a] = t.size || [1.5], [o, n, s] = t.position || [0, 1, 0], i = a / 2;
   for (let c = 0; c < 3; c++) {
     let l = null;
@@ -8149,13 +8196,13 @@ function zh(e, t) {
     }
   }
 }
-function Fh(e, t) {
-  const [a, o, n] = t.position || [0, 0, 0], s = t.size?.[1] || 1.8, i = (t.size?.[0] || 0.7) * 0.5, c = [a, o + s * 0.88, n], l = [a, o + s * 0.76, n], d = [a - i * 0.55, o + s * 0.73, n], p = [a + i * 0.55, o + s * 0.73, n], f = [a - i * 0.72, o + s * 0.52, n], b = [a + i * 0.72, o + s * 0.52, n], m = [a - i * 0.82, o + s * 0.34, n], h = [a + i * 0.82, o + s * 0.34, n], v = [a, o + s * 0.44, n], u = [a - i * 0.28, o + s * 0.44, n], w = [a + i * 0.28, o + s * 0.44, n], g = [a - i * 0.28, o + s * 0.22, n], x = [a + i * 0.28, o + s * 0.22, n], y = [a - i * 0.28, o, n + 0.05], _ = [a + i * 0.28, o, n + 0.05];
-  ne(e, c, l, "#aaa", 2), ne(e, l, v, "#aaa", 2), ne(e, d, p, "#aaa", 2), ne(e, d, f, "#aaa", 2), ne(e, f, m, "#aaa", 2), ne(e, p, b, "#aaa", 2), ne(e, b, h, "#aaa", 2), ne(e, u, w, "#aaa", 2), ne(e, u, g, "#aaa", 2), ne(e, g, y, "#aaa", 2), ne(e, w, x, "#aaa", 2), ne(e, x, _, "#aaa", 2);
-  const C = Ne(c, e.viewportCamera(), e.canvas.width, e.canvas.height);
+function Nh(e, t) {
+  const [a, o, n] = t.position || [0, 0, 0], s = t.size?.[1] || 1.8, i = (t.size?.[0] || 0.7) * 0.5, c = [a, o + s * 0.88, n], l = [a, o + s * 0.76, n], d = [a - i * 0.55, o + s * 0.73, n], p = [a + i * 0.55, o + s * 0.73, n], f = [a - i * 0.72, o + s * 0.52, n], b = [a + i * 0.72, o + s * 0.52, n], m = [a - i * 0.82, o + s * 0.34, n], h = [a + i * 0.82, o + s * 0.34, n], v = [a, o + s * 0.44, n], u = [a - i * 0.28, o + s * 0.44, n], w = [a + i * 0.28, o + s * 0.44, n], g = [a - i * 0.28, o + s * 0.22, n], x = [a + i * 0.28, o + s * 0.22, n], y = [a - i * 0.28, o, n + 0.05], $ = [a + i * 0.28, o, n + 0.05];
+  ne(e, c, l, "#aaa", 2), ne(e, l, v, "#aaa", 2), ne(e, d, p, "#aaa", 2), ne(e, d, f, "#aaa", 2), ne(e, f, m, "#aaa", 2), ne(e, p, b, "#aaa", 2), ne(e, b, h, "#aaa", 2), ne(e, u, w, "#aaa", 2), ne(e, u, g, "#aaa", 2), ne(e, g, y, "#aaa", 2), ne(e, w, x, "#aaa", 2), ne(e, x, $, "#aaa", 2);
+  const C = Re(c, e.viewportCamera(), e.canvas.width, e.canvas.height);
   C && (e.ctx.strokeStyle = "#aaa", e.ctx.beginPath(), e.ctx.arc(C[0], C[1], G(28 / C[2], 3, 12), 0, Math.PI * 2), e.ctx.stroke());
 }
-function Lh(e, t) {
+function Rh(e, t) {
   const [a, o, n] = t.position || [0, 0, 0], [s, i, c] = t.size || [1.5, 1.5, 1.5], l = s * 0.5, d = (c || s) * 0.5, p = i * 0.5, f = 12, b = [], m = [];
   for (let h = 0; h < f; h++) {
     const v = h / f * Math.PI * 2, u = Math.cos(v) * l, w = Math.sin(v) * d;
@@ -8168,7 +8215,7 @@ function Lh(e, t) {
   for (let h = 0; h < f; h += 3)
     ne(e, b[h], m[h], "#aaa", 1.5);
 }
-function Oh(e, t) {
+function qh(e, t) {
   const [a, o, n] = t.position || [0, 0, 0], [s, i, c] = t.size || [1.5, 1.5, 1.5], l = s * 0.5, d = s * 0.18, p = 16, f = [], b = [];
   for (let m = 0; m < p; m++) {
     const h = m / p * Math.PI * 2, v = Math.cos(h), u = Math.sin(h);
@@ -8179,11 +8226,11 @@ function Oh(e, t) {
     ne(e, f[m], f[h], "#aaa", 1.5), ne(e, b[m], b[h], "#aaa", 1.5), m % 4 === 0 && ne(e, f[m], b[m], "#888", 1);
   }
 }
-function Kh(e, t) {
+function Bh(e, t) {
   const a = t.position || [0, 1, 0], o = 0.25;
   ne(e, je(a, [-o, 0, 0]), je(a, [o, 0, 0]), "#bbb", 2), ne(e, je(a, [0, -o, 0]), je(a, [0, o, 0]), "#bbb", 2), ne(e, je(a, [0, 0, -o]), je(a, [0, 0, o]), "#bbb", 2);
 }
-function Dh(e, t) {
+function Wh(e, t) {
   const a = e.cardMediaById.get(t.id) || (t.id === "subject" ? e.cardMedia : null);
   a && Je(t, a);
   const [o, n, s] = t.position || [0, 1.5, 0], [i, c] = t.size || [2, 3], l = e.viewportCamera(), d = [
@@ -8191,7 +8238,7 @@ function Dh(e, t) {
     [o + i / 2, n - c / 2, s],
     [o + i / 2, n + c / 2, s],
     [o - i / 2, n + c / 2, s]
-  ].map((u) => Ne(u, l, e.canvas.width, e.canvas.height));
+  ].map((u) => Re(u, l, e.canvas.width, e.canvas.height));
   if (d.some((u) => !u)) return;
   const p = d.map((u) => u[0]), f = d.map((u) => u[1]), b = Math.min(...p), m = Math.max(...p), h = Math.min(...f), v = Math.max(...f);
   if (e.ctx.save(), e.ctx.beginPath(), e.ctx.moveTo(d[0][0], d[0][1]), e.ctx.closePath(), e.ctx.clip(), e.state.render_mode === "solid" || yt(e)) {
@@ -8212,11 +8259,11 @@ function Dh(e, t) {
       if (e.ctx.fillStyle = "#111", e.ctx.fillRect(b, h, u, w), y === "stretch" || !g || !x)
         e.ctx.drawImage(a, b, h, u, w);
       else if (y === "contain") {
-        const _ = Math.min(u / g, w / x), C = g * _, T = x * _;
-        e.ctx.drawImage(a, b + (u - C) / 2, h + (w - T) / 2, C, T);
+        const $ = Math.min(u / g, w / x), C = g * $, E = x * $;
+        e.ctx.drawImage(a, b + (u - C) / 2, h + (w - E) / 2, C, E);
       } else {
-        const _ = Math.max(u / g, w / x), C = u / _, T = w / _;
-        e.ctx.drawImage(a, (g - C) / 2, (x - T) / 2, C, T, b, h, u, w);
+        const $ = Math.max(u / g, w / x), C = u / $, E = w / $;
+        e.ctx.drawImage(a, (g - C) / 2, (x - E) / 2, C, E, b, h, u, w);
       }
     } catch {
     }
@@ -8228,7 +8275,7 @@ function Dh(e, t) {
   for (let u = 1; u < 4; u++) e.ctx.lineTo(d[u][0], d[u][1]);
   e.ctx.closePath(), e.ctx.stroke();
 }
-function Rh(e) {
+function Vh(e) {
   const t = ["#4aa3ef", "#f2a93b", "#48c774", "#b565d8", "#ec4899"];
   (e.state.cameras || []).forEach((a, o) => {
     const n = a.keyframes || [], s = a.color || t[o % t.length], i = a.id === e.state.active_camera_id;
@@ -8237,22 +8284,22 @@ function Rh(e) {
         for (let c = 0; c < n.length - 1; c++)
           ne(e, n[c].camera.position, n[c + 1].camera.position, s, i ? 2.2 : 1.2);
       for (const c of n) {
-        const l = Ne(c.camera.position, e.viewportCamera(), e.canvas.width, e.canvas.height);
+        const l = Re(c.camera.position, e.viewportCamera(), e.canvas.width, e.canvas.height);
         l && (e.ctx.fillStyle = c.frame === e.frame ? "#f2d06b" : s, e.ctx.beginPath(), e.ctx.arc(l[0], l[1], i ? 4.5 : 3.5, 0, Math.PI * 2), e.ctx.fill());
       }
       if (e.state.view_mode !== "camera") {
-        const c = _e(a, e.frame, e.state.objects), l = Ne(c.position, e.viewportCamera(), e.canvas.width, e.canvas.height);
+        const c = _e(a, e.frame, e.state.objects), l = Re(c.position, e.viewportCamera(), e.canvas.width, e.canvas.height);
         l && (e.ctx.fillStyle = i ? "#f2d06b" : s, e.ctx.beginPath(), e.ctx.arc(l[0], l[1], i ? 6.5 : 4.5, 0, Math.PI * 2), e.ctx.fill()), c.target && ne(e, c.position, c.target, `${s}88`, 1);
       }
     }
   });
 }
-function Nh(e) {
+function Hh(e) {
   if (e.state.keyframes.length < 2) return;
   const t = [];
   for (let o = 0; o < e.state.keyframes.length - 1; o++) {
     const n = e.state.keyframes[o], s = e.state.keyframes[o + 1];
-    t.push(nt(Le(s.camera.position, n.camera.position)) * e.state.fps / Math.max(1, s.frame - n.frame));
+    t.push(nt(De(s.camera.position, n.camera.position)) * e.state.fps / Math.max(1, s.frame - n.frame));
   }
   const a = Math.max(...t, 1e-6);
   for (let o = 0; o < t.length; o++) {
@@ -8260,7 +8307,7 @@ function Nh(e) {
     ne(e, e.state.keyframes[o].camera.position, e.state.keyframes[o + 1].camera.position, `hsl(${n} 85% 55%)`, 5);
   }
 }
-function qh(e) {
+function Uh(e) {
   const t = e.ctx, a = e.canvas.width, o = e.canvas.height, n = yt(e);
   if (!n && e.state.view_mode === "camera" && e.state.guides !== !1) {
     t.save(), t.strokeStyle = "#ffffff33", t.lineWidth = 1, t.beginPath();
@@ -8270,7 +8317,7 @@ function qh(e) {
       t.moveTo(0, s), t.lineTo(a, s);
     t.moveTo(a / 2 - 14, o / 2), t.lineTo(a / 2 + 14, o / 2), t.moveTo(a / 2, o / 2 - 14), t.lineTo(a / 2, o / 2 + 14), t.stroke(), t.restore();
   }
-  if (!n && e.state.view_mode === "camera" && e.state.safe_areas && (t.save(), t.strokeStyle = "#00d2d388", t.lineWidth = 1, t.setLineDash([4, 4]), t.strokeRect(a * 0.05, o * 0.05, a * 0.9, o * 0.9), t.strokeStyle = "#feca5788", t.strokeRect(a * 0.1, o * 0.1, a * 0.8, o * 0.8), t.restore()), !n && e.state.view_mode === "camera" && cl(t, e.state, a, o), !n && e.state.show_gizmo)
+  if (!n && e.state.view_mode === "camera" && e.state.safe_areas && (t.save(), t.strokeStyle = "#00d2d388", t.lineWidth = 1, t.setLineDash([4, 4]), t.strokeRect(a * 0.05, o * 0.05, a * 0.9, o * 0.9), t.strokeStyle = "#feca5788", t.strokeRect(a * 0.1, o * 0.1, a * 0.8, o * 0.8), t.restore()), !n && e.state.view_mode === "camera" && ml(t, e.state, a, o), !n && e.state.show_gizmo)
     try {
       e.drawTransformGizmo();
     } catch (s) {
@@ -8282,7 +8329,7 @@ function qh(e) {
   }
   if (!n && e.state.show_radar)
     try {
-      Ym(e, t, a, o);
+      tp(e, t, a, o);
     } catch (s) {
       console.error("[OmniCam] radar overlay failed", s), e.radarError = String(s?.message || s);
     }
@@ -8290,21 +8337,21 @@ function qh(e) {
     const s = Math.hypot(a, o) / 2, i = t.createRadialGradient(a / 2, o / 2, s * 0.62, a / 2, o / 2, s);
     i.addColorStop(0, "rgba(0,0,0,0)"), i.addColorStop(1, "rgba(0,0,0,0.28)"), t.save(), t.fillStyle = i, t.fillRect(0, 0, a, o), t.restore();
   }
-  if (!(n && En(e.state.guide_capture_style))) {
+  if (!(n && Mn(e.state.guide_capture_style))) {
     if (e.state.burn_in) {
       const s = e.viewportCamera();
       t.save(), t.fillStyle = "#000b", t.fillRect(0, o - 34, a, 34), t.fillStyle = "#fff", t.font = `${Math.max(12, Math.round(o * 0.025))}px monospace`, t.fillText(`F ${e.frame}/${e.state.duration_frames - 1}  ${e.state.fps}fps  FOV ${s.fov.toFixed(1)}`, 12, o - 12), t.restore();
     }
-    n && e.state.playblast_labels && _h(e);
+    n && e.state.playblast_labels && Ph(e);
   }
 }
-async function Bh(e, { signal: t } = {}) {
+async function Gh(e, { signal: t } = {}) {
   if (!e?.fetchApi) throw new TypeError("A ComfyUI API client is required");
   const a = await e.fetchApi("/majoor/omnicam/capabilities", { signal: t });
   if (!a.ok) throw new Error(`Capabilities request failed (${a.status || "unknown"})`);
   return a.json();
 }
-function Wh(e) {
+function Xh(e) {
   const t = Array.isArray(e) ? e : [];
   if (!t.length) return { tone: "ok", label: "Core ready" };
   const a = t.length;
@@ -8313,17 +8360,17 @@ function Wh(e) {
     label: a === 1 ? "1 optional adapter issue" : `${a} optional adapter issues`
   };
 }
-async function Vh(e) {
+async function Yh(e) {
   const t = e.root.querySelector('[data-role="setup-badge"]'), a = e.root.querySelector('[data-role="setup-issues"]');
   if (!t || !a) return;
   let o;
   try {
-    o = await Bh(st);
+    o = await Gh(st);
   } catch {
     return;
   }
   e.adapterCapabilities = o;
-  const n = o.diagnostic?.issues || [], s = Wh(n);
+  const n = o.diagnostic?.issues || [], s = Xh(n);
   if (t.hidden = !1, !n.length) {
     t.className = `setup-badge ${s.tone}`, t.textContent = r("Core ready"), a.innerHTML = "";
     return;
@@ -8340,34 +8387,34 @@ async function Vh(e) {
     a.appendChild(c);
   }
 }
-const Hh = 1, nn = 0.01, Uh = 0.4, Gh = 3, Xh = 120, Yh = 20, Zh = 4, Jh = 0.25, Qh = 0.5;
-function eu(e, t, a) {
-  const o = nt(Le(t.camera.position, e.camera.position)), n = t.frame - e.frame, s = n / a, i = s > 1e-9 ? o / s : 1 / 0;
+const Zh = 1, rn = 0.01, Jh = 0.4, Qh = 3, eu = 120, tu = 20, au = 4, ou = 0.25, ru = 0.5;
+function nu(e, t, a) {
+  const o = nt(De(t.camera.position, e.camera.position)), n = t.frame - e.frame, s = n / a, i = s > 1e-9 ? o / s : 1 / 0;
   return { distance: o, frames: n, duration: s, speed: i };
 }
-function tu(e, t = 24) {
+function su(e, t = 24) {
   const a = Array.isArray(e) ? [...e].sort((n, s) => n.frame - s.frame) : [], o = [];
   for (let n = 1; n < a.length; n += 1) {
-    const s = eu(a[n - 1], a[n], t);
+    const s = nu(a[n - 1], a[n], t);
     o.push({ frameStart: a[n - 1].frame, frameEnd: a[n].frame, ...s });
   }
   return o;
 }
-function sn(e, t, a) {
+function nn(e, t, a) {
   return Math.atan2(e[2] - a, e[0] - t) * 180 / Math.PI;
 }
-function au({ keys: e, fps: t = 24, objects: a = [] } = {}) {
+function iu({ keys: e, fps: t = 24, objects: a = [] } = {}) {
   const o = Array.isArray(e) ? [...e].sort((c, l) => c.frame - l.frame) : [], n = [];
   if (o.length < 2) return n;
-  const s = tu(o, t);
+  const s = su(o, t);
   for (const c of s)
-    c.frames <= Hh && n.push({
+    c.frames <= Zh && n.push({
       code: "NEAR_ZERO_DURATION",
       severity: "warning",
       frameStart: c.frameStart,
       frameEnd: c.frameEnd,
       message: `Keys at F${c.frameStart} and F${c.frameEnd} are only ${c.frames} frame(s) apart`
-    }), c.distance < nn && c.duration >= Uh && n.push({
+    }), c.distance < rn && c.duration >= Jh && n.push({
       code: "STATIC_SEGMENT",
       severity: "info",
       frameStart: c.frameStart,
@@ -8379,7 +8426,7 @@ function au({ keys: e, fps: t = 24, objects: a = [] } = {}) {
     const c = i.reduce((l, d) => l + d, 0) / i.length;
     if (c > 1e-6)
       for (const l of s)
-        Number.isFinite(l.speed) && l.speed > c * Gh && n.push({
+        Number.isFinite(l.speed) && l.speed > c * Qh && n.push({
           code: "SPEED_SPIKE",
           severity: "warning",
           frameStart: l.frameStart,
@@ -8388,10 +8435,10 @@ function au({ keys: e, fps: t = 24, objects: a = [] } = {}) {
         });
   }
   for (let c = 1; c < o.length - 1; c += 1) {
-    const l = Le(o[c].camera.position, o[c - 1].camera.position), d = Le(o[c + 1].camera.position, o[c].camera.position), p = nt(l), f = nt(d);
+    const l = De(o[c].camera.position, o[c - 1].camera.position), d = De(o[c + 1].camera.position, o[c].camera.position), p = nt(l), f = nt(d);
     if (p < 1e-6 || f < 1e-6) continue;
-    const b = Math.max(-1, Math.min(1, ec(l, d) / (p * f))), m = Math.acos(b) * 180 / Math.PI;
-    m >= Xh && n.push({
+    const b = Math.max(-1, Math.min(1, ac(l, d) / (p * f))), m = Math.acos(b) * 180 / Math.PI;
+    m >= eu && n.push({
       code: "HARD_DIRECTION_CHANGE",
       severity: "notice",
       frameStart: o[c - 1].frame,
@@ -8399,12 +8446,12 @@ function au({ keys: e, fps: t = 24, objects: a = [] } = {}) {
       message: `Sharp direction change at F${o[c].frame} (${Math.round(m)}°)`
     });
   }
-  if (o.length >= Zh) {
+  if (o.length >= au) {
     const c = o.reduce((m, h) => m + h.camera.position[0], 0) / o.length, l = o.reduce((m, h) => m + h.camera.position[2], 0) / o.length, d = o[0].camera.position, p = o[o.length - 1].camera.position;
-    let f = Math.abs(sn(p, c, l) - sn(d, c, l)) % 360;
+    let f = Math.abs(nn(p, c, l) - nn(d, c, l)) % 360;
     f > 180 && (f = 360 - f);
-    const b = nt(Le(p, d));
-    f <= Yh && b > nn && n.push({
+    const b = nt(De(p, d));
+    f <= tu && b > rn && n.push({
       code: "ORBIT_NOT_CLOSED",
       severity: "notice",
       frameStart: o[0].frame,
@@ -8416,8 +8463,8 @@ function au({ keys: e, fps: t = 24, objects: a = [] } = {}) {
     for (const c of o)
       for (const l of a) {
         if (!l || !Array.isArray(l.position)) continue;
-        const d = Number.isFinite(Number(l.radius)) ? Number(l.radius) : Qh;
-        nt(Le(c.camera.position, l.position)) < d + Jh && n.push({
+        const d = Number.isFinite(Number(l.radius)) ? Number(l.radius) : ru;
+        nt(De(c.camera.position, l.position)) < d + ou && n.push({
           code: "CAMERA_NEAR_OBJECT",
           severity: "warning",
           frameStart: c.frame,
@@ -8438,7 +8485,7 @@ function ur(e, t) {
   const a = t || e.activeCameraTrack?.(), o = a?.aim_bone ?? (a?.id === e.state.active_camera_id ? e.state.aim_bone : null);
   return typeof o == "string" && o ? o : null;
 }
-function ou(e, t = hr(e)) {
+function cu(e, t = hr(e)) {
   if (!t) return [];
   const a = e.state.objects.find((o) => o.id === t);
   return !a || a.type !== "model" && a.type !== "glb" ? [] : e.webgl?.listObjectBones?.(t) || [];
@@ -8453,7 +8500,7 @@ function gs(e, t, a) {
   const l = (t || e.activeCameraTrack?.())?.target_offset || e.state.target_offset || [0, 0, 0];
   return [i[0] + (l[0] || 0), i[1] + (l[1] || 0), i[2] + (l[2] || 0)];
 }
-function ru(e, t, a) {
+function lu(e, t, a) {
   const o = t.type === "model" || t.type === "glb" ? e.webgl?.sampleModelPoint?.(t.id, null, a, e.state.fps || 24) : null;
   return o || (t.keyframes?.length ? io(t, a).position : t.position || [0, 1.5, 0]);
 }
@@ -8462,19 +8509,19 @@ function At(e, t, a, o) {
   const n = gs(e, t, o);
   return n && (a.target = n), a;
 }
-function nu(e, t) {
+function du(e, t) {
   const a = t || null;
   e.checkpoint("Change aim bone");
   const o = e.activeCameraTrack();
   o.aim_bone = a, o.id === e.state.active_camera_id && (e.state.aim_bone = a), e.setFrame(e.frame), e.serialize(), e.refreshInspector(), e.render(), e.setStatus(a ? r("Aiming at bone {bone}").replace("{bone}", a) : r("Aiming at the whole object"));
 }
-function su(e, { perFrame: t = !1 } = {}) {
+function mu(e, { perFrame: t = !1 } = {}) {
   const a = e.activeCameraTrack(), o = hr(e, a), n = ur(e, a);
   if (!o || !n) return e.bakeAimToKeyframes();
   const s = e.state.objects.find((c) => c.id === o);
   if (!s || !a.keyframes?.length) return;
   e.checkpoint(t ? "Bake aim per frame" : "Bake aim to keyframes");
-  const i = (c) => gs(e, a, c) || ru(e, s, c);
+  const i = (c) => gs(e, a, c) || lu(e, s, c);
   if (t) {
     const c = a.keyframes[0].frame, l = a.keyframes[a.keyframes.length - 1].frame, d = new Map(a.keyframes.map((p) => [p.frame, p]));
     for (let p = c; p <= l; p++) {
@@ -8486,10 +8533,10 @@ function su(e, { perFrame: t = !1 } = {}) {
     for (const c of a.keyframes) c.camera.target = [...i(c.frame)];
   a.id === e.state.active_camera_id && (e.state.keyframes = a.keyframes), e.setFrame(e.frame), e.serialize(), e.refreshKeys(), e.refreshInspector(), e.render(), e.setStatus(r("Aim baked on bone {bone} ({count} keys)").replace("{bone}", n).replace("{count}", String(a.keyframes.length)));
 }
-function iu(e) {
+function pu(e) {
   const t = e.root?.querySelector('[data-role="camera-aim-bone-row"]'), a = e.root?.querySelector('[data-role="camera-aim-bone"]');
   if (!a) return;
-  const o = ou(e);
+  const o = cu(e);
   t && (t.hidden = o.length === 0);
   const n = ur(e) || "";
   a.innerHTML = "";
@@ -8505,7 +8552,7 @@ function iu(e) {
   }
   a.value = n;
 }
-function cu(e, t, a) {
+function fu(e, t, a) {
   if (a.querySelector("input")) return;
   const o = document.createElement("input");
   o.type = "text", o.className = "oc-inline-rename", o.value = t.name || t.type, o.style.cssText = "width:100%;font:inherit;padding:0 2px;box-sizing:border-box";
@@ -8540,7 +8587,7 @@ function vs(e) {
     b.classList.toggle("active", (b.dataset.filter || "all") === a);
   const n = (b, m, h, v, u = "") => {
     const w = document.createElement("button");
-    return w.type = "button", w.className = h ? "scene-action-btn is-on" : "scene-action-btn", h && (w.style.cssText = u || `color:${oe.warning};border-color:${oe.warning};background:${oe.warningSoft}`), w.title = r(m), w.innerHTML = `<i class="pi ${b}" style="font-size:10px"></i>`, w.addEventListener("click", (g) => {
+    return w.type = "button", w.className = h ? "scene-action-btn is-on" : "scene-action-btn", h && (w.style.cssText = u || `color:${re.warning};border-color:${re.warning};background:${re.warningSoft}`), w.title = r(m), w.innerHTML = `<i class="pi ${b}" style="font-size:10px"></i>`, w.addEventListener("click", (g) => {
       g.stopPropagation(), v(g);
     }), w;
   }, s = (e.outlinerFilter || "").trim().toLowerCase(), i = (b) => !s || String(b || "").toLowerCase().includes(s), c = (b, m, h) => {
@@ -8562,26 +8609,26 @@ function vs(e) {
         const w = v.id === e.state.active_camera_id, g = v.id === e.state.playblast_camera_id, x = e.selectedEntity === "camera" && w;
         u.setAttribute("aria-selected", String(x)), u.className = `scene-item${x ? " selected" : ""}${w && !x ? " active-view" : ""}`;
         const y = document.createElement("i");
-        y.className = "pi pi-video", y.style.cssText = `color:${oe.typeCamera}`;
-        const _ = document.createElement("span");
-        if (_.className = "scene-item-label", x || w) {
+        y.className = "pi pi-video", y.style.cssText = `color:${re.typeCamera}`;
+        const $ = document.createElement("span");
+        if ($.className = "scene-item-label", x || w) {
           const M = document.createElement("span");
-          M.style.cssText = `color:var(${x ? "--oc-warn-text" : "--oc-ok-text"});font-weight:700`, M.textContent = x ? "● " : "○ ", _.appendChild(M);
+          M.style.cssText = `color:var(${x ? "--oc-warn-text" : "--oc-ok-text"});font-weight:700`, M.textContent = x ? "● " : "○ ", $.appendChild(M);
         }
-        if (_.appendChild(document.createTextNode(v.name)), g) {
+        if ($.appendChild(document.createTextNode(v.name)), g) {
           const M = document.createElement("span");
-          M.style.cssText = "color:var(--oc-warn-text)", M.title = "Playblast Output", M.textContent = " ★", _.appendChild(M);
+          M.style.cssText = "color:var(--oc-warn-text)", M.title = "Playblast Output", M.textContent = " ★", $.appendChild(M);
         }
         if (v.muted) {
           const M = document.createElement("span");
-          M.style.opacity = ".6", M.textContent = " (muted)", _.appendChild(M);
+          M.style.opacity = ".6", M.textContent = " (muted)", $.appendChild(M);
         }
         const C = document.createElement("div");
         C.className = "scene-item-actions", C.appendChild(n("pi-star", "Solo track", v.solo, () => {
           e.checkpoint("Solo track"), v.solo = !v.solo, e.serialize(), e.refreshObjects(), e.renderCameraView();
-        }, `color:${oe.warning};border-color:${oe.warning};background:${oe.warningSoft}`)), C.appendChild(n("pi-volume-off", "Mute track", v.muted, () => {
+        }, `color:${re.warning};border-color:${re.warning};background:${re.warningSoft}`)), C.appendChild(n("pi-volume-off", "Mute track", v.muted, () => {
           e.checkpoint("Mute track"), v.muted = !v.muted, e.serialize(), e.refreshObjects(), e.renderCameraView();
-        }, `color:${oe.error};border-color:${oe.error};background:${oe.errorSoft}`)), C.appendChild(n("pi-lock", "Lock track", v.locked, () => {
+        }, `color:${re.error};border-color:${re.error};background:${re.errorSoft}`)), C.appendChild(n("pi-lock", "Lock track", v.locked, () => {
           e.checkpoint("Lock track"), v.locked = !v.locked, e.serialize(), e.refreshObjects(), e.renderCameraView();
         })), (v.keyframes || []).length >= 1 && C.appendChild(n(
           "pi-arrows-alt",
@@ -8590,14 +8637,14 @@ function vs(e) {
           () => {
             e.activateCamera(v.id), e.selectCameraPath();
           }
-        )), C.appendChild(n("pi-ellipsis-v", "Camera actions", !1, (M) => e.openCameraContext(M, v.id, !1))), u.append(y, _, C), u.title = x ? r("Currently selected for editing") : g ? r("Active playblast camera") : r("Click to select & activate this camera");
-        const T = () => {
+        )), C.appendChild(n("pi-ellipsis-v", "Camera actions", !1, (M) => e.openCameraContext(M, v.id, !1))), u.append(y, $, C), u.title = x ? r("Currently selected for editing") : g ? r("Active playblast camera") : r("Click to select & activate this camera");
+        const E = () => {
           e.finishCameraEdit(), e.selectedEntity = "camera", e.selectedObjectId = null, e.editingKeyFrame = null, e.activateCamera(v.id), e.refreshObjects(), e.refreshKeys(), e.refreshInspector(), e.render(), e.setStatus(r("Camera: {value1}", { value1: v.name }));
         };
         u.addEventListener("contextmenu", (M) => {
           M.preventDefault(), M.stopPropagation(), e.openCameraContext(M, v.id, !1);
         }), u.addEventListener("keydown", (M) => {
-          (M.key === "Enter" || M.key === " ") && (M.preventDefault(), T());
+          (M.key === "Enter" || M.key === " ") && (M.preventDefault(), E());
         }), t.appendChild(u);
       }
   }
@@ -8605,93 +8652,93 @@ function vs(e) {
     const b = new Map(e.state.objects.map((y) => [y.id, y])), m = /* @__PURE__ */ new Map(), h = [];
     for (const y of e.state.objects)
       y.parent_id && b.has(y.parent_id) ? (m.has(y.parent_id) || m.set(y.parent_id, []), m.get(y.parent_id).push(y)) : h.push(y);
-    const v = [], u = (y, _) => {
-      v.push({ object: y, level: _ });
+    const v = [], u = (y, $) => {
+      v.push({ object: y, level: $ });
       const C = m.get(y.id) || [];
-      for (const T of C) u(T, _ + 1);
+      for (const E of C) u(E, $ + 1);
     };
     for (const y of h) u(y, 0);
     const w = v.filter(({ object: y }) => {
-      const _ = [y.name, y.type, ...y.tags || [], y.asset_kind, y.asset_id].filter(Boolean).join(" ");
-      return !(!i(_) || a === "lights" && !l(y.type) || a === "objects" && l(y.type) || a === "hidden" && y.enabled !== !1);
+      const $ = [y.name, y.type, ...y.tags || [], y.asset_kind, y.asset_id].filter(Boolean).join(" ");
+      return !(!i($) || a === "lights" && !l(y.type) || a === "objects" && l(y.type) || a === "hidden" && y.enabled !== !1);
     }), { header: g, isCollapsed: x } = c(a === "lights" ? r("Lights") : r("Objects"), w.length, "objects");
     if (t.appendChild(g), !x)
-      for (const { object: y, level: _ } of w) {
+      for (const { object: y, level: $ } of w) {
         const C = document.createElement("div");
         C.role = "button", C.tabIndex = 0, C.dataset.objectId = y.id;
-        const T = e.selectedEntity === "object" && (y.id === e.selectedObjectId || e.selectedObjectIds?.has?.(y.id)), M = e.selectedEntity === "object" && y.id === e.selectedObjectId;
-        C.setAttribute("aria-selected", String(T)), C.className = `scene-item${T ? " selected" : ""}${M ? " primary" : ""}${_ > 0 && !s ? " scene-item-child" : ""}`, _ > 0 && !s && (C.style.paddingLeft = `${_ * 16 + 6}px`);
-        const L = y.type === "card" ? { icon: "pi-image", color: oe.typeReferenceCard } : y.type === "model" || y.type === "glb" ? { icon: "pi-box", color: oe.typePointCloud } : y.type === "ground" ? { icon: "pi-minus", color: oe.typeGroundPlane } : y.type === "sun_light" ? { icon: "pi-sun", color: oe.typeLight } : y.type === "point_light" ? { icon: "pi-bolt", color: oe.typeLight } : y.type === "spot_light" ? { icon: "pi-compass", color: oe.typeLight } : y.type === "human" ? { icon: "pi-user", color: oe.success } : y.type === "cube" ? { icon: "pi-stop", color: oe.typeGeometry } : y.type === "sphere" ? { icon: "pi-circle", color: oe.typeGeometry } : y.type === "cylinder" ? { icon: "pi-database", color: oe.typeGeometry } : y.type === "torus" ? { icon: "pi-circle", color: oe.typeGeometry } : y.type === "pyramid" ? { icon: "pi-play", color: oe.typeGeometry } : { icon: "pi-plus", color: oe.typeGeometry }, D = y.enabled !== !1, A = !!y.load_error, P = document.createElement("i");
-        P.className = `pi ${A ? "pi-exclamation-triangle" : L.icon}`, P.style.cssText = A ? "color:var(--oc-danger-text)" : D ? `color:${L.color}` : "opacity:.4";
+        const E = e.selectedEntity === "object" && (y.id === e.selectedObjectId || e.selectedObjectIds?.has?.(y.id)), M = e.selectedEntity === "object" && y.id === e.selectedObjectId;
+        C.setAttribute("aria-selected", String(E)), C.className = `scene-item${E ? " selected" : ""}${M ? " primary" : ""}${$ > 0 && !s ? " scene-item-child" : ""}`, $ > 0 && !s && (C.style.paddingLeft = `${$ * 16 + 6}px`);
+        const O = y.type === "card" ? { icon: "pi-image", color: re.typeReferenceCard } : y.type === "model" || y.type === "glb" ? { icon: "pi-box", color: re.typePointCloud } : y.type === "ground" ? { icon: "pi-minus", color: re.typeGroundPlane } : y.type === "sun_light" ? { icon: "pi-sun", color: re.typeLight } : y.type === "point_light" ? { icon: "pi-bolt", color: re.typeLight } : y.type === "spot_light" ? { icon: "pi-compass", color: re.typeLight } : y.type === "human" ? { icon: "pi-user", color: re.success } : y.type === "cube" ? { icon: "pi-stop", color: re.typeGeometry } : y.type === "sphere" ? { icon: "pi-circle", color: re.typeGeometry } : y.type === "cylinder" ? { icon: "pi-database", color: re.typeGeometry } : y.type === "torus" ? { icon: "pi-circle", color: re.typeGeometry } : y.type === "pyramid" ? { icon: "pi-play", color: re.typeGeometry } : { icon: "pi-plus", color: re.typeGeometry }, N = y.enabled !== !1, T = !!y.load_error, I = document.createElement("i");
+        I.className = `pi ${T ? "pi-exclamation-triangle" : O.icon}`, I.style.cssText = T ? "color:var(--oc-danger-text)" : N ? `color:${O.color}` : "opacity:.4";
         const S = document.createElement("span");
         S.className = "scene-item-label";
-        const E = document.createElement("span");
-        E.style.cssText = A ? `color:${oe.error}` : D ? "" : "opacity:.5;text-decoration:line-through", E.textContent = y.name || y.type, E.title = r("Double-click to rename"), E.addEventListener("dblclick", (I) => {
-          I.preventDefault(), I.stopPropagation(), cu(e, y, E);
-        }), S.appendChild(E);
-        const K = Array.isArray(y.tags) ? y.tags : [];
-        if (K.length) {
-          const I = document.createElement("span");
-          I.className = "scene-item-tags";
-          for (const U of K.slice(0, 2)) {
-            const $ = document.createElement("span");
-            $.className = "scene-item-tag", $.textContent = U, I.appendChild($);
+        const _ = document.createElement("span");
+        _.style.cssText = T ? `color:${re.error}` : N ? "" : "opacity:.5;text-decoration:line-through", _.textContent = y.name || y.type, _.title = r("Double-click to rename"), _.addEventListener("dblclick", (P) => {
+          P.preventDefault(), P.stopPropagation(), fu(e, y, _);
+        }), S.appendChild(_);
+        const D = Array.isArray(y.tags) ? y.tags : [];
+        if (D.length) {
+          const P = document.createElement("span");
+          P.className = "scene-item-tags";
+          for (const U of D.slice(0, 2)) {
+            const L = document.createElement("span");
+            L.className = "scene-item-tag", L.textContent = U, P.appendChild(L);
           }
-          if (K.length > 2) {
+          if (D.length > 2) {
             const U = document.createElement("span");
-            U.className = "scene-item-tag scene-item-tag-more", U.textContent = `+${K.length - 2}`, I.appendChild(U);
+            U.className = "scene-item-tag scene-item-tag-more", U.textContent = `+${D.length - 2}`, P.appendChild(U);
           }
-          S.appendChild(I);
+          S.appendChild(P);
         }
-        if (A) {
-          const I = document.createElement("span");
-          I.style.cssText = "color:var(--oc-danger-text);font-weight:700", I.textContent = " [Format!]", S.appendChild(I);
+        if (T) {
+          const P = document.createElement("span");
+          P.style.cssText = "color:var(--oc-danger-text);font-weight:700", P.textContent = " [Format!]", S.appendChild(P);
         }
-        const W = document.createElement("div");
-        W.className = "scene-item-actions", W.appendChild(n(D ? "pi-eye" : "pi-eye-slash", D ? "Hide object (Alt+Click to Isolate)" : "Show object (Alt+Click to Isolate)", !D, (I) => {
-          if (I?.altKey) {
+        const V = document.createElement("div");
+        V.className = "scene-item-actions", V.appendChild(n(N ? "pi-eye" : "pi-eye-slash", N ? "Hide object (Alt+Click to Isolate)" : "Show object (Alt+Click to Isolate)", !N, (P) => {
+          if (P?.altKey) {
             if (e.checkpoint("Isolate object"), e._isolatedObjectId === y.id) {
               e._isolatedObjectId = null;
-              const $ = e._isolationSnapshot;
-              for (const V of e.state.objects)
-                V.enabled = $ && Object.prototype.hasOwnProperty.call($, V.id) ? $[V.id] : !0;
+              const L = e._isolationSnapshot;
+              for (const A of e.state.objects)
+                A.enabled = L && Object.prototype.hasOwnProperty.call(L, A.id) ? L[A.id] : !0;
               e._isolationSnapshot = null, e.setStatus?.(r("Isolation cleared"));
             } else {
-              e._isolationSnapshot || (e._isolationSnapshot = Object.fromEntries(e.state.objects.map(($) => [$.id, $.enabled !== !1]))), e._isolatedObjectId = y.id;
-              for (const $ of e.state.objects) $.enabled = $.id === y.id;
+              e._isolationSnapshot || (e._isolationSnapshot = Object.fromEntries(e.state.objects.map((L) => [L.id, L.enabled !== !1]))), e._isolatedObjectId = y.id;
+              for (const L of e.state.objects) L.enabled = L.id === y.id;
               e.setStatus?.(r("Isolated: {name}").replace("{name}", y.name || y.type));
             }
             e.serialize(), e.refreshObjects(), e.requestRender?.();
           } else
             e.toggleObject(y.id);
-        }, `color:${oe.error};opacity:.7`)), W.appendChild(n(y.locked ? "pi-lock" : "pi-lock-open", "Lock object", y.locked, () => sr(e, y))), W.appendChild(n("pi-copy", "Duplicate object", !1, () => e.duplicateObject?.(y.id))), y.id !== "subject" && W.appendChild(n("pi-trash", "Delete object", !1, () => e.deleteObject?.(y.id))), W.appendChild(n("pi-ellipsis-v", "Object actions", !1, (I) => e.openObjectContext(I, y.id))), C.append(P, S, W), C.title = r("Click to select · Double-click to toggle visibility · Right-click for actions");
-        const R = (I = {}) => {
-          if (I.altKey && y.id !== "subject") return void e.deleteObject(y.id);
-          if (e.finishCameraEdit(), e.selectedEntity = "object", e.selectedObjectIds ||= /* @__PURE__ */ new Set(), I.ctrlKey || I.metaKey)
+        }, `color:${re.error};opacity:.7`)), V.appendChild(n(y.locked ? "pi-lock" : "pi-lock-open", "Lock object", y.locked, () => sr(e, y))), V.appendChild(n("pi-copy", "Duplicate object", !1, () => e.duplicateObject?.(y.id))), y.id !== "subject" && V.appendChild(n("pi-trash", "Delete object", !1, () => e.deleteObject?.(y.id))), V.appendChild(n("pi-ellipsis-v", "Object actions", !1, (P) => e.openObjectContext(P, y.id))), C.append(I, S, V), C.title = r("Click to select · Double-click to toggle visibility · Right-click for actions");
+        const R = (P = {}) => {
+          if (P.altKey && y.id !== "subject") return void e.deleteObject(y.id);
+          if (e.finishCameraEdit(), e.selectedEntity = "object", e.selectedObjectIds ||= /* @__PURE__ */ new Set(), P.ctrlKey || P.metaKey)
             e.selectedObjectIds.has(y.id) ? e.selectedObjectIds.delete(y.id) : e.selectedObjectIds.add(y.id), e.outlinerAnchorId = y.id;
-          else if (I.shiftKey && e.outlinerAnchorId && e.state.objects.some(($) => $.id === e.outlinerAnchorId)) {
-            const $ = e.state.objects.map((J) => J.id), V = $.indexOf(e.outlinerAnchorId), H = $.indexOf(y.id);
-            e.selectedObjectIds = new Set($.slice(Math.min(V, H), Math.max(V, H) + 1));
+          else if (P.shiftKey && e.outlinerAnchorId && e.state.objects.some((L) => L.id === e.outlinerAnchorId)) {
+            const L = e.state.objects.map((ae) => ae.id), A = L.indexOf(e.outlinerAnchorId), H = L.indexOf(y.id);
+            e.selectedObjectIds = new Set(L.slice(Math.min(A, H), Math.max(A, H) + 1));
           } else
             e.selectedObjectIds = /* @__PURE__ */ new Set([y.id]), e.outlinerAnchorId = y.id;
-          e.selectedObjectId = e.selectedObjectIds.has(y.id) ? y.id : [...e.selectedObjectIds].at(-1) || null, e.selectedEntity = e.selectedObjectIds.size ? "object" : "camera", e.selectedKeyFrame = e.selectedObjectId ? y.keyframes?.find(($) => $.frame === e.frame)?.frame ?? null : null, e.editingKeyFrame = null;
-          for (const $ of t.querySelectorAll(".scene-item")) {
-            const V = !!($.dataset.objectId && e.selectedObjectIds.has($.dataset.objectId)), H = !!($.dataset.objectId && $.dataset.objectId === e.selectedObjectId);
-            $.classList.toggle("selected", V), $.classList.toggle("primary", H), $.dataset.objectId && $.setAttribute("aria-selected", String(V));
+          e.selectedObjectId = e.selectedObjectIds.has(y.id) ? y.id : [...e.selectedObjectIds].at(-1) || null, e.selectedEntity = e.selectedObjectIds.size ? "object" : "camera", e.selectedKeyFrame = e.selectedObjectId ? y.keyframes?.find((L) => L.frame === e.frame)?.frame ?? null : null, e.editingKeyFrame = null;
+          for (const L of t.querySelectorAll(".scene-item")) {
+            const A = !!(L.dataset.objectId && e.selectedObjectIds.has(L.dataset.objectId)), H = !!(L.dataset.objectId && L.dataset.objectId === e.selectedObjectId);
+            L.classList.toggle("selected", A), L.classList.toggle("primary", H), L.dataset.objectId && L.setAttribute("aria-selected", String(A));
           }
           const U = e.root.querySelector('[data-role="outliner-batch-bar"]');
           if (U) {
-            const $ = e.selectedObjectIds?.size || 0;
-            U.hidden = $ < 2;
-            const V = U.querySelector('[data-role="batch-count"]');
-            V && (V.textContent = `${$} ${r("selected")}`);
+            const L = e.selectedObjectIds?.size || 0;
+            U.hidden = L < 2;
+            const A = U.querySelector('[data-role="batch-count"]');
+            A && (A.textContent = `${L} ${r("selected")}`);
           }
           e.refreshKeys(), e.refreshInspector(), e.render(), e.setStatus(r("Selected: {value1}", { value1: y.name || y.type }));
         };
-        C.addEventListener("dblclick", () => e.toggleObject(y.id)), C.addEventListener("contextmenu", (I) => {
-          I.preventDefault(), I.stopPropagation(), e.openObjectContext(I, y.id);
-        }), C.addEventListener("keydown", (I) => {
-          (I.key === "Enter" || I.key === " ") && (I.preventDefault(), R(I));
+        C.addEventListener("dblclick", () => e.toggleObject(y.id)), C.addEventListener("contextmenu", (P) => {
+          P.preventDefault(), P.stopPropagation(), e.openObjectContext(P, y.id);
+        }), C.addEventListener("keydown", (P) => {
+          (P.key === "Enter" || P.key === " ") && (P.preventDefault(), R(P));
         }), t.appendChild(C);
       }
   }
@@ -8704,14 +8751,14 @@ function vs(e) {
   }
   e.refreshInspector();
 }
-function Mo(e, t, a, o) {
+function Eo(e, t, a, o) {
   e && document.activeElement !== e && (e.__omnicamOptionSig !== t && (e.__omnicamOptionSig = t, e.replaceChildren(...a())), e.value = o);
 }
-function Et(e, t) {
+function Mt(e, t) {
   const a = document.createElement("option");
   return a.value = e, a.textContent = t, a;
 }
-function lu(e, t) {
+function hu(e, t) {
   e.checkpoint("Create object");
   const a = `${t}_${Date.now().toString(36)}`, o = t === "ground", n = t === "human", s = t === "card", i = t === "cylinder", c = t === "torus", l = t === "pyramid", d = t === "sun_light", p = t === "point_light", f = t === "spot_light";
   let b;
@@ -8720,7 +8767,7 @@ function lu(e, t) {
   o ? m = [12, 0.1, 12] : n ? m = [0.7, 1.8, 0.4] : s ? m = [2, 3] : m = [1.5, 1.5, 1.5];
   let h = [0, 0, 0], v = [0, 0, 0], u = "#8c929b", w, g, x, y;
   d ? (h = [5, 8.5, 4], v = [-55, 35, 0], u = "#fff6ec", w = 2.2, g = !0) : p ? (h = [0, 3, 0], u = "#ffffff", w = 2, g = !1) : f && (h = [0, 4, 0], v = [-60, 0, 0], u = "#ffffff", w = 3, x = 45, y = 0.25, g = !0);
-  const _ = {
+  const $ = {
     id: a,
     type: t,
     name: b,
@@ -8736,9 +8783,9 @@ function lu(e, t) {
     keyframes: [],
     enabled: !0
   };
-  e.state.objects.push(_), e.selectedEntity = "object", e.selectedObjectId = a, e.selectedObjectIds = /* @__PURE__ */ new Set([a]), e.selectedKeyFrame = null, e.serialize(), e.refreshObjects(), e.refreshKeys(), e.render();
+  e.state.objects.push($), e.selectedEntity = "object", e.selectedObjectId = a, e.selectedObjectIds = /* @__PURE__ */ new Set([a]), e.selectedKeyFrame = null, e.serialize(), e.refreshObjects(), e.refreshKeys(), e.render();
 }
-async function du(e, t) {
+async function uu(e, t) {
   const a = e.state.objects.find((n) => n.id === t);
   if (!a) return;
   const o = (await zt(e, r("Rename object"), r("Object name"), a.name || a.type))?.trim();
@@ -8751,7 +8798,7 @@ function ys(e, t) {
   const o = JSON.parse(JSON.stringify(a));
   o.id = `${a.type}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`, o.name = `${a.name || a.type} Copy`, o.position = je(o.position || [0, 0, 0], [0.35, 0, 0.35]), (o.type === "model" || o.type === "glb") && e.modelUrlsById.has(a.id) ? e.modelUrlsById.set(o.id, e.modelUrlsById.get(a.id)) : o.type === "card" && e.cardMediaById.has(a.id) && Qe(e, o.id, e.cardMediaById.get(a.id), !1, o.asset || e.cardMediaAssetById?.get?.(a.id) || ""), e.state.objects.push(o), e.selectedEntity = "object", e.selectedObjectId = o.id, e.selectedObjectIds = /* @__PURE__ */ new Set([o.id]), e.serialize(), e.refreshObjects(), e.refreshKeys(), e.render(), e.setStatus(r("{value1} added", { value1: o.name }));
 }
-function mu(e, t) {
+function bu(e, t) {
   const a = e.state.objects.find((o) => o.id === t);
   a && (e.checkpoint(a.enabled === !1 ? "Show object" : "Hide object"), a.enabled = a.enabled === !1, e.serialize(), e.refreshObjects(), e.render(), e.setStatus(r("{value1} {value2}", { value1: a.name || a.type, value2: a.enabled ? "shown" : "hidden" })));
 }
@@ -8764,7 +8811,7 @@ async function xs(e, t) {
     e.state.objects = e.state.objects.filter((o) => o.id !== t), e.selectedObjectIds?.delete(t), e.removeObjectResources(t), e.selectedObjectId === t && (e.selectedEntity = "camera", e.selectedObjectId = null, e.selectedKeyFrame = e.state.keyframes.find((o) => o.frame === e.frame)?.frame ?? null), e.serialize(), e.refreshObjects(), e.refreshKeys(), e.render(), e.setStatus(r("{value1} deleted", { value1: a.name || a.type }));
   }
 }
-async function pu(e) {
+async function gu(e) {
   const t = [...e.selectedObjectIds?.size ? e.selectedObjectIds : [e.selectedObjectId]].filter((n) => n && n !== "subject" && e.state.objects.some((s) => s.id === n));
   if (!t.length) {
     e.selectedObjectId === "subject" && e.setStatus(r("The subject card cannot be deleted"));
@@ -8780,7 +8827,7 @@ async function pu(e) {
   for (const n of t) e.removeObjectResources(n);
   e.selectedObjectIds?.clear?.(), e.selectedObjectId = null, e.selectedEntity = "camera", e.selectedKeyFrame = e.state.keyframes.find((n) => n.frame === e.frame)?.frame ?? null, e.serialize(), e.refreshObjects(), e.refreshKeys(), e.render(), e.setStatus(r("{count} objects deleted").replace("{count}", String(t.length)));
 }
-function fu(e) {
+function vu(e) {
   e.checkpoint("Create media card");
   const t = `card_${Date.now().toString(36)}`;
   e.state.objects.push({
@@ -8799,7 +8846,7 @@ function fu(e) {
 function Ot(e) {
   return e.selectedEntity === "object" && e.state.objects.find((t) => t.id === e.selectedObjectId) || null;
 }
-function cn(e, t) {
+function sn(e, t) {
   const a = e('[data-role="curve-group"]');
   if (a)
     for (const o of a.options) {
@@ -8807,36 +8854,36 @@ function cn(e, t) {
       n && (o.textContent = n);
     }
 }
-function hu(e) {
+function yu(e) {
   const t = Ot(e), a = e.root.querySelector('[data-role="object-panel"]');
   a && (a.hidden = !t);
-  const o = (P) => e.root.querySelector(P), n = e.activeCameraTrack();
-  for (const P of e.root.querySelectorAll('[data-role="camera-target-object"]')) {
-    const S = n.target_object_id || e.state.target_object_id || "", E = `T${Sr()}${e.state.objects.map((K) => `${K.id}\0${K.name || K.type}`).join("|")}`;
-    Mo(P, E, () => [
-      Et("", r("Manual Target (No Tracking)")),
-      ...e.state.objects.map((K) => Et(K.id, `${r("Track:")} ${K.name || K.type}`))
+  const o = (I) => e.root.querySelector(I), n = e.activeCameraTrack();
+  for (const I of e.root.querySelectorAll('[data-role="camera-target-object"]')) {
+    const S = n.target_object_id || e.state.target_object_id || "", _ = `T${kr()}${e.state.objects.map((D) => `${D.id}\0${D.name || D.type}`).join("|")}`;
+    Eo(I, _, () => [
+      Mt("", r("Manual Target (No Tracking)")),
+      ...e.state.objects.map((D) => Mt(D.id, `${r("Track:")} ${D.name || D.type}`))
     ], S);
   }
-  iu(e);
+  pu(e);
   const s = [...e.camera.position, ...e.camera.target, e.camera.fov, e.camera.roll || 0, e.camera.near, e.camera.far, ...Zo(e.camera)];
-  ["camera-px", "camera-py", "camera-pz", "camera-tx", "camera-ty", "camera-tz", "camera-fov", "camera-roll", "camera-near", "camera-far", "camera-rx", "camera-ry", "camera-rz"].forEach((P, S) => {
-    for (const E of e.root.querySelectorAll(`[data-role="${P}"]`))
-      document.activeElement !== E && (E.value = String(Math.round(s[S] * 1e4) / 1e4));
+  ["camera-px", "camera-py", "camera-pz", "camera-tx", "camera-ty", "camera-tz", "camera-fov", "camera-roll", "camera-near", "camera-far", "camera-rx", "camera-ry", "camera-rz"].forEach((I, S) => {
+    for (const _ of e.root.querySelectorAll(`[data-role="${I}"]`))
+      document.activeElement !== _ && (_.value = String(Math.round(s[S] * 1e4) / 1e4));
   });
-  for (const P of e.root.querySelectorAll('[data-role="camera-type"]'))
-    document.activeElement !== P && (P.value = e.camera.camera_type || "perspective");
-  for (const P of e.root.querySelectorAll('[data-role="speed"]'))
-    document.activeElement !== P && (P.value = String(e.cameraSpeed || 1));
-  for (const P of e.root.querySelectorAll('[data-role="active-camera-select"]'))
-    document.activeElement !== P && (P.value = e.state.active_camera_id);
-  for (const P of e.root.querySelectorAll('[data-role="camera-color"]'))
-    document.activeElement !== P && (P.value = n?.color || "#4aa3ef");
+  for (const I of e.root.querySelectorAll('[data-role="camera-type"]'))
+    document.activeElement !== I && (I.value = e.camera.camera_type || "perspective");
+  for (const I of e.root.querySelectorAll('[data-role="speed"]'))
+    document.activeElement !== I && (I.value = String(e.cameraSpeed || 1));
+  for (const I of e.root.querySelectorAll('[data-role="active-camera-select"]'))
+    document.activeElement !== I && (I.value = e.state.active_camera_id);
+  for (const I of e.root.querySelectorAll('[data-role="camera-color"]'))
+    document.activeElement !== I && (I.value = n?.color || "#4aa3ef");
   if (!t) {
-    const P = o('[data-role="object-recon-badge"]');
-    P && (P.hidden = !0);
+    const I = o('[data-role="object-recon-badge"]');
+    I && (I.hidden = !0);
     const S = o('[data-role="selected-name"]');
-    S && (S.textContent = `${n.name} · F${e.frame}`), cn(o, {
+    S && (S.textContent = `${n.name} · F${e.frame}`), sn(o, {
       camera: r("Camera (Position, Focal, Roll)"),
       position: r("Position XYZ"),
       target: r("Target XYZ"),
@@ -8846,22 +8893,22 @@ function hu(e) {
   }
   const i = o('[data-role="object-recon-badge"]');
   if (i) {
-    const P = Zp(t);
-    if (P) {
+    const I = af(t);
+    if (I) {
       i.hidden = !1;
-      const S = P.semantic ? `${P.semantic} · ` : "";
-      i.textContent = `${S}${P.label} (${Math.round(P.confidence * 100)}%)`, i.title = P.title, i.className = `oc-recon-badge oc-badge-${P.band}`;
+      const S = I.semantic ? `${I.semantic} · ` : "";
+      i.textContent = `${S}${I.label} (${Math.round(I.confidence * 100)}%)`, i.title = I.title, i.className = `oc-recon-badge oc-badge-${I.band}`;
     } else
       i.hidden = !0;
   }
   const c = o('[data-role="object-lock-toggle"]');
   if (c) {
     c.classList.toggle("locked", !!t.locked), c.title = t.locked ? r("Unlock object") : r("Lock object");
-    const P = c.querySelector("i");
-    P && (P.className = `pi ${t.locked ? "pi-lock" : "pi-lock-open"}`);
+    const I = c.querySelector("i");
+    I && (I.className = `pi ${t.locked ? "pi-lock" : "pi-lock-open"}`);
   }
   const l = t.position || [0, 0, 0], d = o('[data-role="selected-name"]');
-  d && (d.textContent = t.name || t.type), cn(o, {
+  d && (d.textContent = t.name || t.type), sn(o, {
     camera: r("Position XYZ"),
     position: r("Position XYZ"),
     target: r("Rotation XYZ"),
@@ -8878,29 +8925,29 @@ function hu(e) {
     "object-sy": f[1] ?? 1,
     "object-sz": f[2] ?? 1
   };
-  for (const [P, S] of Object.entries(b))
-    for (const E of e.root.querySelectorAll(`[data-role="${P}"]`))
-      document.activeElement !== E && (E.value = String(Math.round(S * 1e4) / 1e4));
-  for (const P of e.root.querySelectorAll('[data-role="object-material"]'))
-    document.activeElement !== P && (P.value = t.material_mode || "textured");
-  for (const P of e.root.querySelectorAll('[data-role="object-color"]'))
-    document.activeElement !== P && (P.value = t.color || "#8c929b");
-  for (const P of e.root.querySelectorAll('[data-role="object-light-color"]'))
-    document.activeElement !== P && (P.value = t.color || "#ffffff");
-  for (const P of e.root.querySelectorAll("[data-transform-mode]")) P.classList.toggle("active", P.dataset.transformMode === (e.state.gizmo_mode || "translate"));
+  for (const [I, S] of Object.entries(b))
+    for (const _ of e.root.querySelectorAll(`[data-role="${I}"]`))
+      document.activeElement !== _ && (_.value = String(Math.round(S * 1e4) / 1e4));
+  for (const I of e.root.querySelectorAll('[data-role="object-material"]'))
+    document.activeElement !== I && (I.value = t.material_mode || "textured");
+  for (const I of e.root.querySelectorAll('[data-role="object-color"]'))
+    document.activeElement !== I && (I.value = t.color || "#8c929b");
+  for (const I of e.root.querySelectorAll('[data-role="object-light-color"]'))
+    document.activeElement !== I && (I.value = t.color || "#ffffff");
+  for (const I of e.root.querySelectorAll("[data-transform-mode]")) I.classList.toggle("active", I.dataset.transformMode === (e.state.gizmo_mode || "translate"));
   const m = o('[data-role="animation-row"]'), h = o('[data-role="animation-select"]'), v = o('[data-role="object-parent"]');
   if (v) {
-    const P = t.id, S = /* @__PURE__ */ new Set([P]);
-    let E = !0;
-    for (; E; ) {
-      E = !1;
+    const I = t.id, S = /* @__PURE__ */ new Set([I]);
+    let _ = !0;
+    for (; _; ) {
+      _ = !1;
       for (const R of e.state.objects)
-        !S.has(R.id) && R.parent_id && S.has(R.parent_id) && (S.add(R.id), E = !0);
+        !S.has(R.id) && R.parent_id && S.has(R.parent_id) && (S.add(R.id), _ = !0);
     }
-    const K = e.state.objects.filter((R) => !S.has(R.id)), W = `P${Sr()}${P}${K.map((R) => `${R.id} ${R.name || R.type}`).join("|")}`;
-    Mo(v, W, () => [
-      Et("", r("No parent")),
-      ...K.map((R) => Et(R.id, R.name || R.type))
+    const D = e.state.objects.filter((R) => !S.has(R.id)), V = `P${kr()}${I}${D.map((R) => `${R.id} ${R.name || R.type}`).join("|")}`;
+    Eo(v, V, () => [
+      Mt("", r("No parent")),
+      ...D.map((R) => Mt(R.id, R.name || R.type))
     ], t.parent_id || "");
   }
   const u = ["sun_light", "point_light", "spot_light"].includes(t.type), w = t.type === "spot_light", g = o('[data-role="light-props-row"]');
@@ -8909,35 +8956,35 @@ function hu(e) {
   x && (x.hidden = !w);
   const y = o('[data-role="material-row"]');
   y && (y.hidden = u);
-  const _ = o('[data-role="scale-row"]');
-  _ && (_.hidden = u);
+  const $ = o('[data-role="scale-row"]');
+  $ && ($.hidden = u);
   const C = o('[data-role="rotation-row"]');
   if (C && (C.hidden = t.type === "point_light"), u) {
-    const P = o('[data-role="object-intensity"]');
-    P && document.activeElement !== P && (P.value = String(t.intensity ?? (t.type === "sun_light" ? 2.2 : t.type === "spot_light" ? 3 : 2)));
+    const I = o('[data-role="object-intensity"]');
+    I && document.activeElement !== I && (I.value = String(t.intensity ?? (t.type === "sun_light" ? 2.2 : t.type === "spot_light" ? 3 : 2)));
     const S = o('[data-role="object-cast-shadow"]');
     if (S && (S.checked = t.cast_shadow !== !1), w) {
-      const E = o('[data-role="object-cone-angle"]');
-      E && document.activeElement !== E && (E.value = String(t.cone_angle ?? 45));
-      const K = o('[data-role="object-penumbra"]');
-      K && document.activeElement !== K && (K.value = String(t.penumbra ?? 0.25));
+      const _ = o('[data-role="object-cone-angle"]');
+      _ && document.activeElement !== _ && (_.value = String(t.cone_angle ?? 45));
+      const D = o('[data-role="object-penumbra"]');
+      D && document.activeElement !== D && (D.value = String(t.penumbra ?? 0.25));
     }
   }
-  const T = e.modelInfoById.get(t.id);
-  if (m && (m.hidden = !T?.animations), h) {
-    const P = T?.animationNames || [];
-    Mo(h, `A${P.join("|")}`, () => P.map((S, E) => Et(String(E), S)), String(t.animation_index || 0));
+  const E = e.modelInfoById.get(t.id);
+  if (m && (m.hidden = !E?.animations), h) {
+    const I = E?.animationNames || [];
+    Eo(h, `A${I.join("|")}`, () => I.map((S, _) => Mt(String(_), S)), String(t.animation_index || 0));
   }
   const M = o('[data-role="object-tags"]');
   M && document.activeElement !== M && (M.value = (t.tags || []).join(", "));
-  const L = o('[data-role="object-annotation"]');
-  L && document.activeElement !== L && (L.value = t.annotation?.text || "");
-  const D = o('[data-role="object-annotation-color"]');
-  D && document.activeElement !== D && (D.value = t.annotation?.color || "#8d7ee8");
-  const A = o('[data-role="object-annotation-anchor"]');
-  A && document.activeElement !== A && (A.value = t.annotation?.anchor || "top"), e.rigMapper?.sync(), e.poseEditor?.sync(), e.motionEditor?.sync();
+  const O = o('[data-role="object-annotation"]');
+  O && document.activeElement !== O && (O.value = t.annotation?.text || "");
+  const N = o('[data-role="object-annotation-color"]');
+  N && document.activeElement !== N && (N.value = t.annotation?.color || "#8d7ee8");
+  const T = o('[data-role="object-annotation-anchor"]');
+  T && document.activeElement !== T && (T.value = t.annotation?.anchor || "top"), e.rigMapper?.sync(), e.poseEditor?.sync(), e.motionEditor?.sync();
 }
-function uu(e) {
+function xu(e) {
   const t = Ot(e);
   if (!t) return;
   if (t.locked) {
@@ -8976,7 +9023,7 @@ function ws(e, t) {
   );
   return e.state.auto_key ? (a || (a = { frame: e.frame, transform: qe(t), interpolation: e.root.querySelector('[data-role="interp"]')?.value || "ease" }, t.keyframes.push(a), t.keyframes.sort((o, n) => o.frame - n.frame), e.refreshKeys()), e.selectedKeyFrame = a.frame, e.editingKeyFrame = a.frame, e.updateKeyVisualState()) : a && (e.selectedKeyFrame = a.frame, e.updateKeyVisualState()), a;
 }
-function bu(e, t) {
+function wu(e, t) {
   const a = ws(e, t);
   a && (a.transform = qe(t)), e.scheduleSerialize(), e.refreshKeyEditor(), e.updateKeyVisualState(), e.drawCurveEditor();
 }
@@ -8987,13 +9034,13 @@ function ks(e) {
       document.activeElement !== n && (n.value = String(Math.round(t[o] * 1e4) / 1e4));
   });
 }
-function gu(e) {
+function ku(e) {
   ["camera-tx", "camera-ty", "camera-tz"].forEach((t, a) => {
     for (const o of e.root.querySelectorAll(`[data-role="${t}"]`))
       document.activeElement !== o && (o.value = String(Math.round(e.camera.target[a] * 1e4) / 1e4));
   });
 }
-function vu(e) {
+function Su(e) {
   const t = globalThis.performance?.now?.() ?? Date.now();
   (!Number.isFinite(e.lastCameraHudEditAt) || t - e.lastCameraHudEditAt > 300) && e.checkpoint("Edit camera"), e.lastCameraHudEditAt = t;
   const a = (s, i) => {
@@ -9006,9 +9053,9 @@ function vu(e) {
     a("camera-ry", o[1]),
     G(a("camera-rz", o[2]), -180, 180)
   ];
-  e.beginCameraEdit(), tc(e.camera, n), e.commitCameraEdit(), e.finishCameraEdit(), ks(e), gu(e), e.render();
+  e.beginCameraEdit(), oc(e.camera, n), e.commitCameraEdit(), e.finishCameraEdit(), ks(e), ku(e), e.render();
 }
-function yu(e) {
+function ju(e) {
   const t = globalThis.performance?.now?.() ?? Date.now();
   (!Number.isFinite(e.lastCameraHudEditAt) || t - e.lastCameraHudEditAt > 300) && e.checkpoint("Edit camera"), e.lastCameraHudEditAt = t;
   const a = (o, n) => {
@@ -9019,21 +9066,21 @@ function yu(e) {
   };
   e.camera.position = [a("camera-px", e.camera.position[0]), a("camera-py", e.camera.position[1]), a("camera-pz", e.camera.position[2])], e.camera.target = [a("camera-tx", e.camera.target[0]), a("camera-ty", e.camera.target[1]), a("camera-tz", e.camera.target[2])], e.camera.fov = G(a("camera-fov", e.camera.fov), 5, 150), e.camera.roll = G(a("camera-roll", e.camera.roll || 0), -180, 180), e.camera.near = Math.max(1e-4, a("camera-near", e.camera.near)), e.camera.far = Math.max(e.camera.near + 1e-4, a("camera-far", e.camera.far)), e.beginCameraEdit(), e.commitCameraEdit(), e.finishCameraEdit(), ks(e), e.render();
 }
-function xu(e, t) {
+function Cu(e, t) {
   const a = Ot(e);
   if (!a) return;
   e.checkpoint("Set parent"), a.parent_id = t || null, e.serialize(), e.refreshObjects(), e.render();
   const o = e.state.objects.find((n) => n.id === t);
   e.setStatus(o ? r("{value1} parented to {value2}", { value1: a.name || a.type, value2: o.name || o.type }) : r("{value1} unparented", { value1: a.name || a.type }));
 }
-function wu(e, t) {
+function $u(e, t) {
   const a = Ot(e);
   a && (e.checkpoint("Select animation"), a.animation_index = Math.max(0, t || 0), e.serialize(), e.webgl?.selectAnimation(a.id, t), e.setStatus(r("Animation: {value1}", { value1: e.modelInfoById.get(a.id)?.animationNames?.[t] || t + 1 })));
 }
-function ku(e, t) {
+function _u(e, t) {
   e.objectUrls.revoke(t), Lt(e, t), e.modelUrlsById.delete(t), e.modelInfoById.delete(t), e.webgl?.removeModel(t);
 }
-function Su(e) {
+function Mu(e) {
   const t = [...e.selectedObjectIds?.size ? e.selectedObjectIds : [e.selectedObjectId]].filter((o) => o && e.state.objects.some((n) => n.id === o));
   if (!t.length) return [];
   if (t.length === 1)
@@ -9049,7 +9096,7 @@ function Su(e) {
     i.position = je(i.position || [0, 0, 0], [c, 0, c]), (i.type === "model" || i.type === "glb") && e.modelUrlsById.has(s.id) ? e.modelUrlsById.set(i.id, e.modelUrlsById.get(s.id)) : i.type === "card" && e.cardMediaById.has(s.id) && Qe(e, i.id, e.cardMediaById.get(s.id), !1, i.asset || e.cardMediaAssetById?.get?.(s.id) || ""), e.state.objects.push(i), a.push(i.id);
   }), a.length && (e.selectedEntity = "object", e.selectedObjectIds = new Set(a), e.selectedObjectId = a[a.length - 1], e.serialize(), e.refreshObjects(), e.refreshKeys(), e.refreshInspector(), e.render(), e.setStatus(r("Duplicated {count} objects").replace("{count}", String(a.length)))), a;
 }
-function ju(e, t = null) {
+function Eu(e, t = null) {
   const a = [...e.selectedObjectIds?.size ? e.selectedObjectIds : [e.selectedObjectId]].filter((s) => s && e.state.objects.some((i) => i.id === s));
   if (!a.length) return;
   const o = e.state.objects.find((s) => s.id === (e.selectedObjectId || a[0])), n = typeof t == "boolean" ? t : !(o?.enabled ?? !0);
@@ -9062,7 +9109,7 @@ function ju(e, t = null) {
     n ? r("Show {count} objects").replace("{count}", String(a.length)) : r("Hide {count} objects").replace("{count}", String(a.length))
   );
 }
-function Cu(e, t = null) {
+function Tu(e, t = null) {
   const a = [...e.selectedObjectIds?.size ? e.selectedObjectIds : [e.selectedObjectId]].filter((s) => s && e.state.objects.some((i) => i.id === s));
   if (!a.length) return;
   const o = e.state.objects.find((s) => s.id === (e.selectedObjectId || a[0])), n = typeof t == "boolean" ? t : !(o?.locked ?? !1);
@@ -9075,14 +9122,14 @@ function Cu(e, t = null) {
     n ? r("Locked {count} objects").replace("{count}", String(a.length)) : r("Unlocked {count} objects").replace("{count}", String(a.length))
   );
 }
-function $u(e) {
+function Au(e) {
   const t = (e.state.objects || []).filter((a) => a.id);
   t.length && (e.finishCameraEdit?.(), e.selectedEntity = "object", e.selectedObjectIds = new Set(t.map((a) => a.id)), e.selectedObjectId = t[t.length - 1].id, e.outlinerAnchorId = e.selectedObjectId, e.selectedKeyFrame = null, e.editingKeyFrame = null, e.refreshObjects(), e.refreshKeys(), e.refreshInspector(), e.render(), e.setStatus(r("Selected all {count} objects").replace("{count}", String(t.length))));
 }
 function Ss(e) {
   e.selectedObjectIds?.clear?.(), e.selectedObjectId = null, e.selectedEntity = "camera", e.outlinerAnchorId = null, e.selectedKeyFrame = e.state.keyframes.find((t) => t.frame === e.frame)?.frame ?? null, e.editingKeyFrame = null, e.refreshObjects(), e.refreshKeys(), e.refreshInspector(), e.render(), e.setStatus(r("Selection cleared"));
 }
-function _u(e) {
+function Pu(e) {
   const t = e.selectedObjectIds || new Set(e.selectedObjectId ? [e.selectedObjectId] : []), a = (e.state.objects || []).map((o) => o.id).filter((o) => o && !t.has(o));
   if (!a.length) {
     Ss(e);
@@ -9090,26 +9137,26 @@ function _u(e) {
   }
   e.finishCameraEdit?.(), e.selectedEntity = "object", e.selectedObjectIds = new Set(a), e.selectedObjectId = a[a.length - 1], e.outlinerAnchorId = e.selectedObjectId, e.refreshObjects(), e.refreshKeys(), e.refreshInspector(), e.render(), e.setStatus(r("Inverted selection ({count} objects)").replace("{count}", String(a.length)));
 }
-function Eu(e, t) {
+function Iu(e, t) {
   return t(zn(e), e.frame);
 }
-function Me(e) {
+function Ee(e) {
   return e.selectedEntity === "object" && e.state.objects.find((t) => t.id === e.selectedObjectId) || null;
 }
 function ye(e) {
-  const t = Me(e);
+  const t = Ee(e);
   return t ? (Array.isArray(t.keyframes) || (t.keyframes = []), t.keyframes) : (e.activeCameraTrack ? e.activeCameraTrack() : null)?.keyframes || e.state.keyframes;
 }
-function Mu(e, t) {
+function zu(e, t) {
   for (const a of e.state.objects) {
     if (!a.keyframes?.length) continue;
     const o = t(a, e.frame);
     a.position = o.position, a.rotation = o.rotation, a.size = o.size;
   }
 }
-function Tu(e) {
+function Fu(e) {
   e.checkpoint("Set keyframe");
-  const t = e.root.querySelector('[data-role="key-interp"]')?.value || e.root.querySelector('[data-role="interp"]')?.value || "ease", a = Me(e);
+  const t = e.root.querySelector('[data-role="key-interp"]')?.value || e.root.querySelector('[data-role="interp"]')?.value || "ease", a = Ee(e);
   a && !Array.isArray(a.keyframes) && (a.keyframes = []);
   const o = ye(e), n = a ? { frame: e.frame, transform: qe(a), interpolation: t } : { frame: e.frame, camera: me(e.camera), interpolation: t }, s = o.findIndex((l) => l.frame === e.frame);
   s >= 0 ? o[s] = n : o.push(n), o.sort((l, d) => l.frame - d.frame);
@@ -9120,7 +9167,7 @@ function Tu(e) {
   }
   !a && e.syncActiveCameraTrack && e.syncActiveCameraTrack(), e.selectedKeyFrame = e.frame, e.selectedKeyFrames = /* @__PURE__ */ new Set([e.frame]), e.editingKeyFrame = null, e.serialize(), e.refreshKeys(), e.refreshKeyEditor(), e.updateKeyVisualState(), e.drawCurveEditor(), e.setStatus(r("{value1} {value2} @ {value3}", { value1: a?.name || "Camera", value2: s >= 0 ? "key updated" : "key inserted", value3: e.frame }));
 }
-function Au(e, t) {
+function Lu(e, t) {
   const a = ye(e), o = e.selectedKeyFrames && e.selectedKeyFrames.size >= 2 ? e.selectedKeyFrames : null, n = o ? a.filter((i) => o.has(i.frame)) : [Be(e)].filter(Boolean);
   if (!n.length) return;
   e.checkpoint(n.length > 1 ? r("Interpolation on {n} keys").replace("{n}", n.length) : "Change key interpolation");
@@ -9136,8 +9183,8 @@ function Au(e, t) {
   }
   e.serialize(), e.refreshKeys(), e.refreshKeyEditor(), e.drawCurveEditor(), e.setStatus(n.length > 1 ? r("{mode} interpolation on {n} keys").replace("{mode}", t.replace(/_/g, " ")).replace("{n}", n.length) : r("Key @ {value1} interpolation set to {value2}", { value1: n[0].frame, value2: t }));
 }
-function Pu(e) {
-  const t = Me(e), a = ye(e);
+function Ou(e) {
+  const t = Ee(e), a = ye(e);
   if (!t && a.length <= 1) return e.setStatus(r("Keep at least one camera keyframe"));
   const o = Be(e) || a.find((i) => i.frame === e.frame);
   if (!o) return e.setStatus(r("Select a keyframe to delete"));
@@ -9145,13 +9192,13 @@ function Pu(e) {
   const n = ye(e), s = o.frame;
   e.editingKeyFrame === s && (e.editingKeyFrame = null), e.selectedKeyFrame = n.length ? n.reduce((i, c) => Math.abs(c.frame - s) < Math.abs(i.frame - s) ? c : i).frame : null, e.camera = _e(e.state, e.frame), e.applyObjectAnimationFrame(), e.serialize(), e.refreshKeys(), e.render(), e.setStatus(r("{value1} key deleted @ {value2}", { value1: t?.name || "Camera", value2: s }));
 }
-function Iu(e) {
-  const t = Me(e), a = Be(e) || ye(e).find((o) => o.frame === e.frame);
+function Ku(e) {
+  const t = Ee(e), a = Be(e) || ye(e).find((o) => o.frame === e.frame);
   e.copiedKeyframe = t ? { kind: "object", transform: qe(a?.transform || t), interpolation: a?.interpolation || e.root.querySelector('[data-role="interp"]')?.value || "ease" } : { kind: "camera", camera: me(a?.camera || e.camera), interpolation: a?.interpolation || e.root.querySelector('[data-role="interp"]')?.value || "ease" }, e.setStatus(r("Keyframe copied @ {value1}", { value1: a?.frame ?? e.frame }));
 }
-function zu(e) {
+function Du(e) {
   if (!e.copiedKeyframe) return e.setStatus(r("Copy a keyframe first"));
-  const t = Me(e), a = t ? "object" : "camera";
+  const t = Ee(e), a = t ? "object" : "camera";
   if (e.copiedKeyframe.kind !== a) return e.setStatus(r("Copy a {value1} keyframe first", { value1: a }));
   e.checkpoint("Paste keyframe");
   const o = t ? { frame: e.frame, transform: qe(e.copiedKeyframe.transform), interpolation: e.copiedKeyframe.interpolation } : { frame: e.frame, camera: me(e.copiedKeyframe.camera), interpolation: e.copiedKeyframe.interpolation }, n = ye(e), s = n.findIndex((i) => i.frame === e.frame);
@@ -9160,10 +9207,10 @@ function zu(e) {
 function Be(e) {
   return ye(e).find((t) => t.frame === e.selectedKeyFrame) || null;
 }
-function Fu(e, t) {
-  t && (e.selectedKeyFrame = t.frame, e.selectedKeyFrames = /* @__PURE__ */ new Set([t.frame]), e.editingKeyFrame = null, Me(e) || (e.pathSelection = ac(e.pathSelection, { cameraId: e.state.active_camera_id, frame: t.frame, additive: !1 })), e.setFrame(t.frame));
+function Nu(e, t) {
+  t && (e.selectedKeyFrame = t.frame, e.selectedKeyFrames = /* @__PURE__ */ new Set([t.frame]), e.editingKeyFrame = null, Ee(e) || (e.pathSelection = rc(e.pathSelection, { cameraId: e.state.active_camera_id, frame: t.frame, additive: !1 })), e.setFrame(t.frame));
 }
-function Lu(e) {
+function Ru(e) {
   const t = e.activeCameraTrack();
   if (t?.locked)
     return e.setStatus(r("{value1} is locked", { value1: t.name })), null;
@@ -9175,11 +9222,11 @@ function Lu(e) {
   );
   return e.state.auto_key ? (a || (a = { frame: e.frame, camera: me(e.camera), interpolation: e.root.querySelector('[data-role="key-interp"]')?.value || "ease" }, e.state.keyframes.push(a), e.state.keyframes.sort((o, n) => o.frame - n.frame), e.refreshKeys()), e.selectedKeyFrame = a.frame, e.editingKeyFrame = a.frame) : a && (e.selectedKeyFrame = a.frame), e.cameraEditKey = a || null, e.cameraEditActive = !0, e.updateKeyVisualState(), a;
 }
-function Ou(e) {
+function qu(e) {
   const t = e.cameraEditKey;
   t && (t.camera = me(e.camera), e.frame = t.frame, e.selectedKeyFrame = t.frame), e.scheduleSerialize(), e.refreshKeyEditor(), e.updateKeyVisualState(), e.render();
 }
-function Ku(e) {
+function Bu(e) {
   if (e.cameraEditActive) {
     if (e.cameraEditActive = !1, e.cameraEditKey = null, e.editingKeyFrame = null, e.selectedKeyFrame === null) {
       const t = e.state.keyframes.find((a) => a.frame === e.frame);
@@ -9188,20 +9235,20 @@ function Ku(e) {
     e.refreshKeys();
   }
 }
-function Du(e, t = !1) {
+function Wu(e, t = !1) {
   e.editingKeyFrame === null && (!t || e.selectedKeyFrame === null && !e.selectedKeyFrames?.size) || (e.cameraEditActive = !1, e.cameraEditKey = null, e.editingKeyFrame = null, t && (e.selectedKeyFrame = null, e.selectedKeyFrames = null), e.refreshKeys());
 }
-function Ru(e) {
+function Vu(e) {
   e.state.auto_key = !e.state.auto_key, e.state.auto_key || e.exitKeyEdit(!1), e.serialize(), e.updateEditState(), e.setStatus(r("Auto Key {value1}", { value1: e.state.auto_key ? "on" : "off" }));
 }
-const Nu = ["guides", "safe-areas", "resolution-gate", "aspect-ratio"];
-function qu(e) {
+const Hu = ["guides", "safe-areas", "resolution-gate", "aspect-ratio"];
+function Uu(e) {
   const t = e.root.querySelector(".viewport-wrap"), a = e.editingKeyFrame !== null, o = !!e.state.auto_key;
   t && (t.classList.toggle("edit-mode", a), t.classList.toggle("auto-key", o));
   for (const p of e.root.querySelectorAll('[data-act="auto-key"]'))
     p.classList.toggle("active", o), p.setAttribute("aria-pressed", String(o)), p.title = r("Auto Key {value1}", { value1: o ? "on" : "off" });
   const n = e.state.view_mode === "camera";
-  for (const p of Nu)
+  for (const p of Hu)
     for (const f of e.root.querySelectorAll(`[data-role="${p}"]`)) {
       f.disabled = !n;
       const b = f.closest("label");
@@ -9215,9 +9262,9 @@ function qu(e) {
       l.textContent = `REC KEY @ F${e.editingKeyFrame} (${p})`;
     } else o ? (c.hidden = !1, l.textContent = `● AUTO-KEY ON (F${e.frame})`) : c.hidden = !0;
   const d = e.root.querySelector('[data-role="viewport-state"]');
-  d && (a ? d.textContent = i ? `● EDITING ${i.name || i.type} @ F${e.editingKeyFrame}${o ? " · AUTO KEY" : ""}` : `● EDITING ${s.name} @ F${e.editingKeyFrame}${o ? " · AUTO KEY" : ""}` : o ? d.textContent = i ? `● AUTO KEY · ${i.name || i.type}` : `● AUTO KEY · ${s.name}` : i ? d.textContent = `SELECTED: ${i.name || i.type}` : d.textContent = e.state.view_mode === "camera" ? `CAMERA: ${s.name}` : `VIEW: ${e.state.view_mode.toUpperCase()}`), Jn(e), _p(e), ze(e);
+  d && (a ? d.textContent = i ? `● EDITING ${i.name || i.type} @ F${e.editingKeyFrame}${o ? " · AUTO KEY" : ""}` : `● EDITING ${s.name} @ F${e.editingKeyFrame}${o ? " · AUTO KEY" : ""}` : o ? d.textContent = i ? `● AUTO KEY · ${i.name || i.type}` : `● AUTO KEY · ${s.name}` : i ? d.textContent = `SELECTED: ${i.name || i.type}` : d.textContent = e.state.view_mode === "camera" ? `CAMERA: ${s.name}` : `VIEW: ${e.state.view_mode.toUpperCase()}`), Jn(e), Pp(e), ze(e);
 }
-function Bu(e) {
+function Gu(e) {
   const t = e.selectedKeyFrames || (e.selectedKeyFrame === null ? /* @__PURE__ */ new Set() : /* @__PURE__ */ new Set([e.selectedKeyFrame]));
   for (const a of e.root.querySelectorAll("[data-key-frame]")) {
     const o = Number(a.dataset.keyFrame);
@@ -9225,7 +9272,7 @@ function Bu(e) {
   }
   e.updateEditState();
 }
-function Wu(e, t) {
+function Xu(e, t) {
   const a = ye(e), o = e.selectedKeyFrames && e.selectedKeyFrames.size >= 2 ? e.selectedKeyFrames : null, n = o ? a.filter((i) => o.has(i.frame)) : [Be(e)].filter(Boolean);
   if (!n.length) return;
   e.checkpoint(n.length > 1 ? r("Tangents on {n} keys").replace("{n}", n.length) : "Change key tangent mode");
@@ -9241,7 +9288,7 @@ function Wu(e, t) {
   }
   e.serialize(), e.refreshKeys(), e.refreshKeyEditor(), e.drawCurveEditor(), e.setStatus(n.length > 1 ? r("{mode} tangents on {n} keys").replace("{mode}", t).replace("{n}", n.length) : r("Key @ {frame} tangent mode set to {mode}").replace("{frame}", String(n[0].frame)).replace("{mode}", t));
 }
-function Vu(e) {
+function Yu(e) {
   const t = e.root.querySelector('[data-role="path-diagnostics-list"]');
   if (!t) return;
   t.innerHTML = "";
@@ -9251,7 +9298,7 @@ function Vu(e) {
     return;
   }
   t.hidden = !1;
-  const o = au({ keys: a, fps: e.state?.fps || 24, objects: e.state?.objects || [] });
+  const o = iu({ keys: a, fps: e.state?.fps || 24, objects: e.state?.objects || [] });
   if (!o.length) {
     const n = document.createElement("div");
     n.className = "oc-diagnostic-ok", n.textContent = r("No path issues detected"), t.appendChild(n);
@@ -9262,8 +9309,8 @@ function Vu(e) {
     s.className = `oc-diagnostic oc-diagnostic-${n.severity}`, s.textContent = `⚠ ${n.message}`, t.appendChild(s);
   }
 }
-function Hu(e) {
-  const t = Me(e), a = Be(e), o = e.root.querySelector('[data-role="key-editor"]');
+function Zu(e) {
+  const t = Ee(e), a = Be(e), o = e.root.querySelector('[data-role="key-editor"]');
   o && (o.dataset.empty = String(!a));
   const n = e.root.querySelector('[data-role="selected-key-label"]');
   n && (n.textContent = a ? r("{value1} Key @ {value2}", { value1: t?.name || "Camera", value2: a.frame }) : r("No {value1} key selected", { value1: t ? "object" : "camera" }));
@@ -9289,7 +9336,7 @@ function Hu(e) {
     const m = Math.max(1, e.state?.fps || 24), h = a ? a.frame : e.frame, v = Math.floor(h / m), u = h % Math.round(m), w = String(Math.floor(v / 3600)).padStart(2, "0"), g = String(Math.floor(v % 3600 / 60)).padStart(2, "0"), x = String(v % 60).padStart(2, "0"), y = String(u).padStart(2, "0");
     f.textContent = `${w}:${g}:${x}:${y} (${h}f)`;
   }
-  if (Vu(e), !a) return;
+  if (Yu(e), !a) return;
   if (t) {
     const m = e.root.querySelector('[data-role="key-frame"]');
     m && document.activeElement !== m && (m.value = String(a.frame));
@@ -9320,7 +9367,7 @@ function Hu(e) {
     v && document.activeElement !== v && (v.value = String(h));
   }
 }
-function Uu(e, t, a = !1, o = {}) {
+function Ju(e, t, a = !1, o = {}) {
   const n = Be(e);
   if (!n) return;
   const s = ye(e);
@@ -9341,11 +9388,11 @@ function Uu(e, t, a = !1, o = {}) {
   const l = e.editingKeyFrame === n.frame;
   n.frame = i, e.selectedKeyFrame = i, e.editingKeyFrame = l ? i : null, e.frame = i, s.sort((d, p) => d.frame - p.frame), e.serialize(), e.setFrame(i), e.setStatus(r("Keyframe moved to {value1}", { value1: i }));
 }
-function Gu(e) {
+function Qu(e) {
   const t = Be(e);
   if (!t) return;
-  if (e.checkpoint("Edit keyframe"), e.editingKeyFrame = t.frame, Me(e)) {
-    t.interpolation = e.root.querySelector('[data-role="key-interp"]').value, t.transform = qe(Me(e)), e.serialize(), e.setFrame(t.frame), e.setStatus(r("Object keyframe updated @ {value1}", { value1: t.frame }));
+  if (e.checkpoint("Edit keyframe"), e.editingKeyFrame = t.frame, Ee(e)) {
+    t.interpolation = e.root.querySelector('[data-role="key-interp"]').value, t.transform = qe(Ee(e)), e.serialize(), e.setFrame(t.frame), e.setStatus(r("Object keyframe updated @ {value1}", { value1: t.frame }));
     return;
   }
   const a = (n, s) => {
@@ -9358,17 +9405,17 @@ function Gu(e) {
   }
   e.camera = me(t.camera), e.frame = t.frame, e.serialize(), e.setFrame(t.frame), e.setStatus(r("Keyframe updated @ {value1}", { value1: t.frame }));
 }
-function Xu(e) {
+function eb(e) {
   const t = Be(e);
   t && (e.setFrame(t.frame), e.setStatus(r("Loaded keyframe @ {value1}", { value1: t.frame })));
 }
-function Yu(e, t) {
+function tb(e, t) {
   const a = ye(e);
   if (!a.length) return;
   const o = t < 0 ? [...a].reverse().find((n) => n.frame < e.frame) || a[a.length - 1] : a.find((n) => n.frame > e.frame) || a[0];
   e.selectKeyframe(o);
 }
-function Zu(e) {
+function ab(e) {
   switch (e) {
     case "auto":
       return r("Auto Smooth");
@@ -9409,7 +9456,7 @@ function Ao(e) {
     { label: `${r("Crash")}${t}`, icon: "pi-exclamation-circle", run: () => e.applyCameraShake("crash") }
   ];
 }
-function Ju(e) {
+function ob(e) {
   const { app: t, promptText: a, timelineObject: o, resetTimelineZoom: n, resetCurveZoom: s, initializeTooltips: i } = e;
   return {
     closeMenus(c = null) {
@@ -9454,7 +9501,7 @@ function Ju(e) {
             if (this.selectedKeyFrames?.has(g) && (this.selectedKeyFrames?.size || 0) >= 2)
               this.selectedKeyFrame = g;
             else {
-              const y = this.timelineKeyframes().find((_) => _.frame === g);
+              const y = this.timelineKeyframes().find(($) => $.frame === g);
               y && this.selectKeyframe(y);
             }
           }
@@ -9686,7 +9733,7 @@ function Ju(e) {
       this.selectedEntity = "camera", this.selectedObjectId = null, this.activateCamera(l);
       const f = (p.keyframes || []).find((g) => g.frame === d) || null, b = this.selectedKeyFrames?.has(d) && (this.selectedKeyFrames?.size || 0) >= 2;
       !b && f ? this.selectKeyframe(f) : b && (this.selectedKeyFrame = d), this.refreshObjects(), this.refreshKeys(), this.refreshInspector(), this.render();
-      const m = f ? xo(f) : "auto", h = this.selectedKeyFrames?.size || 0, v = this.pathSelection?.component === "target", u = kn(p, this.state.objects), w = h >= 2 ? `${r("Path key")} (${r("{count} keys selected").replace("{count}", String(h))})` : `Path key F${d}`;
+      const m = f ? xo(f) : "auto", h = this.selectedKeyFrames?.size || 0, v = this.pathSelection?.component === "target", u = wn(p, this.state.objects), w = h >= 2 ? `${r("Path key")} (${r("{count} keys selected").replace("{count}", String(h))})` : `Path key F${d}`;
       this.showContextMenu(c, w, [
         { label: r("Set key at playhead"), icon: "pi-key", shortcut: "I", run: () => this.insertKeyframe() },
         { label: r("Frame subject"), icon: "pi-search", shortcut: "F", run: () => this.frameTarget() },
@@ -9710,7 +9757,7 @@ function Ju(e) {
           label: r("Handle Type"),
           icon: "pi-share-alt",
           items: An.map((g) => ({
-            label: Zu(g),
+            label: ab(g),
             checked: m === g,
             run: () => this.setSpatialHandleMode(g)
           }))
@@ -9867,18 +9914,18 @@ function Ju(e) {
     }
   };
 }
-const Qu = 220;
-function ln(e) {
+const rb = 220;
+function cn(e) {
   return JSON.stringify({
     background: e.viewport_bg_image || "",
     sequence: e.viewport_bg_sequence || [],
     objects: (e.objects || []).map((t) => [t.id, t.type, t.asset || ""])
   });
 }
-function eb(e) {
-  const { app: t, api: a, EditorHistory: o, ContextMenuController: n, initializeTooltips: s, promptText: i, ObjectUrlRegistry: c, buildRoot: l, dispatchDirectorKey: d, activeCameraTrack: p, bindWidgetCallbacks: f, playblastCameraTrack: b, restoreFromWidgets: m, serializeEditorState: h, syncActiveCameraTrack: v, syncFromWidgets: u, bindEditorEvents: w, activateCamera: g, addCamera: x, deleteCamera: y, drawPreviewOverlays: _, duplicateCamera: C, maximizeCameraPreview: T, refreshCameraPreviews: M, refreshCameraSelectors: L, renameCamera: D, setPlayblastCamera: A, toggleCameraView: P, captureRealtime: S, makePlayblast: E, uploadDirectorPlayblast: K, waitForMediaFrame: W, computeAudioPeaks: R, loadAudioFile: I, releaseAudio: U, stopPlay: $, togglePlay: V, applyCameraPreset: H, applyCameraShake: J, clearViewportBgImage: re, loadViewportBgFile: ee, loadViewportBgSequence: ie, drawCameraPath: pe, drawCard: ce, drawCube: ge, drawGrid: xe, drawHuman: he, drawLine3D: Ee, drawNull: we, drawOverlays: ke, drawPointField: ue, drawSpeedHeatmap: ae, drawSphere: Ce, curveChannels: We, drawCurveEditor: Ve, onCurvePointerDown: Pe, onCurvePointerMove: He, onCurvePointerUp: Ue, onTimelinePointerDown: et, onTimelinePointerMove: tt, onTimelinePointerUp: it, refreshKeys: z, resetCurveZoom: N, resetTimelineZoom: se, setChannelFilter: fe, setCurveInterpolation: $e, setTangentMode: at, timelineFrameFromEvent: ct, toggleCurveHandles: ot, zoomCurve: lt, drawTransformGizmo: Kt, frameTarget: Dt, gizmoAxes: Rt, gizmoGeometry: Nt, onPointerDown: qt, onPointerMove: Bt, onPointerUp: Wt, onWheel: Vt, pickGizmo: Ht, pickSceneObject: Ut, resetCamera: St, setTransformMode: jt, setViewMode: Gt, viewportCamera: Xt, loadCardFile: ho, loadExecutionPreview: uo, loadMediaUrl: Yt, loadModelFile: Zt, loadSelectedReference: Jt, onModelLoaded: Qt, restoreAssets: ea, syncUpstreamInputs: ta, configureDomMedia: aa, refreshSetupDiagnostic: Ct, addMediaCard: oa, addPrimitive: ra, applyObjectAnimationFrame: na, beginCameraEdit: sa, beginObjectEdit: ia, commitCameraEdit: ca, commitObjectEdit: la, copyKeyframe: da, deleteKeyframe: ma, deleteObject: pa, duplicateObject: fa, exitKeyEdit: ha, finishCameraEdit: ua, goToAdjacentKey: ba, insertKeyframe: ga, loadSelectedKeyView: va, pasteKeyframe: ya, playblastCameraAtFrame: xa, refreshInspector: wa, refreshKeyEditor: ka, refreshObjects: Sa, removeObjectResources: ja, renameObject: Ca, retimeSelectedKey: $a, selectKeyframe: _a, selectedKeyframe: Ea, selectedObject: Ma, selectObjectAnimation: Ta, setKeyInterpolation: Aa, setObjectParent: Pa, timelineKeyframes: Ia, timelineObject: za, toggleAutoKey: Fa, toggleObject: La, updateCameraFromHud: Oa, updateEditState: Ka, updateKeyVisualState: Da, updateSelectedKey: Ra, updateSelectedObject: Na, clamp: $t, cloneCamera: qa, configureCore: Ba, defaultCamera: Wa, sampleCamera: Ge, sampleObjectTransform: bo, sanitizeState: dt, worldTransform: Te } = e;
+function nb(e) {
+  const { app: t, api: a, EditorHistory: o, ContextMenuController: n, initializeTooltips: s, promptText: i, ObjectUrlRegistry: c, buildRoot: l, dispatchDirectorKey: d, activeCameraTrack: p, bindWidgetCallbacks: f, playblastCameraTrack: b, restoreFromWidgets: m, serializeEditorState: h, syncActiveCameraTrack: v, syncFromWidgets: u, bindEditorEvents: w, activateCamera: g, addCamera: x, deleteCamera: y, drawPreviewOverlays: $, duplicateCamera: C, maximizeCameraPreview: E, refreshCameraPreviews: M, refreshCameraSelectors: O, renameCamera: N, setPlayblastCamera: T, toggleCameraView: I, captureRealtime: S, makePlayblast: _, uploadDirectorPlayblast: D, waitForMediaFrame: V, computeAudioPeaks: R, loadAudioFile: P, releaseAudio: U, stopPlay: L, togglePlay: A, applyCameraPreset: H, applyCameraShake: ae, clearViewportBgImage: Q, loadViewportBgFile: J, loadViewportBgSequence: ie, drawCameraPath: pe, drawCard: ce, drawCube: ge, drawGrid: xe, drawHuman: he, drawLine3D: Me, drawNull: we, drawOverlays: ke, drawPointField: ue, drawSpeedHeatmap: oe, drawSphere: Ce, curveChannels: We, drawCurveEditor: Ve, onCurvePointerDown: Pe, onCurvePointerMove: He, onCurvePointerUp: Ue, onTimelinePointerDown: et, onTimelinePointerMove: tt, onTimelinePointerUp: it, refreshKeys: z, resetCurveZoom: q, resetTimelineZoom: se, setChannelFilter: fe, setCurveInterpolation: $e, setTangentMode: at, timelineFrameFromEvent: ct, toggleCurveHandles: ot, zoomCurve: lt, drawTransformGizmo: Kt, frameTarget: Dt, gizmoAxes: Nt, gizmoGeometry: Rt, onPointerDown: qt, onPointerMove: Bt, onPointerUp: Wt, onWheel: Vt, pickGizmo: Ht, pickSceneObject: Ut, resetCamera: St, setTransformMode: jt, setViewMode: Gt, viewportCamera: Xt, loadCardFile: ho, loadExecutionPreview: uo, loadMediaUrl: Yt, loadModelFile: Zt, loadSelectedReference: Jt, onModelLoaded: Qt, restoreAssets: ea, syncUpstreamInputs: ta, configureDomMedia: aa, refreshSetupDiagnostic: Ct, addMediaCard: oa, addPrimitive: ra, applyObjectAnimationFrame: na, beginCameraEdit: sa, beginObjectEdit: ia, commitCameraEdit: ca, commitObjectEdit: la, copyKeyframe: da, deleteKeyframe: ma, deleteObject: pa, duplicateObject: fa, exitKeyEdit: ha, finishCameraEdit: ua, goToAdjacentKey: ba, insertKeyframe: ga, loadSelectedKeyView: va, pasteKeyframe: ya, playblastCameraAtFrame: xa, refreshInspector: wa, refreshKeyEditor: ka, refreshObjects: Sa, removeObjectResources: ja, renameObject: Ca, retimeSelectedKey: $a, selectKeyframe: _a, selectedKeyframe: Ma, selectedObject: Ea, selectObjectAnimation: Ta, setKeyInterpolation: Aa, setObjectParent: Pa, timelineKeyframes: Ia, timelineObject: za, toggleAutoKey: Fa, toggleObject: La, updateCameraFromHud: Oa, updateEditState: Ka, updateKeyVisualState: Da, updateSelectedKey: Na, updateSelectedObject: Ra, clamp: $t, cloneCamera: qa, configureCore: Ba, defaultCamera: Wa, sampleCamera: Ge, sampleObjectTransform: bo, sanitizeState: dt, worldTransform: Te } = e;
   return {
-    ...Ju(e),
+    ...ob(e),
     setSelectMode(X) {
       if (["object", "vertex", "edge", "face"].includes(X)) {
         this.state.select_mode = X, this.subSelection = null;
@@ -9929,15 +9976,15 @@ function eb(e) {
         }
         this.activePointerId = null;
       }
-      const k = ln(this.state), F = new Set(this.state.objects.map((te) => te.id));
+      const k = cn(this.state), F = new Set(this.state.objects.map((te) => te.id));
       this.state = dt(j.state);
-      const O = new Set(this.state.objects.map((te) => te.id));
-      for (const te of F) O.has(te) || this.removeObjectResources(te);
+      const K = new Set(this.state.objects.map((te) => te.id));
+      for (const te of F) K.has(te) || this.removeObjectResources(te);
       this.frame = $t(j.frame, 0, this.state.duration_frames - 1);
-      const B = new Set(this.state.objects.map((te) => te.id)), Y = Array.isArray(j.selectedObjectIds) ? j.selectedObjectIds : [j.selectedObjectId].filter(Boolean);
-      this.selectedObjectIds = new Set(Y.filter((te) => B.has(te))), this.selectedObjectId = this.selectedObjectIds.has(j.selectedObjectId) ? j.selectedObjectId : [...this.selectedObjectIds].at(-1) || null, this.selectedEntity = this.selectedObjectIds.size ? "object" : j.selectedEntity || "camera";
-      const Q = new Set(this.timelineKeyframes().map((te) => te.frame)), ve = Array.isArray(j.selectedKeyFrames) ? j.selectedKeyFrames : [j.selectedKeyFrame].filter((te) => te != null);
-      this.selectedKeyFrames = new Set(ve.filter((te) => Q.has(te))), this.selectedKeyFrame = this.selectedKeyFrames.has(j.selectedKeyFrame) ? j.selectedKeyFrame : [...this.selectedKeyFrames].at(-1) ?? null, this.pathSelection = oc(this.pathSelection, this.activeCameraTrack()), this.subSelection = j.subSelection || null, this.camera = Ge(this.state, this.frame), At(this, this.activeCameraTrack(), this.camera, this.frame), this.cameraPreviewSignature = "", this.serialize(), k !== ln(this.state) && this.restoreAssets(), this.refreshObjects(), this.refreshKeys(), this.refreshInspector(), this.render();
+      const W = new Set(this.state.objects.map((te) => te.id)), Y = Array.isArray(j.selectedObjectIds) ? j.selectedObjectIds : [j.selectedObjectId].filter(Boolean);
+      this.selectedObjectIds = new Set(Y.filter((te) => W.has(te))), this.selectedObjectId = this.selectedObjectIds.has(j.selectedObjectId) ? j.selectedObjectId : [...this.selectedObjectIds].at(-1) || null, this.selectedEntity = this.selectedObjectIds.size ? "object" : j.selectedEntity || "camera";
+      const ee = new Set(this.timelineKeyframes().map((te) => te.frame)), ve = Array.isArray(j.selectedKeyFrames) ? j.selectedKeyFrames : [j.selectedKeyFrame].filter((te) => te != null);
+      this.selectedKeyFrames = new Set(ve.filter((te) => ee.has(te))), this.selectedKeyFrame = this.selectedKeyFrames.has(j.selectedKeyFrame) ? j.selectedKeyFrame : [...this.selectedKeyFrames].at(-1) ?? null, this.pathSelection = nc(this.pathSelection, this.activeCameraTrack()), this.subSelection = j.subSelection || null, this.camera = Ge(this.state, this.frame), At(this, this.activeCameraTrack(), this.camera, this.frame), this.cameraPreviewSignature = "", this.serialize(), k !== cn(this.state) && this.restoreAssets(), this.refreshObjects(), this.refreshKeys(), this.refreshInspector(), this.render();
     },
     checkpoint(X) {
       this.history.checkpoint(X);
@@ -9972,7 +10019,7 @@ function eb(e) {
       v(this);
     },
     refreshCameraSelectors() {
-      L(this);
+      O(this);
     },
     refreshCameraPreviews() {
       M(this);
@@ -9981,7 +10028,7 @@ function eb(e) {
       x(this);
     },
     async renameCamera(X) {
-      return D(this, X);
+      return N(this, X);
     },
     duplicateCamera(X) {
       C(this, X);
@@ -9993,7 +10040,7 @@ function eb(e) {
       g(this, X);
     },
     setPlayblastCamera(X) {
-      A(this, X);
+      T(this, X);
     },
     scheduleResizeAndRender() {
       this.resizeScheduled || (this.resizeScheduled = !0, this.resizeFrame = requestAnimationFrame(() => {
@@ -10028,11 +10075,11 @@ function eb(e) {
     resizeCanvas() {
       const X = this.root.querySelector(".viewport-wrap");
       if (!X) return;
-      const j = Math.min(2, window.devicePixelRatio || 1), k = X.clientWidth || 320, F = X.clientHeight || 180, O = Math.max(320, Math.round(k * j)), B = Math.max(180, Math.round(F * j));
-      this.modelPreview && !this.recording ? Object.assign(this.canvas, mr(this)) : !this.recording && (this.canvas.width !== O || this.canvas.height !== B) && (this.canvas.width = O, this.canvas.height = B);
+      const j = Math.min(2, window.devicePixelRatio || 1), k = X.clientWidth || 320, F = X.clientHeight || 180, K = Math.max(320, Math.round(k * j)), W = Math.max(180, Math.round(F * j));
+      this.modelPreview && !this.recording ? Object.assign(this.canvas, mr(this)) : !this.recording && (this.canvas.width !== K || this.canvas.height !== W) && (this.canvas.width = K, this.canvas.height = W);
       for (const Y of this.cameraPreviewCanvases.values()) {
-        const Q = Y.clientWidth || 220, ve = Y.clientHeight || 124, te = Math.max(j, Qu / Math.max(1, Q)), Oe = Math.max(1, Math.round(Q * te)), Ie = Math.max(1, Math.round(ve * te));
-        (Y.width !== Oe || Y.height !== Ie) && (Y.width = Oe, Y.height = Ie);
+        const ee = Y.clientWidth || 220, ve = Y.clientHeight || 124, te = Math.max(j, rb / Math.max(1, ee)), Le = Math.max(1, Math.round(ee * te)), Ie = Math.max(1, Math.round(ve * te));
+        (Y.width !== Le || Y.height !== Ie) && (Y.width = Le, Y.height = Ie);
       }
       this.drawCurveEditor();
     }
@@ -10041,31 +10088,31 @@ function eb(e) {
 function js(e) {
   e.serialize(), e.refreshObjects(), e.refreshKeys(), e.refreshKeyEditor(), e.refreshInspector(), e.drawCurveEditor(), e.render();
 }
-function tb(e, t) {
+function sb(e, t) {
   const a = e.state.cameras.find((n) => n.id === t);
   if (!a) return;
   e.checkpoint("Reset camera animation"), e.finishCameraEdit();
-  const o = Mn();
+  const o = En();
   o.position = [0, 0, 0], o.target = [0, 0, -1], a.camera = me(o), a.keyframes = [{ frame: 0, camera: me(o), interpolation: "ease" }], e.state.active_camera_id = a.id, e.state.camera = me(o), e.state.keyframes = a.keyframes, e.camera = me(o), e.frame = 0, e.selectedEntity = "camera", e.selectedObjectId = null, e.selectedKeyFrame = 0, e.editingKeyFrame = null, e.cameraEditKey = null, e.cameraEditActive = !1, e.cameraPreviewSignature = "", js(e), e.refreshCameraSelectors(), e.setStatus(r("{value1} animation reset", { value1: a.name }));
 }
-function ab(e, t) {
+function ib(e, t) {
   const a = e.state.objects.find((o) => o.id === t);
   a && (e.checkpoint("Reset object animation"), a.keyframes = [], a.position = [0, 0, 0], a.rotation = [0, 0, 0], e.frame = 0, e.selectedEntity = "object", e.selectedObjectId = a.id, e.selectedKeyFrame = null, e.editingKeyFrame = null, js(e), e.setStatus(r("{value1} animation reset", { value1: a.name || a.type })));
 }
-const dn = { motion: "motion", shot: "display", health: "health" }, ob = {
+const ln = { motion: "motion", shot: "display", health: "health" }, cb = {
   object: "Object",
   camera: "Camera",
   camera_target: "Look-At Target",
   camera_path: "Camera Path"
-}, rb = { motion: "Motion", shot: "Shot", health: "Health" }, nb = ["entity", "motion", "shot", "health"];
+}, lb = { motion: "Motion", shot: "Shot", health: "Health" }, db = ["entity", "motion", "shot", "health"];
 function Cs(e) {
   return e.inspectorMode && e.inspectorMode !== "entity" ? e.inspectorMode : "entity";
 }
-function sb(e) {
+function mb(e) {
   const t = Cs(e);
-  return dn[t] ? dn[t] : e.selectedEntity === "object" ? "scene" : "camera";
+  return ln[t] ? ln[t] : e.selectedEntity === "object" ? "scene" : "camera";
 }
-function ib(e) {
+function pb(e) {
   return [
     e.selectedEntity || "",
     e.selectedObjectId || "",
@@ -10073,12 +10120,12 @@ function ib(e) {
     [...e.selectedObjectIds || []].sort().join(",")
   ].join("|");
 }
-function cb(e) {
-  const t = ib(e);
+function fb(e) {
+  const t = pb(e);
   e._lastInspectorSelKey !== void 0 && e._lastInspectorSelKey !== t && (e.inspectorMode = "entity"), e._lastInspectorSelKey = t, $s(e);
 }
 function $s(e) {
-  const t = sb(e);
+  const t = mb(e);
   for (const s of e.root.querySelectorAll("[data-tab-panel]"))
     s.hidden = s.dataset.tabPanel !== t;
   const a = t === "motion";
@@ -10089,33 +10136,33 @@ function $s(e) {
     s.classList.toggle("active", i), s.setAttribute("aria-pressed", String(i));
   }
   const n = e.root.querySelector('[data-role="inspector-title"]');
-  n && (n.textContent = o === "entity" ? r(ob[e.selectedEntity] || "Inspector") : r(rb[o] || "Inspector"));
+  n && (n.textContent = o === "entity" ? r(cb[e.selectedEntity] || "Inspector") : r(lb[o] || "Inspector"));
 }
-function lb(e, t) {
-  e.inspectorMode = nb.includes(t) ? t : "entity", $s(e), e.render?.(), e.refitNode?.();
+function hb(e, t) {
+  e.inspectorMode = db.includes(t) ? t : "entity", $s(e), e.render?.(), e.refitNode?.();
 }
-function db(e) {
-  const { app: t, api: a, EditorHistory: o, ContextMenuController: n, initializeTooltips: s, promptText: i, ObjectUrlRegistry: c, buildRoot: l, dispatchDirectorKey: d, activeCameraTrack: p, bindWidgetCallbacks: f, playblastCameraTrack: b, restoreFromWidgets: m, serializeEditorState: h, syncActiveCameraTrack: v, syncFromWidgets: u, bindEditorEvents: w, activateCamera: g, addCamera: x, deleteCamera: y, drawPreviewOverlays: _, duplicateCamera: C, maximizeCameraPreview: T, refreshCameraPreviews: M, refreshCameraSelectors: L, renameCamera: D, setPlayblastCamera: A, toggleCameraView: P, captureRealtime: S, makePlayblast: E, uploadDirectorPlayblast: K, waitForMediaFrame: W, computeAudioPeaks: R, loadAudioFile: I, releaseAudio: U, stopPlay: $, togglePlay: V, applyCameraPreset: H, applyCameraShake: J, clearViewportBgImage: re, loadViewportBgFile: ee, loadViewportBgSequence: ie, drawCameraPath: pe, drawCard: ce, drawCube: ge, drawGrid: xe, drawHuman: he, drawLine3D: Ee, drawNull: we, drawOverlays: ke, drawPointField: ue, drawSpeedHeatmap: ae, drawSphere: Ce, curveChannels: We, drawCurveEditor: Ve, onCurvePointerDown: Pe, onCurvePointerMove: He, onCurvePointerUp: Ue, onTimelinePointerDown: et, onTimelinePointerMove: tt, onTimelinePointerUp: it, refreshKeys: z, resetCurveZoom: N, resetTimelineZoom: se, setChannelFilter: fe, setCurveInterpolation: $e, setTangentMode: at, timelineFrameFromEvent: ct, toggleCurveHandles: ot, zoomCurve: lt, drawTransformGizmo: Kt, frameTarget: Dt, gizmoAxes: Rt, gizmoGeometry: Nt, onPointerDown: qt, onPointerMove: Bt, onPointerUp: Wt, onWheel: Vt, pickGizmo: Ht, pickSceneObject: Ut, resetCamera: St, setTransformMode: jt, setViewMode: Gt, viewportCamera: Xt, loadCardFile: ho, loadExecutionPreview: uo, loadMediaUrl: Yt, loadModelFile: Zt, loadSelectedReference: Jt, onModelLoaded: Qt, restoreAssets: ea, syncUpstreamInputs: ta, configureDomMedia: aa, refreshSetupDiagnostic: Ct, addMediaCard: oa, addPrimitive: ra, applyObjectAnimationFrame: na, beginCameraEdit: sa, beginObjectEdit: ia, commitCameraEdit: ca, commitObjectEdit: la, copyKeyframe: da, deleteKeyframe: ma, deleteObject: pa, deleteSelectedObjects: fa, duplicateObject: ha, exitKeyEdit: ua, finishCameraEdit: ba, goToAdjacentKey: ga, insertKeyframe: va, loadSelectedKeyView: ya, pasteKeyframe: xa, playblastCameraAtFrame: wa, refreshInspector: ka, refreshKeyEditor: Sa, refreshObjects: ja, removeObjectResources: Ca, renameObject: $a, retimeSelectedKey: _a, selectKeyframe: Ea, selectedKeyframe: Ma, selectedObject: Ta, selectObjectAnimation: Aa, setKeyInterpolation: Pa, setKeyTangentMode: Ia, setObjectParent: za, timelineKeyframes: Fa, timelineObject: La, toggleAutoKey: Oa, toggleObject: Ka, updateCameraFromHud: Da, updateCameraRotationFromHud: Ra, updateEditState: Na, updateKeyVisualState: $t, updateSelectedKey: qa, updateSelectedObject: Ba, clamp: Wa, cloneCamera: Ge, configureCore: bo, defaultCamera: dt, sampleCamera: Te, sampleObjectTransform: mt, sanitizeState: X, worldTransform: j } = e;
+function ub(e) {
+  const { app: t, api: a, EditorHistory: o, ContextMenuController: n, initializeTooltips: s, promptText: i, ObjectUrlRegistry: c, buildRoot: l, dispatchDirectorKey: d, activeCameraTrack: p, bindWidgetCallbacks: f, playblastCameraTrack: b, restoreFromWidgets: m, serializeEditorState: h, syncActiveCameraTrack: v, syncFromWidgets: u, bindEditorEvents: w, activateCamera: g, addCamera: x, deleteCamera: y, drawPreviewOverlays: $, duplicateCamera: C, maximizeCameraPreview: E, refreshCameraPreviews: M, refreshCameraSelectors: O, renameCamera: N, setPlayblastCamera: T, toggleCameraView: I, captureRealtime: S, makePlayblast: _, uploadDirectorPlayblast: D, waitForMediaFrame: V, computeAudioPeaks: R, loadAudioFile: P, releaseAudio: U, stopPlay: L, togglePlay: A, applyCameraPreset: H, applyCameraShake: ae, clearViewportBgImage: Q, loadViewportBgFile: J, loadViewportBgSequence: ie, drawCameraPath: pe, drawCard: ce, drawCube: ge, drawGrid: xe, drawHuman: he, drawLine3D: Me, drawNull: we, drawOverlays: ke, drawPointField: ue, drawSpeedHeatmap: oe, drawSphere: Ce, curveChannels: We, drawCurveEditor: Ve, onCurvePointerDown: Pe, onCurvePointerMove: He, onCurvePointerUp: Ue, onTimelinePointerDown: et, onTimelinePointerMove: tt, onTimelinePointerUp: it, refreshKeys: z, resetCurveZoom: q, resetTimelineZoom: se, setChannelFilter: fe, setCurveInterpolation: $e, setTangentMode: at, timelineFrameFromEvent: ct, toggleCurveHandles: ot, zoomCurve: lt, drawTransformGizmo: Kt, frameTarget: Dt, gizmoAxes: Nt, gizmoGeometry: Rt, onPointerDown: qt, onPointerMove: Bt, onPointerUp: Wt, onWheel: Vt, pickGizmo: Ht, pickSceneObject: Ut, resetCamera: St, setTransformMode: jt, setViewMode: Gt, viewportCamera: Xt, loadCardFile: ho, loadExecutionPreview: uo, loadMediaUrl: Yt, loadModelFile: Zt, loadSelectedReference: Jt, onModelLoaded: Qt, restoreAssets: ea, syncUpstreamInputs: ta, configureDomMedia: aa, refreshSetupDiagnostic: Ct, addMediaCard: oa, addPrimitive: ra, applyObjectAnimationFrame: na, beginCameraEdit: sa, beginObjectEdit: ia, commitCameraEdit: ca, commitObjectEdit: la, copyKeyframe: da, deleteKeyframe: ma, deleteObject: pa, deleteSelectedObjects: fa, duplicateObject: ha, exitKeyEdit: ua, finishCameraEdit: ba, goToAdjacentKey: ga, insertKeyframe: va, loadSelectedKeyView: ya, pasteKeyframe: xa, playblastCameraAtFrame: wa, refreshInspector: ka, refreshKeyEditor: Sa, refreshObjects: ja, removeObjectResources: Ca, renameObject: $a, retimeSelectedKey: _a, selectKeyframe: Ma, selectedKeyframe: Ea, selectedObject: Ta, selectObjectAnimation: Aa, setKeyInterpolation: Pa, setKeyTangentMode: Ia, setObjectParent: za, timelineKeyframes: Fa, timelineObject: La, toggleAutoKey: Oa, toggleObject: Ka, updateCameraFromHud: Da, updateCameraRotationFromHud: Na, updateEditState: Ra, updateKeyVisualState: $t, updateSelectedKey: qa, updateSelectedObject: Ba, clamp: Wa, cloneCamera: Ge, configureCore: bo, defaultCamera: dt, sampleCamera: Te, sampleObjectTransform: mt, sanitizeState: X, worldTransform: j } = e;
   return {
     setChannelFilter(k) {
       fe(this, k);
     },
-    setFrame(k, F = !1, O = !0) {
+    setFrame(k, F = !1, K = !0) {
       this.frame = Wa(Math.round(k), 0, this.state.duration_frames - 1), this.editingKeyFrame !== this.frame && (this.editingKeyFrame = null), this.camera = Te(this.activeCameraTrack(), this.frame, this.state.objects), At(this, this.activeCameraTrack(), this.camera, this.frame), this.applyObjectAnimationFrame();
-      const B = this.dom ||= Un(this.root);
-      for (const Z of B.frames) document.activeElement !== Z && (Z.value = String(this.frame));
-      for (const Z of B.scrubs) Z.value = String(this.frame);
-      for (const Z of B.cameraFov) document.activeElement !== Z && (Z.value = String(Math.round(this.camera.fov * 100) / 100));
-      for (const Z of B.cameraRoll) document.activeElement !== Z && (Z.value = String(Math.round((this.camera.roll || 0) * 100) / 100));
-      for (const Z of B.cameraFocal) document.activeElement !== Z && (Z.value = er(this.camera.fov));
-      for (const Z of B.viewportZoom) Z.textContent = `${(Number(this.camera.zoom) || 1).toFixed(2)}x`;
-      for (const Z of B.cameraType) document.activeElement !== Z && (Z.value = this.camera.camera_type || "perspective");
-      for (const Z of B.cameraNear) document.activeElement !== Z && (Z.value = String(this.camera.near ?? 0.01));
-      for (const Z of B.cameraFar) document.activeElement !== Z && (Z.value = String(this.camera.far ?? 1e4));
+      const W = this.dom ||= Un(this.root);
+      for (const Z of W.frames) document.activeElement !== Z && (Z.value = String(this.frame));
+      for (const Z of W.scrubs) Z.value = String(this.frame);
+      for (const Z of W.cameraFov) document.activeElement !== Z && (Z.value = String(Math.round(this.camera.fov * 100) / 100));
+      for (const Z of W.cameraRoll) document.activeElement !== Z && (Z.value = String(Math.round((this.camera.roll || 0) * 100) / 100));
+      for (const Z of W.cameraFocal) document.activeElement !== Z && (Z.value = er(this.camera.fov));
+      for (const Z of W.viewportZoom) Z.textContent = `${(Number(this.camera.zoom) || 1).toFixed(2)}x`;
+      for (const Z of W.cameraType) document.activeElement !== Z && (Z.value = this.camera.camera_type || "perspective");
+      for (const Z of W.cameraNear) document.activeElement !== Z && (Z.value = String(this.camera.near ?? 0.01));
+      for (const Z of W.cameraFar) document.activeElement !== Z && (Z.value = String(this.camera.far ?? 1e4));
       const Y = this.frame / this.state.fps;
       for (const Z of this.cardMediaById.values()) Z instanceof HTMLVideoElement && Number.isFinite(Z.duration) && Z.duration > 0 && (Z.currentTime = Y % Z.duration);
-      const Q = Math.floor(Y / 60), ve = Math.floor(Y % 60), te = Math.floor(Y % 1 * 1e3), Oe = this.frame % Math.max(1, Math.round(this.state.fps)), Ie = Math.floor(this.frame / this.state.fps);
-      if ((B.time || this.root.querySelector('[data-role="time"]')).textContent = this.state.timecode_mode === "timecode" ? `${String(Math.floor(Ie / 3600)).padStart(2, "0")}:${String(Math.floor(Ie / 60) % 60).padStart(2, "0")}:${String(Ie % 60).padStart(2, "0")}:${String(Oe).padStart(2, "0")}` : `${String(Q).padStart(2, "0")}:${String(ve).padStart(2, "0")}.${String(te).padStart(3, "0")}`, O) this.refreshKeys();
+      const ee = Math.floor(Y / 60), ve = Math.floor(Y % 60), te = Math.floor(Y % 1 * 1e3), Le = this.frame % Math.max(1, Math.round(this.state.fps)), Ie = Math.floor(this.frame / this.state.fps);
+      if ((W.time || this.root.querySelector('[data-role="time"]')).textContent = this.state.timecode_mode === "timecode" ? `${String(Math.floor(Ie / 3600)).padStart(2, "0")}:${String(Math.floor(Ie / 60) % 60).padStart(2, "0")}:${String(Ie % 60).padStart(2, "0")}:${String(Le).padStart(2, "0")}` : `${String(ee).padStart(2, "0")}:${String(ve).padStart(2, "0")}.${String(te).padStart(3, "0")}`, K) this.refreshKeys();
       else {
         Fn(this);
         for (const Z of this.root.querySelectorAll("[data-key-frame]")) {
@@ -10166,16 +10213,16 @@ function db(e) {
       St(this, dt);
     },
     resetCameraAnimation(k) {
-      tb(this, k);
+      sb(this, k);
     },
     resetObjectAnimation(k) {
-      ab(this, k);
+      ib(this, k);
     },
     selectedKeyframe() {
-      return Ma(this);
+      return Ea(this);
     },
     selectKeyframe(k) {
-      Ea(this, k);
+      Ma(this, k);
     },
     beginCameraEdit() {
       return sa(this);
@@ -10193,7 +10240,7 @@ function db(e) {
       Oa(this);
     },
     updateEditState() {
-      Na(this);
+      Ra(this);
     },
     updateKeyVisualState() {
       $t(this);
@@ -10223,27 +10270,27 @@ function db(e) {
     // selected camera keyframe -- the viewport curve, not the timeline F-curve.
     setSpatialHandleMode(k) {
       if (!An.includes(k)) return;
-      const O = this.activeCameraTrack()?.keyframes || [], B = O.findIndex((Y) => Y.frame === this.selectedKeyFrame);
-      if (B < 0) {
+      const K = this.activeCameraTrack()?.keyframes || [], W = K.findIndex((Y) => Y.frame === this.selectedKeyFrame);
+      if (W < 0) {
         this.setStatus(r("Select a camera keyframe first"));
         return;
       }
-      this.checkpoint(r("Camera path handle: {mode}").replace("{mode}", k)), qc(O[B], k, {
-        prevKey: O[B - 1] || null,
-        nextKey: O[B + 1] || null
+      this.checkpoint(r("Camera path handle: {mode}").replace("{mode}", k)), Vc(K[W], k, {
+        prevKey: K[W - 1] || null,
+        nextKey: K[W + 1] || null
       }), this.webgl && (this.webgl.pathKey = ""), this.serialize(), this.refreshKeys(), this.setFrame(this.frame, !1, !1), this.render(), this.setStatus(r("Curve handle updated"));
     },
     // Called from the viewport drag loop (viewport-controls/interactions.js) so
     // that eagerly-loaded module needs no static import of the curve maths.
-    dragCurveHandle(k, F, O, B) {
-      Nc(k, F, O, B || {});
+    dragCurveHandle(k, F, K, W) {
+      Wc(k, F, K, W || {});
     },
     // Position/Target component toggle for the primary selected path key (plan
     // section 12.1). Only ever changes which point a translate gizmo attaches
     // to (see transform-target.js's path_point_target); it never mutates a
     // keyframe, so no checkpoint/undo entry is needed here.
     setPathSelectionComponent(k) {
-      this.pathSelection = nc(this.pathSelection, k), this.refreshInspector(), this.render();
+      this.pathSelection = ic(this.pathSelection, k), this.refreshInspector(), this.render();
     },
     // Double-click on the rendered path between two keys inserts a new camera
     // key there (plan section 26 Task 8). Returns false (and does nothing) when
@@ -10251,16 +10298,16 @@ function db(e) {
     // other double-click behaviour (setTargetAtCursor).
     insertPathKeyAtCursor(k) {
       if (!k || !this.webgl?.pickPathSegment) return !1;
-      const F = this.interactionElement.getBoundingClientRect(), O = (k.clientX - F.left) * this.canvas.width / Math.max(1, F.width), B = (k.clientY - F.top) * this.canvas.height / Math.max(1, F.height), Y = this.webgl.pickPathSegment([O, B]);
+      const F = this.interactionElement.getBoundingClientRect(), K = (k.clientX - F.left) * this.canvas.width / Math.max(1, F.width), W = (k.clientY - F.top) * this.canvas.height / Math.max(1, F.height), Y = this.webgl.pickPathSegment([K, W]);
       if (!Y) return !1;
-      const Q = (this.state.cameras || []).find((te) => te.id === Y.cameraId);
-      if (!Q || Q.locked) return !1;
-      const ve = Rc(Q.keyframes || [], {
+      const ee = (this.state.cameras || []).find((te) => te.id === Y.cameraId);
+      if (!ee || ee.locked) return !1;
+      const ve = Bc(ee.keyframes || [], {
         leftFrame: Y.leftFrame,
         rightFrame: Y.rightFrame,
         t: Y.t
       });
-      return ve.ok ? (this.checkpoint(r("Insert camera path key")), Q.id !== this.state.active_camera_id && this.activateCamera(Q.id), Q.keyframes = ve.keys, this.state.keyframes = ve.keys, this.camera = Te(Q, this.frame, this.state.objects), Q.camera = Ge(this.camera), rc(this, { cameraId: Q.id, frame: ve.frame, additive: !1 }), this.serialize(), this.refreshObjects(), this.refreshKeys(), this.refreshInspector(), this.render(), this.setStatus(r("Camera path key inserted at frame {frame}").replace("{frame}", String(ve.frame))), !0) : (this.setStatus(ve.reason === "no_free_frame" ? r("No free frame here to insert a key") : r("Could not insert a key here")), !0);
+      return ve.ok ? (this.checkpoint(r("Insert camera path key")), ee.id !== this.state.active_camera_id && this.activateCamera(ee.id), ee.keyframes = ve.keys, this.state.keyframes = ve.keys, this.camera = Te(ee, this.frame, this.state.objects), ee.camera = Ge(this.camera), sc(this, { cameraId: ee.id, frame: ve.frame, additive: !1 }), this.serialize(), this.refreshObjects(), this.refreshKeys(), this.refreshInspector(), this.render(), this.setStatus(r("Camera path key inserted at frame {frame}").replace("{frame}", String(ve.frame))), !0) : (this.setStatus(ve.reason === "no_free_frame" ? r("No free frame here to insert a key") : r("Could not insert a key here")), !0);
     },
     // Select the active camera's whole path as one transform target. The gizmo
     // only draws in an editor view, so a shot-camera view drops to perspective.
@@ -10274,8 +10321,8 @@ function db(e) {
       const F = this.activeCameraTrack();
       if (!F || F.locked || !(F.keyframes?.length >= 1)) return !1;
       this.checkpoint("Transform camera path");
-      const O = Sn(F.keyframes, { origin: wn(F.keyframes), ...k });
-      return F.keyframes = O, F.id === this.state.active_camera_id && (this.state.keyframes = O), this.camera = Te(F, this.frame, this.state.objects), F.camera = Ge(this.camera), this.serialize(), this.refreshKeys(), this.refreshInspector(), this.render(), this.renderCameraView?.(), !0;
+      const K = kn(F.keyframes, { origin: xn(F.keyframes), ...k });
+      return F.keyframes = K, F.id === this.state.active_camera_id && (this.state.keyframes = K), this.camera = Te(F, this.frame, this.state.objects), F.camera = Ge(this.camera), this.serialize(), this.refreshKeys(), this.refreshInspector(), this.render(), this.renderCameraView?.(), !0;
     },
     // "Redistribute Timing" (plan section 26 Task 10 / spec section 14.3):
     // reflows the active camera's own existing key range using each key's
@@ -10284,11 +10331,11 @@ function db(e) {
       const k = this.activeCameraTrack();
       if (!k || k.locked || !(k.keyframes?.length >= 2))
         return k?.keyframes?.length < 2 && this.setStatus(r("Need at least two keys to redistribute timing")), !1;
-      const F = [...k.keyframes].sort((B, Y) => B.frame - Y.frame), O = jn(F, {
+      const F = [...k.keyframes].sort((W, Y) => W.frame - Y.frame), K = Sn(F, {
         startFrame: F[0].frame,
         endFrame: F[F.length - 1].frame
       });
-      return O.ok ? (this.checkpoint(r("Redistribute camera path timing")), k.keyframes = O.keys, k.id === this.state.active_camera_id && (this.state.keyframes = O.keys), this.camera = Te(k, this.frame, this.state.objects), k.camera = Ge(this.camera), this.serialize(), this.refreshKeys(), this.refreshKeyEditor(), this.refreshInspector(), this.render(), this.setStatus(r("Camera path timing redistributed")), !0) : (this.setStatus(O.reason === "insufficient_frame_slots" ? r("Not enough frame slots to redistribute this many keys") : r("Could not redistribute timing")), !1);
+      return K.ok ? (this.checkpoint(r("Redistribute camera path timing")), k.keyframes = K.keys, k.id === this.state.active_camera_id && (this.state.keyframes = K.keys), this.camera = Te(k, this.frame, this.state.objects), k.camera = Ge(this.camera), this.serialize(), this.refreshKeys(), this.refreshKeyEditor(), this.refreshInspector(), this.render(), this.setStatus(r("Camera path timing redistributed")), !0) : (this.setStatus(K.reason === "insufficient_frame_slots" ? r("Not enough frame slots to redistribute this many keys") : r("Could not redistribute timing")), !1);
     },
     // Camera Path Presets (plan section 26 Task 11 / spec section 17): a
     // single compact picker over every preset type instead of one toolbar
@@ -10299,15 +10346,15 @@ function db(e) {
       const k = this.activeCameraTrack();
       if (!k || k.locked)
         return this.setStatus(r("{name} is locked").replace("{name}", k?.name || r("Camera"))), !1;
-      const F = Dc.map((B) => ({ id: B, label: r(Er[B] || B) })), O = await Pn({ title: r("Camera Path Preset"), items: F, owner: this });
-      return O ? this.applyCameraPathPreset(O) : !1;
+      const F = qc.map((W) => ({ id: W, label: r(_r[W] || W) })), K = await Pn({ title: r("Camera Path Preset"), items: F, owner: this });
+      return K ? this.applyCameraPathPreset(K) : !1;
     },
     applyCameraPathPreset(k, F = {}) {
-      const O = this.activeCameraTrack();
-      if (!O || O.locked)
-        return this.setStatus(r("{name} is locked").replace("{name}", O?.name || r("Camera"))), !1;
-      const [B, Y] = qo(this.state), Q = Kc({ type: k, camera: this.camera, startFrame: B, endFrame: Y, params: F });
-      return Q.ok ? (this.checkpoint(r("Apply camera path preset")), O.keyframes = Q.keyframes, O.id === this.state.active_camera_id && (this.state.keyframes = Q.keyframes), this.camera = Te(O, this.frame, this.state.objects), O.camera = Ge(this.camera), this.serialize(), this.refreshObjects(), this.refreshKeys(), this.refreshInspector(), this.render(), this.setStatus(r("{preset} camera path generated").replace("{preset}", r(Er[k] || k))), !0) : (this.setStatus(Q.reason === "insufficient_frame_slots" ? r("Not enough frames in the playback range for this preset") : r("Could not generate that camera path preset")), !1);
+      const K = this.activeCameraTrack();
+      if (!K || K.locked)
+        return this.setStatus(r("{name} is locked").replace("{name}", K?.name || r("Camera"))), !1;
+      const [W, Y] = qo(this.state), ee = Rc({ type: k, camera: this.camera, startFrame: W, endFrame: Y, params: F });
+      return ee.ok ? (this.checkpoint(r("Apply camera path preset")), K.keyframes = ee.keyframes, K.id === this.state.active_camera_id && (this.state.keyframes = ee.keyframes), this.camera = Te(K, this.frame, this.state.objects), K.camera = Ge(this.camera), this.serialize(), this.refreshObjects(), this.refreshKeys(), this.refreshInspector(), this.render(), this.setStatus(r("{preset} camera path generated").replace("{preset}", r(_r[k] || k))), !0) : (this.setStatus(ee.reason === "insufficient_frame_slots" ? r("Not enough frames in the playback range for this preset") : r("Could not generate that camera path preset")), !1);
     },
     toggleCurveHandles() {
       ot(this);
@@ -10321,11 +10368,11 @@ function db(e) {
     toggleInspector(k) {
       const F = this.root.querySelector('[data-role="viewport-inspector"]');
       if (!F) return;
-      const O = k !== void 0 ? k : F.dataset.collapsed !== "true";
-      F.dataset.collapsed = String(O);
-      for (const B of this.root.querySelectorAll('[data-act="toggle-inspector"]'))
-        B.classList.toggle("active", !O), B.setAttribute("aria-pressed", String(!O));
-      this.setStatus(O ? "Inspector hidden (N)" : "Inspector shown");
+      const K = k !== void 0 ? k : F.dataset.collapsed !== "true";
+      F.dataset.collapsed = String(K);
+      for (const W of this.root.querySelectorAll('[data-act="toggle-inspector"]'))
+        W.classList.toggle("active", !K), W.setAttribute("aria-pressed", String(!K));
+      this.setStatus(K ? "Inspector hidden (N)" : "Inspector shown");
     },
     refreshKeys() {
       z(this);
@@ -10371,11 +10418,11 @@ function db(e) {
     selectHierarchy(k = this.selectedObjectId) {
       if (!k) return;
       const F = /* @__PURE__ */ new Set([k]);
-      let O = !0;
-      for (; O; ) {
-        O = !1;
-        for (const B of this.state.objects)
-          B.parent_id && F.has(B.parent_id) && !F.has(B.id) && (F.add(B.id), O = !0);
+      let K = !0;
+      for (; K; ) {
+        K = !1;
+        for (const W of this.state.objects)
+          W.parent_id && F.has(W.parent_id) && !F.has(W.id) && (F.add(W.id), K = !0);
       }
       this.selectedObjectIds = F, this.selectedObjectId = k, this.selectedEntity = "object", this.refreshObjects(), this.refreshInspector(), this.render(), this.setStatus(`Hierarchy selected: ${F.size} object(s)`);
     },
@@ -10386,22 +10433,22 @@ function db(e) {
       return fa(this);
     },
     duplicateSelectedObjects() {
-      return Su(this);
+      return Mu(this);
     },
     toggleSelectedObjects(k = null) {
-      return ju(this, k);
+      return Eu(this, k);
     },
     lockSelectedObjects(k = null) {
-      return Cu(this, k);
+      return Tu(this, k);
     },
     selectAllObjects() {
-      return $u(this);
+      return Au(this);
     },
     deselectAll() {
       return Ss(this);
     },
     invertSelection() {
-      return _u(this);
+      return Pu(this);
     },
     addMediaCard() {
       oa(this);
@@ -10419,7 +10466,7 @@ function db(e) {
       Gt(this, k);
     },
     toggleCameraView() {
-      P(this);
+      I(this);
     },
     setDensity(k) {
       ["basic", "animation", "advanced"].includes(k) || (k = "advanced"), this.state.ui_density = k, this.root.dataset.density = k, this.root.querySelector('[data-role="ui-density"]').value = k;
@@ -10429,11 +10476,11 @@ function db(e) {
       }), this.setStatus(`Interface: ${k}`);
     },
     lookAtObject(k) {
-      const F = this.state.objects.find((O) => O.id === k);
+      const F = this.state.objects.find((K) => K.id === k);
       if (F) {
         this.checkpoint("Look-at constraint");
-        for (const O of this.state.cameras)
-          for (const B of O.keyframes) B.camera.target = [...F.position || [0, 1.5, 0]];
+        for (const K of this.state.cameras)
+          for (const W of K.keyframes) W.camera.target = [...F.position || [0, 1.5, 0]];
         this.camera = Te(this.state, this.frame), this.serialize(), this.refreshKeys(), this.render(), this.setStatus(`Cameras look at ${F.name || F.type}`);
       }
     },
@@ -10441,10 +10488,10 @@ function db(e) {
       jt(this, k);
     },
     refreshInspector() {
-      this.perf && (this.perf.inspectorRefreshCount = (this.perf.inspectorRefreshCount || 0) + 1), ka(this), cb(this);
+      this.perf && (this.perf.inspectorRefreshCount = (this.perf.inspectorRefreshCount || 0) + 1), ka(this), fb(this);
     },
     setInspectorMode(k) {
-      lb(this, k);
+      hb(this, k);
     },
     updateSelectedObject() {
       Ba(this);
@@ -10459,7 +10506,7 @@ function db(e) {
       Da(this);
     },
     updateCameraRotationFromHud() {
-      Ra(this);
+      Na(this);
     },
     selectObjectAnimation(k) {
       Aa(this, k);
@@ -10475,17 +10522,17 @@ function db(e) {
     },
     aimAtSelectedObject(k) {
       this.checkpoint("Aim & track subject");
-      const F = this.activeCameraTrack(), O = k && this.state.objects.find((Q) => Q.id === k) || this.selectedObject() || this.state.objects.find((Q) => Q.id === "subject") || this.state.objects[0];
-      if (!O) return;
-      F.target_object_id !== O.id && (F.aim_bone = null), F.target_object_id = O.id, F.id === this.state.active_camera_id && (this.state.target_object_id = O.id, this.state.aim_bone = F.aim_bone);
-      const Y = (O.type === "model" || O.type === "glb" ? this.webgl?.getObjectWorldCenter?.(O.id) : null) || (O.keyframes?.length ? mt(O, this.frame).position : O.position || [0, 1.5, 0]);
-      this.camera.target = [...Y], this.beginCameraEdit(), this.commitCameraEdit(), this.finishCameraEdit(), this.serialize(), this.refreshInspector(), this.updateHudCamera(), this.render(), this.setStatus(`Camera tracking locked to ${O.name || O.id}`);
+      const F = this.activeCameraTrack(), K = k && this.state.objects.find((ee) => ee.id === k) || this.selectedObject() || this.state.objects.find((ee) => ee.id === "subject") || this.state.objects[0];
+      if (!K) return;
+      F.target_object_id !== K.id && (F.aim_bone = null), F.target_object_id = K.id, F.id === this.state.active_camera_id && (this.state.target_object_id = K.id, this.state.aim_bone = F.aim_bone);
+      const Y = (K.type === "model" || K.type === "glb" ? this.webgl?.getObjectWorldCenter?.(K.id) : null) || (K.keyframes?.length ? mt(K, this.frame).position : K.position || [0, 1.5, 0]);
+      this.camera.target = [...Y], this.beginCameraEdit(), this.commitCameraEdit(), this.finishCameraEdit(), this.serialize(), this.refreshInspector(), this.updateHudCamera(), this.render(), this.setStatus(`Camera tracking locked to ${K.name || K.id}`);
     },
     setAimBone(k) {
-      nu(this, k);
+      du(this, k);
     },
     bakeAimConstraint(k) {
-      su(this, k);
+      mu(this, k);
     },
     setCameraTrackingTarget(k) {
       this.checkpoint("Change camera tracking target");
@@ -10494,27 +10541,27 @@ function db(e) {
     },
     bakeAimToKeyframes() {
       this.checkpoint("Bake aim to keyframes");
-      const k = this.activeCameraTrack(), F = k.target_object_id || this.state.target_object_id || "subject", O = this.state.objects.find((Y) => Y.id === F) || this.state.objects[0];
-      if (!O || !k.keyframes?.length) return;
-      const B = O.type === "model" || O.type === "glb" ? this.webgl?.getObjectWorldCenter?.(O.id) : null;
+      const k = this.activeCameraTrack(), F = k.target_object_id || this.state.target_object_id || "subject", K = this.state.objects.find((Y) => Y.id === F) || this.state.objects[0];
+      if (!K || !k.keyframes?.length) return;
+      const W = K.type === "model" || K.type === "glb" ? this.webgl?.getObjectWorldCenter?.(K.id) : null;
       for (const Y of k.keyframes) {
-        const Q = (O.type === "model" || O.type === "glb") && B && !O.keyframes?.length ? B : O.keyframes?.length ? mt(O, Y.frame).position : O.position || [0, 1.5, 0];
-        Y.camera.target = [...Q];
+        const ee = (K.type === "model" || K.type === "glb") && W && !K.keyframes?.length ? W : K.keyframes?.length ? mt(K, Y.frame).position : K.position || [0, 1.5, 0];
+        Y.camera.target = [...ee];
       }
-      k.id === this.state.active_camera_id && (this.state.keyframes = k.keyframes), this.serialize(), this.refreshKeys(), this.refreshInspector(), this.render(), this.setStatus(`Aim baked across all keyframes following ${O.name || O.id}`);
+      k.id === this.state.active_camera_id && (this.state.keyframes = k.keyframes), this.serialize(), this.refreshKeys(), this.refreshInspector(), this.render(), this.setStatus(`Aim baked across all keyframes following ${K.name || K.id}`);
     }
   };
 }
-function mb(e) {
-  const { app: t, api: a, EditorHistory: o, ContextMenuController: n, initializeTooltips: s, promptText: i, ObjectUrlRegistry: c, buildRoot: l, dispatchDirectorKey: d, activeCameraTrack: p, bindWidgetCallbacks: f, playblastCameraTrack: b, restoreFromWidgets: m, serializeEditorState: h, syncActiveCameraTrack: v, syncFromWidgets: u, bindEditorEvents: w, activateCamera: g, addCamera: x, deleteCamera: y, drawPreviewOverlays: _, duplicateCamera: C, maximizeCameraPreview: T, refreshCameraPreviews: M, refreshCameraSelectors: L, renameCamera: D, setPlayblastCamera: A, toggleCameraView: P, captureRealtime: S, makePlayblast: E, uploadDirectorPlayblast: K, waitForMediaFrame: W, computeAudioPeaks: R, loadAudioFile: I, releaseAudio: U, stopPlay: $, togglePlay: V, applyCameraPreset: H, applyCameraShake: J, clearViewportBgImage: re, loadViewportBgFile: ee, loadViewportBgSequence: ie, drawCameraPath: pe, drawCard: ce, drawCube: ge, drawGrid: xe, drawHuman: he, drawLine3D: Ee, drawNull: we, drawOverlays: ke, drawPointField: ue, drawSpeedHeatmap: ae, drawSphere: Ce, curveChannels: We, drawCurveEditor: Ve, fitCurveView: Pe, onCurveDoubleClick: He, onCurvePointerDown: Ue, onCurvePointerMove: et, onCurvePointerUp: tt, onTimelinePointerDown: it, onTimelinePointerMove: z, onTimelinePointerUp: N, refreshKeys: se, resetCurveZoom: fe, resetTimelineZoom: $e, setChannelFilter: at, setCurveInterpolation: ct, setTangentMode: ot, timelineFrameFromEvent: lt, toggleCurveHandles: Kt, zoomCurve: Dt, drawTransformGizmo: Rt, frameTarget: Nt, gizmoAxes: qt, gizmoGeometry: Bt, onPointerDown: Wt, onPointerMove: Vt, onPointerUp: Ht, onWheel: Ut, pickGizmo: St, pickSceneObject: jt, resetCamera: Gt, setTransformMode: Xt, setViewMode: ho, viewportCamera: uo, loadCardFile: Yt, loadExecutionPreview: Zt, loadMediaUrl: Jt, loadModelFile: Qt, loadSelectedReference: ea, onModelLoaded: ta, restoreAssets: aa, syncUpstreamInputs: Ct, configureDomMedia: oa, refreshSetupDiagnostic: ra, addMediaCard: na, addPrimitive: sa, applyObjectAnimationFrame: ia, beginCameraEdit: ca, beginObjectEdit: la, commitCameraEdit: da, commitObjectEdit: ma, copyKeyframe: pa, deleteKeyframe: fa, deleteObject: ha, duplicateObject: ua, exitKeyEdit: ba, finishCameraEdit: ga, goToAdjacentKey: va, insertKeyframe: ya, loadSelectedKeyView: xa, pasteKeyframe: wa, playblastCameraAtFrame: ka, refreshInspector: Sa, refreshKeyEditor: ja, refreshObjects: Ca, removeObjectResources: $a, renameObject: _a, retimeSelectedKey: Ea, selectKeyframe: Ma, selectedKeyframe: Ta, selectedObject: Aa, selectObjectAnimation: Pa, setKeyInterpolation: Ia, setObjectParent: za, timelineKeyframes: Fa, timelineObject: La, toggleAutoKey: Oa, toggleObject: Ka, updateCameraFromHud: Da, updateEditState: Ra, updateKeyVisualState: Na, updateSelectedKey: $t, updateSelectedObject: qa, clamp: Ba, cloneCamera: Wa, configureCore: Ge, defaultCamera: bo, sampleCamera: dt, sampleObjectTransform: Te, sanitizeState: mt, worldTransform: X } = e;
+function bb(e) {
+  const { app: t, api: a, EditorHistory: o, ContextMenuController: n, initializeTooltips: s, promptText: i, ObjectUrlRegistry: c, buildRoot: l, dispatchDirectorKey: d, activeCameraTrack: p, bindWidgetCallbacks: f, playblastCameraTrack: b, restoreFromWidgets: m, serializeEditorState: h, syncActiveCameraTrack: v, syncFromWidgets: u, bindEditorEvents: w, activateCamera: g, addCamera: x, deleteCamera: y, drawPreviewOverlays: $, duplicateCamera: C, maximizeCameraPreview: E, refreshCameraPreviews: M, refreshCameraSelectors: O, renameCamera: N, setPlayblastCamera: T, toggleCameraView: I, captureRealtime: S, makePlayblast: _, uploadDirectorPlayblast: D, waitForMediaFrame: V, computeAudioPeaks: R, loadAudioFile: P, releaseAudio: U, stopPlay: L, togglePlay: A, applyCameraPreset: H, applyCameraShake: ae, clearViewportBgImage: Q, loadViewportBgFile: J, loadViewportBgSequence: ie, drawCameraPath: pe, drawCard: ce, drawCube: ge, drawGrid: xe, drawHuman: he, drawLine3D: Me, drawNull: we, drawOverlays: ke, drawPointField: ue, drawSpeedHeatmap: oe, drawSphere: Ce, curveChannels: We, drawCurveEditor: Ve, fitCurveView: Pe, onCurveDoubleClick: He, onCurvePointerDown: Ue, onCurvePointerMove: et, onCurvePointerUp: tt, onTimelinePointerDown: it, onTimelinePointerMove: z, onTimelinePointerUp: q, refreshKeys: se, resetCurveZoom: fe, resetTimelineZoom: $e, setChannelFilter: at, setCurveInterpolation: ct, setTangentMode: ot, timelineFrameFromEvent: lt, toggleCurveHandles: Kt, zoomCurve: Dt, drawTransformGizmo: Nt, frameTarget: Rt, gizmoAxes: qt, gizmoGeometry: Bt, onPointerDown: Wt, onPointerMove: Vt, onPointerUp: Ht, onWheel: Ut, pickGizmo: St, pickSceneObject: jt, resetCamera: Gt, setTransformMode: Xt, setViewMode: ho, viewportCamera: uo, loadCardFile: Yt, loadExecutionPreview: Zt, loadMediaUrl: Jt, loadModelFile: Qt, loadSelectedReference: ea, onModelLoaded: ta, restoreAssets: aa, syncUpstreamInputs: Ct, configureDomMedia: oa, refreshSetupDiagnostic: ra, addMediaCard: na, addPrimitive: sa, applyObjectAnimationFrame: ia, beginCameraEdit: ca, beginObjectEdit: la, commitCameraEdit: da, commitObjectEdit: ma, copyKeyframe: pa, deleteKeyframe: fa, deleteObject: ha, duplicateObject: ua, exitKeyEdit: ba, finishCameraEdit: ga, goToAdjacentKey: va, insertKeyframe: ya, loadSelectedKeyView: xa, pasteKeyframe: wa, playblastCameraAtFrame: ka, refreshInspector: Sa, refreshKeyEditor: ja, refreshObjects: Ca, removeObjectResources: $a, renameObject: _a, retimeSelectedKey: Ma, selectKeyframe: Ea, selectedKeyframe: Ta, selectedObject: Aa, selectObjectAnimation: Pa, setKeyInterpolation: Ia, setObjectParent: za, timelineKeyframes: Fa, timelineObject: La, toggleAutoKey: Oa, toggleObject: Ka, updateCameraFromHud: Da, updateEditState: Na, updateKeyVisualState: Ra, updateSelectedKey: $t, updateSelectedObject: qa, clamp: Ba, cloneCamera: Wa, configureCore: Ge, defaultCamera: bo, sampleCamera: dt, sampleObjectTransform: Te, sanitizeState: mt, worldTransform: X } = e;
   return {
     setTargetAtCursor(j) {
       if (!j) return;
-      const k = this.interactionElement.getBoundingClientRect(), F = (j.clientX - k.left) * this.canvas.width / Math.max(1, k.width), O = (j.clientY - k.top) * this.canvas.height / Math.max(1, k.height), B = this.webgl?.intersectScenePoint?.(F, O, this.canvas.width, this.canvas.height);
-      B && (this.checkpoint("Set camera target"), this.beginCameraEdit(), this.camera.target = [
-        Math.round(B[0] * 1e3) / 1e3,
-        Math.round(B[1] * 1e3) / 1e3,
-        Math.round(B[2] * 1e3) / 1e3
+      const k = this.interactionElement.getBoundingClientRect(), F = (j.clientX - k.left) * this.canvas.width / Math.max(1, k.width), K = (j.clientY - k.top) * this.canvas.height / Math.max(1, k.height), W = this.webgl?.intersectScenePoint?.(F, K, this.canvas.width, this.canvas.height);
+      W && (this.checkpoint("Set camera target"), this.beginCameraEdit(), this.camera.target = [
+        Math.round(W[0] * 1e3) / 1e3,
+        Math.round(W[1] * 1e3) / 1e3,
+        Math.round(W[2] * 1e3) / 1e3
       ], this.commitCameraEdit(), this.finishCameraEdit(), this.updateHudCamera(), this.refreshInspector(), this.render(), this.setStatus(`Target set to [${this.camera.target.join(", ")}]`));
     },
     focusCameraTarget() {
@@ -10524,22 +10571,22 @@ function mb(e) {
       this.refreshInspector();
     },
     togglePlay() {
-      V(this);
+      A(this);
     },
     stopPlay() {
-      $(this);
+      L(this);
     },
     computeAudioPeaks() {
       R(this);
     },
     async loadAudioFile(j) {
-      return I(this, j);
+      return P(this, j);
     },
     applyCameraPreset(j) {
       H(this, j);
     },
     applyCameraShake(j) {
-      J(this, j);
+      ae(this, j);
     },
     clearCaches() {
       if (this.checkpoint("Clear caches"), this.objectUrls?.clear(), U(this), this.webgl) {
@@ -10613,23 +10660,23 @@ function mb(e) {
       return jt(this, j);
     },
     drawTransformGizmo() {
-      Rt(this);
+      Nt(this);
     },
     // Routed through the facade so the eagerly-loaded key interceptor
     // (web-src/commands.js) keeps no static import of the Director-only
     // camera-path-draw module -- that edge dragged cameras.js and the panel
     // template string onto ComfyUI's startup path. See production-bundle test.
     cancelCameraPathDraw() {
-      return Re(this);
+      return Ne(this);
     },
     onPointerDown(j) {
-      uf(this, j) || Wt(this, j);
+      xf(this, j) || Wt(this, j);
     },
     onPointerMove(j) {
-      bf(this, j) || Vt(this, j);
+      wf(this, j) || Vt(this, j);
     },
     onPointerUp(j) {
-      gf(this, j) || Ht(this, j);
+      kf(this, j) || Ht(this, j);
     },
     onWheel(j) {
       Ut(this, j);
@@ -10644,7 +10691,7 @@ function mb(e) {
       z(this, j);
     },
     onTimelinePointerUp(j) {
-      N(this, j);
+      q(this, j);
     },
     resetTimelineZoom() {
       $e(this);
@@ -10692,10 +10739,10 @@ function mb(e) {
       return d(this, j);
     },
     frameTarget(j) {
-      Nt(this, j);
+      Rt(this, j);
     },
-    async loadMediaUrl(j, k, F, O) {
-      return Jt(this, j, k, F, O);
+    async loadMediaUrl(j, k, F, K) {
+      return Jt(this, j, k, F, K);
     },
     restoreAssets() {
       aa(this);
@@ -10715,8 +10762,8 @@ function mb(e) {
     loadSelectedReference() {
       ea(this);
     },
-    drawLine3D(j, k, F = "#5a5a5a", O = 1) {
-      Ee(this, j, k, F, O);
+    drawLine3D(j, k, F = "#5a5a5a", K = 1) {
+      Me(this, j, k, F, K);
     },
     drawGrid() {
       xe(this);
@@ -10743,47 +10790,47 @@ function mb(e) {
       pe(this);
     },
     drawSpeedHeatmap() {
-      ae(this);
+      oe(this);
     },
     drawOverlays() {
       ke(this);
     },
     async loadViewportBgFile(j) {
-      return ee(this, j);
+      return J(this, j);
     },
     async loadViewportBgSequence(j) {
       return ie(this, j);
     },
     clearViewportBgImage() {
-      re(this);
+      Q(this);
     }
   };
 }
-const pb = [
+const gb = [
   { id: "x", label: "X", vector: [1, 0, 0], color: "#e5484d" },
   { id: "y", label: "Y", vector: [0, 1, 0], color: "#46a758" },
   { id: "z", label: "Z", vector: [0, 0, 1], color: "#4a8fe7" }
 ];
-function fb(e) {
-  const { right: t, up: a, forward: o } = sc(e || {});
-  return pb.map((n) => {
+function vb(e) {
+  const { right: t, up: a, forward: o } = cc(e || {});
+  return gb.map((n) => {
     const [s, i, c] = n.vector, l = s * t[0] + i * t[1] + c * t[2], d = s * a[0] + i * a[1] + c * a[2], p = -(s * o[0] + i * o[1] + c * o[2]);
     return { id: n.id, label: n.label, color: n.color, x: l, y: -d, depth: p };
   });
 }
-function hb(e) {
+function yb(e) {
   return [...e].sort((t, a) => t.depth - a.depth);
 }
-function ub(e) {
+function xb(e) {
   return 0.45 + 0.55 * ((Math.max(-1, Math.min(1, e)) + 1) / 2);
 }
-const bb = "http://www.w3.org/2000/svg", ut = 26, mn = 17, gb = 5.4;
+const wb = "http://www.w3.org/2000/svg", ut = 26, dn = 17, kb = 5.4;
 function bt(e, t) {
-  const a = document.createElementNS(bb, e);
+  const a = document.createElementNS(wb, e);
   for (const [o, n] of Object.entries(t)) a.setAttribute(o, String(n));
   return a;
 }
-function vb(e) {
+function Sb(e) {
   const t = e.root?.querySelector('[data-role="viewport-axis"]');
   if (!t) return;
   const a = e.viewportCamera ? e.viewportCamera() : e.camera;
@@ -10801,8 +10848,8 @@ function vb(e) {
     "aria-label": r("Frame selection")
   }), n = bt("title", {});
   n.textContent = r("Frame selection"), o.appendChild(n), t.appendChild(o);
-  for (const s of hb(fb(a))) {
-    const i = ut + s.x * mn, c = ut + s.y * mn, l = ub(s.depth);
+  for (const s of yb(vb(a))) {
+    const i = ut + s.x * dn, c = ut + s.y * dn, l = xb(s.depth);
     t.appendChild(bt("line", {
       x1: ut,
       y1: ut,
@@ -10816,7 +10863,7 @@ function vb(e) {
     const d = s.depth >= 0, p = bt("circle", {
       cx: i,
       cy: c,
-      r: gb,
+      r: kb,
       fill: d ? s.color : "transparent",
       stroke: s.color,
       "stroke-width": 1.4,
@@ -10841,20 +10888,20 @@ function vb(e) {
     }
   }
 }
-function yb(e, t, a, o, n) {
+function jb(e, t, a, o, n) {
   if (["world_point", "object_point", "camera_field"].includes(t.source_kind)) {
     const s = Yo(e, t.source, a, o, n);
     return s ? [s] : [];
   }
   return (t.keys || []).map((s) => ({ ...s }));
 }
-function xb(e) {
+function Cb(e) {
   if (yt(e)) return;
   const t = e.ctx, a = e.canvas.width, o = e.canvas.height;
   t.save();
   for (const n of e.state.motion_layers || []) {
     if (!n.enabled) continue;
-    const s = yb(e.state, n, e.frame, a, o);
+    const s = jb(e.state, n, e.frame, a, o);
     if (s.length) {
       t.strokeStyle = n.id === e.state.selected_motion_layer_id ? "#ffcc4d" : "#41d9c5", t.fillStyle = t.strokeStyle, t.lineWidth = n.id === e.state.selected_motion_layer_id ? 3 : 2, t.beginPath(), s.forEach((i, c) => {
         const l = i.x * a, d = i.y * o;
@@ -10866,14 +10913,14 @@ function xb(e) {
   }
   t.restore();
 }
-const wb = ["world_point", "object_point", "camera_field"], _s = {
+const $b = ["world_point", "object_point", "camera_field"], _s = {
   manual_2d: "DRAW",
   object_point: "OBJECT",
   world_point: "WORLD",
   static_anchor: "SCREEN",
   camera_field: "FIELD"
 };
-function kb(e, t) {
+function _b(e, t) {
   const a = t.source || {};
   if (t.source_kind === "object_point" && a.object_id) {
     const o = (e.objects || []).find((n) => n.id === a.object_id);
@@ -10881,20 +10928,20 @@ function kb(e, t) {
   }
   return t.source_kind === "world_point" ? "World point" : t.source_kind === "camera_field" ? a.preset ? `${a.preset} field` : "Camera field" : "Screen";
 }
-function Sb(e, t) {
-  if (wb.includes(t.source_kind)) {
+function Mb(e, t) {
+  if ($b.includes(t.source_kind)) {
     const a = Yo(e, t.source, 0, e.width || 1280, e.height || 720);
     return a ? a.visible !== !1 : !1;
   }
   return t.keys?.[0]?.visible !== !1;
 }
-function jb(e, t) {
+function Eb(e, t) {
   return (e.keys || []).reduce(
     (a, o) => a && Math.abs(a.time_seconds - t) <= Math.abs(o.time_seconds - t) ? a : o,
     null
   );
 }
-function Cb(e) {
+function Tb(e) {
   const t = e.root.querySelector('[data-role="motion-layers"]');
   if (!t) return;
   const a = e.state.motion_layers || [], o = e.state.selected_motion_layer_id;
@@ -10906,9 +10953,9 @@ function Cb(e) {
     }), t.appendChild(i);
   }
   const n = e.root.querySelector('[data-role="motion-layers-empty"]');
-  n && (n.hidden = !!a.length), $b(e), _b(e);
+  n && (n.hidden = !!a.length), Ab(e), Pb(e);
 }
-function $b(e) {
+function Ab(e) {
   const t = e.root.querySelector('[data-role="motion-selected"]');
   if (!t) return;
   const a = (e.state.motion_layers || []).find((b) => b.id === e.state.selected_motion_layer_id) || null;
@@ -10917,10 +10964,10 @@ function $b(e) {
     const h = t.querySelector(`[data-role="${b}"]`);
     h && (h.textContent = m);
   };
-  s("motion-sel-name", a.label), s("motion-sel-type", _s[a.source_kind] || "TRACK"), s("motion-sel-binding", kb(e.state, a)), s("motion-sel-start", n.length ? Math.min(...n) : 0), s("motion-sel-end", n.length ? Math.max(...n) : 0);
+  s("motion-sel-name", a.label), s("motion-sel-type", _s[a.source_kind] || "TRACK"), s("motion-sel-binding", _b(e.state, a)), s("motion-sel-start", n.length ? Math.min(...n) : 0), s("motion-sel-end", n.length ? Math.max(...n) : 0);
   const i = a.source_kind === "object_point" && a.source?.object_id && !(e.state.objects || []).some((b) => b.id === a.source.object_id);
   t.classList.toggle("motion-invalid", !!i);
-  const c = !i && !Sb(e.state, a);
+  const c = !i && !Mb(e.state, a);
   t.classList.toggle("motion-warn", c);
   const l = t.querySelector('[data-role="motion-sel-warn"]');
   l && (l.hidden = !c, l.textContent = c ? r("Not visible on the first frame — ATI, Wan Track and LTX Motion drop tracks hidden at frame 0. Move the point into frame at frame 0 or switch to Screen Anchor.") : "");
@@ -10928,13 +10975,13 @@ function $b(e) {
   d && (d.value = a.keys?.[0]?.interpolation || "linear");
   const p = t.querySelector('[data-role="motion-key-visible"]');
   if (p) {
-    const b = jb(a, (e.frame || 0) / o);
+    const b = Eb(a, (e.frame || 0) / o);
     p.checked = b ? b.visible !== !1 : !0;
   }
   const f = t.querySelector('[data-motion-layer-action="toggle"] i');
   f && (f.className = `pi ${a.enabled ? "pi-eye" : "pi-eye-slash"}`);
 }
-function _b(e) {
+function Pb(e) {
   const t = e.root.querySelector('[data-role="motion-creating"]');
   if (!t) return;
   const a = e.state.motion_tool && e.state.motion_tool !== "select";
@@ -10942,7 +10989,7 @@ function _b(e) {
   const o = t.querySelector('[data-role="motion-creating-label"]');
   o && (o.textContent = e.motionCreatingLabel || "Creating motion track");
 }
-function Eb(e) {
+function Ib(e) {
   const t = e.root.querySelector('[data-role="motion-timeline"]');
   if (!t) return;
   t.replaceChildren();
@@ -10965,8 +11012,8 @@ function Eb(e) {
     n.append(s, i), t.appendChild(n);
   }
 }
-function Mb(e) {
-  const { app: t, api: a, EditorHistory: o, ContextMenuController: n, initializeTooltips: s, promptText: i, ObjectUrlRegistry: c, buildRoot: l, dispatchDirectorKey: d, activeCameraTrack: p, bindWidgetCallbacks: f, playblastCameraTrack: b, restoreFromWidgets: m, serializeEditorState: h, syncActiveCameraTrack: v, syncFromWidgets: u, bindEditorEvents: w, activateCamera: g, addCamera: x, deleteCamera: y, drawPreviewOverlays: _, duplicateCamera: C, maximizeCameraPreview: T, refreshCameraPreviews: M, refreshCameraSelectors: L, renameCamera: D, setPlayblastCamera: A, toggleCameraView: P, captureRealtime: S, makePlayblast: E, uploadDirectorPlayblast: K, waitForMediaFrame: W, computeAudioPeaks: R, loadAudioFile: I, releaseAudio: U, stopPlay: $, togglePlay: V, applyCameraPreset: H, applyCameraShake: J, clearViewportBgImage: re, loadViewportBgFile: ee, loadViewportBgSequence: ie, drawCameraPath: pe, drawCard: ce, drawCube: ge, drawCylinder: xe, drawGrid: he, drawHuman: Ee, drawLine3D: we, drawNull: ke, drawOverlays: ue, drawPointField: ae, drawSpeedHeatmap: Ce, drawSphere: We, drawTorus: Ve, curveChannels: Pe, drawCurveEditor: He, onCurvePointerDown: Ue, onCurvePointerMove: et, onCurvePointerUp: tt, onTimelinePointerDown: it, onTimelinePointerMove: z, onTimelinePointerUp: N, refreshKeys: se, resetCurveZoom: fe, resetTimelineZoom: $e, setChannelFilter: at, setCurveInterpolation: ct, setTangentMode: ot, timelineFrameFromEvent: lt, toggleCurveHandles: Kt, zoomCurve: Dt, drawTransformGizmo: Rt, frameTarget: Nt, gizmoAxes: qt, gizmoGeometry: Bt, onPointerDown: Wt, onPointerMove: Vt, onPointerUp: Ht, onWheel: Ut, pickGizmo: St, pickSceneObject: jt, resetCamera: Gt, setTransformMode: Xt, setViewMode: ho, viewportCamera: uo, loadCardFile: Yt, loadExecutionPreview: Zt, loadMediaUrl: Jt, loadModelFile: Qt, loadSelectedReference: ea, onModelLoaded: ta, restoreAssets: aa, syncUpstreamInputs: Ct, configureDomMedia: oa, refreshSetupDiagnostic: ra, addMediaCard: na, addPrimitive: sa, applyObjectAnimationFrame: ia, beginCameraEdit: ca, beginObjectEdit: la, commitCameraEdit: da, commitObjectEdit: ma, copyKeyframe: pa, deleteKeyframe: fa, deleteObject: ha, duplicateObject: ua, exitKeyEdit: ba, finishCameraEdit: ga, goToAdjacentKey: va, insertKeyframe: ya, loadSelectedKeyView: xa, pasteKeyframe: wa, playblastCameraAtFrame: ka, refreshInspector: Sa, refreshKeyEditor: ja, refreshObjects: Ca, removeObjectResources: $a, renameObject: _a, retimeSelectedKey: Ea, selectKeyframe: Ma, selectedKeyframe: Ta, selectedObject: Aa, selectObjectAnimation: Pa, setKeyInterpolation: Ia, setObjectParent: za, timelineKeyframes: Fa, timelineObject: La, toggleAutoKey: Oa, toggleObject: Ka, updateCameraFromHud: Da, updateEditState: Ra, updateKeyVisualState: Na, updateSelectedKey: $t, updateSelectedObject: qa, clamp: Ba, cloneCamera: Wa, configureCore: Ge, defaultCamera: bo, sampleCamera: dt, sampleObjectTransform: Te, sanitizeState: mt, worldTransform: X } = e;
+function zb(e) {
+  const { app: t, api: a, EditorHistory: o, ContextMenuController: n, initializeTooltips: s, promptText: i, ObjectUrlRegistry: c, buildRoot: l, dispatchDirectorKey: d, activeCameraTrack: p, bindWidgetCallbacks: f, playblastCameraTrack: b, restoreFromWidgets: m, serializeEditorState: h, syncActiveCameraTrack: v, syncFromWidgets: u, bindEditorEvents: w, activateCamera: g, addCamera: x, deleteCamera: y, drawPreviewOverlays: $, duplicateCamera: C, maximizeCameraPreview: E, refreshCameraPreviews: M, refreshCameraSelectors: O, renameCamera: N, setPlayblastCamera: T, toggleCameraView: I, captureRealtime: S, makePlayblast: _, uploadDirectorPlayblast: D, waitForMediaFrame: V, computeAudioPeaks: R, loadAudioFile: P, releaseAudio: U, stopPlay: L, togglePlay: A, applyCameraPreset: H, applyCameraShake: ae, clearViewportBgImage: Q, loadViewportBgFile: J, loadViewportBgSequence: ie, drawCameraPath: pe, drawCard: ce, drawCube: ge, drawCylinder: xe, drawGrid: he, drawHuman: Me, drawLine3D: we, drawNull: ke, drawOverlays: ue, drawPointField: oe, drawSpeedHeatmap: Ce, drawSphere: We, drawTorus: Ve, curveChannels: Pe, drawCurveEditor: He, onCurvePointerDown: Ue, onCurvePointerMove: et, onCurvePointerUp: tt, onTimelinePointerDown: it, onTimelinePointerMove: z, onTimelinePointerUp: q, refreshKeys: se, resetCurveZoom: fe, resetTimelineZoom: $e, setChannelFilter: at, setCurveInterpolation: ct, setTangentMode: ot, timelineFrameFromEvent: lt, toggleCurveHandles: Kt, zoomCurve: Dt, drawTransformGizmo: Nt, frameTarget: Rt, gizmoAxes: qt, gizmoGeometry: Bt, onPointerDown: Wt, onPointerMove: Vt, onPointerUp: Ht, onWheel: Ut, pickGizmo: St, pickSceneObject: jt, resetCamera: Gt, setTransformMode: Xt, setViewMode: ho, viewportCamera: uo, loadCardFile: Yt, loadExecutionPreview: Zt, loadMediaUrl: Jt, loadModelFile: Qt, loadSelectedReference: ea, onModelLoaded: ta, restoreAssets: aa, syncUpstreamInputs: Ct, configureDomMedia: oa, refreshSetupDiagnostic: ra, addMediaCard: na, addPrimitive: sa, applyObjectAnimationFrame: ia, beginCameraEdit: ca, beginObjectEdit: la, commitCameraEdit: da, commitObjectEdit: ma, copyKeyframe: pa, deleteKeyframe: fa, deleteObject: ha, duplicateObject: ua, exitKeyEdit: ba, finishCameraEdit: ga, goToAdjacentKey: va, insertKeyframe: ya, loadSelectedKeyView: xa, pasteKeyframe: wa, playblastCameraAtFrame: ka, refreshInspector: Sa, refreshKeyEditor: ja, refreshObjects: Ca, removeObjectResources: $a, renameObject: _a, retimeSelectedKey: Ma, selectKeyframe: Ea, selectedKeyframe: Ta, selectedObject: Aa, selectObjectAnimation: Pa, setKeyInterpolation: Ia, setObjectParent: za, timelineKeyframes: Fa, timelineObject: La, toggleAutoKey: Oa, toggleObject: Ka, updateCameraFromHud: Da, updateEditState: Na, updateKeyVisualState: Ra, updateSelectedKey: $t, updateSelectedObject: qa, clamp: Ba, cloneCamera: Wa, configureCore: Ge, defaultCamera: bo, sampleCamera: dt, sampleObjectTransform: Te, sanitizeState: mt, worldTransform: X } = e;
   return {
     // Immediate, full repaint -- the compatibility path every discrete one-shot
     // action still uses. High-frequency sources go through requestUiUpdate()
@@ -10978,7 +11025,7 @@ function Mb(e) {
     // The three Motion-workspace paints, split out so a viewport-only
     // invalidation (an orbit, a wheel) does not re-run them.
     renderMotionUiOnly() {
-      Cb(this), Hf(this), Eb(this);
+      Tb(this), Zf(this), Ib(this);
     },
     // The main viewport canvas: WebGL (or the 2D fallback), the overlays and the
     // DOM axis gizmo. No motion panels, no camera preview strip.
@@ -10996,7 +11043,7 @@ function Mb(e) {
           j.drawImage(this.viewportBgImage, 0, 0, k, F);
         } catch {
         }
-      const O = yt(this), B = this.viewportCamera(), Y = this.state.objects.some((le) => le.parent_id) ? this.state.objects.map((le) => le.parent_id ? { ...le, ...X(this.state.objects, le) } : le) : this.state.objects, Q = (this.viewportBgSequenceImages || []).map((le) => le.src), ve = this.viewportBgImage?.src || "", te = this.pendingExtractorImport, Oe = te ? [...this.state.cameras, {
+      const K = yt(this), W = this.viewportCamera(), Y = this.state.objects.some((le) => le.parent_id) ? this.state.objects.map((le) => le.parent_id ? { ...le, ...X(this.state.objects, le) } : le) : this.state.objects, ee = (this.viewportBgSequenceImages || []).map((le) => le.src), ve = this.viewportBgImage?.src || "", te = this.pendingExtractorImport, Le = te ? [...this.state.cameras, {
         id: "__extractor_preview__",
         name: te.label,
         color: "#9ca3af",
@@ -11004,32 +11051,32 @@ function Mb(e) {
         keyframes: te.track.keyframes
       }] : this.state.cameras, Ie = {
         ...this.state,
-        cameras: Oe,
+        cameras: Le,
         objects: Y,
         viewport_bg_image: ve,
-        viewport_bg_sequence: Q,
+        viewport_bg_sequence: ee,
         __selectedObjectIds: [...this.selectedObjectIds || []],
         __omnicamRevision: `${this.renderRevision || 0}:${te?.fingerprint || ""}`
       };
       let Z = !1;
       if (this.webgl) {
         try {
-          const le = O ? 1 : this.webgl.supersampleFactor?.() ?? 1, de = le > 1 ? Math.min(le, 4096 / Math.max(1, k, F)) : 1, Va = de > 1 ? Math.round(k * de) : k, go = de > 1 ? Math.round(F * de) : F;
-          this.webgl.activeCamera && this.transformControlsWiring?.sync(), this.webgl.render(Ie, B, this.cardMediaById, Va, go, this.modelUrlsById, this.frame, O, this.selectedEntity, this.selectedObjectId, this.subSelection, this.selectedKeyFrame ?? null, this.selectedKeyFrames ? [...this.selectedKeyFrames] : null, O ? this.state.guide_capture_style : ""), j.imageSmoothingEnabled = !0, j.imageSmoothingQuality = "high", Va !== k || go !== F ? j.drawImage(this.webgl.canvas, 0, 0, Va, go, 0, 0, k, F) : j.drawImage(this.webgl.canvas, 0, 0, k, F), Z = !0;
+          const le = K ? 1 : this.webgl.supersampleFactor?.() ?? 1, de = le > 1 ? Math.min(le, 4096 / Math.max(1, k, F)) : 1, Va = de > 1 ? Math.round(k * de) : k, go = de > 1 ? Math.round(F * de) : F;
+          this.webgl.activeCamera && this.transformControlsWiring?.sync(), this.webgl.render(Ie, W, this.cardMediaById, Va, go, this.modelUrlsById, this.frame, K, this.selectedEntity, this.selectedObjectId, this.subSelection, this.selectedKeyFrame ?? null, this.selectedKeyFrames ? [...this.selectedKeyFrames] : null, K ? this.state.guide_capture_style : ""), j.imageSmoothingEnabled = !0, j.imageSmoothingQuality = "high", Va !== k || go !== F ? j.drawImage(this.webgl.canvas, 0, 0, Va, go, 0, 0, k, F) : j.drawImage(this.webgl.canvas, 0, 0, k, F), Z = !0;
         } catch (le) {
-          if (O && En(this.state.guide_capture_style)) throw le;
+          if (K && Mn(this.state.guide_capture_style)) throw le;
           console.error("[OmniCam WebGL Render Error]", le);
         }
         this.transformControlsWiring?.sync();
       }
       if (!Z) {
-        const le = O && this.state.guide_depth_cues;
-        (O ? le : this.state.show_grid !== !1) && this.drawGrid(), le && this.drawPointField();
+        const le = K && this.state.guide_depth_cues;
+        (K ? le : this.state.show_grid !== !1) && this.drawGrid(), le && this.drawPointField();
         for (const de of Y)
           de.enabled !== !1 && (de.type === "card" ? this.drawCard(de) : ["cube", "ground", "glb", "model"].includes(de.type) ? this.drawCube(de) : de.type === "sphere" ? this.drawSphere(de) : de.type === "cylinder" ? this.drawCylinder(de) : de.type === "torus" ? this.drawTorus(de) : de.type === "human" ? this.drawHuman(de) : de.type === "null" && this.drawNull(de));
-        !O && this.state.show_camera_paths && this.drawCameraPath();
+        !K && this.state.show_camera_paths && this.drawCameraPath();
       }
-      !O && this.state.speed_heatmap && this.drawSpeedHeatmap(), !O && vf(this), this.drawOverlays(), xb(this), this.state.show_gizmo && vb(this), this.labelOverlay?.update(), this.rigOverlay?.update(), this.perf && (this.perf.viewportRenderCount = (this.perf.viewportRenderCount || 0) + 1);
+      !K && this.state.speed_heatmap && this.drawSpeedHeatmap(), !K && Sf(this), this.drawOverlays(), Cb(this), this.state.show_gizmo && Sb(this), this.labelOverlay?.update(), this.rigOverlay?.update(), this.perf && (this.perf.viewportRenderCount = (this.perf.viewportRenderCount || 0) + 1);
     },
     // The single "something changed, repaint soon" entry point. Every
     // high-frequency source (playback tick, viewport drags, wheel/keyboard
@@ -11043,7 +11090,7 @@ function Mb(e) {
     // caller marks only the domains it changed; the animation-frame callback
     // repaints just those, once, however many calls landed between frames.
     requestUiUpdate(j = Ae.viewport, k = "unknown") {
-      (this.renderReasons ||= /* @__PURE__ */ new Set()).add(k), this.uiDirtyMask = Tl(this.uiDirtyMask, j), this.renderInvalidations = (this.renderInvalidations || 0) + 1, !this.renderScheduled && (this.renderScheduled = !0, this.renderFrame = requestAnimationFrame(() => {
+      (this.renderReasons ||= /* @__PURE__ */ new Set()).add(k), this.uiDirtyMask = Il(this.uiDirtyMask, j), this.renderInvalidations = (this.renderInvalidations || 0) + 1, !this.renderScheduled && (this.renderScheduled = !0, this.renderFrame = requestAnimationFrame(() => {
         if (this.renderScheduled = !1, this.disposed) return;
         const F = this.uiDirtyMask || Ae.viewport;
         this.uiDirtyMask = 0, this.lastRenderReasons = [...this.renderReasons || []], this.renderReasons?.clear(), this.rendersCoalesced = (this.rendersCoalesced || 0) + 1, this.perf && (this.perf.renderCount = (this.perf.renderCount || 0) + 1), pt(F, Ae.outliner) && this.refreshObjects(), pt(F, Ae.timeline) && this.refreshKeys(), pt(F, Ae.inspector) && this.refreshInspector(), pt(F, Ae.viewport) && this.renderViewportOnly(), pt(F, Ae.previews) && this.renderCameraView(), pt(F, Ae.motion) && this.renderMotionUiOnly();
@@ -11054,38 +11101,38 @@ function Mb(e) {
         if (this.root.querySelector('[data-role="camera-view-row"]')?.hidden) return;
         this.refreshCameraPreviews(), this.cameraPreviewTick = (this.cameraPreviewTick || 0) + 1;
         const k = this.state.cameras, F = !!this.playing && !this.recording && k.length > 2;
-        let O = null;
+        let K = null;
         if (F) {
-          const B = this.state.active_camera_id, Y = k.filter((Q) => Q.id !== B);
-          O = Y.length ? Y[this.cameraPreviewTick % Y.length] : null;
+          const W = this.state.active_camera_id, Y = k.filter((ee) => ee.id !== W);
+          K = Y.length ? Y[this.cameraPreviewTick % Y.length] : null;
         }
-        for (const B of k) {
-          const Y = this.cameraPreviewCanvases.get(B.id), Q = this.cameraPreviewContexts.get(B.id);
-          if (!Y?.width || !Q) continue;
-          const ve = Y.width, te = Y.height, Oe = this.root.querySelector(`[data-camera-frame="${B.id}"]`);
-          if (Oe && (Oe.textContent = `F${this.frame}`), F && B.id !== this.state.active_camera_id && B !== O) continue;
-          const Ie = At(this, B, dt(B, this.frame, this.state.objects), this.frame);
-          if (Q.fillStyle = "#111", Q.fillRect(0, 0, ve, te), this.cameraWebgl)
+        for (const W of k) {
+          const Y = this.cameraPreviewCanvases.get(W.id), ee = this.cameraPreviewContexts.get(W.id);
+          if (!Y?.width || !ee) continue;
+          const ve = Y.width, te = Y.height, Le = this.root.querySelector(`[data-camera-frame="${W.id}"]`);
+          if (Le && (Le.textContent = `F${this.frame}`), F && W.id !== this.state.active_camera_id && W !== K) continue;
+          const Ie = At(this, W, dt(W, this.frame, this.state.objects), this.frame);
+          if (ee.fillStyle = "#111", ee.fillRect(0, 0, ve, te), this.cameraWebgl)
             try {
-              this.cameraWebgl.render({ ...this.state, keyframes: [], viewport_bg_image: this.viewportBgImage?.src || "", viewport_bg_sequence: (this.viewportBgSequenceImages || []).map((Z) => Z.src), __omnicamRevision: this.renderRevision || 0 }, Ie, this.cardMediaById, ve, te, this.modelUrlsById, this.frame, !0), Q.drawImage(this.cameraWebgl.canvas, 0, 0, ve, te);
+              this.cameraWebgl.render({ ...this.state, keyframes: [], viewport_bg_image: this.viewportBgImage?.src || "", viewport_bg_sequence: (this.viewportBgSequenceImages || []).map((Z) => Z.src), __omnicamRevision: this.renderRevision || 0 }, Ie, this.cardMediaById, ve, te, this.modelUrlsById, this.frame, !0), ee.drawImage(this.cameraWebgl.canvas, 0, 0, ve, te);
             } catch (Z) {
               console.error("[OmniCam Preview Render Error]", Z);
             }
-          _(this, Q, ve, te);
+          $(this, ee, ve, te);
         }
       }
     },
     drawPreviewOverlays(j, k, F) {
-      _(this, j, k, F);
+      $(this, j, k, F);
     },
     maximizeCameraPreview(j) {
-      T(this, j);
+      E(this, j);
     },
     setStatus(j) {
       (this.dom?.status || this.root.querySelector('[data-role="status"]')).textContent = j;
     },
     async makePlayblast(j) {
-      return E(this, j);
+      return _(this, j);
     },
     async captureStills(j) {
       return pr(this, j);
@@ -11094,24 +11141,24 @@ function Mb(e) {
       return ns(this);
     },
     async waitForMediaFrame() {
-      return W(this);
+      return V(this);
     },
     async captureRealtimePlayblast() {
       return S(this);
     },
     async uploadPlayblast(j) {
-      return K(this, j);
+      return D(this, j);
     },
     async syncUpstreamInputs() {
       return Ct(this);
     },
     dispose() {
-      this.disposed || (this.disposed = !0, this.agentBridge?.dispose?.(), this.transformControlsWiring?.dispose(), ic(this), cc(), ll(this), this.backgroundRequestId = (this.backgroundRequestId || 0) + 1, this.upstreamSyncId = (this.upstreamSyncId || 0) + 1, this.stopPlay(), clearTimeout(this.previewClickTimer), clearTimeout(this.connectionTimer), cancelAnimationFrame(this.restoreFrame), cancelAnimationFrame(this.serializeFrame), cancelAnimationFrame(this.resizeFrame), cancelAnimationFrame(this.renderFrame), this.abortController?.abort(), this.upstreamFetchController?.abort(), this.resizeObserver?.disconnect(), this.contextMenu?.dispose(), this.webgl?.dispose(), this.cameraWebgl?.dispose(), U(this), ch(this), this.objectUrls.clear(), this.cardMediaById.clear(), this.cardMediaAssetById?.clear?.(), this.modelUrlsById.clear(), this.modelInfoById.clear());
+      this.disposed || (this.disposed = !0, this.agentBridge?.dispose?.(), this.transformControlsWiring?.dispose(), lc(this), dc(), pl(this), this.backgroundRequestId = (this.backgroundRequestId || 0) + 1, this.upstreamSyncId = (this.upstreamSyncId || 0) + 1, this.stopPlay(), clearTimeout(this.previewClickTimer), clearTimeout(this.connectionTimer), cancelAnimationFrame(this.restoreFrame), cancelAnimationFrame(this.serializeFrame), cancelAnimationFrame(this.resizeFrame), cancelAnimationFrame(this.renderFrame), this.abortController?.abort(), this.upstreamFetchController?.abort(), this.resizeObserver?.disconnect(), this.contextMenu?.dispose(), this.webgl?.dispose(), this.cameraWebgl?.dispose(), U(this), fh(this), this.objectUrls.clear(), this.cardMediaById.clear(), this.cardMediaAssetById?.clear?.(), this.modelUrlsById.clear(), this.modelInfoById.clear());
     }
   };
 }
-const Tb = 0.12;
-function Ab() {
+const Fb = 0.12;
+function Lb() {
   return {
     /** Selected key frames that still exist on the active track, sorted. */
     resolveSelectedFrames() {
@@ -11119,7 +11166,7 @@ function Ab() {
       return (this.selectedKeyFrames?.size ? [...this.selectedKeyFrames] : this.selectedKeyFrame != null ? [this.selectedKeyFrame] : []).filter((a) => e.has(a)).sort((a, o) => a - o);
     },
     _activeTrack() {
-      const e = Me(this);
+      const e = Ee(this);
       if (e) return { kind: "object", write: (a) => {
         e.keyframes = a;
       } };
@@ -11138,7 +11185,7 @@ function Ab() {
         l && (e = [l.frame]);
       }
       if (!e.length) return this.setStatus(r("Select a keyframe to delete"));
-      const t = this._activeTrack(), a = ye(this), o = t.kind === "camera" ? 1 : 0, { keys: n, removed: s } = Hc(a, e, { minKeys: o });
+      const t = this._activeTrack(), a = ye(this), o = t.kind === "camera" ? 1 : 0, { keys: n, removed: s } = Xc(a, e, { minKeys: o });
       if (!s) return this.setStatus(r("Keep at least one camera keyframe"));
       this.checkpoint(s > 1 ? r("Delete {n} keyframes").replace("{n}", s) : "Delete keyframe"), t.write(n);
       const i = ye(this), c = e[0];
@@ -11148,20 +11195,20 @@ function Ab() {
     nudgeSelectedKeyframes(e) {
       const t = this.resolveSelectedFrames();
       if (!t.length || !e) return !1;
-      const a = this._activeTrack(), o = Math.max(0, this.state.duration_frames - 1), n = Vc(ye(this), t, e, { lastFrame: o });
+      const a = this._activeTrack(), o = Math.max(0, this.state.duration_frames - 1), n = Gc(ye(this), t, e, { lastFrame: o });
       return n.moved ? (this.checkpoint(r("Nudge {n} keyframes").replace("{n}", t.length)), a.write(n.keys), this.selectedKeyFrames = new Set(n.frames), this.selectedKeyFrame = n.frames.at(-1) ?? null, this.editingKeyFrame = null, this.serialize(), this.refreshKeys(), this.setFrame(this.selectedKeyFrame ?? this.frame, !1, !1), this.render(), !0) : (this.setStatus(r("Selected keys cannot move further")), !0);
     },
     setSelectedKeysInterpolation(e) {
       const t = this.resolveSelectedFrames();
       if (t.length < 2) return this.setCurveInterpolation(e);
       const a = this._activeTrack();
-      this.checkpoint(r("Interpolation on {n} keys").replace("{n}", t.length)), a.write(Wc(ye(this), t, e)), this.serialize(), this.refreshKeys(), this.refreshKeyEditor(), this.render(), this.drawCurveEditor(), this.setStatus(r("{mode} interpolation on {n} keys").replace("{mode}", e.replace(/_/g, " ")).replace("{n}", t.length));
+      this.checkpoint(r("Interpolation on {n} keys").replace("{n}", t.length)), a.write(Uc(ye(this), t, e)), this.serialize(), this.refreshKeys(), this.refreshKeyEditor(), this.render(), this.drawCurveEditor(), this.setStatus(r("{mode} interpolation on {n} keys").replace("{mode}", e.replace(/_/g, " ")).replace("{n}", t.length));
     },
     setSelectedKeysTangentMode(e) {
       const t = this.resolveSelectedFrames();
       if (t.length < 2) return this.setTangentMode(e);
       const a = this._activeTrack(), o = wt(this).map((n) => n.id);
-      this.checkpoint(r("Tangents on {n} keys").replace("{n}", t.length)), a.write(Bc(ye(this), t, e, o)), this.serialize(), this.refreshKeys(), this.render(), this.drawCurveEditor(), this.setStatus(r("{mode} tangents on {n} keys").replace("{mode}", e).replace("{n}", t.length));
+      this.checkpoint(r("Tangents on {n} keys").replace("{n}", t.length)), a.write(Hc(ye(this), t, e, o)), this.serialize(), this.refreshKeys(), this.render(), this.drawCurveEditor(), this.setStatus(r("{mode} tangents on {n} keys").replace("{mode}", e).replace("{n}", t.length));
     },
     smoothSelectedKeyframes() {
       const e = this.resolveSelectedFrames();
@@ -11178,7 +11225,7 @@ function Ab() {
       const i = o === "object" ? "object" : "camera";
       let c;
       if (o === "object") {
-        const h = Me(this);
+        const h = Ee(this);
         if (!h) return this.setStatus(r("Select an animated object first"));
         c = [{ get: () => h.keyframes || [], set: (v) => {
           h.keyframes = v;
@@ -11203,13 +11250,13 @@ function Ab() {
       }
       if (e === "simplify" && t <= 0 && !n) return 0;
       const l = this.resolveSelectedFrames(), d = o !== "all_cameras" && l.length >= 2 ? [l[0], l.at(-1)] : null, p = d ? [] : l, f = (h) => {
-        const v = [...h].sort((T, M) => T.frame - M.frame), u = d ? d[0] : -1 / 0, w = d ? d[1] : 1 / 0, g = v.filter((T) => T.frame < u), x = v.filter((T) => T.frame >= u && T.frame <= w), y = v.filter((T) => T.frame > w);
-        let _ = x, C = 0;
+        const v = [...h].sort((E, M) => E.frame - M.frame), u = d ? d[0] : -1 / 0, w = d ? d[1] : 1 / 0, g = v.filter((E) => E.frame < u), x = v.filter((E) => E.frame >= u && E.frame <= w), y = v.filter((E) => E.frame > w);
+        let $ = x, C = 0;
         if (x.length > 2) {
-          const T = e === "reduce" ? Uc(x, i, { target: a || Math.ceil(x.length / 2), keepFrames: p }) : e === "clean" ? Gc(x, i, { keepFrames: p }) : Xc(x, i, { tolerance: t * Tb, keepFrames: p });
-          _ = T.keys, C = T.removed;
+          const E = e === "reduce" ? Yc(x, i, { target: a || Math.ceil(x.length / 2), keepFrames: p }) : e === "clean" ? Zc(x, i, { keepFrames: p }) : Jc(x, i, { tolerance: t * Fb, keepFrames: p });
+          $ = E.keys, C = E.removed;
         }
-        return { keys: [...g, ..._, ...y].sort((T, M) => T.frame - M.frame), removed: C };
+        return { keys: [...g, ...$, ...y].sort((E, M) => E.frame - M.frame), removed: C };
       };
       let b = 0;
       const m = c.map((h) => {
@@ -11227,7 +11274,7 @@ function Ab() {
 }
 Tn({ api: st });
 ls({ api: st });
-Sh({ api: st });
+Mh({ api: st });
 class br {
   // `runtime` is the persistent DirectorRuntime (web-src/director/runtime.js)
   // this workbench renders: it already owns canonical state, widgets and
@@ -11237,7 +11284,7 @@ class br {
   constructor(t) {
     this.runtime = t;
     const a = t.node;
-    this.disposed = !1, this.app = pn, this.api = st, this.node = a, this.root = Hn(), this.root.tabIndex = -1, this.dom = Un(this.root), this.canvas = this.root.querySelector(".viewport-wrap > canvas"), this.cameraPreviewCanvases = /* @__PURE__ */ new Map(), this.cameraPreviewContexts = /* @__PURE__ */ new Map(), this.cameraPreviewSignature = "", this.interactionElement = this.canvas, this.interactionElement.tabIndex = 0, this.interactionElement.dataset.captureWheel = "true", this.ctx = this.canvas.getContext("2d", { alpha: !1 }), this.webgl = null, this.cameraWebgl = null, this.webglReady = this.loadWebGLViewports(), this.transformControlsWiring = Fm(this), this.camera = _e(this.state, this.frame), this.playing = !1, this.drag = null, this.cameraEditActive = !1, this.cameraEditKey = null, this.keyDrag = null, this.timelineDrag = null, this.curveDrag = null, this.selectedKeyFrame = this.state.keyframes[0]?.frame ?? null, this.pathSelection = dc(), this.editingKeyFrame = null, this.copiedKeyframe = null, this.cameraSpeed = 1, this.cardMedia = null, this.cardMediaById = /* @__PURE__ */ new Map(), this.cardMediaAssetById = /* @__PURE__ */ new Map(), this.objectUrls = new Vn(), this.cardUrlsById = this.objectUrls.urls, this.modelUrlsById = /* @__PURE__ */ new Map(), this.modelInfoById = /* @__PURE__ */ new Map(), this.executionReferences = [], this.selectedObjectId = null, this.selectedEntity = "camera", this.subSelection = null, this.cardUrl = null, this.recording = !1, this.gizmoDrag = null, this.playTimer = null, this.previewClickTimer = null, this.showCurveHandles = !0, this.uiDirtyMask = 0, this.perf = globalThis.__omnicamPerf === !0 ? { renderCount: 0, viewportRenderCount: 0, previewRenderCount: 0, timelineRefreshCount: 0, inspectorRefreshCount: 0, lastFrameMs: 0 } : null, this.contextMenu = new In(this.root), this.refreshCameraPreviews(), this.initializeTooltips(), this.bindEditorEvents(), this.bindWidgetCallbacks(), this.syncFromWidgets(), this.resizeCanvas(), this.render(), this.refreshKeys(), this.refreshObjects(), this.restoreAssets(), this.syncUpstreamInputs(), this.refreshSetupDiagnostic(), // Seed every frame-derived readout (timecode, lens millimetres, viewport
+    this.disposed = !1, this.app = mn, this.api = st, this.node = a, this.root = Hn(), this.root.tabIndex = -1, this.dom = Un(this.root), this.canvas = this.root.querySelector(".viewport-wrap > canvas"), this.cameraPreviewCanvases = /* @__PURE__ */ new Map(), this.cameraPreviewContexts = /* @__PURE__ */ new Map(), this.cameraPreviewSignature = "", this.interactionElement = this.canvas, this.interactionElement.tabIndex = 0, this.interactionElement.dataset.captureWheel = "true", this.ctx = this.canvas.getContext("2d", { alpha: !1 }), this.webgl = null, this.cameraWebgl = null, this.webglReady = this.loadWebGLViewports(), this.transformControlsWiring = Nm(this), this.camera = _e(this.state, this.frame), this.playing = !1, this.drag = null, this.cameraEditActive = !1, this.cameraEditKey = null, this.keyDrag = null, this.timelineDrag = null, this.curveDrag = null, this.selectedKeyFrame = this.state.keyframes[0]?.frame ?? null, this.pathSelection = pc(), this.editingKeyFrame = null, this.copiedKeyframe = null, this.cameraSpeed = 1, this.cardMedia = null, this.cardMediaById = /* @__PURE__ */ new Map(), this.cardMediaAssetById = /* @__PURE__ */ new Map(), this.objectUrls = new Vn(), this.cardUrlsById = this.objectUrls.urls, this.modelUrlsById = /* @__PURE__ */ new Map(), this.modelInfoById = /* @__PURE__ */ new Map(), this.executionReferences = [], this.selectedObjectId = null, this.selectedEntity = "camera", this.subSelection = null, this.cardUrl = null, this.recording = !1, this.gizmoDrag = null, this.playTimer = null, this.previewClickTimer = null, this.showCurveHandles = !0, this.uiDirtyMask = 0, this.perf = globalThis.__omnicamPerf === !0 ? { renderCount: 0, viewportRenderCount: 0, previewRenderCount: 0, timelineRefreshCount: 0, inspectorRefreshCount: 0, lastFrameMs: 0 } : null, this.contextMenu = new In(this.root), this.refreshCameraPreviews(), this.initializeTooltips(), this.bindEditorEvents(), this.bindWidgetCallbacks(), this.syncFromWidgets(), this.resizeCanvas(), this.render(), this.refreshKeys(), this.refreshObjects(), this.restoreAssets(), this.syncUpstreamInputs(), this.refreshSetupDiagnostic(), // Seed every frame-derived readout (timecode, lens millimetres, viewport
     // zoom, dope rows) instead of waiting for the first scrub.
     this.setFrame(this.frame, !1, !0);
   }
@@ -11245,7 +11292,7 @@ class br {
   async loadWebGLViewports() {
     let t;
     try {
-      ({ OmniWebGLViewport: t } = await import("./chunk-Ba0c4K8P.js"));
+      ({ OmniWebGLViewport: t } = await import("./chunk-CDAzQtw3.js"));
     } catch (a) {
       console.warn("OmniCam WebGL unavailable; using Canvas fallback", a);
       return;
@@ -11266,11 +11313,11 @@ class br {
         this.webgl?.dispose(), this.cameraWebgl?.dispose(), this.webgl = this.cameraWebgl = null;
         return;
       }
-      mc(this), this.resizeCanvas(), this.render(), this.renderCameraView();
+      fc(this), this.resizeCanvas(), this.render(), this.renderCameraView();
     }
   }
 }
-const Pb = [
+const Ob = [
   "state",
   "frame",
   "camera",
@@ -11297,7 +11344,7 @@ const Pb = [
   // DirectorRuntime.history in director/runtime.js.
   "history"
 ];
-for (const e of Pb)
+for (const e of Ob)
   Object.defineProperty(br.prototype, e, {
     configurable: !0,
     enumerable: !0,
@@ -11308,33 +11355,33 @@ for (const e of Pb)
       this.runtime[e] = t;
     }
   });
-const Za = { app: pn, api: st, EditorHistory: Yc, ContextMenuController: In, initializeTooltips: dl, promptText: zt, ObjectUrlRegistry: Vn, buildRoot: Hn, dispatchDirectorKey: pc, activeCameraTrack: Lo, bindWidgetCallbacks: Al, playblastCameraTrack: zn, restoreFromWidgets: Pl, serializeEditorState: Il, syncActiveCameraTrack: Oo, syncFromWidgets: zl, bindEditorEvents: Gf, activateCamera: ml, addCamera: pl, deleteCamera: fl, drawPreviewOverlays: hl, duplicateCamera: ul, maximizeCameraPreview: bl, refreshCameraPreviews: gl, refreshCameraSelectors: vl, renameCamera: yl, setPlayblastCamera: xl, toggleCameraView: wl, captureRealtime: fs, makePlayblast: kh, uploadDirectorPlayblast: hs, waitForMediaFrame: Wo, computeAudioPeaks: cs, loadAudioFile: nh, releaseAudio: ro, stopPlay: eo, togglePlay: ah, applyCameraPreset: Lm, applyCameraShake: Om, clearViewportBgImage: $h, loadViewportBgFile: jh, loadViewportBgSequence: Ch, drawCameraPath: Rh, drawCard: Dh, drawCube: Ih, drawCylinder: Lh, drawGrid: Mh, drawHuman: Fh, drawLine3D: ne, drawNull: Kh, drawOverlays: qh, drawPointField: Ph, drawSpeedHeatmap: Nh, drawSphere: zh, drawTorus: Oh, curveChannels: wt, drawCurveEditor: sd, fitCurveView: Nn, onCurveDoubleClick: rd, onCurvePointerDown: Xl, onCurvePointerMove: Yl, onCurvePointerUp: Zl, onTimelinePointerDown: fc, onTimelinePointerMove: hc, onTimelinePointerUp: uc, refreshKeys: gd, resetCurveZoom: nd, resetTimelineZoom: bc, setChannelFilter: Ql, setCurveInterpolation: Jl, setTangentMode: ed, timelineFrameFromEvent: Vo, toggleCurveHandles: td, zoomCurve: od, drawTransformGizmo: gc, frameTarget: vc, gizmoAxes: yc, gizmoGeometry: xc, onPointerDown: wc, onPointerMove: kc, onPointerUp: Sc, onWheel: jc, pickGizmo: Cc, pickSceneObject: $c, resetCamera: _c, setTransformMode: Ec, setViewMode: Mc, viewportCamera: Tc, loadCardFile: fh, loadExecutionPreview: hh, loadMediaUrl: ps, loadModelFile: ph, loadSelectedReference: uh, onModelLoaded: mh, restoreAssets: dh, syncUpstreamInputs: bh, configureDomMedia: ls, refreshSetupDiagnostic: Vh, addMediaCard: fu, addPrimitive: lu, applyObjectAnimationFrame: Mu, beginCameraEdit: Lu, beginObjectEdit: ws, commitCameraEdit: Ou, commitObjectEdit: bu, copyKeyframe: Iu, deleteKeyframe: Pu, deleteObject: xs, deleteSelectedObjects: pu, duplicateObject: ys, exitKeyEdit: Du, finishCameraEdit: Ku, goToAdjacentKey: Yu, insertKeyframe: Tu, loadSelectedKeyView: Xu, pasteKeyframe: zu, playblastCameraAtFrame: Eu, refreshInspector: hu, refreshKeyEditor: Hu, refreshObjects: vs, removeObjectResources: ku, renameObject: du, retimeSelectedKey: Uu, selectKeyframe: Fu, selectedKeyframe: Be, selectedObject: Ot, selectObjectAnimation: wu, setKeyInterpolation: Au, setKeyTangentMode: Wu, setObjectParent: xu, timelineKeyframes: ye, timelineObject: Me, toggleAutoKey: Ru, toggleObject: mu, updateCameraFromHud: yu, updateCameraRotationFromHud: vu, updateEditState: qu, updateKeyVisualState: Bu, updateSelectedKey: Gu, updateSelectedObject: uu, clamp: G, cloneCamera: me, configureCore: Tn, defaultCamera: Mn, sampleCamera: _e, sampleObjectTransform: io, sanitizeState: Ac, worldTransform: Uo };
+const Za = { app: mn, api: st, EditorHistory: Qc, ContextMenuController: In, initializeTooltips: fl, promptText: zt, ObjectUrlRegistry: Vn, buildRoot: Hn, dispatchDirectorKey: hc, activeCameraTrack: Lo, bindWidgetCallbacks: zl, playblastCameraTrack: zn, restoreFromWidgets: Fl, serializeEditorState: Ll, syncActiveCameraTrack: Oo, syncFromWidgets: Ol, bindEditorEvents: Qf, activateCamera: hl, addCamera: ul, deleteCamera: bl, drawPreviewOverlays: gl, duplicateCamera: vl, maximizeCameraPreview: yl, refreshCameraPreviews: xl, refreshCameraSelectors: wl, renameCamera: kl, setPlayblastCamera: Sl, toggleCameraView: jl, captureRealtime: fs, makePlayblast: _h, uploadDirectorPlayblast: hs, waitForMediaFrame: Wo, computeAudioPeaks: cs, loadAudioFile: dh, releaseAudio: ro, stopPlay: eo, togglePlay: ih, applyCameraPreset: Rm, applyCameraShake: qm, clearViewportBgImage: Ah, loadViewportBgFile: Eh, loadViewportBgSequence: Th, drawCameraPath: Vh, drawCard: Wh, drawCube: Kh, drawCylinder: Rh, drawGrid: zh, drawHuman: Nh, drawLine3D: ne, drawNull: Bh, drawOverlays: Uh, drawPointField: Oh, drawSpeedHeatmap: Hh, drawSphere: Dh, drawTorus: qh, curveChannels: wt, drawCurveEditor: ld, fitCurveView: Rn, onCurveDoubleClick: id, onCurvePointerDown: Jl, onCurvePointerMove: Ql, onCurvePointerUp: ed, onTimelinePointerDown: uc, onTimelinePointerMove: bc, onTimelinePointerUp: gc, refreshKeys: xd, resetCurveZoom: cd, resetTimelineZoom: vc, setChannelFilter: ad, setCurveInterpolation: td, setTangentMode: od, timelineFrameFromEvent: Vo, toggleCurveHandles: rd, zoomCurve: sd, drawTransformGizmo: yc, frameTarget: xc, gizmoAxes: wc, gizmoGeometry: kc, onPointerDown: Sc, onPointerMove: jc, onPointerUp: Cc, onWheel: $c, pickGizmo: _c, pickSceneObject: Mc, resetCamera: Ec, setTransformMode: Tc, setViewMode: Ac, viewportCamera: Pc, loadCardFile: vh, loadExecutionPreview: yh, loadMediaUrl: ps, loadModelFile: gh, loadSelectedReference: xh, onModelLoaded: bh, restoreAssets: uh, syncUpstreamInputs: wh, configureDomMedia: ls, refreshSetupDiagnostic: Yh, addMediaCard: vu, addPrimitive: hu, applyObjectAnimationFrame: zu, beginCameraEdit: Ru, beginObjectEdit: ws, commitCameraEdit: qu, commitObjectEdit: wu, copyKeyframe: Ku, deleteKeyframe: Ou, deleteObject: xs, deleteSelectedObjects: gu, duplicateObject: ys, exitKeyEdit: Wu, finishCameraEdit: Bu, goToAdjacentKey: tb, insertKeyframe: Fu, loadSelectedKeyView: eb, pasteKeyframe: Du, playblastCameraAtFrame: Iu, refreshInspector: yu, refreshKeyEditor: Zu, refreshObjects: vs, removeObjectResources: _u, renameObject: uu, retimeSelectedKey: Ju, selectKeyframe: Nu, selectedKeyframe: Be, selectedObject: Ot, selectObjectAnimation: $u, setKeyInterpolation: Lu, setKeyTangentMode: Xu, setObjectParent: Cu, timelineKeyframes: ye, timelineObject: Ee, toggleAutoKey: Vu, toggleObject: bu, updateCameraFromHud: ju, updateCameraRotationFromHud: Su, updateEditState: Uu, updateKeyVisualState: Gu, updateSelectedKey: Qu, updateSelectedObject: xu, clamp: G, cloneCamera: me, configureCore: Tn, defaultCamera: En, sampleCamera: _e, sampleObjectTransform: io, sanitizeState: Ic, worldTransform: Uo };
 Object.assign(
   br.prototype,
-  eb(Za),
-  db(Za),
-  mb(Za),
-  Mb(Za),
-  Ab()
+  nb(Za),
+  ub(Za),
+  bb(Za),
+  zb(Za),
+  Lb()
 );
 function Po(e, t) {
   const a = globalThis.__majoorOmniCamCiTrace;
   Array.isArray(a) && a.push({ stage: e, nodeId: t?.id ?? null, nodeClass: t?.comfyClass ?? t?.type ?? null });
 }
-function Ib(e) {
+function Kb(e) {
   const t = e.node;
   Po("director:workbench:constructor:start", t);
   const a = new br(e);
-  Po("director:workbench:constructor:complete", t), e.attachWorkbench(a), t.__majoorOmniCam = a, lc(a);
+  Po("director:workbench:constructor:complete", t), e.attachWorkbench(a), t.__majoorOmniCam = a, mc(a);
   try {
-    a.assetBrowser = wm(a, {
+    a.assetBrowser = Cm(a, {
       // Keeps the Agent module out of the eager chunk (design spec section
       // 32): nothing under web-src/agent/panel.js loads until the AGENT tab
       // is actually opened.
       onAgentFirstOpen: async () => {
         if (Io())
           try {
-            const { createDirectorAgentPanel: o } = await import("./chunk-Bc5UWs_P.js");
+            const { createDirectorAgentPanel: o } = await import("./chunk-kapZa0wf.js");
             a.agentPanel = o(a);
           } catch (o) {
             console.warn("[OmniCam] Agent panel unavailable", o);
@@ -11345,39 +11392,39 @@ function Ib(e) {
     console.warn("[OmniCam] Asset Browser unavailable", o);
   }
   try {
-    a.labelOverlay = km(a);
+    a.labelOverlay = $m(a);
     const o = a.root.querySelector('[data-role="label-mode"]'), n = a.root.querySelector('[data-role="label-content"]');
     o && (o.value = a.labelOverlay.settings.mode), n && (n.value = a.labelOverlay.settings.content);
   } catch (o) {
     console.warn("[OmniCam] Label overlay unavailable", o);
   }
   try {
-    a.characterRuntime = Sm(a), a.rigMapper = Cm(a), a.poseEditor = Em(a), a.motionEditor = Mm(a);
+    a.characterRuntime = _m(a), a.rigMapper = Em(a), a.poseEditor = Pm(a), a.motionEditor = Im(a);
   } catch (o) {
     console.warn("[OmniCam] Character tools unavailable", o);
   }
   return Po("director:workbench:ready", t), a;
 }
-function zb(e) {
+function Db(e) {
   e.assetBrowser?.dispose?.(), e.agentPanel?.dispose?.(), e.labelOverlay?.dispose?.(), e.rigMapper?.dispose?.(), e.poseEditor?.dispose?.(), e.motionEditor?.dispose?.(), e.dispose(), e.runtime.detachWorkbench(e), e.node.__majoorOmniCam === e && delete e.node.__majoorOmniCam;
 }
-const Zb = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const ag = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
-  closeDirectorWorkbench: zb,
-  openDirectorWorkbench: Ib
+  closeDirectorWorkbench: Db,
+  openDirectorWorkbench: Kb
 }, Symbol.toStringTag, { value: "Module" }));
 export {
   jo as D,
-  Hb as a,
-  Gb as b,
-  Vb as c,
-  Xf as d,
+  Zb as a,
+  Qb as b,
+  Yb as c,
+  eh as d,
   Qn as e,
   Je as f,
-  Yb as g,
+  tg as g,
   Ft as h,
-  Zb as i,
+  ag as i,
   nr as q,
-  Xb as r,
-  Ub as s
+  eg as r,
+  Jb as s
 };
