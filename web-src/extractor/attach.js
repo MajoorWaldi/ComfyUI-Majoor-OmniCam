@@ -6,6 +6,7 @@ import { watchGraphConnections } from "../graph-connection-watch.js";
 import { ExtractorRuntime } from "./runtime.js";
 import { hideInternalWidgetsWhenMounted } from "./lifecycle.js";
 import { ExtractorUI } from "./index.js";
+import { bindWidgetVisibility, syncWidgetVisibility } from "./widget-visibility.js";
 
 /**
  * Constructs the heavy visible panel (DOM, media, 3D viewer) against an
@@ -55,6 +56,7 @@ export function attachExtractor(node) {
 
   const runtime = new ExtractorRuntime(node, { api, app });
   hideInternalWidgetsWhenMounted(node);
+  bindWidgetVisibility(node);
 
   const ui = openExtractorWorkbench(runtime);
   node.__majoorOmniCamExtractorRuntime = runtime;
@@ -75,6 +77,7 @@ export function attachExtractor(node) {
     if (runtime.disposed) return;
     runtime.checkSourceChanged();
     ui.refreshSource();
+    syncWidgetVisibility(node);
     node.setDirtyCanvas?.(true, true);
   };
   const originalConnectionsChange = node.onConnectionsChange;

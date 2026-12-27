@@ -23,11 +23,11 @@ ASSET_DEFINITION_VERSION = 2
 
 #: Top-level asset kinds. ``helper`` covers built-in primitives (the low-poly
 #: ``human``, null objects) that have no managed ``file``.
-ASSET_KINDS = frozenset({"character", "prop", "environment", "vehicle", "helper"})
+ASSET_KINDS = frozenset({"character", "animal", "prop", "environment", "vehicle", "helper"})
 
 #: Managed sub-folders under ``<input>/omnicam/library/`` (design spec section 7).
 ASSET_CATEGORIES = frozenset(
-    {"characters", "props", "environments", "vehicles", "poses", "animations"}
+    {"characters", "animals", "props", "environments", "vehicles", "poses", "animations"}
 )
 
 #: Catalog model formats. OBJ/STL/PLY stay valid *generic* 3D imports elsewhere
@@ -41,6 +41,7 @@ ASSET_FITS = frozenset({"stretch", "uniform", "upright"})
 #: Default → derived category for a kind, when a definition omits ``category``.
 _KIND_DEFAULT_CATEGORY = {
     "character": "characters",
+    "animal": "animals",
     "prop": "props",
     "environment": "environments",
     "vehicle": "vehicles",

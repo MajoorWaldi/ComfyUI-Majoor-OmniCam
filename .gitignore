@@ -52,6 +52,7 @@ docs/*
 !docs/CHARACTERS.md
 !docs/AGENT_INTEGRATION.md
 !docs/LTX.md
+!docs/agent-skill/
 !docs/assets/
 
 # DPVO build tree: sources upstream, toolkit CUDA portable, archives

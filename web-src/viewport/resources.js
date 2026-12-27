@@ -3,6 +3,8 @@ import { keyEditDisplay } from "./key-edit-display.js";
 
 import { targetCrosshair } from "./camera-gizmo.js";
 import { attachMeshOverlays } from "./mesh-overlays.js";
+import { isControlPass } from "./control-pass.js";
+import { motionBlend, motionClipTime } from "../assets/character/motion-state.js";
 import { createLowPolyHumanGeometry } from "./human-geometry.js";
 import { reconstructionMaterialMode } from "../scene/reconstruction-badges.js";
 import { spatialHandlePoints } from "../camera-path-curve.js";
@@ -68,21 +70,53 @@ export function createResourceMethods(dependencies) {
     model.duration = model.clips[model.selectedClip].duration || 0;
     model.motionClipId = null;
     model.mixer.stopAllAction();
-    model.mixer.clipAction(model.clips[model.selectedClip]).play();
+    model.mixer.clipAction(model.clips[model.selectedClip]).setEffectiveWeight(1).play();
     this.invalidate();
   },
 
-  /** Select the clip a character motion names (by clip name, else index, else
-   * the first clip). Idempotent -- re-selecting the same clip is a no-op so the
+  /** The clip a motion names: by name, else index, else a longer name holding it,
+   * else the first clip. */
+  findClip(model, clipId) {
+    const wanted = clipId.toLowerCase();
+    const names = model.clips.map((clip) => (clip.name || "").toLowerCase());
+    const exact = names.indexOf(wanted);
+    if (exact >= 0) return exact;
+    if (/^\d+$/.test(clipId) && Number(clipId) < names.length) return Number(clipId);
+    return Math.max(0, names.findIndex((name) => name.includes(wanted)));
+  },
+
+  /** Pose a character at a Director frame, blending where one clip follows another. */
+  poseMotion(id, motion, frame, fps) {
+    const model = this.models.get(id);
+    if (!model?.mixer || !model.clips.length) return;
+    const blend = motionBlend(motion, frame, fps);
+    this.applyMotionClip(id, blend.at(-1).clip);
+    Object.assign(model, { motion, motionFrame: frame });
+    const live = new Map();
+    for (const { clip, weight } of blend) {
+      const source = model.clips[this.findClip(model, clip.clip_id)];
+      const same = live.get(source);
+      live.set(source, { time: motionClipTime(clip, frame, fps, source.duration), weight: weight + (same?.weight || 0) });
+    }
+    for (const source of model.clips) {
+      const action = model.mixer.existingAction(source);
+      if (!live.has(source)) { action?.stop(); continue; }
+      const played = model.mixer.clipAction(source);
+      played.play();
+      played.time = live.get(source).time;
+      played.setEffectiveWeight(live.get(source).weight);
+    }
+    model.mixer.update(0);
+  },
+
+  /** Select the clip a character motion names. Idempotent -- re-selecting the same clip is a no-op so the
    * per-frame render loop can call it freely (design spec section 27). */
   applyMotionClip(id, motion) {
     const model = this.models.get(id);
     if (!model?.mixer || !model.clips.length) return;
     const clipId = String(motion?.clip_id ?? "");
     if (model.motionClipId === clipId) return;
-    let index = model.clips.findIndex((clip) => (clip.name || "").toLowerCase() === clipId.toLowerCase());
-    if (index < 0 && /^\d+$/.test(clipId)) index = Number(clipId);
-    if (index < 0 || index >= model.clips.length) index = 0;
+    const index = this.findClip(model, clipId);
     model.selectedClip = index;
     model.motionClipId = clipId;
     model.duration = model.clips[index].duration || 0;
@@ -133,8 +167,9 @@ export function createResourceMethods(dependencies) {
     // and "different neutral luminance values by depth band") -- but at
     // *capture* time, independent of render_mode, since the artist may be
     // editing in Beauty or Graybox while recording a depth_rich guide.
+    const controlPass = cleanCapture && isControlPass(captureStyle);
     const wantsDepthCues = cleanCapture && captureStyle === "depth_rich";
-    if (["omni_ref", "point_field"].includes(mode) || wantsDepthCues) {
+    if (!controlPass && (["omni_ref", "point_field"].includes(mode) || wantsDepthCues)) {
       // Capture-only enrichment (doc section 23): a depth_rich guide with no
       // declared density and at most one real object has nothing to convey
       // depth with, so it borrows "sparse" for this capture. Never written
@@ -162,7 +197,8 @@ export function createResourceMethods(dependencies) {
         this.content.add(ptMesh);
       }
     }
-    if (["grid", "point_field"].includes(mode)) return;
+    // The grid-only modes hide the objects, but a depth or normal map is made of them.
+    if (!controlPass && ["grid", "point_field"].includes(mode)) return;
     for (const object of state.objects) {
       if (object.enabled === false) continue;
       const size = object.size || [1, 1, 1]; let mesh;

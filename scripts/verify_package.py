@@ -11,9 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def main() -> None:
     for path in ROOT.rglob("*.py"):
-        # Hidden directories are never packaged, and they are where local
-        # scratch lives: a DPVO checkout under .dpvo-install/ carries Python 2
-        # sources that cannot be parsed and have nothing to do with OmniCam.
+        # Hidden directories are local scratch and never packaged.
         if any(part.startswith(".") or part in ("__pycache__", "node_modules") for part in path.parts):
             continue
         ast.parse(path.read_text(encoding="utf-8"), filename=str(path))

@@ -72,16 +72,16 @@ def test_blockout_pipeline_levels_a_tilted_ground(tmp_path):
     from PIL import Image
 
     from omnicam.reconstruction.pipelines.single_blockout import run_single_blockout_pipeline
-    from omnicam.reconstruction.segmentation.fake import FakeSegmentationProvider
     from omnicam.reconstruction.settings import ReconstructionSettings
     from omnicam.reconstruction.types import ReconstructionSource
 
+    from .fake_segmentation import FakeSegmentationProvider
     from .fakes import FakeReconstructionProvider
 
     Image.new("RGB", (16, 16), (110, 110, 110)).save(tmp_path / "room.png")
     out = run_single_blockout_pipeline(
         source=ReconstructionSource(kind="annotated_input", value="room.png"),
-        settings=ReconstructionSettings(mode="blockout", provider="fake", semantic_labels=("chair",)),
+        settings=ReconstructionSettings(mode="blockout", semantic_labels=("chair",)),
         geometry_provider=FakeReconstructionProvider(grid_size=64),
         segmentation_provider=FakeSegmentationProvider(),
         input_root=tmp_path,

@@ -1,5 +1,5 @@
-// The slim reconstruction client that outlived the job scheduler: capabilities
-// and the disk cache. No start/status/stop/result, no clientId, no
+// The slim reconstruction client that outlived the job scheduler: the disk
+// cache. No start/status/stop/result, no clientId, no
 // /reconstruction/jobs.
 
 import assert from "node:assert/strict";
@@ -18,22 +18,14 @@ function mockApi({ ok = true, status = 200, json = {}, text = "" } = {}) {
   };
 }
 
-test("ReconstructionClient only exposes read-only / cache routes", () => {
+test("ReconstructionClient only exposes the cache routes", () => {
   const client = new ReconstructionClient(mockApi());
-  for (const gone of ["startJob", "getJobStatus", "stopJob", "getJobResult", "deleteJob", "start", "status", "stop", "result"]) {
+  for (const gone of ["startJob", "getJobStatus", "stopJob", "getJobResult", "deleteJob", "start", "status", "stop", "result", "capabilities"]) {
     assert.equal(client[gone], undefined, `${gone} must be gone`);
   }
-  for (const kept of ["capabilities", "clearCache", "deleteCacheEntry"]) {
+  for (const kept of ["clearCache", "deleteCacheEntry"]) {
     assert.equal(typeof client[kept], "function", `${kept} must stay`);
   }
-});
-
-test("capabilities is a plain GET to the capabilities route", async () => {
-  const api = mockApi({ json: { providers: [] } });
-  await new ReconstructionClient(api).capabilities();
-  assert.equal(api.calls.length, 1);
-  assert.equal(api.calls[0].url, "/majoor/omnicam/reconstruction/capabilities");
-  assert.equal(api.calls[0].options.method ?? "GET", "GET");
 });
 
 test("clearCache and deleteCacheEntry hit the cache routes", async () => {
@@ -51,10 +43,10 @@ test("a structured error body surfaces its code and message", async () => {
   const api = mockApi({
     ok: false,
     status: 500,
-    text: JSON.stringify({ error: { code: "RECON_GPU_OOM", message: "Out of memory" } }),
+    text: JSON.stringify({ error: { code: "CACHE_BUSY", message: "Cache is in use" } }),
   });
   await assert.rejects(
-    () => new ReconstructionClient(api).capabilities(),
-    /RECON_GPU_OOM|Out of memory/,
+    () => new ReconstructionClient(api).clearCache(),
+    /CACHE_BUSY|Cache is in use/,
   );
 });

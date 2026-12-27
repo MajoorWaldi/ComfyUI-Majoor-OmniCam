@@ -3,6 +3,7 @@
 
 import { clamp, cloneCamera, sanitizeState, sampleCamera } from "./director/core.js";
 import { SEQUENCE_TARGET, cutAtFrame, sequenceActive } from "./director/sequence.js";
+import { announceDirectorWrite } from "./shared/director-signal.js";
 import { motionFingerprint } from "./shared/motion-fingerprint.js";
 import { applyPanelLayout } from "./event-bindings/panel-resize.js";
 
@@ -86,6 +87,7 @@ export function serializeEditorState(ui) {
   if (ui.modeWidget) ui.modeWidget.value = ui.state.render_mode;
   if (ui.cardWidget) ui.cardWidget.value = ui.state.card_asset || "";
   ui.node.graph?.setDirtyCanvas?.(true, true);
+  announceDirectorWrite(ui.node);
 }
 
 export function bindWidgetCallbacks(ui) {

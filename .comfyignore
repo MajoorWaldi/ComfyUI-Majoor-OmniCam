@@ -39,6 +39,9 @@ AGENTS.md
 .template-contract.json
 docs/superpowers/
 
+# Standalone client script for a separate Python environment, not node code.
+examples/sdk/
+
 # Developer-only asset acquisition and documentation.
 omnicam/assets/bootstrap/
 omnicam/assets/bootstrap_sources.json

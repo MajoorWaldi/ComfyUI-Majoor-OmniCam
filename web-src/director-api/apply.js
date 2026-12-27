@@ -4,7 +4,8 @@
 // committed.
 
 import { UI_DIRTY } from "../director/ui-dirty.js";
-import { INTERPOLATION_MODES } from "../director/core.js";
+import { INTERPOLATION_MODES, cloneCamera, sampleCamera } from "../director/core.js";
+import { aimTrackingAt, frameShot, isAnimal, isPerson, stateBounds } from "../director/shot-framing.js";
 import { sanitizeAnnotation, sanitizeTags } from "../assets/labels.js";
 import { normalizeQuaternion, sanitizePose, withJointRotation } from "../assets/character/pose-state.js";
 import { sanitizeMotion } from "../assets/character/motion-state.js";
@@ -13,6 +14,7 @@ import { pathCentroid, trackHasActiveLookAt, transformSelectedPathKeys } from ".
 import { insertCameraPathKey, deleteCameraPathKeys } from "../director/camera-path-insert.js";
 import { redistributeCameraPathTiming } from "../director/camera-path-timing.js";
 import { createCameraPathPreset } from "../director/camera-path-presets.js";
+import { applyFollow, applyPerform } from "./choreography-ops.js";
 import { DIRECTOR_OPS } from "./constants.js";
 import { DirectorApiError } from "./errors.js";
 import {
@@ -50,6 +52,12 @@ function requireCharacter(state, objectId) {
     throw new DirectorApiError("NOT_A_CHARACTER", `${objectId} is not a character`);
   }
   return object;
+}
+
+/** Animals play clips like characters do; only characters have poses. */
+function requireAnimated(state, objectId) {
+  const object = requireUnlockedObject(state, objectId);
+  return isAnimal(object) ? object : requireCharacter(state, objectId);
 }
 
 function requireUnlockedCamera(state, cameraId) {
@@ -106,10 +114,15 @@ const HANDLERS = {
     const existingIds = new Set((state.objects || []).map((item) => item.id));
     let object;
     try {
-      object = compileInstance(op.asset, { point: op.point, idSeed: op.id, existingIds });
+      object = compileInstance(op.asset, { point: op.point, rotation: op.rotation, idSeed: op.id, existingIds });
     } catch (error) {
       throw new DirectorApiError("BAD_ASSET", `asset.instantiate could not compile: ${error.message}`);
     }
+    if (op.parentId) {
+      if (!existingIds.has(op.parentId)) throw new DirectorApiError("UNKNOWN_OBJECT", `${op.parentId} does not exist`);
+      object.parent_id = op.parentId;
+    }
+    if (op.motion && object.character) object.character.motion = sanitizeMotion(op.motion);
     (state.objects ||= []).push(object);
     return {
       dirtyMask: UI_DIRTY.viewport | UI_DIRTY.previews | UI_DIRTY.outliner | UI_DIRTY.inspector,
@@ -159,8 +172,10 @@ const HANDLERS = {
     const camera = ensureBaseCamera(track);
     if (op.position) camera.position = [...op.position];
     if (op.target) camera.target = [...op.target];
-    if (Number.isInteger(op.frame)) {
-      const key = keyframeAt(track, op.frame);
+    // A camera that does not move yet still has one key, and keys win over the base.
+    const still = op.frame === undefined && track.keyframes?.length === 1;
+    if (still || Number.isInteger(op.frame)) {
+      const key = still ? track.keyframes[0] : keyframeAt(track, op.frame);
       if (!key) throw new DirectorApiError("UNKNOWN_KEYFRAME", `camera has no key at frame ${op.frame}`);
       key.camera = { ...key.camera };
       if (op.position) key.camera.position = [...op.position];
@@ -190,6 +205,35 @@ const HANDLERS = {
     }
     return { dirtyMask: UI_DIRTY.viewport | UI_DIRTY.previews | UI_DIRTY.inspector | UI_DIRTY.timeline };
   },
+
+  [DIRECTOR_OPS.CAMERA_FRAME_SHOT](state, op) {
+    const track = requireUnlockedCamera(state, op.cameraId);
+    const subject = findObject(state, op.objectId);
+    const frame = op.frame ?? 0;
+    if (frame >= (state.duration_frames || 0)) {
+      throw new DirectorApiError("FRAME_OUT_OF_RANGE", `frame ${frame} is past the timeline`);
+    }
+    const bounds = stateBounds(state.objects, subject, frame);
+    const pose = cloneCamera(track.keyframes?.length ? sampleCamera(track, frame, state.objects) : track.camera);
+    const framed = frameShot(pose, bounds, op.shot, { person: isPerson(subject) });
+    if (frame === 0 || !track.keyframes?.length) track.camera = cloneCamera(framed);
+    if (track.keyframes?.length || op.frame !== undefined) {
+      const key = keyframeAt(track, frame);
+      if (key) key.camera = framed;
+      else {
+        const keys = [...(track.keyframes || []), { frame, camera: framed, interpolation: "ease" }];
+        applyTrackKeyframes(state, track, keys.sort((a, b) => a.frame - b.frame));
+      }
+    }
+    aimTrackingAt(state, track, subject, framed.target, frame);
+    return { dirtyMask: UI_DIRTY.viewport | UI_DIRTY.previews | UI_DIRTY.inspector | UI_DIRTY.timeline };
+  },
+
+  [DIRECTOR_OPS.CAMERA_FOLLOW](state, op) {
+    return applyFollow(state, op, requireUnlockedCamera(state, op.cameraId));
+  },
+
+  [DIRECTOR_OPS.OBJECT_PERFORM]: applyPerform,
 
   [DIRECTOR_OPS.OBJECT_CREATE](state, op) {
     const outcome = createObject(state, op);
@@ -284,7 +328,7 @@ const HANDLERS = {
   },
 
   [DIRECTOR_OPS.CHARACTER_SET_MOTION](state, op) {
-    const object = requireCharacter(state, op.objectId);
+    const object = requireAnimated(state, op.objectId);
     const motion = sanitizeMotion(op.motion);
     if (!motion) throw new DirectorApiError("BAD_MOTION", "motion failed validation (clip_id, speed, range)");
     // Pose and motion are mutually exclusive (design spec section 27): drop any
@@ -299,7 +343,7 @@ const HANDLERS = {
   },
 
   [DIRECTOR_OPS.CHARACTER_CLEAR_MOTION](state, op) {
-    const object = requireCharacter(state, op.objectId);
+    const object = requireAnimated(state, op.objectId);
     if (!object.character) return { dirtyMask: 0 };
     object.character = { ...object.character, motion: null };
     return { dirtyMask: UI_DIRTY.viewport | UI_DIRTY.previews | UI_DIRTY.timeline | UI_DIRTY.inspector };

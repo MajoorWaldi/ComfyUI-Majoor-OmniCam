@@ -308,6 +308,7 @@ altitude dot coloured by height band. The scale adapts to keep the paths, the
 
 - **SCENE / ASSETS tabs** (left panel top): switch between the outliner and the
   asset catalog grid. The ASSETS tab fetches nothing until first opened.
+- **Sets chip** — ready-made places; double-click one to add it as a group.
 - **Double-click an asset card** — instantiate at the placement point (ground
   hit → orbit target → origin). Single-click selects; **Add to scene** places
   the selected card; **Import…** uploads a `.glb` / `.fbx`.

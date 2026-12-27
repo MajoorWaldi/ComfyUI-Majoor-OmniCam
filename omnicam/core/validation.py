@@ -36,7 +36,7 @@ LIGHT_TYPES = frozenset({"sun_light", "point_light", "spot_light"})
 OBJECT_TYPES = frozenset({"card", "cube", "sphere", "cylinder", "torus", "human", "null", "ground", "model", "glb", "pyramid"}) | LIGHT_TYPES
 LIGHT_ROLES = frozenset({"auto", "key", "fill", "rim", "background", "practical", "environment"})
 MATERIAL_MODES = frozenset({"textured", "checker", "neutral", "wireframe", "wireframe_texture", "wireframe_neutral", "matte"})
-ASSET_KINDS = frozenset({"character", "prop", "environment", "vehicle", "helper"})
+ASSET_KINDS = frozenset({"character", "animal", "prop", "environment", "vehicle", "helper"})
 PROJECTION_MODES = CAMERA_TYPES
 TANGENT_MODES = frozenset({"auto", "clamped", "vector", "free", "aligned", "flat"})
 
@@ -288,6 +288,11 @@ def validate_object(payload: dict[str, Any], duration_frames: int, path: str, li
         obj["asset_id"] = str(obj["asset_id"])[:120]
     if "asset_kind" in obj:
         obj["asset_kind"] = whitelist(obj.get("asset_kind", "prop"), ASSET_KINDS, f"{path}.asset_kind")
+    if "proportions" in obj:
+        sides = obj["proportions"]
+        if not isinstance(sides, list) or len(sides) != 3:
+            raise ValidationError(f"{path}.proportions must be a list of 3 numbers")
+        obj["proportions"] = [clamp_number(side, 0.001, 1.0, f"{path}.proportions") for side in sides]
     if "tags" in obj:
         raw_tags = obj.get("tags")
         if not isinstance(raw_tags, list):

@@ -22,7 +22,6 @@ test("initialReconstructionState provides expected shape and defaults", () => {
   assert.equal(state.previewUrl, "");
   assert.equal(state.source, null);
   assert.equal(typeof state.settings, "object");
-  assert.equal(state.settings.provider, "comfy_moge");
   assert.equal(state.settings.mode, "geometry");
   assert.equal(state.settings.quality, "balanced");
 });
@@ -123,7 +122,6 @@ test("reduceReconstructionState handles state transitions and events", () => {
   });
   assert.equal(state.settings.quality, "fast");
   assert.equal(state.settings.detect_walls, true);
-  assert.equal(state.settings.provider, "comfy_moge"); // preserved
 
   // STATE action (transition to PREPARING)
   state = reduceReconstructionState(state, {

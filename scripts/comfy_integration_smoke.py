@@ -18,8 +18,6 @@ async def main() -> None:
     # path a real startup does instead of crashing on a missing instance.
     from omnicam.comfy_compat.server import create_prompt_server
     create_prompt_server(asyncio.get_running_loop())
-    from omnicam.comfy_compat.execution import execution_busy
-    assert execution_busy() is False, "a fresh PromptServer must not report GPU execution"
 
     from omnicam.extension import comfy_entrypoint
     from omnicam.node_registry import REGISTERED_NODE_IDS

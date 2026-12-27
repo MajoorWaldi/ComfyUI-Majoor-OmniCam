@@ -2,6 +2,7 @@
 
 import { annotatedAssetUrl } from "../../director/core/camera.js";
 import { sampleCamera, sanitizeState } from "../../director/core.js";
+import { UI_DIRTY } from "../../director/ui-dirty.js";
 import { reconstructionAdoptionDefaults } from "../../scene/reconstruction-inspector.js";
 
 // The Result mode the scene was compiled with (blockout / hybrid / scan / …).
@@ -158,5 +159,8 @@ export function adoptReconstructedScene(directorUi, result, options = {}) {
   directorUi.serialize?.();
   directorUi.refreshObjects?.();
   directorUi.render?.();
+  // The runtime has no view of its own: an editor already open repaints through it.
+  directorUi.requestUiUpdate?.(UI_DIRTY.all, "adopt-reconstruction");
+  void directorUi.restoreAssets?.();
   directorUi.setStatus?.("Adopted reconstructed scene into Director");
 }

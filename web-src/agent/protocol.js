@@ -4,6 +4,7 @@
 
 export const AGENT_PROTOCOL = "omnicam-agent/1";
 export const AGENT_EVENT = "majoor.omnicam.agent.request";
+export const AGENT_PROGRESS_EVENT = "majoor.omnicam.agent.progress";
 export const AGENT_SCHEMA_VERSION = 1;
 
 export const AGENT_ROUTES = Object.freeze({

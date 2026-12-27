@@ -6,6 +6,9 @@
 // character stays `type: "glb"` with additive `asset_kind` / `asset_id` /
 // `character` fields so older OmniCam still renders the mesh (section 10).
 
+// The viewport scales every model so its largest side measures this.
+export const MODEL_UNIT = 2.5;
+
 const UNIFIED_PREFIX = "omnicam/library";
 const LEGACY_PREFIX = "majoor_omnicam/blockout_library";
 
@@ -18,6 +21,21 @@ function finiteTriplet(value, fallback) {
   if (!Array.isArray(value) || value.length < 3) return [...fallback];
   const out = value.slice(0, 3).map((n) => Number(n));
   return out.every((n) => Number.isFinite(n)) ? out : [...fallback];
+}
+
+/** The scale that shows a model at its real size. A row still at the 1 x 1 x 1
+ * default was never measured, so it keeps the viewport's own size. */
+function realSize(definition) {
+  const base = finiteTriplet(definition.base_size, [1, 1, 1]);
+  if (base.every((n) => n === 1)) return [1, 1, 1];
+  const scale = Math.max(...base) / MODEL_UNIT;
+  return [scale, scale, scale];
+}
+
+/** Each side against the longest: `size` alone does not tell a horse's height. */
+function proportionsOf(definition) {
+  const base = finiteTriplet(definition.base_size, [1, 1, 1]);
+  return base.map((side) => side / Math.max(...base));
 }
 
 /** The annotated ComfyUI input reference the Director's loader understands. */
@@ -47,6 +65,7 @@ function characterBlock(definition) {
 /**
  * @param definition  an AssetDefinition.to_dict() payload
  * @param options.point       [x,y,z] placement (defaults to origin)
+ * @param options.rotation    [x,y,z] degrees (defaults to none)
  * @param options.idSeed      deterministic id suffix (defaults to a base36 time)
  * @param options.existingIds Set<string> of ids already in the scene
  * @returns a scene object ready to push onto `ui.state.objects`
@@ -86,8 +105,8 @@ export function compileInstance(definition, options = {}) {
     format: String(definition.format || "glb").toLowerCase() === "fbx" ? "fbx" : "glb",
     name: definition.name || definition.id,
     position: point,
-    rotation: [0, 0, 0],
-    size: [1, 1, 1],
+    rotation: finiteTriplet(options.rotation, [0, 0, 0]),
+    size: realSize(definition),
     keyframes: [],
     enabled: true,
     asset: assetReference(definition),
@@ -95,7 +114,9 @@ export function compileInstance(definition, options = {}) {
     asset_kind: kind,
     tags: [...(definition.tags || [])],
   };
-  if (isCharacter) object.character = characterBlock(definition);
+  // The block also holds the motion clip, which animals play too.
+  if (isCharacter || kind === "animal") object.character = characterBlock(definition);
+  if (kind === "animal") object.proportions = proportionsOf(definition);
   return object;
 }
 

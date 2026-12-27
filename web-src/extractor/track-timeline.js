@@ -13,6 +13,8 @@
 // Nothing here edits: the Extractor corrects a track through Refine, and a
 // timeline you can drag keys on would be a second, silently disagreeing editor.
 
+import { t } from "../i18n.js";
+import { stateLabel } from "../shared/state-labels.js";
 import { motionHealthReport } from "../motion-health.js";
 import { TOKENS } from "../shared/tokens.js";
 
@@ -262,16 +264,19 @@ export function worstHealthState(samples, grades, start, end) {
 export function healthDetails(samples, health, frame) {
   const current = Number(frame) || 0;
   const solve = (samples || []).find((sample) => Number(sample.frame) === current);
-  const grade = String(health?.frame_grades?.[current] || "unknown").toUpperCase();
-  const rows = [["Solve state", qualityState(solve).toUpperCase()], ["Motion grade", grade]];
-  if (solve && Number.isFinite(Number(solve.coverage))) rows.push(["Coverage", `${Math.round(Number(solve.coverage) * 100)}%`]);
-  if (solve?.inliers != null) rows.push(["Inliers", String(solve.inliers)]);
-  for (const metric of ["speed", "angular_speed", "acceleration", "jerk"]) {
+  const grade = stateLabel(health?.frame_grades?.[current] || "unknown");
+  const rows = [[t("Solve state"), stateLabel(qualityState(solve))], [t("Motion grade"), grade]];
+  if (solve && Number.isFinite(Number(solve.coverage))) rows.push([t("Coverage"), `${Math.round(Number(solve.coverage) * 100)}%`]);
+  if (solve?.inliers != null) rows.push([t("Inliers"), String(solve.inliers)]);
+  const metrics = {
+    speed: t("speed"), angular_speed: t("angular speed"), acceleration: t("acceleration"), jerk: t("jerk"),
+  };
+  for (const [metric, name] of Object.entries(metrics)) {
     const value = Number(health?.series?.[metric]?.[current]);
     const limit = Number(health?.limits?.[`max_${metric}`]);
-    if (Number.isFinite(value)) rows.push([metric.replace("_", " "), Number.isFinite(limit) ? `${value.toFixed(2)} / ${limit}` : value.toFixed(2)]);
+    if (Number.isFinite(value)) rows.push([name, Number.isFinite(limit) ? `${value.toFixed(2)} / ${limit}` : value.toFixed(2)]);
   }
-  if (health?.framing?.[current] === false && !health?.limits?.allow_framing_loss) rows.push(["Framing", "LOSS"]);
+  if (health?.framing?.[current] === false && !health?.limits?.allow_framing_loss) rows.push([t("Framing"), t("LOSS")]);
   return rows;
 }
 
@@ -435,8 +440,8 @@ function rankQuality(state) {
 
 /** The one-line summary under the strip; deliberately says when it knows nothing. */
 export function healthSummary(health) {
-  if (!health) return "No solved track yet";
+  if (!health) return t("No solved track yet");
   const flagged = (health.frame_grades || []).filter((grade) => grade !== "ok").length;
-  if (!flagged) return `Motion within limits · ${health.duration_frames} frames`;
-  return `${flagged} of ${health.duration_frames} frames over the motion limits`;
+  if (!flagged) return t("Motion within limits · {count} frames", { count: health.duration_frames });
+  return t("{flagged} of {count} frames over the motion limits", { flagged, count: health.duration_frames });
 }

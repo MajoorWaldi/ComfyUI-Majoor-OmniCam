@@ -1,18 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 
-import {
-  createDirectorAgentPanel,
-  isLoopbackBaseUrl,
-  modelSelectMarkup,
-  planChangesMarkup,
-  providerPrivacyText,
-  providerSelectMarkup,
-  resolveAgentIntent,
-} from "../../web-src/agent/panel.js";
-import {
-  SETTING_AGENT_BASE_URL, SETTING_AGENT_PROVIDER, agentModelSettingId, registerOmniCamLocales,
-} from "../../web-src/settings.js";
+import { createDirectorAgentPanel, planChangesMarkup, resolveAgentIntent } from "../../web-src/agent/panel.js";
+import { planBlocker } from "../../web-src/agent/plan-run.js";
+import { withConnections } from "./graph-double.mjs";
+
+globalThis.__COMFYUI_FRONTEND_VERSION__ = "1.62.3";
 
 class FakeElement {
   constructor(role) {
@@ -67,39 +60,71 @@ function makeElements() {
   const elements = {
     "agent-panel": new FakeElement("agent-panel"),
     "agent-hint": new FakeElement("agent-hint"),
-    "agent-privacy-note": new FakeElement("agent-privacy-note"),
     "agent-describe": new FakeElement("agent-describe"),
     "agent-plan": new FakeElement("agent-plan"),
-    "agent-provider-select": new FakeElement("agent-provider-select"),
-    "agent-model-select": new FakeElement("agent-model-select"),
-    "agent-provider-label": new FakeElement("agent-provider-label"),
-    "agent-credential-status": new FakeElement("agent-credential-status"),
-    "agent-credential-form": new FakeElement("agent-credential-form"),
-    "agent-credential-input": new FakeElement("agent-credential-input"),
     "act:preview": actButton("preview"),
     "act:apply": actButton("apply"),
     "act:cancel": actButton("cancel"),
-    "act:credential-replace": actButton("credential-replace"),
-    "act:credential-remove": actButton("credential-remove"),
-    "act:credential-test": actButton("credential-test"),
-    "act:credential-save": actButton("credential-save"),
-    "act:model-refresh": actButton("model-refresh"),
   };
-  elements["agent-credential-form"].hidden = true;
   return elements;
 }
 
-function makeApi(handlers) {
-  return {
+const PLAN_ROUTE = "/majoor/omnicam/agent/v1/plan";
+const APPLY_ROUTE = "/majoor/omnicam/agent/v1/apply-plan";
+
+function ok(payload) {
+  return { ok: true, status: 200, json: async () => payload, clone: () => ok(payload) };
+}
+
+/**
+ * A Director with a CLIP connected, on a fake ComfyUI that answers a partial
+ * run. `run(emit, promptId, requestId)` plays the server's websocket events.
+ */
+function makeUi(elements, { run, handlers = {}, clipLink = 5, sessionId = "sess_1" } = {}) {
+  const listeners = new Map();
+  const emit = (type, detail) => {
+    for (const handler of [...(listeners.get(type) || [])]) handler({ type, detail });
+  };
+  const widget = { name: "agent_request", value: "" };
+  const node = withConnections({
+    id: 42, graph: { isRootGraph: true }, widgets: [widget], inputs: [{ name: "clip", link: clipLink }],
+  });
+  const api = {
     calls: [],
     async fetchApi(url, options) {
       const body = options?.body ? JSON.parse(options.body) : undefined;
       this.calls.push({ url, method: options?.method, body });
-      const handler = handlers[url] || (() => ({ ok: true, status: 200, json: async () => ({}) }));
-      return handler(body);
+      if (handlers[url]) return handlers[url](body);
+      if (url === PLAN_ROUTE) return ok({ ok: true, request_id: "req_1" });
+      if (url === "/prompt") return ok({ prompt_id: "p-1" });
+      return ok({});
+    },
+    addEventListener(type, handler) { listeners.set(type, (listeners.get(type) || new Set()).add(handler)); },
+    removeEventListener(type, handler) { listeners.get(type)?.delete(handler); },
+  };
+  const queued = [];
+  const app = {
+    async queuePrompt(_number, _count, options) {
+      // What graphToPrompt does with a widget.
+      const requestId = widget.serializeValue ? widget.serializeValue() : widget.value;
+      queued.push({ targets: options.queueNodeIds, requestId });
+      const response = await api.fetchApi("/prompt", {
+        method: "POST", body: JSON.stringify({ partial_execution_targets: options.queueNodeIds }),
+      });
+      if (!response.ok) return false;
+      run?.(emit, "p-1", requestId);
+      return true;
     },
   };
+  const listenerCount = () => [...listeners.values()].reduce((sum, set) => sum + set.size, 0);
+  return { ui: { root: makeRoot(elements), api, app, node, agentBridge: { sessionId } }, api, queued, widget, listenerCount, emit };
 }
+
+/** A run that ends with the Director returning `plan`. */
+const planned = (plan) => (emit, promptId, requestId) => {
+  emit("executed", { prompt_id: promptId, output: { omnicam_agent_plan: [{ request_id: requestId, ...plan }] } });
+  emit("execution_success", { prompt_id: promptId });
+};
 
 function click(elements, roleOrAct) {
   const panel = elements["agent-panel"];
@@ -108,11 +133,7 @@ function click(elements, roleOrAct) {
 }
 
 async function flush() {
-  for (let i = 0; i < 10; i += 1) await Promise.resolve();
-}
-
-function ok(payload) {
-  return { ok: true, status: 200, json: async () => payload };
+  for (let i = 0; i < 40; i += 1) await Promise.resolve();
 }
 
 test("resolveAgentIntent finds the closest data-agent-act", () => {
@@ -120,52 +141,6 @@ test("resolveAgentIntent finds the closest data-agent-act", () => {
   assert.deepEqual(resolveAgentIntent(btn), { action: "apply" });
   assert.equal(resolveAgentIntent(new FakeElement(null)), null);
   assert.equal(resolveAgentIntent(null), null);
-});
-
-test("isLoopbackBaseUrl treats an empty override as the provider's own local default", () => {
-  assert.equal(isLoopbackBaseUrl(""), true);
-  assert.equal(isLoopbackBaseUrl(undefined), true);
-});
-
-test("isLoopbackBaseUrl recognizes 127.0.0.1/localhost/::1", () => {
-  assert.equal(isLoopbackBaseUrl("http://127.0.0.1:11434"), true);
-  assert.equal(isLoopbackBaseUrl("http://localhost:1234/v1"), true);
-  assert.equal(isLoopbackBaseUrl("http://[::1]:11434"), true);
-});
-
-test("isLoopbackBaseUrl rejects a remote host", () => {
-  assert.equal(isLoopbackBaseUrl("http://192.168.1.50:1234/v1"), false);
-  assert.equal(isLoopbackBaseUrl("https://my-proxy.example.com/v1"), false);
-});
-
-test("isLoopbackBaseUrl stays conservative (non-loopback) on an unparsable URL", () => {
-  assert.equal(isLoopbackBaseUrl("not a url"), false);
-});
-
-test("providerPrivacyText: OpenAI is always an outbound disclosure", () => {
-  const text = providerPrivacyText({ provider: "openai", baseUrl: "" });
-  assert.match(text, /sent to the configured model provider/);
-  assert.doesNotMatch(text, /local/i);
-});
-
-test("providerPrivacyText: Anthropic is always an outbound disclosure", () => {
-  const text = providerPrivacyText({ provider: "anthropic", baseUrl: "" });
-  assert.match(text, /sent to the configured model provider/);
-});
-
-test("providerPrivacyText: loopback Ollama is a local disclosure", () => {
-  const text = providerPrivacyText({ provider: "ollama", baseUrl: "" });
-  assert.match(text, /local/i);
-});
-
-test("providerPrivacyText: a remote OpenAI-compatible endpoint is an outbound disclosure", () => {
-  const text = providerPrivacyText({ provider: "openai_compatible", baseUrl: "https://my-proxy.example.com/v1" });
-  assert.match(text, /sent to the configured model provider/);
-});
-
-test("providerPrivacyText: a loopback OpenAI-compatible endpoint is a local disclosure", () => {
-  const text = providerPrivacyText({ provider: "openai_compatible", baseUrl: "http://127.0.0.1:1234/v1" });
-  assert.match(text, /local/i);
 });
 
 test("planChangesMarkup renders an empty-state message with no changes", () => {
@@ -179,178 +154,9 @@ test("planChangesMarkup renders one <li> per change", () => {
   assert.match(html, /camera_1/);
 });
 
-test("providerSelectMarkup lists every provider and preselects the configured one", () => {
-  const providers = [
-    { id: "ollama", label: "Ollama / local" },
-    { id: "openai", label: "OpenAI" },
-  ];
-  const html = providerSelectMarkup(providers, "openai");
-  assert.match(html, /<option value="ollama">Ollama \/ local<\/option>/);
-  assert.match(html, /<option value="openai" selected>OpenAI<\/option>/);
-});
-
-test("providerSelectMarkup reports no providers found when the list is empty", () => {
-  assert.match(providerSelectMarkup([], "ollama"), /No providers found/);
-});
-
-test("modelSelectMarkup lists live models and preselects the configured one", () => {
-  const html = modelSelectMarkup(["a", "b"], "b");
-  assert.match(html, /<option value="a">a<\/option>/);
-  assert.match(html, /<option value="b" selected>b<\/option>/);
-});
-
-test("modelSelectMarkup keeps a configured model that fell out of the live list", () => {
-  const html = modelSelectMarkup(["a"], "custom-model");
-  assert.match(html, /<option value="custom-model" selected>custom-model<\/option>/);
-  assert.match(html, /<option value="a">a<\/option>/);
-});
-
-test("modelSelectMarkup reports no models found when nothing is available or configured", () => {
-  assert.match(modelSelectMarkup([], ""), /No models found/);
-});
-
-test("mounting populates the model picker from the live provider", async () => {
-  const elements = makeElements();
-  const api = makeApi({
-    "/majoor/omnicam/agent/v1/providers/ollama/models": () => ok({ models: ["qwen3.8:latest", "gemma4:26b"] }),
-  });
-  const ui = { root: makeRoot(elements), api, agentBridge: { sessionId: "sess_1" } };
-  const panel = createDirectorAgentPanel(ui);
-  await flush();
-  assert.match(elements["agent-model-select"].innerHTML, /qwen3\.8:latest/);
-  assert.match(elements["agent-model-select"].innerHTML, /gemma4:26b/);
-  panel.dispose();
-});
-
-test("picking a model persists it and updates the provider label", async () => {
-  const values = {};
-  registerOmniCamLocales({
-    extensionManager: {
-      setting: {
-        get: (id) => values[id],
-        set: (id, value) => { values[id] = value; },
-      },
-    },
-  });
-  const elements = makeElements();
-  const api = makeApi({
-    "/majoor/omnicam/agent/v1/providers/ollama/models": () => ok({ models: ["qwen3.8:latest", "gemma4:26b"] }),
-  });
-  const ui = { root: makeRoot(elements), api, agentBridge: { sessionId: "sess_1" } };
-  const panel = createDirectorAgentPanel(ui);
-  await flush();
-
-  elements["agent-model-select"].value = "gemma4:26b";
-  elements["agent-model-select"].handlers.get("change")?.({});
-  assert.equal(values[agentModelSettingId("ollama")], "gemma4:26b");
-  assert.match(elements["agent-provider-label"].textContent, /gemma4:26b/);
-
-  panel.dispose();
-  registerOmniCamLocales(null);
-});
-
-test("a fresh install with no model configured auto-selects and persists the first discovered model", async () => {
-  const values = {};
-  registerOmniCamLocales({
-    extensionManager: {
-      setting: { get: (id) => values[id], set: (id, value) => { values[id] = value; } },
-    },
-  });
-  const elements = makeElements();
-  const api = makeApi({
-    "/majoor/omnicam/agent/v1/providers/ollama/models": () => ok({ models: ["qwen3.8:latest", "gemma4:26b"] }),
-  });
-  const ui = { root: makeRoot(elements), api, agentBridge: { sessionId: "sess_1" } };
-  const panel = createDirectorAgentPanel(ui);
-  await flush();
-
-  assert.equal(values[agentModelSettingId("ollama")], "qwen3.8:latest");
-  assert.match(elements["agent-model-select"].innerHTML, /<option value="qwen3\.8:latest" selected>/);
-  assert.match(elements["agent-provider-label"].textContent, /qwen3\.8:latest/);
-
-  panel.dispose();
-  registerOmniCamLocales(null);
-});
-
-test("the model-refresh action re-fetches the live model list", async () => {
-  const elements = makeElements();
-  let call = 0;
-  const api = makeApi({
-    "/majoor/omnicam/agent/v1/providers/ollama/models": () => {
-      call += 1;
-      return ok({ models: [`m${call}`] });
-    },
-  });
-  const ui = { root: makeRoot(elements), api, agentBridge: { sessionId: "sess_1" } };
-  const panel = createDirectorAgentPanel(ui);
-  await flush();
-  assert.match(elements["agent-model-select"].innerHTML, /m1/);
-
-  click(elements, "act:model-refresh");
-  await flush();
-  assert.match(elements["agent-model-select"].innerHTML, /m2/);
-  panel.dispose();
-});
-
-test("mounting populates the provider picker and preselects the configured provider", async () => {
-  const values = { [SETTING_AGENT_PROVIDER]: "openai" };
-  registerOmniCamLocales({ extensionManager: { setting: { get: (id) => values[id], set: (id, v) => { values[id] = v; } } } });
-  const elements = makeElements();
-  const api = makeApi({
-    "/majoor/omnicam/agent/v1/providers": () => ok({
-      providers: [
-        { id: "ollama", label: "Ollama / local" },
-        { id: "openai", label: "OpenAI" },
-      ],
-    }),
-    "/majoor/omnicam/agent/v1/providers/openai/models": () => ok({ models: [] }),
-  });
-  const ui = { root: makeRoot(elements), api, agentBridge: { sessionId: "sess_1" } };
-  const panel = createDirectorAgentPanel(ui);
-  await flush();
-  assert.match(elements["agent-provider-select"].innerHTML, /Ollama \/ local/);
-  assert.match(elements["agent-provider-select"].innerHTML, /<option value="openai" selected>OpenAI<\/option>/);
-  panel.dispose();
-  registerOmniCamLocales(null);
-});
-
-test("picking a provider persists it and refreshes credentials and models for the new provider", async () => {
-  const values = { [SETTING_AGENT_PROVIDER]: "ollama" };
-  registerOmniCamLocales({ extensionManager: { setting: { get: (id) => values[id], set: (id, v) => { values[id] = v; } } } });
-  const elements = makeElements();
-  const api = makeApi({
-    "/majoor/omnicam/agent/v1/providers": () => ok({
-      providers: [
-        { id: "ollama", label: "Ollama / local" },
-        { id: "openai", label: "OpenAI" },
-      ],
-    }),
-    "/majoor/omnicam/agent/v1/providers/ollama/models": () => ok({ models: [] }),
-    "/majoor/omnicam/agent/v1/providers/ollama/status": () => ok({ configured: false, source: "none" }),
-    "/majoor/omnicam/agent/v1/providers/openai/models": () => ok({ models: ["gpt-4o-mini"] }),
-    "/majoor/omnicam/agent/v1/providers/openai/status": () => ok({ configured: true, source: "local_store" }),
-  });
-  const ui = { root: makeRoot(elements), api, agentBridge: { sessionId: "sess_1" } };
-  const panel = createDirectorAgentPanel(ui);
-  await flush();
-
-  elements["agent-provider-select"].value = "openai";
-  elements["agent-provider-select"].handlers.get("change")?.({});
-  await flush();
-
-  assert.equal(values[SETTING_AGENT_PROVIDER], "openai");
-  assert.match(elements["agent-model-select"].innerHTML, /gpt-4o-mini/);
-  assert.match(elements["agent-provider-label"].textContent, /OpenAI/);
-  assert.equal(elements["agent-credential-status"].textContent, "Configured");
-
-  panel.dispose();
-  registerOmniCamLocales(null);
-});
-
 test("the describe textarea grows to fit its content on input", async () => {
   const elements = makeElements();
-  const api = makeApi({});
-  const ui = { root: makeRoot(elements), api, agentBridge: { sessionId: "sess_1" } };
+  const { ui, api } = makeUi(elements);
   const panel = createDirectorAgentPanel(ui);
   await flush();
 
@@ -363,36 +169,6 @@ test("the describe textarea grows to fit its content on input", async () => {
   panel.dispose();
 });
 
-test("mounting renders the provider privacy disclosure and never a credential", async () => {
-  const values = { [SETTING_AGENT_PROVIDER]: "openai", [SETTING_AGENT_BASE_URL]: "" };
-  registerOmniCamLocales({
-    extensionManager: { setting: { get: (id) => values[id], set: (id, value) => { values[id] = value; } } },
-  });
-  const elements = makeElements();
-  const api = makeApi({});
-  const ui = { root: makeRoot(elements), api, agentBridge: { sessionId: "sess_1" } };
-  const panel = createDirectorAgentPanel(ui);
-  await flush();
-  assert.match(elements["agent-privacy-note"].textContent, /sent to the configured model provider/);
-  assert.doesNotMatch(elements["agent-privacy-note"].textContent, /sk-|api[_-]?key/i);
-  panel.dispose();
-  registerOmniCamLocales(null);
-});
-
-test("mounting refreshes the credential status", async () => {
-  const elements = makeElements();
-  const api = makeApi({
-    "/majoor/omnicam/agent/v1/providers/ollama/status": () => ({
-      ok: true, status: 200, json: async () => ({ provider: "ollama", configured: false, source: "none" }),
-    }),
-  });
-  const ui = { root: makeRoot(elements), api, agentBridge: { sessionId: "sess_1" } };
-  const panel = createDirectorAgentPanel(ui);
-  await flush();
-  assert.equal(elements["agent-credential-status"].textContent, "Not configured");
-  panel.dispose();
-});
-
 test("a preview carrying warnings shows them alongside the plan description", async () => {
   // Director API operations like keyframe.upsert can report a warning (e.g.
   // a new keyframe silently reused the existing pose) that would otherwise
@@ -400,17 +176,14 @@ test("a preview carrying warnings shows them alongside the plan description", as
   // must surface it, not just the plan_id/changes.
   const elements = makeElements();
   elements["agent-describe"].value = "orbit the camera";
-  const api = makeApi({
-    "/majoor/omnicam/agent/v1/plan": () => ({
-      ok: true, status: 200, json: async () => ({
-        ok: true, plan_id: "plan_1", description: "Orbit the camera",
+  const { ui, api } = makeUi(elements, {
+    run: planned({
+        plan_id: "plan_1", description: "Orbit the camera",
         changes: [{ entity: "camera_1", field: "position" }],
         warnings: ['keyframe at frame 30 was created from the existing pose (no "camera" given)'],
         truncated: false,
       }),
-    }),
   });
-  const ui = { root: makeRoot(elements), api, agentBridge: { sessionId: "sess_1" } };
   const panel = createDirectorAgentPanel(ui);
   await flush();
 
@@ -425,21 +198,15 @@ test("a preview carrying warnings shows them alongside the plan description", as
 test("preview -> apply happy path enables then clears the pending plan", async () => {
   const elements = makeElements();
   elements["agent-describe"].value = "lower the camera";
-  const api = makeApi({
-    "/majoor/omnicam/agent/v1/providers/ollama/status": () => ({
-      ok: true, status: 200, json: async () => ({ configured: false, source: "none" }),
-    }),
-    "/majoor/omnicam/agent/v1/plan": () => ({
-      ok: true, status: 200, json: async () => ({
-        ok: true, plan_id: "plan_1", description: "Lower the camera",
+  const { ui, api } = makeUi(elements, {
+    run: planned({
+        plan_id: "plan_1", description: "Lower the camera",
         changes: [{ entity: "camera_1", field: "position" }], truncated: false,
       }),
-    }),
-    "/majoor/omnicam/agent/v1/apply-plan": () => ({
+    handlers: { [APPLY_ROUTE]: () => ({
       ok: true, status: 200, json: async () => ({ ok: true, revision: 5, applied: 1 }),
-    }),
+    }) },
   });
-  const ui = { root: makeRoot(elements), api, agentBridge: { sessionId: "sess_1" } };
   const panel = createDirectorAgentPanel(ui);
   await flush();
 
@@ -449,7 +216,7 @@ test("preview -> apply happy path enables then clears the pending plan", async (
   assert.equal(elements["act:apply"].disabled, false);
   assert.match(elements["agent-plan"].innerHTML, /camera_1/);
 
-  const planCall = api.calls.find((c) => c.url === "/majoor/omnicam/agent/v1/plan");
+  const planCall = api.calls.find((c) => c.url === PLAN_ROUTE);
   assert.equal(planCall.body.session_id, "sess_1");
   assert.equal(planCall.body.instruction, "lower the camera");
 
@@ -458,7 +225,7 @@ test("preview -> apply happy path enables then clears the pending plan", async (
   assert.equal(panel.state, "idle");
   assert.equal(elements["act:apply"].disabled, true);
 
-  const applyCall = api.calls.find((c) => c.url === "/majoor/omnicam/agent/v1/apply-plan");
+  const applyCall = api.calls.find((c) => c.url === APPLY_ROUTE);
   assert.deepEqual(applyCall.body, { plan_id: "plan_1" });
 
   panel.dispose();
@@ -467,12 +234,9 @@ test("preview -> apply happy path enables then clears the pending plan", async (
 test("cancel discards a pending plan without calling apply", async () => {
   const elements = makeElements();
   elements["agent-describe"].value = "x";
-  const api = makeApi({
-    "/majoor/omnicam/agent/v1/plan": () => ({
-      ok: true, status: 200, json: async () => ({ ok: true, plan_id: "plan_1", description: "x", changes: [], truncated: false }),
-    }),
+  const { ui, api } = makeUi(elements, {
+    run: planned({ plan_id: "plan_1", description: "x", changes: [], truncated: false }),
   });
-  const ui = { root: makeRoot(elements), api, agentBridge: { sessionId: "sess_1" } };
   const panel = createDirectorAgentPanel(ui);
   await flush();
   click(elements, "act:preview");
@@ -482,19 +246,16 @@ test("cancel discards a pending plan without calling apply", async () => {
   click(elements, "act:cancel");
   assert.equal(panel.state, "idle");
   assert.equal(elements["act:apply"].disabled, true);
-  assert.equal(api.calls.some((c) => c.url === "/majoor/omnicam/agent/v1/apply-plan"), false);
+  assert.equal(api.calls.some((c) => c.url === APPLY_ROUTE), false);
   panel.dispose();
 });
 
 test("a truncated preview leaves Apply disabled", async () => {
   const elements = makeElements();
   elements["agent-describe"].value = "x";
-  const api = makeApi({
-    "/majoor/omnicam/agent/v1/plan": () => ({
-      ok: true, status: 200, json: async () => ({ ok: true, plan_id: "plan_1", description: "x", changes: [], truncated: true }),
-    }),
+  const { ui, api } = makeUi(elements, {
+    run: planned({ plan_id: "plan_1", description: "x", changes: [], truncated: true }),
   });
-  const ui = { root: makeRoot(elements), api, agentBridge: { sessionId: "sess_1" } };
   const panel = createDirectorAgentPanel(ui);
   await flush();
   click(elements, "act:preview");
@@ -506,15 +267,12 @@ test("a truncated preview leaves Apply disabled", async () => {
 test("a STALE_PLAN apply error disables Apply and asks for a new preview", async () => {
   const elements = makeElements();
   elements["agent-describe"].value = "x";
-  const api = makeApi({
-    "/majoor/omnicam/agent/v1/plan": () => ({
-      ok: true, status: 200, json: async () => ({ ok: true, plan_id: "plan_1", description: "x", changes: [], truncated: false }),
-    }),
-    "/majoor/omnicam/agent/v1/apply-plan": () => ({
+  const { ui, api } = makeUi(elements, {
+    run: planned({ plan_id: "plan_1", description: "x", changes: [], truncated: false }),
+    handlers: { [APPLY_ROUTE]: () => ({
       ok: false, status: 409, json: async () => ({ error: { code: "STALE_PLAN", message: "changed" } }),
-    }),
+    }) },
   });
-  const ui = { root: makeRoot(elements), api, agentBridge: { sessionId: "sess_1" } };
   const panel = createDirectorAgentPanel(ui);
   await flush();
   click(elements, "act:preview");
@@ -530,84 +288,161 @@ test("a STALE_PLAN apply error disables Apply and asks for a new preview", async
 test("generatePreview does nothing without a live Agent session", async () => {
   const elements = makeElements();
   elements["agent-describe"].value = "x";
-  const api = makeApi({});
-  const ui = { root: makeRoot(elements), api, agentBridge: { sessionId: null } };
+  const { ui, api } = makeUi(elements, { sessionId: null });
   const panel = createDirectorAgentPanel(ui);
   await flush();
   click(elements, "act:preview");
   await flush();
-  assert.equal(api.calls.some((c) => c.url === "/majoor/omnicam/agent/v1/plan"), false);
+  assert.equal(api.calls.some((c) => c.url === PLAN_ROUTE), false);
   assert.match(elements["agent-hint"].textContent, /session is not ready/);
-  panel.dispose();
-});
-
-test("credential replace/save never leaves the secret in the input and never logs it", async () => {
-  const elements = makeElements();
-  const api = makeApi({
-    "/majoor/omnicam/agent/v1/providers/ollama/credential": (body) => {
-      assert.deepEqual(Object.keys(body), ["secret"]);
-      return { ok: true, status: 200, json: async () => ({ configured: true, source: "local_store" }) };
-    },
-    "/majoor/omnicam/agent/v1/providers/ollama/status": () => ({
-      ok: true, status: 200, json: async () => ({ configured: true, source: "local_store" }),
-    }),
-  });
-  const ui = { root: makeRoot(elements), api, agentBridge: { sessionId: "sess_1" } };
-  const panel = createDirectorAgentPanel(ui);
-  await flush();
-
-  click(elements, "act:credential-replace");
-  assert.equal(elements["agent-credential-form"].hidden, false);
-
-  elements["agent-credential-input"].value = "sk-super-secret";
-  click(elements, "act:credential-save");
-  await flush();
-
-  assert.equal(elements["agent-credential-input"].value, "");
-  assert.equal(elements["agent-credential-form"].hidden, true);
-  const putCall = api.calls.find((c) => c.url === "/majoor/omnicam/agent/v1/providers/ollama/credential");
-  assert.equal(putCall.method, "PUT");
-  assert.equal(putCall.body.secret, "sk-super-secret");
-  panel.dispose();
-});
-
-test("credential remove and test call the expected routes", async () => {
-  const elements = makeElements();
-  const api = makeApi({
-    "/majoor/omnicam/agent/v1/providers/ollama/credential": () => ({
-      ok: true, status: 200, json: async () => ({ configured: false, source: "none" }),
-    }),
-    "/majoor/omnicam/agent/v1/providers/ollama/test": () => ({
-      ok: true, status: 200, json: async () => ({ ok: true }),
-    }),
-    "/majoor/omnicam/agent/v1/providers/ollama/status": () => ({
-      ok: true, status: 200, json: async () => ({ configured: false, source: "none" }),
-    }),
-  });
-  const ui = { root: makeRoot(elements), api, agentBridge: { sessionId: "sess_1" } };
-  const panel = createDirectorAgentPanel(ui);
-  await flush();
-
-  click(elements, "act:credential-remove");
-  await flush();
-  const deleteCall = api.calls.find((c) => c.url === "/majoor/omnicam/agent/v1/providers/ollama/credential" && c.method === "DELETE");
-  assert.ok(deleteCall);
-
-  click(elements, "act:credential-test");
-  await flush();
-  assert.match(elements["agent-hint"].textContent, /Connection OK/);
   panel.dispose();
 });
 
 test("dispose() stops the panel from reacting to further clicks", async () => {
   const elements = makeElements();
   elements["agent-describe"].value = "x";
-  const api = makeApi({});
-  const ui = { root: makeRoot(elements), api, agentBridge: { sessionId: "sess_1" } };
+  const { ui, api } = makeUi(elements);
   const panel = createDirectorAgentPanel(ui);
   await flush();
   panel.dispose();
   click(elements, "act:preview");
   await flush();
-  assert.equal(api.calls.some((c) => c.url === "/majoor/omnicam/agent/v1/plan"), false);
+  assert.equal(api.calls.some((c) => c.url === PLAN_ROUTE), false);
+});
+
+async function preview(options) {
+  const elements = makeElements();
+  elements["agent-describe"].value = "x";
+  const fake = makeUi(elements, options);
+  const panel = createDirectorAgentPanel(fake.ui);
+  click(elements, "act:preview");
+  await flush();
+  return { elements, panel, hint: () => elements["agent-hint"].textContent, ...fake };
+}
+
+test("Preview queues only the Director and never leaves the request id behind", async () => {
+  const { panel, queued, widget, listenerCount } = await preview({ run: planned({ plan_id: "plan_1", changes: [] }) });
+  assert.equal(panel.state, "preview_ready");
+  assert.deepEqual(queued, [{ targets: ["42"], requestId: "req_1" }]);
+  assert.equal(widget.value, "");
+  assert.equal(widget.serializeValue, undefined);
+  assert.equal(listenerCount(), 0);
+});
+
+test("the request id is handed to one prompt only", async () => {
+  // A full Queue Prompt pressed meanwhile is serialized inside our own call.
+  let next;
+  const elements = makeElements();
+  elements["agent-describe"].value = "x";
+  const fake = makeUi(elements, {
+    run: (emit, promptId, requestId) => {
+      next = fake.widget.serializeValue();
+      planned({ plan_id: "plan_1", changes: [] })(emit, promptId, requestId);
+    },
+  });
+  const panel = createDirectorAgentPanel(fake.ui);
+  click(elements, "act:preview");
+  await flush();
+  assert.equal(panel.state, "preview_ready");
+  assert.equal(next, "");
+});
+
+test("Preview explains what to connect when no CLIP is", async () => {
+  const { panel, api, hint } = await preview({ clipLink: null });
+  assert.equal(panel.state, "error");
+  assert.match(hint(), /Load CLIP/);
+  assert.deepEqual(api.calls, []);
+  assert.match(planBlocker({ id: 4, graph: { isRootGraph: false }, inputs: [{ name: "clip", link: 1 }] }), /subgraph/);
+});
+
+test("a Director inside a subgraph is run by its execution path", async () => {
+  const elements = makeElements();
+  elements["agent-describe"].value = "x";
+  const { ui, queued, widget } = makeUi(elements, { run: planned({ plan_id: "p", description: "x", changes: [] }) });
+  const inner = { nodes: [ui.node] };
+  inner.rootGraph = { isRootGraph: true, nodes: [{ id: 5, subgraph: inner }, { id: 6, subgraph: inner }] };
+  ui.node.graph = inner;
+  const readTwice = ui.app.queuePrompt;
+  const reads = [];
+  ui.app.queuePrompt = (...args) => {
+    // One subgraph used twice: graphToPrompt reads the shared widget twice.
+    reads.push(widget.serializeValue());
+    return readTwice(...args);
+  };
+  const panel = createDirectorAgentPanel(ui);
+  click(elements, "act:preview");
+  await flush();
+  assert.equal(panel.state, "preview_ready");
+  assert.deepEqual(queued, [{ targets: ["5:42"], requestId: "req_1" }]);
+  assert.deepEqual(reads, ["req_1"]);
+  assert.equal(widget.serializeValue, undefined);
+  panel.dispose();
+});
+
+test("the text being written shows while planning, then goes away", async () => {
+  const elements = makeElements();
+  elements["agent-live"] = new FakeElement("agent-live");
+  elements["agent-describe"].value = "x";
+  const seen = [];
+  const { ui, listenerCount } = makeUi(elements, {
+    run: (emit, promptId, requestId) => {
+      emit("majoor.omnicam.agent.progress", { request_id: "someone_else", step: 1, steps: 6, text: "no" });
+      emit("majoor.omnicam.agent.progress", { request_id: requestId, step: 2, steps: 6, text: "{\"action\"" });
+      seen.push(elements["agent-hint"].textContent, elements["agent-live"].textContent, elements["agent-live"].hidden);
+      planned({ plan_id: "p", description: "x", changes: [] })(emit, promptId, requestId);
+    },
+  });
+  const panel = createDirectorAgentPanel(ui);
+  click(elements, "act:preview");
+  await flush();
+  assert.deepEqual(seen, ["Planning, step 2 of 6...", "{\"action\"", false]);
+  assert.equal(elements["agent-live"].hidden, true);
+  assert.equal(listenerCount(), 0);
+  panel.dispose();
+});
+
+test("an answer cut by the token limit says what to change", async () => {
+  const cut = await preview({ run: planned({ error: { code: "PLANNER_REASONING_TRUNCATED", message: "backend text" } }) });
+  assert.match(cut.hint(), /Max output tokens/);
+});
+
+test("a plan error and a crashed run both reach the hint", async () => {
+  const refused = await preview({ run: planned({ error: { code: "UNKNOWN_SESSION", message: "session gone" } }) });
+  assert.equal(refused.panel.state, "error");
+  assert.equal(refused.hint(), "session gone");
+
+  // Ends before the /prompt response has been read: still ours.
+  const crashed = await preview({
+    run: (emit, promptId) => emit("execution_error", { prompt_id: promptId, exception_message: "out of memory" }),
+  });
+  assert.equal(crashed.panel.state, "error");
+  assert.equal(crashed.hint(), "out of memory");
+  assert.equal(crashed.listenerCount(), 0);
+});
+
+test("another prompt's failure is ignored while ours waits", async () => {
+  const { panel, emit } = await preview({ run: () => {} });
+  emit("execution_error", { prompt_id: "someone-else", exception_message: "not ours" });
+  await flush();
+  assert.equal(panel.state, "planning");
+  emit("execution_interrupted", { prompt_id: "p-1" });
+  await flush();
+  assert.equal(panel.state, "error");
+});
+
+test("Cancel during planning cancels the ComfyUI job", async () => {
+  const { panel, elements, api, listenerCount } = await preview({ run: () => {} });
+  assert.equal(panel.state, "planning");
+  assert.equal(elements["act:cancel"].disabled, false);
+  click(elements, "act:cancel");
+  await flush();
+  assert.equal(panel.state, "idle");
+  assert.ok(api.calls.some((c) => c.url === "/api/jobs/p-1/cancel" && c.method === "POST"));
+  assert.equal(listenerCount(), 0);
+});
+
+test("a rejected prompt is reported", async () => {
+  const { panel, hint } = await preview({ handlers: { "/prompt": () => ({ ok: false, status: 400, json: async () => ({}) }) } });
+  assert.equal(panel.state, "error");
+  assert.match(hint(), /refused/);
 });

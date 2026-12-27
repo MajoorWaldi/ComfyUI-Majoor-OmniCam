@@ -31,7 +31,6 @@ def test_blockout_object_serializes_bounded_metadata():
     assert data["primitive"] == "cube"
     assert data["axis_confidence"]["depth"] == 0.5
     assert data["position"] == [1.0, 0.5, -3.0]
-    assert data["completion_provider"] == "none"
     assert data["source_instance_ids"] == ["view0_chair_0"]
 
 

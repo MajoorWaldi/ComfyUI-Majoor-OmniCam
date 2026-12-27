@@ -11,10 +11,8 @@
 import { getLocale, registerLocale, setLocale, t } from "./i18n.js";
 import { FR } from "./locales/fr.js";
 import {
-  AGENT_PROVIDERS, agentBaseUrlSettingId, agentModelSettingId,
-  SETTING_ADAPTIVE, SETTING_AGENT_BASE_URL, SETTING_AGENT_ENABLED, SETTING_AGENT_MAX_OUTPUT_TOKENS,
-  SETTING_AGENT_MAX_STEPS, SETTING_AGENT_MODEL, SETTING_AGENT_PROVIDER,
-  SETTING_AGENT_TIMEOUT, SETTING_ASPECT_RATIO, SETTING_AUTO_KEY, SETTING_BG_COLOR, SETTING_BURN_IN,
+  SETTING_ADAPTIVE, SETTING_AGENT_ENABLED, SETTING_AGENT_MAX_OUTPUT_TOKENS,
+  SETTING_AGENT_MAX_STEPS, SETTING_ASPECT_RATIO, SETTING_AUTO_KEY, SETTING_BG_COLOR, SETTING_BURN_IN,
   SETTING_CAMERA_VIEW_VISIBLE, SETTING_CARD_FIT, SETTING_DEFAULT_INTERP, SETTING_DOLLY_SENSITIVITY,
   SETTING_DURATION, SETTING_ENABLE_SHORTCUTS, SETTING_ENCODER, SETTING_EXTRACTOR_BACKEND,
   SETTING_FLY_SPEED, SETTING_FPS, SETTING_GIZMO_MODE, SETTING_GIZMO_SPACE, SETTING_GUIDES,
@@ -216,18 +214,10 @@ export function applyAgentAvailability() {
  * directorDefaults(), ui.state or a MotionScene (design spec section 6).
  */
 export function agentSettings() {
-  const provider = choiceSetting(SETTING_AGENT_PROVIDER, "ollama", ["openai", "openai_compatible", "anthropic", "ollama"]);
   return {
     enabled: booleanSetting(SETTING_AGENT_ENABLED, true),
-    provider,
-    // Scoped per provider (agentModelSettingId/agentBaseUrlSettingId) so
-    // switching Provider never carries over another provider's model id or
-    // endpoint override -- see catalogue.js's comment on SETTING_AGENT_MODEL.
-    model: String(readSetting(agentModelSettingId(provider), "") || "").trim(),
-    baseUrl: String(readSetting(agentBaseUrlSettingId(provider), "") || "").trim(),
     maxOutputTokens: numericSetting(SETTING_AGENT_MAX_OUTPUT_TOKENS, 4096, 512, 32768, true),
     maxPlannerSteps: numericSetting(SETTING_AGENT_MAX_STEPS, 6, 1, 12, true),
-    requestTimeoutSeconds: numericSetting(SETTING_AGENT_TIMEOUT, 120, 15, 300, true),
   };
 }
 
@@ -244,7 +234,7 @@ export function directorDefaults() {
     playblastQuality: choiceSetting(SETTING_PLAYBLAST_QUALITY, "balanced", ["low", "balanced", "high"]),
     playblastGrid: booleanSetting(SETTING_PLAYBLAST_GRID, false),
     playblastLabels: booleanSetting(SETTING_PLAYBLAST_LABELS, false),
-    guideCaptureStyle: choiceSetting(SETTING_GUIDE_CAPTURE_STYLE, "auto", ["auto", "motion_proxy", "clay", "depth_rich"]),
+    guideCaptureStyle: choiceSetting(SETTING_GUIDE_CAPTURE_STYLE, "auto", ["auto", "motion_proxy", "clay", "depth_rich", "depth_map", "normal_map"]),
 
     pointDensity: choiceSetting(SETTING_POINT_DENSITY, "balanced", ["none", "sparse", "balanced", "dense", "ultra"]),
     pointSpread: choiceSetting(SETTING_POINT_SPREAD, "all_views", ["all_views", "ground_focus", "dome"]),
@@ -296,40 +286,15 @@ export function directorDefaults() {
 
     undoLimit: numericSetting(SETTING_UNDO_LIMIT, 100, 10, 500, true),
 
-    extractorBackend: choiceSetting(SETTING_EXTRACTOR_BACKEND, "dpvo", ["dpvo", "pycolmap"]),
+    extractorBackend: choiceSetting(SETTING_EXTRACTOR_BACKEND, "auto", ["auto", "pycolmap", "opencv_sift"]),
     monitorProfile: choiceSetting(SETTING_MONITOR_PROFILE, "wan_camera_native", ["wan_camera_native", "minimax_h3", "ltx_motion", "generic_video"]),
   };
-}
-
-/** Migrates the pre-provider-scoping Agent.Model/Agent.BaseUrl pair (see
- * catalogue.js's comment on SETTING_AGENT_MODEL) into the provider-scoped
- * setting for whichever provider was active when they were saved, then
- * clears the legacy pair so this never re-fires and never leaks a value
- * into a *different* provider on a later switch. A no-op once already
- * migrated (or for a fresh install, which never had the legacy pair). */
-function migrateAgentProviderSettings() {
-  const legacyModel = String(readSetting(SETTING_AGENT_MODEL, "") || "").trim();
-  const legacyBaseUrl = String(readSetting(SETTING_AGENT_BASE_URL, "") || "").trim();
-  if (!legacyModel && !legacyBaseUrl) return;
-
-  const legacyProvider = choiceSetting(
-    SETTING_AGENT_PROVIDER, "ollama", AGENT_PROVIDERS.map((provider) => provider.id)
-  );
-  const modelId = agentModelSettingId(legacyProvider);
-  const baseUrlId = agentBaseUrlSettingId(legacyProvider);
-
-  if (legacyModel && !String(readSetting(modelId, "") || "").trim()) writeSetting(modelId, legacyModel);
-  if (legacyBaseUrl && !String(readSetting(baseUrlId, "") || "").trim()) writeSetting(baseUrlId, legacyBaseUrl);
-
-  writeSetting(SETTING_AGENT_MODEL, "");
-  writeSetting(SETTING_AGENT_BASE_URL, "");
 }
 
 export function registerOmniCamLocales(app) {
   appRef = app;
   registerLocale("fr", FR);
   applyLocale();
-  migrateAgentProviderSettings();
 }
 
 /**

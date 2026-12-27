@@ -5,10 +5,10 @@ from __future__ import annotations
 import math
 from typing import Any
 
+from ..guides.model import LightingSemantic
 from .camera_math import camera_basis, rotate_quaternion
 from .track import CameraState, sample_object_world_transform
 from .validation import LIGHT_ROLES, LIGHT_TYPES
-from ..guides.model import LightingSemantic
 
 
 def _height(value: float) -> str:

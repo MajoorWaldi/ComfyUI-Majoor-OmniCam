@@ -89,7 +89,6 @@ def _blockout_object(obj: BlockoutObject, provider_summary: dict[str, Any], sour
             "confidence": obj.confidence,
             "semantic": obj.semantic_class,
             "axis_confidence": obj.axis_confidence.to_dict(),
-            "completion_provider": obj.completion_provider,
         },
     }
 

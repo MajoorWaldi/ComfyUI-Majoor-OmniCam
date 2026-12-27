@@ -135,9 +135,9 @@ def test_resolve_motion_scene_tracks_combines_authored_and_projected_sources():
     tracks = resolve_motion_scene_tracks(_scene(), sample_count=3, out_seconds=1.0)
 
     assert [track.id for track in tracks] == ["manual", "world", "object"]
-    assert tracks[0].xy == pytest.approx([(0.1, 0.2), (0.5, 0.5), (0.9, 0.8)])
+    assert tracks[0].xy == [pytest.approx(point) for point in [(0.1, 0.2), (0.5, 0.5), (0.9, 0.8)]]
     assert tracks[0].visible == [True, True, False]
-    assert tracks[1].xy == pytest.approx([(0.5, 0.5)] * 3)
+    assert tracks[1].xy == [pytest.approx((0.5, 0.5))] * 3
     assert tracks[1].visible == [True, True, True]
     assert all(x > 0.5 for x, _y in tracks[2].xy)
     assert tracks[2].visible == [True, True, True]

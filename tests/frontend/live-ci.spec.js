@@ -92,21 +92,19 @@ test("Monitor receives real execution and renders it inline, and resizes on a sm
   // No shell, no open step -- the panel is already attached inline.
   await assertAttachReady(page, "MajoorOmniCamMonitor", "liveClosedMonitor", "__majoorOmniCamMonitor");
   await queueProductGraph(page, "liveClosedMonitor", {repeat: true});
+  // The frontend only delivers results of prompts it queued itself.
+  await page.evaluate(async () => (await import("/scripts/app.js")).app.queuePrompt(0));
   await page.waitForFunction(() => window.liveClosedMonitor.__majoorOmniCamMonitor?.hasExecutedOnce);
   await expect(page.locator('[data-role="profile-preflight"] .oc-row').first()).toBeVisible();
 
   await page.setViewportSize({width: 850, height: 600});
   expect(await page.locator(".oc-monitor").evaluate((el) => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1);
 
-  const blockedRequest = await page.evaluate(async () => {
-    const {app} = await import("/scripts/app.js");
-    const {api} = await import("/scripts/api.js");
-    window.liveClosedMonitor.widgets.find(w => w.name === "target_profile").value = "h3_native";
-    return {prompt: (await app.graphToPrompt()).output, client_id: api.clientId};
-  });
   // No playblast: H3 must publish its blocked preflight before failing the run.
-  const blockedResponse = await page.request.post("/prompt", {data: blockedRequest});
-  expect(blockedResponse.ok()).toBe(true);
+  await page.evaluate(async () => {
+    window.liveClosedMonitor.widgets.find(w => w.name === "target_profile").value = "h3_native";
+    await (await import("/scripts/app.js")).app.queuePrompt(0);
+  });
   await expect(page.locator('[data-role="profile-preflight"]')).toContainText("BLOCKED", {timeout: 30_000});
 });
 

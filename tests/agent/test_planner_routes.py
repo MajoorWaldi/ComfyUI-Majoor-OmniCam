@@ -18,25 +18,22 @@ from aiohttp.test_utils import make_mocked_request
 
 from omnicam.agent import planner_routes
 from omnicam.agent.broker import BROKER
+from omnicam.agent.plan_requests import PLAN_REQUESTS
 from omnicam.agent.plan_store import PLAN_STORE
-from omnicam.agent.providers import secret_store as store_module
-from omnicam.agent.providers.registry import PROVIDERS
 
 
 @pytest.fixture(autouse=True)
-def _reset_state(tmp_path, monkeypatch):
+def _reset_state(monkeypatch):
     BROKER._sessions.clear()
     BROKER._pending.clear()
     PLAN_STORE._plans.clear()
-    root = tmp_path / "__omnicam" / "agent" / "secrets"
-    root.mkdir(parents=True)
-    monkeypatch.setattr(store_module, "_store_root", lambda: root)
-    monkeypatch.setattr(store_module, "_request_user_id", lambda request: "user_a")
+    PLAN_REQUESTS._requests.clear()
     monkeypatch.setattr(planner_routes, "_request_user_id", lambda request: "user_a")
     yield
     BROKER._sessions.clear()
     BROKER._pending.clear()
     PLAN_STORE._plans.clear()
+    PLAN_REQUESTS._requests.clear()
 
 
 def _register_session(client_id="client_1", owner_id="user_a"):
@@ -54,50 +51,17 @@ def _json_request(method, path, body):
     return make_mocked_request(method, path, payload=stream)
 
 
-class _FinishingProvider:
-    async def complete(self, request, config, credential):
-        from omnicam.agent.providers.models import ProviderResponse
-
-        return ProviderResponse(
-            text=json.dumps({"action": "finish", "message": "nothing to do"}),
-            model=config.model, usage={"input_tokens": 0, "output_tokens": 0},
-        )
-
-    async def list_models(self, config, credential):
-        return []
-
-
-class _TransactionProvider:
-    async def complete(self, request, config, credential):
-        from omnicam.agent.providers.models import ProviderResponse
-
-        return ProviderResponse(
-            text=json.dumps({
-                "action": "transaction",
-                "transaction": {
-                    "description": "Lower the camera",
-                    "operations": [{"type": "camera.transform", "cameraId": "camera_1", "position": [0, 1, 2]}],
-                },
-            }),
-            model=config.model, usage={"input_tokens": 0, "output_tokens": 0},
-        )
-
-    async def list_models(self, config, credential):
-        return []
-
-
 def _plan_body(session):
     return {
         "session_id": session.session_id,
         "instruction": "lower the camera",
-        "provider": {"id": "ollama", "model": "test-model"},
     }
 
 
 @pytest.mark.asyncio
 async def test_plan_route_rejects_an_unknown_session():
     request = _json_request("POST", "/majoor/omnicam/agent/v1/plan", {
-        "session_id": "does-not-exist", "instruction": "x", "provider": {"id": "ollama"},
+        "session_id": "does-not-exist", "instruction": "x",
     })
     response = await planner_routes.create_plan(request)
     assert response.status == 404
@@ -117,71 +81,17 @@ async def test_plan_route_rejects_a_session_owned_by_another_user():
 
 
 @pytest.mark.asyncio
-async def test_plan_route_returns_finished_message_when_the_planner_gives_up(monkeypatch):
-    monkeypatch.setitem(PROVIDERS, "ollama", _FinishingProvider())
-
-    async def fake_dispatch(session_id, kind, payload):
-        return {"ok": True, "revision": 0}
-
-    monkeypatch.setattr(BROKER, "dispatch", fake_dispatch)
-
+async def test_plan_route_records_the_instruction_for_the_queued_run():
     session = _register_session()
-    response = await planner_routes.create_plan(_json_request("POST", "/majoor/omnicam/agent/v1/plan", _plan_body(session)))
-    body = json.loads(response.body)
-    assert body["ok"] is True
-    assert body["finished"] is True
-    assert body["message"] == "nothing to do"
+    body = {**_plan_body(session), "max_planner_steps": 99, "max_output_tokens": "lots"}
+    response = await planner_routes.create_plan(_json_request("POST", "/majoor/omnicam/agent/v1/plan", body))
+    payload = json.loads(response.body)
+    assert set(payload) == {"ok", "request_id"}
 
-
-@pytest.mark.asyncio
-async def test_plan_route_returns_a_preview_and_stores_a_pending_plan(monkeypatch):
-    monkeypatch.setitem(PROVIDERS, "ollama", _TransactionProvider())
-
-    async def fake_dispatch(session_id, kind, payload):
-        if kind == "query":
-            return {"ok": True, "revision": 9}
-        return {"ok": True, "revision": 9, "changes": [{"entity": "camera_1", "field": "position"}], "warnings": []}
-
-    monkeypatch.setattr(BROKER, "dispatch", fake_dispatch)
-
-    session = _register_session()
-    response = await planner_routes.create_plan(_json_request("POST", "/majoor/omnicam/agent/v1/plan", _plan_body(session)))
-    body = json.loads(response.body)
-    assert body["ok"] is True
-    assert body["plan_id"].startswith("plan_")
-    assert body["revision"] == 9
-    assert body["description"] == "Lower the camera"
-    assert body["changes"] == [{"entity": "camera_1", "field": "position"}]
-    assert body["truncated"] is False
-
-    # No credential, no raw provider response, ever reaches the client.
-    assert "credential" not in body
-    assert "raw_response" not in body
-
-
-class _ExplodingProvider:
-    async def complete(self, request, config, credential):
-        raise RuntimeError("request failed sk-super-secret Authorization: Bearer secret")
-
-    async def list_models(self, config, credential):
-        return []
-
-
-@pytest.mark.asyncio
-async def test_plan_route_never_leaks_a_generic_exceptions_raw_message(monkeypatch):
-    # Task 3: an unknown exception from deep inside a provider adapter must
-    # never reach the browser verbatim via str(error) -- only the curated,
-    # generic PLANNER_FAILED message.
-    monkeypatch.setitem(PROVIDERS, "ollama", _ExplodingProvider())
-
-    session = _register_session()
-    response = await planner_routes.create_plan(_json_request("POST", "/majoor/omnicam/agent/v1/plan", _plan_body(session)))
-    raw = response.body.decode("utf-8")
-    assert "sk-super-secret" not in raw
-    assert "Bearer secret" not in raw
-    body = json.loads(raw)
-    assert body["ok"] is False
-    assert body["error"]["code"] == "PLANNER_FAILED"
+    request = PLAN_REQUESTS.take(payload["request_id"])
+    assert (request.session_id, request.owner_id) == (session.session_id, "user_a")
+    assert request.instruction == "lower the camera"
+    assert (request.max_planner_steps, request.max_output_tokens) == (12, 4096)
 
 
 @pytest.mark.asyncio
@@ -294,3 +204,21 @@ async def test_apply_plan_reports_stale_plan_on_revision_mismatch(monkeypatch):
     assert response.status == 409
     assert json.loads(response.body)["error"]["code"] == "STALE_PLAN"
     assert PLAN_STORE.get(plan.plan_id) is None  # a stale plan is not retryable
+
+
+@pytest.mark.asyncio
+async def test_apply_plan_never_leaks_an_unexpected_exception(monkeypatch):
+    async def explode(session_id, kind, payload):
+        raise RuntimeError("C:/private/path")
+
+    monkeypatch.setattr(BROKER, "dispatch", explode)
+    session = _register_session()
+    plan = PLAN_STORE.create(
+        owner_id="user_a", session_id=session.session_id, base_revision=0, transaction={}, preview={},
+    )
+    response = await planner_routes.apply_plan(
+        _json_request("POST", "/majoor/omnicam/agent/v1/apply-plan", {"plan_id": plan.plan_id})
+    )
+    assert response.status == 502
+    assert "private" not in response.body.decode()
+    assert json.loads(response.body)["error"]["code"] == "APPLY_FAILED"

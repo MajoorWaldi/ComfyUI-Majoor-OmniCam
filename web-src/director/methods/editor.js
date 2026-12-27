@@ -41,7 +41,7 @@ export function createEditorMethods(dependencies) {
     refreshSetupDiagnostic(this);
   },
   hideInternalWidgets() {
-    for (const name of ["state_json", "recording_path", "card_asset"]) {
+    for (const name of ["state_json", "recording_path", "card_asset", "agent_request", "scene_edit"]) {
       const w = this.node.widgets?.find((x) => x.name === name);
       w && (w.computeSize = () => [0, -4], w.draw = () => {
       }, w.hidden = !0, w.options = { ...w.options || {}, hideInVueNodes: !0 });

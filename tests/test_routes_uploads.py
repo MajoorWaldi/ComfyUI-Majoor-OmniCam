@@ -243,6 +243,8 @@ async def test_cleanup_rejects_traversal(input_dir):
     (input_dir / "outside.txt").write_text("secret")
     with pytest.raises(web.HTTPBadRequest):
         await routes.cleanup_assets(FakeRequest(json_body={"files": ["../outside.txt"]}))
+    with pytest.raises(web.HTTPBadRequest):
+        await routes.cleanup_assets(FakeRequest(json_body={"files": ["//host/share/a.png"]}))
     with pytest.raises(web.HTTPNotFound):
         await routes.cleanup_assets(FakeRequest(json_body={"files": ["cards/missing.png"]}))
     assert (input_dir / "outside.txt").exists()

@@ -7,7 +7,7 @@ export const HOST_THEME_VARS = `
   --oc-bg-sunken: var(--comfy-input-bg, #080C14);
   --oc-border-default: var(--border-color, #263143);
   --oc-border-subtle: var(--border-color, #1B2433);
-  --oc-text-primary: var(--input-text, #E9EDF5);
-  --oc-text-secondary: var(--input-text, #8F9AAF);
+  --oc-text-primary: var(--fg-color, var(--input-text, #F1F4FA));
+  --oc-text-secondary: var(--input-text, #B4BDCD);
   --oc-text-muted: var(--input-text, #98A3B8);
 `;

@@ -4,6 +4,7 @@
 // FrameCoordinator's single clock, so media, the track viewer and diagnostics
 // continue to move together.
 
+import { t } from "../i18n.js";
 import { channelKeys } from "./track-timeline.js";
 
 const ACTIONS = [
@@ -124,7 +125,7 @@ export function bindExtractorTransport(root, {
       play.classList?.toggle?.("playing", Boolean(coordinator?.playing));
       const icon = play.querySelector?.("i");
       if (icon) icon.className = coordinator?.playing ? "pi pi-pause" : "pi pi-play";
-      play.setAttribute("aria-label", coordinator?.playing ? "Pause playback" : "Play playback");
+      play.setAttribute("aria-label", coordinator?.playing ? t("Pause playback") : t("Play playback"));
     }
   }
 

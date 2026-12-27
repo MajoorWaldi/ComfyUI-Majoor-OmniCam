@@ -26,7 +26,7 @@ def _blockout_lib(root):
         p = root / rel
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_bytes(b"glTF\x02\x00\x00\x00")
-    return load_asset_library(root)
+    return load_asset_library(input_root=root)
 
 
 def _box(semantic="chair", confidence=0.8):
@@ -48,7 +48,7 @@ def _user_catalog(tmp_path, rows, *, with_files=()):
 
 
 def test_legacy_resolve_now_emits_factual_tags(tmp_path):
-    lib = _blockout_lib(tmp_path / "blk")
+    lib = _blockout_lib(tmp_path / "blockout_library")
     placement = lib.resolve("chair", position=(0, 0, 0), rotation=(0, 0, 0), size=(0.6, 0.95, 0.6), object_id="c1")
     assert tuple(placement.tags) == ("reconstruction", "chair")
     assert placement.asset_kind == "prop"
@@ -57,14 +57,14 @@ def test_legacy_resolve_now_emits_factual_tags(tmp_path):
 
 
 def test_no_catalog_means_unchanged_legacy_behaviour(tmp_path):
-    lib = _blockout_lib(tmp_path / "blk")
+    lib = _blockout_lib(tmp_path / "blockout_library")
     placements = resolve_placements([_box("chair")], lib)
     assert len(placements) == 1
     assert placements[0].asset_id == ""  # legacy path sets no catalog id
 
 
 def test_catalog_hit_with_an_existing_file_wins(tmp_path):
-    lib = _blockout_lib(tmp_path / "blk")
+    lib = _blockout_lib(tmp_path / "blockout_library")
     catalog = _user_catalog(
         tmp_path / "input",
         [{"id": "omnicam.prop.mychair", "name": "My Chair", "kind": "prop", "file": "props/mychair.glb", "tags": ["chair"]}],
@@ -79,7 +79,7 @@ def test_catalog_hit_with_an_existing_file_wins(tmp_path):
 
 
 def test_catalog_hit_with_a_missing_file_falls_back_to_the_blockout_library(tmp_path):
-    lib = _blockout_lib(tmp_path / "blk")
+    lib = _blockout_lib(tmp_path / "blockout_library")
     catalog = _user_catalog(
         tmp_path / "input",
         [{"id": "omnicam.prop.ghostchair", "name": "Ghost Chair", "kind": "prop", "file": "props/ghost.glb", "tags": ["chair"]}],

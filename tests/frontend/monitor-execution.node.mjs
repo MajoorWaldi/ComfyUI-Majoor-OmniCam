@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 
+import { registerLocale, setLocale } from "../../web-src/i18n.js";
 import { normalizeMonitorExecution, outputStatusText, renderMonitorExecution } from "../../web-src/monitor/execution-view.js";
 
 class FakeElement {
@@ -177,4 +178,16 @@ test("a check with no suggestions renders no suggestions list", () => {
     capabilities: { capabilities: [] },
   });
   assert.doesNotMatch(root.elements['[data-role="profile-preflight"]'].innerHTML, /oc-suggestions/);
+});
+
+test("a blocked preflight stays blocked in a translated interface", (t) => {
+  registerLocale("fr", { BLOCKED: "BLOQUÉ", READY: "PRÊT" });
+  setLocale("fr");
+  t.after(() => setLocale("en"));
+  const root = fakeRoot();
+  renderMonitorExecution(root, { preflight: [{ id: "layers", label: "Reference media", state: "BLOCKED" }] });
+  const badge = root.elements['[data-role="monitor-status"]'];
+  assert.equal(badge.dataset.state, "BLOCKED");
+  assert.equal(badge.lastChild.textContent, " BLOQUÉ");
+  assert.match(root.elements['[data-role="profile-preflight"]'].innerHTML, /data-state="blocked">BLOQUÉ/);
 });

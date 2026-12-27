@@ -51,6 +51,8 @@ class GeometryEvidence:
     #: (x, y in [0, 1]) rather than pixels. MoGe reports normalized intrinsics;
     #: providers that emit pixel intrinsics leave this False.
     normalized_intrinsics: bool = False
+    #: ``(width, height)`` of the photo when ``image`` was resized for the model.
+    source_size: tuple[int, int] | None = None
 
 
 @dataclass(slots=True)

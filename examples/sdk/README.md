@@ -14,10 +14,10 @@ to replay a saved scene.
    **[ComfyUI-LTXVideo](https://github.com/Lightricks/ComfyUI-LTXVideo)** installed,
    and the LTX-2.5 weights from [docs/LTX.md](../../docs/LTX.md). Start it
    (default `http://127.0.0.1:8188`).
-2. In a separate Python 3.10+ environment:
+2. In a separate Python 3.10+ environment, install the packages pinned in
+   [`requirements.txt`](requirements.txt), then start the proxy:
 
    ```bash
-   pip install -r examples/sdk/requirements.txt
    comfy-api-proxy run
    ```
 

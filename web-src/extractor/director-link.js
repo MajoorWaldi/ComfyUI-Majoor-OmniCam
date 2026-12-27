@@ -30,7 +30,7 @@ import { UPSTREAM_METADATA_KEY } from "../canonical-track-import.js";
 import { importExtractorTrackAsCamera } from "../cameras.js";
 import { t } from "../i18n.js";
 import { EXTRACTOR_NODE_CLASS, readCachedResult } from "./result-cache.js";
-import { graphLink, linkedOrigin } from "../graph-links.js";
+import { downstreamNodes, namedInputOrigin } from "../graph-links.js";
 
 //: The Director input an Extractor connects to. Named for what it carries --
 //: a solved camera -- rather than for the socket type, because the Director
@@ -43,16 +43,8 @@ function nodeClassOf(node) {
 
 /** The Extractor node feeding this Director's solved_scene input, if any. */
 export function upstreamExtractorNode(ui) {
-  const node = ui?.node;
-  const graph = node?.graph;
-  if (!graph) return null;
-  for (const input of node.inputs || []) {
-    if (String(input?.name || "").toLowerCase() !== SOLVED_SCENE_INPUT) continue;
-    if (input.link == null) continue;
-    const origin = linkedOrigin(graph, input.link);
-    if (origin && nodeClassOf(origin) === EXTRACTOR_NODE_CLASS) return origin;
-  }
-  return null;
+  const origin = namedInputOrigin(ui?.node, SOLVED_SCENE_INPUT);
+  return origin && nodeClassOf(origin) === EXTRACTOR_NODE_CLASS ? origin : null;
 }
 
 /** The extractor fingerprint this Director has already seen (staged or committed). */
@@ -151,27 +143,16 @@ export function dismissPendingExtractorImport(ui) {
 
 /** Push a fresh Extractor result into every Director it feeds. */
 export function notifyDownstreamDirectors(extractorNode) {
-  const graph = extractorNode?.graph;
-  if (!graph) return 0;
-  const outputs = extractorNode.outputs || [];
-  const seen = new Set();
   let notified = 0;
-  for (const output of outputs) {
-    for (const linkId of output?.links || []) {
-      const link = graphLink(graph, linkId);
-      const targetId = link?.target_id ?? link?.targetId;
-      if (!link || targetId == null || seen.has(targetId)) continue;
-      seen.add(targetId);
-      const target = graph.getNodeById?.(targetId);
-      // Prefer the persistent runtime so this reaches a closed Director too
-      // (migration plan Task 16); it falls back to the open workbench, which
-      // is the same object pre-migration callers already expected.
-      const ui = target?.__majoorOmniCamDirectorRuntime?.workbench ?? target?.__majoorOmniCam;
-      // Never re-queue the graph: the Director just re-reads the cache.
-      if (ui?.syncUpstreamInputs) {
-        ui.syncUpstreamInputs();
-        notified += 1;
-      }
+  for (const target of downstreamNodes(extractorNode)) {
+    // Prefer the persistent runtime so this reaches a closed Director too
+    // (migration plan Task 16); it falls back to the open workbench, which
+    // is the same object pre-migration callers already expected.
+    const ui = target?.__majoorOmniCamDirectorRuntime?.workbench ?? target?.__majoorOmniCam;
+    // Never re-queue the graph: the Director just re-reads the cache.
+    if (ui?.syncUpstreamInputs) {
+      ui.syncUpstreamInputs();
+      notified += 1;
     }
   }
   return notified;
@@ -181,29 +162,18 @@ import { adoptReconstructedScene } from "./reconstruction/director-adopt.js";
 export { adoptReconstructedScene };
 
 export function adoptReconstructionIntoDownstreamDirectors(extractorNode, result) {
-  const graph = extractorNode?.graph;
-  if (!graph) return 0;
-  const outputs = extractorNode.outputs || [];
-  const seen = new Set();
   let adopted = 0;
-  for (const output of outputs) {
-    for (const linkId of output?.links || []) {
-      const link = graphLink(graph, linkId);
-      const targetId = link?.target_id ?? link?.targetId;
-      if (!link || targetId == null || seen.has(targetId)) continue;
-      seen.add(targetId);
-      const target = graph.getNodeById?.(targetId);
-      // adoptReconstructedScene() only ever touches ui.state/ui.camera/ui.frame
-      // plus a handful of optional-chained visual refreshes, so it already
-      // works headlessly against a runtime with no workbench attached
-      // (migration plan Task 16) -- prefer the persistent runtime and fall
-      // back to the bare pre-migration UI object for a node whose shell has
-      // not attached yet.
-      const ui = target?.__majoorOmniCamDirectorRuntime ?? target?.__majoorOmniCam;
-      if (ui) {
-        adoptReconstructedScene(ui, result);
-        adopted += 1;
-      }
+  for (const target of downstreamNodes(extractorNode)) {
+    // adoptReconstructedScene() only ever touches ui.state/ui.camera/ui.frame
+    // plus a handful of optional-chained visual refreshes, so it already
+    // works headlessly against a runtime with no workbench attached
+    // (migration plan Task 16) -- prefer the persistent runtime and fall
+    // back to the bare pre-migration UI object for a node whose shell has
+    // not attached yet.
+    const ui = target?.__majoorOmniCamDirectorRuntime ?? target?.__majoorOmniCam;
+    if (ui) {
+      adoptReconstructedScene(ui, result);
+      adopted += 1;
     }
   }
   return adopted;

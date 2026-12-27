@@ -40,9 +40,9 @@ jobs:
       - run: ruff check omnicam/agent tests/agent
 
   # Reconstruction lane: CPU torch + aiohttp + pillow + PyAV so the semantic
-  # blockout / VGGT scan / SAM3D pipelines run end-to-end against their fake
+  # blockout and scan pipelines run end-to-end against their fake
   # providers, plus the reconstruction frontend node tests. No model weights,
-  # no CUDA -- the real SAM3/VGGT/SAM3D adapters are exercised only by the
+  # no CUDA -- the real MoGe/DA3/SAM3 adapters are exercised only by the
   # manual GPU gates.
   python-reconstruction:
     name: python-reconstruction
@@ -90,10 +90,12 @@ jobs:
       - run: git clone --depth 1 --branch ${{ matrix.comfy-ref }} https://github.com/Comfy-Org/ComfyUI.git .comfyui
       - run: pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cpu
       - run: pip install -r .comfyui/requirements.txt
-      - name: Install Wan parity test dependencies
-        if: ${{ matrix.label == 'stable' }}
-        run: pip install pytest==9.0.2
+      - run: pip install -r requirements-dev.txt
       - run: PYTHONPATH=.comfyui:. python scripts/comfy_integration_smoke.py
+      # The other Python jobs have no ComfyUI, so every test that needs its nodes
+      # or its text encoders skips there. This is the job where they run.
+      - name: Run the unit suite against this ComfyUI
+        run: PYTHONPATH=.comfyui:. python -m pytest tests -q -rs
       - name: Run official Wan camera parity
         if: ${{ matrix.label == 'stable' }}
         env:

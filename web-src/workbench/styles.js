@@ -22,6 +22,13 @@ export const WORKBENCH_STYLES = `
   .oc-workbench-actions button{display:inline-grid;place-items:center;width:28px;height:28px;padding:0;color:var(--oc-text-secondary);background:var(--oc-bg-control);border:1px solid var(--oc-border-default);border-radius:6px;cursor:pointer;transition:all .15s ease}
   .oc-workbench-actions button:hover{background:var(--oc-bg-control);border-color:${TOKENS.accent};color:var(--oc-text-primary)}
   .oc-workbench-actions button:focus-visible{outline:2px solid ${TOKENS.accent};outline-offset:2px}
+  /* The Director brings its own header (name, status, output menu). The window
+     only adds its dirty dot and buttons to that row instead of a second title bar. */
+  .oc-workbench-backdrop[data-kind="director"] .oc-workbench-window{position:relative}
+  .oc-workbench-backdrop[data-kind="director"] .oc-workbench-header{position:absolute;z-index:60;top:0;right:0;gap:8px;min-height:46px;padding:0 12px;background:none;border:0;pointer-events:none}
+  .oc-workbench-backdrop[data-kind="director"] .oc-workbench-actions{pointer-events:auto}
+  .oc-workbench-backdrop[data-kind="director"] .oc-workbench-title-text{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .oc-workbench-backdrop[data-kind="director"] .oc-header{padding-right:102px}
   /* auto, not hidden: the embedded editor's natural content height (built for
      a graph node that grows to fit it) can exceed a modest 92vh window on a
      short viewport. Clipping it with overflow:hidden would silently strand
@@ -72,7 +79,7 @@ export const WORKBENCH_STYLES = `
   .oc-node-shell-record:hover:not(:disabled){border-color:${TOKENS.error};color:${TOKENS.error}}
   .oc-node-shell-record:disabled{opacity:.8;cursor:default;border-color:${TOKENS.error};color:${TOKENS.error}}
   .oc-node-shell-record:focus-visible{outline:2px solid ${TOKENS.accent};outline-offset:2px}
-  .oc-node-shell-open{white-space:nowrap;padding:6px 10px;border-radius:6px;background:${TOKENS.accent};border:1px solid ${TOKENS.accent};color:#fff;font-weight:600;cursor:pointer;transition:filter .15s ease}
+  .oc-node-shell-open{white-space:nowrap;padding:6px 10px;border-radius:6px;background:${TOKENS.accentSolid};border:1px solid ${TOKENS.accentSolid};color:#fff;font-weight:600;cursor:pointer;transition:filter .15s ease}
   .oc-node-shell-open:hover{filter:brightness(1.12)}
   .oc-node-shell-open:focus-visible{outline:2px solid ${TOKENS.accent};outline-offset:2px}
 

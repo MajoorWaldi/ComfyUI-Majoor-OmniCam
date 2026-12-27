@@ -20,6 +20,10 @@ export const TOKENS = Object.freeze({
   accentSoft: "rgba(91, 124, 255, 0.16)",
   accentHover: "#728FFF",
   accentInk: "#ffffff",
+  // Fill behind small accent-ink text; the plain accent is only 3.6:1 with white.
+  accentSolid: "#4663E6",
+  // Text on the bright status fills (success, warning, lens).
+  brightInk: "#10151F",
   success: "#42D7A1",
   successSoft: "rgba(66, 215, 161, 0.16)",
   warning: "#F3B34C",
@@ -63,7 +67,7 @@ export const TOKENS = Object.freeze({
   typeError: "#ED6B73",
 });
 
-export const CSS_TOKEN_VARS = `
+const SURFACE_VARS = `
   --oc-bg-app: ${TOKENS.bgApp};
   --oc-bg-panel: ${TOKENS.bgPanel};
   --oc-bg-control: ${TOKENS.bgControl};
@@ -74,11 +78,15 @@ export const CSS_TOKEN_VARS = `
   --oc-text-primary: ${TOKENS.textPrimary};
   --oc-text-secondary: ${TOKENS.textSecondary};
   --oc-text-muted: ${TOKENS.textMuted};
+`;
 
+const PALETTE_VARS = `
   --oc-accent: ${TOKENS.accent};
   --oc-accent-soft: ${TOKENS.accentSoft};
   --oc-accent-hover: ${TOKENS.accentHover};
   --oc-accent-ink: ${TOKENS.accentInk};
+  --oc-accent-solid: ${TOKENS.accentSolid};
+  --oc-bright-ink: ${TOKENS.brightInk};
   --oc-success: ${TOKENS.success};
   --oc-success-soft: ${TOKENS.successSoft};
   --oc-warning: ${TOKENS.warning};
@@ -106,6 +114,17 @@ export const CSS_TOKEN_VARS = `
   --oc-type-referencecard: ${TOKENS.typeReferenceCard};
   --oc-type-groundplane: ${TOKENS.typeGroundPlane};
   --oc-type-error: ${TOKENS.typeError};
+`;
+
+// Declared wherever the surface or text colours change: a custom property is
+// resolved on the element that declares it, not where it is used.
+const DERIVED_VARS = `
+  /* Coloured text leans on the text colour, so it stays readable on both light
+     and dark ComfyUI themes. */
+  --oc-accent-text: color-mix(in srgb,var(--oc-accent) 50%,var(--oc-text-primary));
+  --oc-lens-text: color-mix(in srgb,var(--oc-type-lens) 35%,var(--oc-text-primary));
+  --oc-hover: color-mix(in srgb,var(--oc-text-primary) 8%,transparent);
+  --oc-scroll-thumb: color-mix(in srgb,var(--oc-text-primary) 32%,transparent);
 
   /* Compatibility aliases mapping old vars to new unified tokens */
   --oc-bg: var(--oc-bg-app);
@@ -120,13 +139,19 @@ export const CSS_TOKEN_VARS = `
   --oc-ok: var(--oc-success);
   --oc-ok-bg: var(--oc-success-soft);
   --oc-ok-line: var(--oc-success);
-  --oc-ok-text: var(--oc-success);
+  --oc-ok-text: color-mix(in srgb,var(--oc-success) 40%,var(--oc-text-primary));
   --oc-warn: var(--oc-warning);
   --oc-warn-bg: var(--oc-warning-soft);
   --oc-warn-line: var(--oc-warning);
-  --oc-warn-text: var(--oc-warning);
+  --oc-warn-text: color-mix(in srgb,var(--oc-warning) 35%,var(--oc-text-primary));
   --oc-danger: var(--oc-error);
   --oc-danger-bg: var(--oc-error-soft);
   --oc-danger-line: var(--oc-error);
-  --oc-danger-text: var(--oc-error);
+  --oc-danger-text: color-mix(in srgb,var(--oc-error) 55%,var(--oc-text-primary));
 `;
+
+export const CSS_TOKEN_VARS = SURFACE_VARS + PALETTE_VARS + DERIVED_VARS;
+
+// Chrome laid over rendered images (viewport, camera previews) stays dark
+// whatever the ComfyUI theme is: the picture behind it does not change.
+export const MEDIA_SURFACE_VARS = `color-scheme:dark;${SURFACE_VARS}${DERIVED_VARS}`;

@@ -127,13 +127,6 @@ def test_unreviewed_network_clients_fail(tmp_path, source):
     assert any("outbound network client" in item for item in result.violations)
 
 
-def test_reviewed_agent_network_prefix_is_reported_not_rejected(tmp_path):
-    source = b"from urllib.request import urlopen\nurlopen('https://example.com')\n"
-    result = _audit({**MINIMAL, "omnicam/agent/providers/client.py": source}, tmp_path)
-    assert result.ok, result.violations
-    assert any("allowed-network: omnicam/agent/providers/client.py" in item for item in result.notes)
-
-
 def test_route_derived_host_path_fails(tmp_path):
     source = (
         b"from pathlib import Path\n"
@@ -149,6 +142,13 @@ def test_route_derived_host_path_fails(tmp_path):
 def test_archive_literal_pip_install_is_rejected(tmp_path):
     result = _audit({**MINIMAL, "README.md": b"pip install pycolmap\n"}, tmp_path)
     assert any("pip install" in item for item in result.violations)
+
+
+def test_python_outside_the_package_is_audited_too(tmp_path):
+    source = b"import os, urllib.request\nurllib.request.urlopen(os.environ['HOST'])\n"
+    result = _audit({**MINIMAL, "examples/sdk/run.py": source}, tmp_path)
+    assert any("outbound network client" in item for item in result.violations)
+    assert any("os.environ" in item for item in result.violations)
 
 
 def test_os_environ_read_fails_but_a_write_does_not(tmp_path):
@@ -179,10 +179,8 @@ def test_eval_in_a_comment_or_docstring_is_not_flagged(tmp_path):
 
 
 def test_a_duplex_worker_connection_is_a_violation_not_a_note(tmp_path):
-    """The DPVO child moved to a one-way Queue plus a stop Event on purpose.
-
-    ``connection.send``/``recv`` was the single strongest networking heuristic
-    in shipped Python; letting it back in silently would undo that, so it fails
+    """``connection.send``/``recv`` is a strong networking heuristic in shipped
+    Python; nothing OmniCam ships needs it, so it fails
     the audit the same way a reintroduced ``os.environ`` read does.
     """
     files = {

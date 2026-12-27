@@ -1,5 +1,6 @@
 // DOM view rendering for scene reconstruction.
 
+import { stateLabel } from "../../shared/state-labels.js";
 import { t } from "../../i18n.js";
 import { reconstructionActions } from "./state.js";
 
@@ -40,7 +41,7 @@ export function renderReconstructionView(root, state) {
       stageLabel.textContent = `${state.stage} (${percent(state)}%)`;
       stageLabel.dataset.state = "active";
     } else if (state?.jobState && state.jobState !== "IDLE") {
-      stageLabel.textContent = `${state.jobState} (${percent(state)}%)`;
+      stageLabel.textContent = `${stateLabel(state.jobState)} (${percent(state)}%)`;
       stageLabel.dataset.state = state.jobState === "DONE" ? "ok" : "active";
     } else {
       stageLabel.textContent = t("Ready to reconstruct");

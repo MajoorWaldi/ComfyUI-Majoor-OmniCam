@@ -5,7 +5,7 @@
 
 import { normalizeFilter } from "./filters.js";
 
-const DEFAULT_LIMIT = 60;
+const DEFAULT_LIMIT = 120;
 
 export function createCatalogStore(apiClient) {
   const listeners = new Set();
@@ -14,6 +14,7 @@ export function createCatalogStore(apiClient) {
     byId: new Map(),
     kinds: {},
     total: 0,
+    missing: 0,
     offset: 0,
     limit: DEFAULT_LIMIT,
     filter: normalizeFilter({}),
@@ -66,6 +67,7 @@ export function createCatalogStore(apiClient) {
         state.items = Array.isArray(page.items) ? page.items : [];
         state.total = Number(page.total) || state.items.length;
         state.kinds = page.kinds || {};
+        state.missing = Number(page.missing) || 0;
         state.offset = state.items.length;
         state.loaded = true;
         indexItems();
@@ -81,6 +83,11 @@ export function createCatalogStore(apiClient) {
         state.offset = state.items.length;
         indexItems();
       });
+    },
+    /** The named rows, whatever the current filter shows. */
+    async resolve(ids) {
+      const rows = await Promise.all(ids.map((id) => state.byId.get(id) || apiClient.get(id).then((reply) => reply.asset)));
+      return new Map(rows.map((row) => [row.id, row]));
     },
     /** Reflect a register/patch result locally without a full refetch. */
     upsert(definition) {

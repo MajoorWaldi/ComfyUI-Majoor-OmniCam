@@ -69,6 +69,10 @@ def stale_playblast_check(
     )
 
 
+#: Capture styles that record a control map instead of a viewable guide.
+CONTROL_PASS_STYLES = frozenset({"depth_map", "normal_map"})
+
+
 def captured_guide_style(scene: MotionScene) -> str | None:
     """The Guide Capture Style the connected playblast was actually recorded with.
 

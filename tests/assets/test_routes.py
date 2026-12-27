@@ -134,7 +134,7 @@ def test_library_list_paginates_and_reports_kinds(input_dir):
 
 def test_library_get_hit_and_miss(input_dir):
     ok = _run(ar.library_get(FakeRequest(match_info={"asset_id": "omnicam.vehicle.sedan_01"})))
-    assert _body(ok)["asset"]["name"] == "Sedan 01"
+    assert _body(ok)["asset"]["name"] == "Sedan"
     miss = _run(ar.library_get(FakeRequest(match_info={"asset_id": "nope"})))
     assert miss.status == 404
     assert _body(miss)["error"]["code"] == "ASSET_NOT_FOUND"
@@ -153,6 +153,24 @@ def test_register_patch_delete_cycle(input_dir):
     dele = _run(ar.library_delete(FakeRequest(match_info={"asset_id": "omnicam.prop.lantern"})))
     assert _body(dele)["removed"] is True
     assert _run(ar.library_get(FakeRequest(match_info={"asset_id": "omnicam.prop.lantern"}))).status == 404
+
+
+def test_cleanup_drops_only_rows_without_a_file(input_dir):
+    for name in ("here", "gone"):
+        _run(ar.library_register(FakeRequest(json_body={
+            "id": f"omnicam.prop.{name}", "name": name, "kind": "prop", "file": f"props/{name}.glb"})))
+    model = input_dir / "omnicam" / "library" / "props" / "here.glb"
+    model.parent.mkdir(parents=True, exist_ok=True)
+    model.write_bytes(b"glTF")
+
+    page = _body(_run(ar.library_list(FakeRequest(query={"limit": "500"}))))
+    available = {row["id"]: row["available"] for row in page["items"]}
+    assert page["missing"] == 1
+    assert [key for key, value in available.items() if not value] == ["omnicam.prop.gone"]
+
+    assert _body(_run(ar.library_cleanup(FakeRequest())))["removed"] == ["omnicam.prop.gone"]
+    page = _body(_run(ar.library_list(FakeRequest(query={"limit": "500"}))))
+    assert page["missing"] == 0 and page["total"] == len(available) - 1
 
 
 def test_delete_builtin_is_400(input_dir):

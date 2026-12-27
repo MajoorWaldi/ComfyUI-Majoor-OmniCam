@@ -3,6 +3,7 @@
 import { add, clamp, generatePointField, length, project, sampleCamera, sampleObjectWorldTransform, sub, worldTransform } from "./director/core.js";
 import { labelAnchorWorld, labelText, sanitizeLabelSettings, shouldShowLabel } from "./assets/labels.js";
 import { drawResolutionGate } from "./viewport/resolution-gate.js";
+import { isControlPass } from "./viewport/control-pass.js";
 import { drawTopDownRadar } from "./viewport/minimap.js";
 import { applyMediaAspectToCard, getSubjectPlaceholderCanvas } from "./viewport/subject-placeholder.js";
 
@@ -527,6 +528,8 @@ export function drawOverlays(ui) {
     c.fillRect(0, 0, w, h);
     c.restore();
   }
+  // Nothing may be painted over a depth or normal map: it would read as geometry.
+  if (ui.recording && isControlPass(ui.state.guide_capture_style)) return;
   if (ui.state.burn_in) {
     const camera = ui.viewportCamera();
     c.save();

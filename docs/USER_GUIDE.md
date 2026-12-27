@@ -75,7 +75,7 @@ the [Node Guide](NODES.md) → Draw Camera Path for the full reference.
 
 1. Add **OmniCam Extractor**.
 2. Connect one continuous video shot.
-3. Use `auto` to prefer DPVO, then `pycolmap`, then `opencv_sift` -- or select one of the three directly.
+3. Use `auto` to prefer `pycolmap`, then `opencv_sift` -- or select one directly.
 4. Review Solver Coverage and the report.
 5. Connect `motion_scene` to the Director's `solved_scene` input to keep editing the recovered move, or straight to Monitor to deliver it.
 
@@ -146,6 +146,9 @@ Director offers Basic, Animation, and Advanced interface modes. They reveal prog
 
 The left panel has **SCENE** and **ASSETS** tabs.
 
+- **Start from a set**: ASSETS → **Sets** → double-click *Living room*, *City
+  street*, *Park*… The whole place arrives as one group at real size, facing your
+  view. Move the group, then edit, add or delete pieces.
 - **Browse & place**: the ASSETS tab is a searchable thumbnail grid of
   characters, props, environments and vehicles. Double-click (or **Add to
   scene**) to instantiate; **Import…** adds your own `.glb` / `.fbx`. A `RIGGED`
@@ -199,30 +202,41 @@ Contributors editing `web-src/` need Node.js 22 and should rerun
 `npm ci && npm run build` to regenerate the committed bundle -- CI fails the
 `frontend` job if a fresh Linux build doesn't match what's committed.
 
-All three Extractor backends are optional. DPVO requires a compatible local
-installation and its checkpoint at:
-
-```text
-ComfyUI/models/omnicam/dpvo/dpvo.pth
-```
-
-pycolmap needs nothing beyond `python_embeded\python.exe -m pip install pycolmap`
+Both Extractor backends are optional. pycolmap needs nothing beyond
+`python_embeded\python.exe -m pip install pycolmap`
 -- no compiler, no CUDA toolkit, prebuilt Windows wheels. OpenCV/SIFT needs
-`opencv-python`. `auto` tries DPVO, then pycolmap, then OpenCV/SIFT, and uses
-the first one actually installed. See
-[Installing DPVO](TECHNICAL_REFERENCE.md#installing-dpvo) for the DPVO build
-procedure, and the rest of the [Technical Reference](TECHNICAL_REFERENCE.md)
-for runtime details.
+`opencv-python`. `auto` uses the first one actually installed.
 
-### Geometry Estimation (Scene Reconstruction)
+### Models for Scene Reconstruction
 
-Scene Reconstruction uses ComfyUI's native geometry estimation backend (`comfy_extras.nodes_moge`). It requires a MoGe checkpoint placed in:
+Add the loader nodes yourself and connect them to the Extractor:
 
-```text
-ComfyUI/models/geometry_estimation/
-```
+| Mode | `geometry_model` | `sam3_model` + `sam3_clip` |
+|---|---|---|
+| Depth Mesh | `Load MoGe Model` or `Load Depth Anything 3` | — |
+| Blockout, Hybrid | `Load MoGe Model` or `Load Depth Anything 3` | `Load Checkpoint` with SAM3 |
+| Scan | `Load Depth Anything 3`, Small or Base | `Load Checkpoint` with SAM3 |
 
-OmniCam adheres to a strict **no auto-download policy**: models and packages are never downloaded automatically in the background. If the checkpoint is absent, Extractor surfaces clear setup instructions while camera-tracking continues to operate normally.
+Geometry models go in `ComfyUI/models/geometry_estimation/`, SAM3 in
+`ComfyUI/models/checkpoints/`. OmniCam downloads nothing.
+
+### Agent
+
+The Agent can also stage an action and follow it: "A man runs, throws a stone at a
+woman, gets in a car and drives away. The camera follows him." People walk, run,
+throw, get in and out of vehicles and drive, or ride a horse. Animals walk, run,
+eat, sit or fly; anything else can be moved. The
+timeline is extended when the action needs more time. The result is ordinary
+keyframes and clips, which you can edit.
+
+Connect a `Load CLIP` node holding a text-generation model to the Director's
+`clip` input, describe the shot in the AGENT tab, then **Preview**. ComfyUI
+queues a short run that loads only that model. Check the listed changes and
+**Apply**, or **Cancel**.
+
+Name a place ("a man in a bar") to get a ready-made Set, or list the objects you
+want. The Agent uses the models of the Asset Browser. Larger models such as
+Gemma 4 12B or Qwen 3.5 9B place objects more carefully than the smallest ones.
 
 ## Help and Troubleshooting
 

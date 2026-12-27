@@ -1,8 +1,7 @@
-"""Multi-view / video scan orchestrator (VGGT geometry + cross-view fusion)."""
+"""Multi-view / video scan orchestrator (multi-view geometry + cross-view fusion)."""
 
 from __future__ import annotations
 
-import time
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -20,6 +19,7 @@ from ..errors import (
     ReconSourceSetInvalidError,
     ReconTooManyViewsError,
 )
+from ..fingerprint import evidence_digest
 from ..leveling import (
     _translate_view_camera,
     level_scan_evidence,
@@ -31,7 +31,7 @@ from ..planes import detect_planes
 from ..segmentation.taxonomy import resolve_semantic_labels
 from ..settings import ReconstructionSettings
 from ..types import ReconstructedCamera, ReconstructionSource
-from .base import GpuContentionGuard, PipelineOutput, make_progress_gate
+from .base import PipelineOutput, make_progress_gate
 
 _MIN_SAMPLES = 20
 #: Performance bounds (design doc section 20, multi-view / Balanced).
@@ -61,11 +61,11 @@ def _scale_view_camera(view_cam: Any, factor: float) -> Any:
     )
 
 
-def _scan_fingerprint(samples: list[Any], settings: Any, provider_summary: dict[str, Any]) -> str:
+def _scan_fingerprint(samples: list[Any], settings: Any, provider_summary: dict[str, Any], geometry: str) -> str:
     """Plain-hex, content-addressed scan key.
 
     Ordered view pixels + the settings that change the geometry/segmentation
-    result + the provider ids. Two clips that sample the same frame indices no
+    result + the provider ids + a digest of the predicted ``geometry``. Two clips that sample the same frame indices no
     longer share a folder, and the token passes the asset writer's
     ``^[0-9a-fA-F]{1,64}$`` gate.
     """
@@ -81,14 +81,13 @@ def _scan_fingerprint(samples: list[Any], settings: Any, provider_summary: dict[
         for s in samples:
             digest.update(np.ascontiguousarray(np.asarray(s.image)).tobytes())
     for key in (
-        "provider", "mode", "quality", "scene_scale", "semantic_labels",
+        "mode", "quality", "scene_scale", "semantic_labels",
         "min_instance_area_ratio", "instance_iou_dedup", "max_blockout_objects",
-        "vggt_checkpoint", "vggt_max_views", "vggt_segmentation_views", "source_mode",
-        "sam3_checkpoint", "sam3_threshold",
+        "scan_max_views", "scan_segmentation_views", "source_mode", "sam3_threshold",
     ):
         digest.update(f"{key}={getattr(settings, key, '')}".encode())
     digest.update(
-        f"geo={provider_summary.get('geometry')}|seg={provider_summary.get('segmentation')}".encode()
+        f"geo={provider_summary.get('geometry')}|seg={provider_summary.get('segmentation')}|{geometry}".encode()
     )
     return digest.hexdigest()[:40]
 
@@ -108,7 +107,7 @@ def _seg_view_image(evidence: Any, samples: list[Any], view_index: int, target_h
     """The image to segment for ``view_index``, in the SAME pixel grid as
     ``points_world[view_index]``.
 
-    A geometry provider that resizes its input (real VGGT: 518-wide, patch
+    A geometry provider that resizes its input (Depth Anything 3 is patch
     aligned) must hand back the preprocessed frames on ``evidence.images``; the
     mask then lines up with the point map. Providers that run at native
     resolution (the fake, and any that leaves ``images`` unset) fall back to a
@@ -197,17 +196,14 @@ def run_scan_pipeline(
     geometry_provider: Any,
     segmentation_provider: Any,
     samples: list[Any] | None = None,
-    completion_provider: Any | None = None,
     asset_library: Any | None = None,
     asset_mode: str = "off",
     source_fps: float = 24.0,
     progress: Any | None = None,
     cancel: Any | None = None,
     input_root: Path | str | None = None,
-    gpu_guard: GpuContentionGuard | None = None,
 ) -> PipelineOutput:
-    start_time = time.time()
-    report, _check = make_progress_gate(progress, cancel, gpu_guard)
+    report = make_progress_gate(progress, cancel)
     track_fps = float(source_fps) if source_fps and source_fps > 0 else 24.0
 
     report("PREPARING", 0.02, "Preparing scan")
@@ -237,12 +233,8 @@ def run_scan_pipeline(
         keep = set(uniform_sample_indices(len(samples), geom_views))
         samples = [s for i, s in enumerate(samples) if i in keep]
 
-    # 2. VGGT geometry ---------------------------------------------- #
-    report("INFER_GEOMETRY", 0.20, "Running VGGT")
-    if gpu_guard is not None:
-        # Same as single-blockout: arm the contention probe so a ComfyUI
-        # workflow grabbing the GPU mid-scan is noticed at the next report().
-        gpu_guard.arm()
+    # 2. Multi-view geometry ---------------------------------------------- #
+    report("INFER_GEOMETRY", 0.20, "Estimating multi-view geometry")
     evidence = geometry_provider.reconstruct_views(samples, settings, cancel=cancel)
     cameras = list(evidence.cameras)
     points_world = np.asarray(evidence.points_world, dtype=float)  # [V, H, W, 3]
@@ -325,20 +317,6 @@ def run_scan_pipeline(
     if not objects:
         raise ReconBlockoutEmptyError("scan produced no usable blockout objects")
 
-    # 6b. Optional bounded completion.
-    # Scan fusion merges per-view masks away, so image+mask completion cannot be
-    # located per object here yet -- single-image blockout is the completion
-    # path. Report it as an explicit "unsupported" state, not silence.
-    completion_status: dict[str, Any] = {"state": "disabled", "requested": 0, "applied": 0, "reason": ""}
-    if settings.completion_policy != "off":
-        report("COMPLETE_OBJECTS", 0.86, "Completion not available for scan objects")
-        completion_status = {
-            "state": "unsupported",
-            "requested": len(objects),
-            "applied": 0,
-            "reason": "scan fusion drops the per-view masks completion needs; use Blockout for completion",
-        }
-
     # 7. Camera ------------------------------------ #
     # Video scan -> one read-only trajectory Scan Camera track. Unordered image
     # set -> only the anchor source camera; the rest of the poses live in the
@@ -381,10 +359,8 @@ def run_scan_pipeline(
         )
 
     provider_summary = {
-        "geometry": getattr(geometry_provider, "provider_id", "vggt"),
+        "geometry": geometry_provider.provider_id,
         "segmentation": getattr(segmentation_provider, "provider_id", "unknown"),
-        "completion": getattr(completion_provider, "provider_id", "none"),
-        "completion_status": completion_status,
         "views": len(cameras),
         "segmentation_views": list(seg_views),
         "objects": len(objects),
@@ -418,7 +394,7 @@ def run_scan_pipeline(
     # change the result + the model identities. Two clips that happen to sample
     # the same frame indices no longer collide, and a plain-hex token satisfies
     # the asset writer. Write failures propagate as a warning, not a silent drop.
-    fp_token = _scan_fingerprint(samples, settings, provider_summary)
+    fp_token = _scan_fingerprint(samples, settings, provider_summary, evidence_digest(evidence.points_world))
     try:
         from ..asset_writer import write_blockout_json, write_scan_evidence_json
 
@@ -435,7 +411,7 @@ def run_scan_pipeline(
         write_scan_evidence_json(
             fingerprint=fp_token,
             cameras=[c.to_summary() for c in cameras],
-            max_views=settings.vggt_max_views,
+            max_views=settings.scan_max_views,
             input_root=input_root,
             extra={"segmentation_views": list(seg_views), "fps": track_fps},
         )
@@ -455,7 +431,6 @@ def run_scan_pipeline(
         "warnings": list(blockout.warnings),
     }
     report("FINALIZING", 1.0, "Scan complete")
-    _ = start_time
     return PipelineOutput(
         motion_scene=motion_scene,
         summary=summary,

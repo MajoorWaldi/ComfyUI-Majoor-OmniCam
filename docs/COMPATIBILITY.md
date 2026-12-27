@@ -32,7 +32,7 @@ compatibility gate.
 ## Scene format — unified assets & characters
 
 The unified asset library adds fields to a scene object — `asset_id`,
-`asset_kind`, `tags`, `annotation`, `character` (`rig_profile` / `pose` /
+`asset_kind`, `proportions`, `tags`, `annotation`, `character` (`rig_profile` / `pose` /
 `motion`) — and a `metadata.viewport_labels` preference.
 
 | | |
@@ -70,24 +70,29 @@ results live in [CONFORMANCE.md](CONFORMANCE.md).
 
 | Backend | State |
 |---|---|
-| DPVO | optional |
 | pycolmap | optional |
 | OpenCV/SIFT | optional |
-| auto | DPVO → pycolmap → OpenCV/SIFT |
+| auto | pycolmap → OpenCV/SIFT |
 
 OmniCam never installs these packages at runtime.
 
-## Geometry Estimation Providers (Scene Reconstruction)
+## Models (Scene Reconstruction and Agent)
 
-| Provider | Host Subsystem | Required Checkpoint Path | State | Policy |
-|---|---|---|---|---|
-| `comfy_moge` | `comfy_extras.nodes_moge` | `ComfyUI/models/geometry_estimation/` | optional / native core | No auto-download; graceful degradation if missing |
-| `comfy_sam3` | `comfy_extras.nodes_sam3` (`CheckpointLoaderSimple → CLIPTextEncode → SAM3_Detect`) | `ComfyUI/models/checkpoints/sam3*` (e.g. `sam3.1_multiplex_fp16.safetensors`) | optional / native core | No second segmentation dependency; capability `false` until a `sam3*` checkpoint is installed |
-| `vggt` | `vggt` Python package | `ComfyUI/models/geometry_estimation/vggt/VGGT-1B-Commercial/model.pt` | optional / manual | No auto-download (`from_pretrained` is never called); needs CUDA. `VGGT-1B-Commercial` is the recommended commercial checkpoint |
-| `vggt_omega_research` | `vggt` Python package | `ComfyUI/models/geometry_estimation/vggt/VGGT-Omega/` | optional / research | **Non-commercial / research only** (FAIR Noncommercial Research License); never auto-selected. The Aug 18 2026 benchmark-contamination notice affects benchmark interpretation only |
-| `sam3d_objects` | `sam3d_objects` package | `ComfyUI/models/sam3d_objects/pipeline.yaml` | optional / gated | Official baseline: **Linux 64-bit + NVIDIA CUDA GPU with ≥ 32 GB VRAM** + gated model access. No lower-memory override. Absence does not affect Depth Mesh / Blockout / Scan |
+OmniCam loads no model itself. Each one comes from a native ComfyUI loader node.
 
-When a required checkpoint is not present, `/majoor/omnicam/reconstruction/capabilities` reports `available: false` with the target folder path and reason. Extractor displays each requirement in the UI (unsupported options stay visible with reason text, not hidden) and keeps camera tracking and the other reconstruction modes functional without runtime exceptions. If SAM3 is missing, the UI may still show Blockout but the run button explains the missing checkpoint and offers Depth Mesh; queued execution never silently changes the requested mode.
+| Input | Loader node | Model folder | Used by |
+|---|---|---|---|
+| Extractor `geometry_model` | `Load MoGe Model` | `ComfyUI/models/geometry_estimation/` | Depth Mesh, Blockout, Hybrid |
+| Extractor `geometry_model` | `Load Depth Anything 3` | `ComfyUI/models/geometry_estimation/` | every mode; **Scan needs the Small or Base variant**, the only ones that estimate cameras |
+| Extractor `sam3_model` + `sam3_clip` | `Load Checkpoint` (SAM3 / SAM3.1) | `ComfyUI/models/checkpoints/` | Blockout, Hybrid, Scan |
+| Director `clip` | `Load CLIP` (text-generation model) | `ComfyUI/models/text_encoders/` | Agent |
+
+`Load Depth Anything 3` exists only in recent ComfyUI releases; the other
+modes work without it. A missing connection stops the run with a message naming
+the node to add. Camera tracking needs no model.
+
+Removed: DPVO, VGGT, VGGT-Omega and SAM 3D Objects. Saved workflows that
+selected them still open: DPVO becomes `auto`, the others are dropped.
 
 ## OmniCam Agent v1
 

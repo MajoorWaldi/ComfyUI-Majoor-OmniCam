@@ -10,41 +10,29 @@ suffix for multi-detection.
 from __future__ import annotations
 
 import re
+import sys
+import types
 from typing import ClassVar
 
 import numpy as np
 import pytest
 
 from omnicam.reconstruction.blockout.types import InstanceEvidence
-from omnicam.reconstruction.errors import (
-    ReconInferenceFailedError,
-    ReconProviderUnavailableError,
-    ReconRequestInvalidError,
-)
-from omnicam.reconstruction.model_cache import SingleSlotModelCache
+from omnicam.reconstruction.errors import ReconSegmentationModelMissingError
 from omnicam.reconstruction.segmentation.comfy_sam3 import (
     ComfySam3Provider,
     _normalize_sam3_boxes,
-    _Sam3Modules,
     deduplicate_instances,
-    extract_node_outputs,
     instances_from_sam3_output,
 )
 from omnicam.reconstruction.settings import ReconstructionSettings
-
-
-class _FakeCheckpointLoader:
-    calls = 0
-
-    def load_checkpoint(self, name):
-        type(self).calls += 1
-        return (f"model::{name}", f"clip::{name}", "vae")
 
 
 class _FakeCLIPTextEncode:
     calls: ClassVar[list[str]] = []
 
     def encode(self, clip, prompt):
+        assert clip == "wired-clip"
         type(self).calls.append(prompt)
         # carry the requested max-detections through to the fake detector
         m = re.match(r"^(.*?)\s*:\s*(\d+)\s*$", prompt)
@@ -60,6 +48,7 @@ class _FakeSAM3Detect:
         max_det = conditioning[0][2] if len(conditioning[0]) > 2 else 1
         _FakeSAM3Detect.executions.append(
             {
+                "model": model,
                 "threshold": threshold,
                 "refine_iterations": refine_iterations,
                 "individual_masks": individual_masks,
@@ -75,41 +64,32 @@ class _FakeSAM3Detect:
             masks[i, y0 : y0 + 30, x0 : x0 + 30] = True
             dicts.append({"x": float(x0), "y": float(y0), "width": 30.0, "height": 30.0, "score": 0.9 - 0.1 * i})
         # real contract: per-frame list of lists of dicts
-        return (masks, [dicts])
+        return _NodeOutput(masks, [dicts])
 
 
-class _FakeFolderPaths:
-    def __init__(self, names):
-        self._names = list(names)
-
-    def get_filename_list(self, kind):
-        assert kind == "checkpoints"
-        return list(self._names)
-
-    def get_full_path(self, kind, name):
-        return None
+class _NodeOutput:
+    def __init__(self, *args):
+        self.args = args
 
 
-def _modules(checkpoints=("sam3.1_multiplex_fp16.safetensors", "sam3_old.safetensors")):
-    _FakeCheckpointLoader.calls = 0
+@pytest.fixture
+def provider(monkeypatch):
     _FakeCLIPTextEncode.calls = []
     _FakeSAM3Detect.executions = []
-
-    class _Core:
-        CheckpointLoaderSimple = _FakeCheckpointLoader
-        CLIPTextEncode = _FakeCLIPTextEncode
-
-    class _Sam3:
-        SAM3_Detect = _FakeSAM3Detect
-
-    return _Sam3Modules(sam3_nodes=_Sam3, core_nodes=_Core, folder_paths=_FakeFolderPaths(checkpoints))
+    core_nodes = types.ModuleType("nodes")
+    core_nodes.CLIPTextEncode = _FakeCLIPTextEncode
+    sam3_nodes = types.ModuleType("comfy_extras.nodes_sam3")
+    sam3_nodes.SAM3_Detect = _FakeSAM3Detect
+    monkeypatch.setitem(sys.modules, "nodes", core_nodes)
+    monkeypatch.setitem(sys.modules, "comfy_extras.nodes_sam3", sam3_nodes)
+    monkeypatch.setitem(sys.modules, "comfy_extras", types.ModuleType("comfy_extras"))
+    return ComfySam3Provider("wired-model", "wired-clip")
 
 
 def _settings(**kw):
     kw.setdefault("max_blockout_objects", 24)
     return ReconstructionSettings(
         mode="blockout",
-        segmentation_provider="comfy_sam3",
         instance_iou_dedup=0.72,
         min_instance_area_ratio=0.0015,
         **kw,
@@ -117,17 +97,6 @@ def _settings(**kw):
 
 
 # --------------------------------------------------------------------------- #
-def test_extract_node_outputs_variants():
-    assert extract_node_outputs((1, 2, 3), expected=2) == (1, 2)
-
-    class _V3:
-        result = ("m", "b")
-
-    assert extract_node_outputs(_V3(), expected=2) == ("m", "b")
-    with pytest.raises(ReconInferenceFailedError):
-        extract_node_outputs((1,), expected=2)
-
-
 def test_normalize_sam3_boxes_decodes_per_frame_dicts_to_xyxy():
     boxes = [[{"x": 10.0, "y": 20.0, "width": 30.0, "height": 40.0, "score": 0.8}]]
     rows = _normalize_sam3_boxes(boxes)
@@ -152,40 +121,13 @@ def test_instances_from_sam3_output_uses_dict_boxes():
     assert got[0].score == pytest.approx(0.95)
 
 
-def test_capabilities_false_when_no_sam3_checkpoint_installed():
-    provider = ComfySam3Provider(model_cache=SingleSlotModelCache(), modules=_modules(checkpoints=("sdxl.safetensors",)))
-    caps = provider.capabilities()
-    assert caps.available is False
-    assert "checkpoint" in caps.reason.lower()
-
-
-def test_capabilities_true_lists_checkpoints():
-    caps = ComfySam3Provider(model_cache=SingleSlotModelCache(), modules=_modules()).capabilities()
-    assert caps.available is True
-    assert "sam3.1_multiplex_fp16.safetensors" in caps.checkpoints
-
-
-def test_auto_prefers_multiplex_then_lexical():
-    p = ComfySam3Provider(model_cache=SingleSlotModelCache(), modules=_modules())
-    assert p.resolve_checkpoint("auto", p._load_modules()) == "sam3.1_multiplex_fp16.safetensors"
-    p2 = ComfySam3Provider(model_cache=SingleSlotModelCache(), modules=_modules(checkpoints=("sam3_z.safetensors", "sam3_a.safetensors")))
-    assert p2.resolve_checkpoint("auto", p2._load_modules()) == "sam3_a.safetensors"
-
-
-def test_explicit_missing_checkpoint_rejected():
-    p = ComfySam3Provider(model_cache=SingleSlotModelCache(), modules=_modules())
-    with pytest.raises(ReconRequestInvalidError):
-        p.resolve_checkpoint("not_installed.safetensors", p._load_modules())
-
-
-def test_segment_loads_model_once_and_requests_multi_detection_per_label():
-    provider = ComfySam3Provider(model_cache=SingleSlotModelCache(), modules=_modules())
+def test_segment_requests_multi_detection_per_label(provider):
     image = np.zeros((100, 100, 3), np.float32)
     labels = ["chair", "table", "sofa", "bed", "desk"]
 
     instances = provider.segment(image, labels, _settings(max_blockout_objects=8))
 
-    assert _FakeCheckpointLoader.calls == 1  # model loaded once for 5 labels
+    assert {e["model"] for e in _FakeSAM3Detect.executions} == {"wired-model"}
     # each label encoded once, with a "category : N" multi-detection suffix.
     # N is soft-capped at 6 per label even when max_blockout_objects is higher.
     assert _FakeCLIPTextEncode.calls == [f"{lbl} : 6" for lbl in labels]
@@ -199,16 +141,9 @@ def test_segment_loads_model_once_and_requests_multi_detection_per_label():
     assert _FakeSAM3Detect.executions[0]["threshold"] == pytest.approx(0.60)
 
 
-def test_segment_omits_suffix_when_only_one_detection_wanted():
-    provider = ComfySam3Provider(model_cache=SingleSlotModelCache(), modules=_modules())
+def test_segment_omits_suffix_when_only_one_detection_wanted(provider):
     provider.segment(np.zeros((100, 100, 3), np.float32), ["chair"], _settings(max_blockout_objects=1))
     assert _FakeCLIPTextEncode.calls == ["chair"]
-
-
-def test_segment_raises_capability_error_without_checkpoint():
-    provider = ComfySam3Provider(model_cache=SingleSlotModelCache(), modules=_modules(checkpoints=()))
-    with pytest.raises(ReconProviderUnavailableError):
-        provider.segment(np.zeros((10, 10, 3), np.float32), ["chair"], _settings())
 
 
 def test_deduplicate_collapses_high_iou_to_higher_score():
@@ -225,3 +160,9 @@ def test_deduplicate_collapses_high_iou_to_higher_score():
     assert "b" in kept_ids  # higher score survives
     assert "a" not in kept_ids  # duplicate chair dropped
     assert "c" in kept_ids  # different label kept
+
+
+@pytest.mark.parametrize(("model", "clip"), [(None, None), ("model", None), (None, "clip")])
+def test_a_half_connected_sam3_names_the_loader_to_add(model, clip):
+    with pytest.raises(ReconSegmentationModelMissingError, match="Load Checkpoint"):
+        ComfySam3Provider(model, clip)

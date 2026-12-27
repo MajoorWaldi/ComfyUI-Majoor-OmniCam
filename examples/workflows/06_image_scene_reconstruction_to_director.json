@@ -1,8 +1,8 @@
 {
   "id": "e812d450-9c2b-41ec-b5a9-352f21f0cc7d",
   "revision": 0,
-  "last_node_id": 6,
-  "last_link_id": 6,
+  "last_node_id": 7,
+  "last_link_id": 7,
   "nodes": [
     {
       "id": 1,
@@ -42,6 +42,37 @@
       ]
     },
     {
+      "id": 7,
+      "type": "LoadMoGeModel",
+      "pos": [
+        -2800,
+        510
+      ],
+      "size": [
+        330,
+        60
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MOGE_MODEL",
+          "type": "MOGE_MODEL",
+          "links": [
+            7
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadMoGeModel"
+      },
+      "widgets_values": [
+        "moge_2_vitl_normal_fp16.safetensors"
+      ]
+    },
+    {
       "id": 2,
       "type": "MajoorOmniCamExtractor",
       "pos": [
@@ -60,6 +91,11 @@
           "name": "video",
           "type": "IMAGE,VIDEO",
           "link": 1
+        },
+        {
+          "name": "geometry_model",
+          "type": "MOGE_MODEL,DA3_MODEL,MODEL",
+          "link": 7
         }
       ],
       "outputs": [
@@ -100,9 +136,24 @@
         1,
         0.15,
         0.1,
+        0,
         true,
         0.01,
-        0.25
+        0.25,
+        "depth_mesh",
+        "auto",
+        "balanced",
+        0.55,
+        "",
+        24,
+        24,
+        6,
+        "off",
+        "",
+        true,
+        true,
+        false,
+        1
       ]
     },
     {
@@ -348,7 +399,7 @@
       "outputs": [],
       "properties": {},
       "widgets_values": [
-        "# OmniCam — Still Image Scene Reconstruction to Director\n\nConvert a single still image into an editable 3D proxy scene, block camera moves in Director, and compile conditioning for video models.\n\n### How to use\n1. Feed a still image into `MajoorOmniCamExtractor`.\n2. In the Extractor panel, click **Scene Reconstruct** mode, choose a quality preset, and click **▶ RECONSTRUCT**.\n3. Click **OPEN IN DIRECTOR** to adopt the reconstructed environment mesh and fitted ground plane.\n4. Animate your camera in Director, record a playblast, and queue to compile through Monitor."
+        "# OmniCam — Still Image Scene Reconstruction to Director\n\nConvert a single still image into an editable 3D proxy scene, block camera moves in Director, and compile conditioning for video models.\n\n### How to use\n1. Feed a still image into `MajoorOmniCamExtractor`, and pick a MoGe model in **Load MoGe Model** (files go in `ComfyUI/models/geometry_estimation/`). **Load Depth Anything 3** works too.\n2. In the Extractor panel, click **Scene Reconstruct** mode, choose a quality preset, and click **▶ RECONSTRUCT**.\n3. Click **OPEN IN DIRECTOR** to adopt the reconstructed environment mesh and fitted ground plane.\n4. Animate your camera in Director, record a playblast, and queue to compile through Monitor."
       ]
     }
   ],
@@ -392,6 +443,14 @@
       5,
       0,
       "VIDEO"
+    ],
+    [
+      7,
+      7,
+      0,
+      2,
+      1,
+      "MOGE_MODEL"
     ]
   ],
   "version": 0.4,

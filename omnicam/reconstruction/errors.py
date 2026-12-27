@@ -68,25 +68,8 @@ class ReconRequestInvalidError(ReconstructionError):
     code = "RECON_REQUEST_INVALID"
 
 
-class ReconGpuContentionError(ReconstructionError):
-    """A ComfyUI workflow claimed the GPU while reconstruction was using it.
-
-    Deliberately not a ReconCancelledError: the user did not ask for this, and
-    a silent STOPPED would leave them staring at a job that abandoned itself
-    for no visible reason.
-    """
-
-    code = "RECON_GPU_CONTENTION"
-
-
-class ReconGpuBusyError(ReconstructionError):
-    """ComfyUI is already executing a workflow; refused to start reconstruction."""
-
-    code = "RECON_GPU_BUSY"
-
-
 # --------------------------------------------------------------------------- #
-# Granular semantic-blockout / scan / completion codes (design doc section 19).
+# Granular semantic-blockout / scan codes (design doc section 19).
 # Each is a subclass of an existing broad category so ``except`` sites that
 # already catch ReconProviderUnavailableError / ReconInferenceFailedError /
 # ReconRequestInvalidError keep working, while the wire ``code`` is specific.
@@ -109,30 +92,6 @@ class ReconNoInstancesError(ReconstructionError):
 
 class ReconBlockoutEmptyError(ReconstructionError):
     code = "RECON_BLOCKOUT_EMPTY"
-
-
-class ReconVggtUnavailableError(ReconProviderUnavailableError):
-    code = "RECON_VGGT_UNAVAILABLE"
-
-
-class ReconVggtModelMissingError(ReconProviderUnavailableError):
-    code = "RECON_VGGT_MODEL_MISSING"
-
-
-class ReconVggtInferenceFailedError(ReconInferenceFailedError):
-    code = "RECON_VGGT_INFERENCE_FAILED"
-
-
-class ReconSam3dUnavailableError(ReconProviderUnavailableError):
-    code = "RECON_SAM3D_UNAVAILABLE"
-
-
-class ReconSam3dModelMissingError(ReconProviderUnavailableError):
-    code = "RECON_SAM3D_MODEL_MISSING"
-
-
-class ReconSam3dInferenceFailedError(ReconInferenceFailedError):
-    code = "RECON_SAM3D_INFERENCE_FAILED"
 
 
 class ReconSourceSetInvalidError(ReconSourceInvalidError):

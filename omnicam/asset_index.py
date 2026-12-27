@@ -23,7 +23,7 @@ def _scan(root: Path) -> tuple[list[dict[str, float | int | str]], int]:
         return assets, 0
     for entry in root.rglob("*"):
         try:
-            if not entry.is_file():
+            if not entry.is_file() or entry.relative_to(root).parts[:2] == ("library", "builtin"):
                 continue
             stat = entry.stat()
         except OSError:

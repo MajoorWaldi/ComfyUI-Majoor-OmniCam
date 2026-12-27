@@ -1,6 +1,6 @@
 """Single-image semantic blockout orchestrator.
 
-Geometry evidence (MoGe / fake) + semantic instance masks (SAM3 / fake) ->
+Geometry evidence + semantic instance masks from the wired models ->
 deterministic closed primitives + a room shell, compiled to MotionScene v1.
 The dense depth mesh is kept only as an optional reference in ``hybrid`` mode.
 """
@@ -8,7 +8,6 @@ The dense depth mesh is kept only as an optional reference in ``hybrid`` mode.
 from __future__ import annotations
 
 import contextlib
-import time
 from pathlib import Path
 from typing import Any
 
@@ -17,7 +16,6 @@ import numpy as np
 from ..blockout.compiler import compile_blockout_scene
 from ..blockout.object_fitter import fit_blockout_object
 from ..blockout.types import BlockoutScene
-from ..cache import CacheEntry, lookup_cache, write_cache_manifest
 from ..camera import reconstruct_camera_from_evidence, resolve_source_dimensions
 from ..coordinates import evidence_points_omnicam
 from ..errors import (
@@ -28,7 +26,7 @@ from ..errors import (
     ReconNoInstancesError,
     ReconSourceInvalidError,
 )
-from ..fingerprint import compute_reconstruction_fingerprint
+from ..fingerprint import compute_reconstruction_fingerprint, evidence_digest
 from ..geometry import EmptyGeometryError, MeshTooLargeError, build_proxy_mesh
 from ..leveling import level_rotation_from_normal, level_scene, recenter_scene
 from ..planes import detect_planes, scale_planes
@@ -39,11 +37,9 @@ from ..settings import ReconstructionSettings
 from ..source import ReconstructionSourceResolutionError, resolve_reconstruction_source
 from ..types import ReconstructedCamera, ReconstructionSource
 from .base import (
-    GpuContentionGuard,
     PipelineOutput,
     hash_source_file,
     make_progress_gate,
-    stage_cache_version,
 )
 
 #: Two proxy boxes count as the same object when their centres sit within this
@@ -127,7 +123,6 @@ def run_single_blockout_pipeline(
     settings: ReconstructionSettings,
     geometry_provider: ReconstructionProvider,
     segmentation_provider: SegmentationProvider,
-    completion_provider: Any | None = None,
     asset_library: Any | None = None,
     asset_mode: str = "off",
     progress: ProgressSink | None = None,
@@ -135,10 +130,8 @@ def run_single_blockout_pipeline(
     input_root: Path | str | None = None,
     triangulate_fn: Any | None = None,
     save_glb_fn: Any | None = None,
-    gpu_guard: GpuContentionGuard | None = None,
 ) -> PipelineOutput:
-    start_time = time.time()
-    report, _check = make_progress_gate(progress, cancel, gpu_guard)
+    report = make_progress_gate(progress, cancel)
     resolved_mode = settings.resolved_mode()
     is_hybrid = resolved_mode == "hybrid"
 
@@ -154,47 +147,6 @@ def run_single_blockout_pipeline(
         source_fp = hash_source_file(resolved_path)
     except OSError as exc:
         raise ReconSourceInvalidError(f"Cannot read image file {resolved_path}: {exc}") from exc
-
-    fp = compute_reconstruction_fingerprint(
-        source_fingerprint=source_fp,
-        provider=geometry_provider.provider_id,
-        settings=settings,
-    )
-
-    # Cache version spans BOTH the geometry checkpoint the run will actually
-    # load and the segmentation checkpoint -- checking geometry alone would
-    # serve a stale blockout after the SAM3 checkpoint was swapped.
-    provider_version = stage_cache_version(
-        geometry_provider,
-        settings,
-        segmentation_provider=segmentation_provider,
-        asset_library=asset_library if asset_mode != "off" else None,
-        completion_provider=(
-            completion_provider if settings.completion_policy != "off" else None
-        ),
-    )
-
-    report("PREPARING", 0.08, "Checking reconstruction cache")
-    cached = lookup_cache(
-        fingerprint=fp,
-        provider=geometry_provider.provider_id,
-        provider_version=provider_version,
-        input_root=input_root,
-        # Blockout has no environment.glb; the manifest + blockout.json sidecar
-        # back the hit so repeated runs actually reuse the result.
-        require_glb=is_hybrid,
-    )
-    if cached is not None and "motion_scene" in cached.summary:
-        report("FINALIZING", 1.0, "Reconstruction loaded from cache")
-        return PipelineOutput(
-            motion_scene=cached.summary["motion_scene"],
-            summary=cached.summary,
-            warnings=list(cached.summary.get("warnings", [])),
-            fingerprint=fp,
-        )
-
-    if gpu_guard is not None:
-        gpu_guard.arm()
 
     # 1. Geometry -------------------------------------------------------- #
     report("INFER_GEOMETRY", 0.10, "Estimating geometry")
@@ -212,6 +164,12 @@ def run_single_blockout_pipeline(
         raise ReconInferenceFailedError(f"Inference failed: {exc}") from exc
     if evidence is None or evidence.points is None:
         raise ReconEmptyGeometryError("Geometry provider returned no points")
+
+    fp = compute_reconstruction_fingerprint(
+        source_fingerprint=f"{source_fp}:{evidence_digest(evidence.points)}",
+        provider=geometry_provider.provider_id,
+        settings=settings,
+    )
 
     points_omnicam = evidence_points_omnicam(evidence)
 
@@ -234,7 +192,7 @@ def run_single_blockout_pipeline(
     # 3. Layout ------------------------------------------------------- #
     report("ANALYZE_LAYOUT", 0.58, "Fitting room shell")
     camera = reconstruct_camera_from_evidence(evidence, settings)
-    source_width, source_height = resolve_source_dimensions(evidence)
+    source_width, source_height = evidence.source_size or resolve_source_dimensions(evidence)
     planes = scale_planes(detect_planes(evidence, settings, seed=fp), settings.scene_scale)
 
     # scene_scale as ONE similarity about the origin, applied to points + camera
@@ -315,25 +273,7 @@ def run_single_blockout_pipeline(
             "3D proxy (too few masked points that were finite in the depth map)"
         )
 
-    # 5. Completion (bounded, optional) --------------------------- #
-    completion_status: dict[str, Any] = {"state": "disabled", "requested": 0, "applied": 0, "reason": ""}
-    if settings.completion_policy != "off":
-        report("COMPLETE_OBJECTS", 0.78, "Completing hidden dimensions")
-        from ..completion.apply import apply_completion_policy
-
-        objects, _outcome = apply_completion_policy(
-            objects,
-            evidence=evidence,
-            instances=instances,
-            settings=settings,
-            provider=completion_provider,
-            cancel=cancel,
-        )
-        completion_status = _outcome.to_dict()
-        if _outcome.warning:
-            evidence.warnings.append(_outcome.warning)
-
-    # 6. Hybrid reference mesh ----------------------------------- #
+    # 5. Hybrid reference mesh ----------------------------------- #
     reference_asset = None
     if is_hybrid:
         report("BUILD_REFERENCE", 0.84, "Building dense reference mesh")
@@ -360,7 +300,7 @@ def run_single_blockout_pipeline(
                 "transform": _mesh_transform,
             }
 
-    # 6b. Asset-library retrieval (optional) -------------------- #
+    # 6. Asset-library retrieval (optional) -------------------- #
     asset_placements: list[Any] = []
     if asset_mode != "off":
         report("SAVE_ASSETS", 0.88, "Retrieving library assets")
@@ -385,8 +325,6 @@ def run_single_blockout_pipeline(
     provider_summary = {
         "geometry": geometry_provider.provider_id,
         "segmentation": getattr(segmentation_provider, "provider_id", "unknown"),
-        "completion": getattr(completion_provider, "provider_id", "none"),
-        "completion_status": completion_status,
         "instances": len(instances),
         "objects": len(objects),
         "levelled": bool(was_levelled),
@@ -426,10 +364,7 @@ def run_single_blockout_pipeline(
         "warnings": list(evidence.warnings),
     }
 
-    # Persist the light blockout sidecar and a manifest so a repeated run
-    # (same fingerprint + model identities) reuses the result instead of
-    # re-inferring. The hybrid path also has a GLB; plain blockout is gated on
-    # the sidecar (see lookup_cache require_glb=False).
+    # Persist the light blockout sidecar next to the result's assets.
     with contextlib.suppress(OSError, ValueError):
         from ..asset_writer import write_blockout_json
 
@@ -443,19 +378,7 @@ def run_single_blockout_pipeline(
             },
             input_root=input_root,
         )
-        cache_entry = CacheEntry(
-            cache_version=1,
-            fingerprint=fp,
-            provider=geometry_provider.provider_id,
-            provider_version=provider_version,
-            asset=reference_asset["asset_path"] if reference_asset else "",
-            summary=summary,
-            created_at=time.time(),
-        )
-        write_cache_manifest(cache_entry, input_root=input_root)
-
     report("FINALIZING", 1.0, "Blockout complete")
-    _ = start_time
     return PipelineOutput(
         motion_scene=motion_scene,
         summary=summary,

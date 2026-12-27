@@ -1,6 +1,10 @@
 from __future__ import annotations
 
+import pytest
+
 from omnicam.core.motion_scene import MotionScene
+from omnicam.profiles.base import CompileRequest
+from omnicam.profiles.catalog import PROFILE_REGISTRY
 from omnicam.profiles.playblast_freshness import captured_guide_style, guide_style_mismatch_check
 
 
@@ -100,3 +104,11 @@ def test_blocks_on_mismatch_when_requested():
     scene = _scene(metadata={"playblast": {"guide_style": "clay"}})
     check = guide_style_mismatch_check(scene, expected="motion_proxy", display_name="X", block=True)
     assert check.state == "BLOCKED"
+
+
+@pytest.mark.parametrize("style,warned", [("clay", True), ("depth_map", False), ("normal_map", False)])
+def test_external_reference_accepts_control_passes(style, warned):
+    scene = _scene(metadata={"playblast": {"guide_style": style}})
+    request = CompileRequest(scene, None, "", 832, 480, 2.0, 24.0)
+    checks = PROFILE_REGISTRY.require("external_reference_video").preflight(request)
+    assert any(c.id == "guide_style_mismatch" for c in checks) is warned

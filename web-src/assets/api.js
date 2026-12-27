@@ -72,6 +72,10 @@ export function createAssetLibraryApi({ fetchApi = defaultFetchApi } = {}) {
     remove(assetId) {
       return call(`${LIBRARY_ROUTE}/${encodeURIComponent(assetId)}`, { method: "DELETE" });
     },
+    /** Drop rows whose model file is gone, and previews nothing uses. */
+    cleanup() {
+      return call(`${LIBRARY_ROUTE}/cleanup`, { method: "POST" });
+    },
     importModel(file, meta = {}) {
       const form = new FormData();
       form.append("file", file, meta.filename || file.name || "model.glb");

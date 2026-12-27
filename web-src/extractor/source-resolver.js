@@ -10,8 +10,9 @@
 // "not without pressing Run" -- never a guess at a third-party node's widget
 // names, and never a silent fallback to queueing the graph.
 
+import { t } from "../i18n.js";
 import { upstreamPreviewMedia } from "../shared/upstream-preview.js";
-import { linkedOrigin } from "../graph-links.js";
+import { namedInputOrigin } from "../graph-links.js";
 
 export const MANAGED_SUBFOLDER = "omnicam/extractor_sources";
 
@@ -42,10 +43,8 @@ function unavailableFor(isReconstruct) {
     ref: null,
     label: "",
     reason: isReconstruct
-      ? "Scene Reconstruct requires a file-backed still image. Connect Load Image " +
-        "or choose an Extractor source file. This source exists only during workflow execution."
-      : "Interactive Track requires a file-backed video source. Connect Load Video " +
-        "or choose an Extractor source file. This source exists only during workflow execution.",
+      ? t("Scene Reconstruct requires a file-backed still image. Connect Load Image or choose an Extractor source file. This source exists only during workflow execution.")
+      : t("Interactive Track requires a file-backed video source. Connect Load Video or choose an Extractor source file. This source exists only during workflow execution."),
   };
 }
 
@@ -59,12 +58,6 @@ function widgetValue(node, names) {
     if (widget && widget.value) return String(widget.value);
   }
   return "";
-}
-
-function upstreamVideoNode(node, graph) {
-  const input = (node?.inputs || []).find((item) => String(item?.name).toLowerCase() === "video");
-  if (!input || input.link == null || !graph) return null;
-  return linkedOrigin(graph, input.link);
 }
 
 /** The Extractor's own picked file, stored on a frontend-only widget. */
@@ -92,11 +85,9 @@ export function resolveInteractiveExtractorSource(node, graph = node?.graph, mod
   const nodeMap = isReconstruct ? FILE_BACKED_IMAGE_NODES : FILE_BACKED_NODES;
   const extPattern = isReconstruct ? IMAGE_EXTENSIONS : VIDEO_EXTENSIONS;
   const loaderHint = isReconstruct ? "Load Image" : "Load Video";
-  const mediaWord = isReconstruct ? "an image" : "a video";
-  const verb = isReconstruct ? "reconstruct" : "track";
   const unavailable = unavailableFor(isReconstruct);
 
-  const origin = upstreamVideoNode(node, graph);
+  const origin = namedInputOrigin(node, "video");
   if (origin) {
     const names = nodeMap[nodeClassOf(origin)];
     if (!names) {
@@ -114,8 +105,9 @@ export function resolveInteractiveExtractorSource(node, graph = node?.graph, mod
       return {
         ...unavailable,
         reason:
-          `${nodeClassOf(origin) || "This node"} produces its footage only while the workflow runs. ` +
-          `Connect ${loaderHint}, or choose an Extractor source file, to ${verb} without running.`,
+          t("{node} produces its footage only while the workflow runs. Connect {loader}, or choose an Extractor source file, to work without running.", {
+            node: nodeClassOf(origin) || t("This node"), loader: loaderHint,
+          }),
         // Cannot be solved without a real file, but the origin may already
         // have rendered something (a previous run, an upload thumbnail) --
         // showing it at least confirms what is actually connected.
@@ -124,10 +116,10 @@ export function resolveInteractiveExtractorSource(node, graph = node?.graph, mod
     }
     const filename = widgetValue(origin, names);
     if (!filename) {
-      return { ...unavailable, reason: `The connected ${loaderHint} node has no file selected yet.` };
+      return { ...unavailable, reason: t("The connected {loader} node has no file selected yet.", { loader: loaderHint }) };
     }
     if (!extPattern.test(filename)) {
-      return { ...unavailable, reason: `${filename} does not look like ${mediaWord} file.` };
+      return { ...unavailable, reason: isReconstruct ? t("{name} does not look like an image file.", { name: filename }) : t("{name} does not look like a video file.", { name: filename }) };
     }
     return {
       available: true,
@@ -148,12 +140,12 @@ export function resolveInteractiveExtractorSource(node, graph = node?.graph, mod
       originNodeId: null,
     };
   }
-  return { ...unavailable, reason: `Connect ${loaderHint}, or choose a source file, to ${verb}.` };
+  return { ...unavailable, reason: isReconstruct ? t("Connect Load Image, or choose a source file, to reconstruct.") : t("Connect Load Video, or choose a source file, to track.") };
 }
 
 /** One line describing the resolved source for the SOURCE strip. */
 export function describeSource(source) {
-  if (!source?.available) return source?.reason || "No source";
+  if (!source?.available) return source?.reason || t("No source");
   const info = source.info;
   if (!info) return source.label;
   const parts = [source.label];

@@ -51,7 +51,6 @@ def test_reconstruction_source_rejects_invalid_kind():
 
 def test_reconstruction_settings_defaults():
     settings = ReconstructionSettings()
-    assert settings.provider == "comfy_moge"
     assert settings.mode == "geometry"
     assert settings.quality == "balanced"
     assert settings.recover_fov is True
@@ -65,7 +64,6 @@ def test_reconstruction_settings_defaults():
 
 def test_reconstruction_settings_round_trip():
     data = {
-        "provider": "fake",
         "mode": "layout",
         "quality": "high",
         "recover_fov": False,
@@ -75,26 +73,17 @@ def test_reconstruction_settings_round_trip():
         "triangle_budget": 50_000,
         "discontinuity_threshold": 0.08,
         "scene_scale": 2.5,
-        "checkpoint": "moge_v2.safetensors",
         "source_mode": "multi_view",
-        "segmentation_provider": "fake",
-        "completion_provider": "fake",
-        "sam3_checkpoint": "sam3.1_multiplex_fp16.safetensors",
         "sam3_threshold": 0.6,
         "sam3_refine_iterations": 3,
         "semantic_labels": ["chair", "table"],
         "min_instance_area_ratio": 0.002,
         "instance_iou_dedup": 0.7,
         "max_blockout_objects": 32,
-        "completion_policy": "all_bounded",
-        "max_completion_objects": 6,
-        "completion_object_ids": ["chair_1", "sofa_2"],
         "blockout_assets": "proxy",
         "asset_library_path": "",
-        "vggt_checkpoint": "VGGT-1B-Commercial",
-        "vggt_max_views": 16,
-        "vggt_segmentation_views": 4,
-        "save_completion_debug": True,
+        "scan_max_views": 16,
+        "scan_segmentation_views": 4,
     }
     settings = ReconstructionSettings.from_dict(data)
     assert settings.to_dict() == data
@@ -104,9 +93,6 @@ def test_reconstruction_settings_defaults_preserve_legacy_behaviour():
     settings = ReconstructionSettings()
     # New fields default to values that reproduce depth-mesh-only behaviour.
     assert settings.source_mode == "auto"
-    assert settings.segmentation_provider == "comfy_sam3"
-    assert settings.completion_provider == "none"
-    assert settings.completion_policy == "off"
     assert settings.semantic_labels == ()
     # Legacy default mode is unchanged; only dispatch reads through the alias.
     assert settings.mode == "geometry"
@@ -136,24 +122,12 @@ def test_reconstruction_settings_validate_semantic_bounds():
         ReconstructionSettings(min_instance_area_ratio=0.5)
     with pytest.raises(ValueError, match="max_blockout_objects"):
         ReconstructionSettings(max_blockout_objects=0)
-    with pytest.raises(ValueError, match="vggt_max_views"):
-        ReconstructionSettings(vggt_max_views=1)
-    with pytest.raises(ValueError, match="vggt_segmentation_views"):
-        ReconstructionSettings(vggt_max_views=8, vggt_segmentation_views=9)
+    with pytest.raises(ValueError, match="scan_max_views"):
+        ReconstructionSettings(scan_max_views=1)
+    with pytest.raises(ValueError, match="scan_segmentation_views"):
+        ReconstructionSettings(scan_max_views=8, scan_segmentation_views=9)
     with pytest.raises(ValueError, match="semantic label"):
         ReconstructionSettings(semantic_labels=("x" * 65,))
-    with pytest.raises(ValueError, match="segmentation_provider"):
-        ReconstructionSettings(segmentation_provider="mystery_net")
-
-
-def test_reconstruction_settings_unknown_completion_policy_rejected():
-    with pytest.raises(ValueError, match="completion_policy"):
-        ReconstructionSettings.from_dict({"completion_policy": "sometimes"})
-
-
-def test_reconstruction_settings_rejects_unknown_provider():
-    with pytest.raises(ValueError, match="provider"):
-        ReconstructionSettings.from_dict({"provider": "unknown_ai_model"})
 
 
 def test_reconstruction_settings_rejects_unknown_mode():

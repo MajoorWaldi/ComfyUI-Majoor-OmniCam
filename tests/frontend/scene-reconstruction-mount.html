@@ -117,6 +117,8 @@
           setSize() {},
         };
 
+        extractorNode.getOutputNodes = () => [directorNode];
+        directorNode.getInputNode = () => extractorNode;
         graph._nodes.push(extractorNode, directorNode);
         graphLinks.set(101, {
           id: 101,

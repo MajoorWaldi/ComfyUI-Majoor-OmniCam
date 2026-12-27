@@ -1,10 +1,10 @@
 import { expect, test } from "@playwright/test";
 
 // Mounted integration for the Director's AGENT tab (design spec section 32).
-// No Python backend runs here: api.customFetch stands in for the provider/
-// planner HTTP routes, exactly like agent-bridge.spec.js does for the
+// No Python backend runs here: api.customFetch stands in for the planner HTTP
+// routes and app.queuePrompt for the partial ComfyUI run, exactly like agent-bridge.spec.js does for the
 // external Agent bridge. /apply-plan's handler calls the *real*
-// ui.directorApi.execute() with the transaction the fake /plan handed out,
+// ui.directorApi.execute() with the transaction the fake run handed out,
 // so a genuine Director API mutation (and its revision bump) is exercised
 // end-to-end -- only the network hop and the LLM are faked.
 
@@ -29,12 +29,13 @@ async function mountAgentPanel(page) {
       }
       if (path === "/majoor/omnicam/agent/v1/session/heartbeat") return { ok: true, status: 200, json: async () => ({ ok: true }) };
       if (path === "/majoor/omnicam/agent/v1/session/close") return { ok: true, status: 200, json: async () => ({ ok: true }) };
-      if (/^\/majoor\/omnicam\/agent\/v1\/providers\/[^/]+\/status$/.test(path)) {
-        return { ok: true, status: 200, json: async () => ({ provider: "ollama", configured: false, source: "none" }) };
-      }
       if (path === "/majoor/omnicam/agent/v1/plan") {
         window.__planCalls.push(body);
-        return { ok: true, status: 200, json: async () => window.__nextPlanResponse };
+        return { ok: true, status: 200, json: async () => ({ ok: true, request_id: "req_1" }) };
+      }
+      if (path === "/prompt") {
+        const answer = { ok: true, status: 200, json: async () => ({ prompt_id: "p-1" }) };
+        return { ...answer, clone: () => answer };
       }
       if (path === "/majoor/omnicam/agent/v1/apply-plan") {
         window.__applyCalls.push(body);
@@ -77,11 +78,24 @@ async function openAgentTab(page) {
     const { api } = await import("/tests/frontend/stubs/api.js");
     const ui = window.omnicamNode.__majoorOmniCam;
     ui.agentPanel?.dispose?.();
+    const node = window.omnicamNode;
+    node.id = 42;
+    node.inputs = [{ name: "clip" }];
+    node.isInputConnected = () => true;
+    window.__COMFYUI_FRONTEND_VERSION__ = "1.62.3";
+    const app = {
+      queuePrompt: async (_number, _count, { queueNodeIds }) => {
+        const requestId = node.widgets.find((widget) => widget.name === "agent_request").serializeValue();
+        await api.fetchApi("/prompt", { method: "POST", body: JSON.stringify({ partial_execution_targets: queueNodeIds }) });
+        api.dispatchEvent("executed", {
+          prompt_id: "p-1", output: { omnicam_agent_plan: [{ ...window.__nextPlanResponse, request_id: requestId }] },
+        });
+        return true;
+      },
+    };
     const { createDirectorAgentPanel } = await import("/web-src/agent/panel.js");
-    ui.agentPanel = createDirectorAgentPanel(ui, { api });
+    ui.agentPanel = createDirectorAgentPanel(ui, { api, app });
   });
-
-  await expect(root.locator('[data-role="agent-credential-status"]')).toHaveText(/Not configured/, { timeout: 10000 });
 }
 
 test("Preview renders the diff without mutating the scene, then Apply mutates it once", async ({ page }) => {

@@ -45,17 +45,19 @@ registerNodeHelp("MajoorOmniCamExtractor", {
   sections: [
     {
       heading: "What it does",
-      body: "Extracts a relative 6DoF camera trajectory from one continuous video shot: DPVO by default (deep visual odometry), or pycolmap / OpenCV as alternatives with different tradeoffs -- see `method` below. The validated solve remains an internal camera primitive and is wrapped in a one-camera MotionScene for the Director.\n\nThe video must be a single continuous shot - hard cuts are reported in the output, not stitched across.",
+      body: "Extracts a relative 6DoF camera trajectory from one continuous video shot: pycolmap when it is installed, OpenCV otherwise -- see `method` below. The validated solve remains an internal camera primitive and is wrapped in a one-camera MotionScene for the Director.\n\nThe video must be a single continuous shot - hard cuts are reported in the output, not stitched across.",
     },
     {
       heading: "Tracking without a queue",
-      body: "The node's own face carries a matchmove panel: `TRACK` starts solving immediately, with no ComfyUI prompt queued and no model loaded. It works on a connected Load Video, a file picked through the panel, or a VIDEO already materialized by a previous execution -- never on an in-memory batch that has not run yet, which the panel says plainly rather than guessing.\n\nThe job moves PREPARING -> TRACKING -> SOLVING -> REFINING -> COMPLETED, with STOP cooperative rather than a kill: the solver is asked to stop between safe frames, so nothing force-destroys a CUDA context mid-solve. The VIDEO tab shows the footage with live solver points overlaid as it tracks; TRACK 3D shows the solved path, read-only.",
+      body: "The node's own face carries a matchmove panel: `TRACK` starts solving immediately, with no ComfyUI prompt queued and no model loaded. It works on a connected Load Video, a file picked through the panel, or a VIDEO already materialized by a previous execution -- never on an in-memory batch that has not run yet, which the panel says plainly rather than guessing.\n\nThe job moves PREPARING -> TRACKING -> SOLVING -> REFINING -> COMPLETED, with STOP cooperative rather than a kill: the solver is asked to stop between safe frames, so nothing is torn down mid-solve. The VIDEO tab shows the footage with live solver points overlaid as it tracks; TRACK 3D shows the solved path, read-only.",
     },
     {
       heading: "Key inputs (queued execution)",
       defs: [
         ["video", "One continuous shot to solve."],
-        ["method", "`dpvo` is the default and does not fall back -- it errors if DPVO is not installed. `auto` tries DPVO, then `pycolmap`, then `opencv_sift`, taking the first one actually installed. `pycolmap` runs Structure-from-Motion (bundle adjustment over the whole shot) rather than frame-to-frame odometry: slower, but it does not zero out translation on a low-parallax or rotation-only segment the way `opencv_sift` does. See the optional extractor backend installation documentation for setup."],
+        ["method", "`auto` is the default: it takes `pycolmap` when installed, then `opencv_sift`. Naming one explicitly does not fall back -- it errors if that solver is not installed. `pycolmap` runs Structure-from-Motion (bundle adjustment over the whole shot) rather than frame-to-frame odometry: slower, but it does not zero out translation on a low-parallax or rotation-only segment the way `opencv_sift` does. See the optional extractor backend installation documentation for setup."],
+        ["geometry_model", "Scene Reconstruct only: the output of `Load MoGe Model` or `Load Depth Anything 3`. `Scan` needs Depth Anything 3 Small or Base. OmniCam loads no model itself."],
+        ["sam3_model / sam3_clip", "`Blockout`, `Hybrid` and `Scan` only: the MODEL and CLIP outputs of a `Load Checkpoint` node holding a SAM3 checkpoint."],
         ["lens_mode", "How the lens is described: `auto`, an explicit field of view, or a focal length + sensor width."],
         ["motion_scale", "Monocular solves have no metric scale; this rescales the recovered translation to fit your scene."],
         ["simplify_keys", "Reduces the solved path to a sparser, easier-to-edit set of keyframes within the given tolerances."],

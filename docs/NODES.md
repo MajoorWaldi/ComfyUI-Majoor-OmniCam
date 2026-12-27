@@ -126,9 +126,13 @@ OMNICAM_LIVE_URL=http://127.0.0.1:8188 OMNICAM_LIVE_MATCH=live-docs-screens.spec
 **Inputs.** `width`, `height`, `fps`, `duration_seconds`, `render_mode`
 (`omni_ref`, `graybox`, `textured`, `grid`, `point_field`, `wireframe`,
 `wireframe_texture`, `card_grid`, `beauty`), optional `image` / `video` (either media type) and `audio`, an
-optional `scene_3d`, and an optional upstream `solved_scene` (an OmniCam
-Extractor connects here). `state_json`, `recording_path` and `card_asset` are
-advanced fields the interface manages.
+optional `scene_3d`, an optional upstream `solved_scene` (an OmniCam
+Extractor connects here), and an optional `clip`: the language model of the
+AGENT tab, from a `Load CLIP` node. `clip` is only loaded when you ask the Agent
+for a preview, never during a normal render. `state_json`, `recording_path`,
+`card_asset` and `agent_request` are fields the interface manages. `scene_edit`
+is where ComfyUI's own Agent writes scene changes
+([AGENT_INTEGRATION.md](AGENT_INTEGRATION.md)).
 
 `scene_3d` is a **UI interoperability bridge**, not a serialized MotionScene 3D
 data contract. The backend `execute()` does not consume it; the frontend
@@ -163,6 +167,25 @@ timing drift, clean-capture flag and resolved edit cuts. Monitor also inspects
 the connected ComfyUI `VIDEO` through `get_dimensions`, `get_frame_rate`,
 `get_frame_count` and `get_duration`; file-backed videos provide these facts
 without decoding their image tensors.
+
+**Depth and normal passes.** `Guide: Depth Pass` and `Guide: Normal Pass`
+record a control video instead of a viewable guide, for depth or normal
+ControlNets and VACE-style control inputs. Depth is inverse depth, near white
+and far black, with one range measured over the whole shot so brightness never
+pulses. Both leave out the grid, helpers, labels and burn-in. They need WebGL:
+without it the recording fails instead of producing a wrong map. Use the
+Monitor's `external_reference_video` profile, or connect the playblast directly
+to the control node; the reference-video profiles warn about the mismatch.
+
+**Which view is recorded.** The playblast records the active working view.
+Switch to the Camera view before recording a guide meant for a video model.
+
+**Stills.** `Scene → Stills` always renders through the camera:
+
+- *Storyboard Sheet* downloads one PNG with the frames of each shot, their
+  timing and lens, and a top-down plan of the camera path.
+- *First & Last Frames* saves two PNGs to ComfyUI's `input` folder, ready for
+  `Load Image` and a first/last-frame video model.
 
 **Interface density.** The `View → Interface` selector (Basic / Animation /
 Advanced) is progressive disclosure of one layout, not three layouts. New
@@ -332,6 +355,15 @@ same point/curve/Timing Weight tools as a hand-drawn path. Presets are
 model-independent: they never encode MiniMax H3, Wan, or LTX-specific
 motion — that compilation stays in Monitor profiles.
 
+### Shot Size
+
+`Cameras → Shot Size` moves the camera along its current direction until the
+subject fills the frame as an extreme close-up, close-up, medium close-up,
+medium, cowboy, full, wide or extreme wide shot. The subject is the selected
+object, or the scene's subject when none is selected. People are framed by body
+parts (a medium shot stops at the waist), other objects by their height. The
+lens is not changed.
+
 ### 3D Scene Primitives
 
 The Director provides instant staging primitives via the Outliner quick-bar, toolbar, and viewport context menus:
@@ -397,9 +429,12 @@ capture.
 The left panel carries **SCENE** and **ASSETS** tabs. The ASSETS tab is a
 filtered thumbnail grid over one semantic catalog — characters, props,
 environments, vehicles — merged from a writable user catalog, the read-only
-blockout library and shipped defaults (`user > legacy > default`). Assets live
+blockout library and the built-in kit (`user > legacy > default`). Assets live
 under `<ComfyUI input>/omnicam/library/`; the catalog is metadata only.
 
+* **Sets** place a furnished room, a street, a park or another whole scene as one
+  group, in one undo step. Catalog models are placed at their real size (1 unit =
+  1 m). See [ASSET_LIBRARY.md](ASSET_LIBRARY.md).
 * **Instantiate** (double-click / *Add to scene*) runs through the Semantic
   Director API (`asset.instantiate`), so it is deterministic and one undo step.
 * **Characters** stay `type: "glb"` with additive `asset_kind` / `asset_id` /
@@ -460,7 +495,9 @@ the node does cancel a running solve.
 | Input | Default | Role |
 |---|---|---|
 | `video` | — | one continuous shot, `VIDEO` or `IMAGE` batch; a hard cut is reported, never stitched |
-| `method` | `auto` | `auto` prefers DPVO, then pycolmap, then OpenCV/SIFT, taking the first installed; `dpvo`, `pycolmap` or `opencv_sift` force those directly |
+| `geometry_model` | — | Scene Reconstruct only: `Load MoGe Model` or `Load Depth Anything 3` |
+| `sam3_model`, `sam3_clip` | — | Blockout, Hybrid and Scan only: MODEL and CLIP of a `Load Checkpoint` holding SAM3 |
+| `method` | `auto` | `auto` prefers pycolmap, then OpenCV/SIFT, taking the first installed; `pycolmap` or `opencv_sift` force one |
 | `lens_mode` | `auto` | `auto`, `fov` or `focal_mm` |
 | `fov_degrees` | `53.0` | vertical FOV, used when `lens_mode=fov` |
 | `focal_length_mm` | `24.0` | focal length, used when `lens_mode=focal_mm` |
@@ -508,8 +545,7 @@ any active state → FAILED
 ```
 
 STOP cancels the actual ComfyUI job. A running solve is interrupted
-cooperatively — the solver is asked between safe frames, the spawned DPVO
-child is reaped, and no CUDA context is force-destroyed. A `CANCELLED` or
+cooperatively — the solver is asked between safe frames. A `CANCELLED` or
 `FAILED` solve never produces a final track and `APPLY REFINED` stays disabled.
 A busy GPU simply means the solve sits in the queue as `QUEUED`.
 
@@ -520,13 +556,9 @@ While it runs the panel shows two tabs:
 | `VIDEO` | the managed footage the solver reads, with live solver points overlaid as it tracks |
 | `TRACK 3D` | the solved trajectory, read-only: orbit / pan / zoom, Fit, Top/Front/Side |
 
-OpenCV streams a bounded transient 3D path while it tracks. DPVO reports honest
-source-frame progress but publishes its trajectory only after global
-optimisation completes; it does not fabricate intermediate poses. Once frame
-ingest completes, the panel changes from `TRACKING` to `SOLVING` while DPVO
-finalizes. That finalization has a separate 120-second watchdog: a stalled
-global optimization fails with guidance to shorten the clip, lower
-`max_dimension`, or select `opencv_sift`.
+OpenCV streams a bounded transient 3D path while it tracks. pycolmap publishes
+its trajectory only once its reconstruction completes; the panel shows `SOLVING`
+meanwhile.
 
 ### Sources accepted without Run
 
@@ -595,7 +627,7 @@ it across that range without mutating the raw solve.
 The 3D tab has two read-only inspection modes. **SCENE** uses orbit controls to
 inspect the recovered path and current frustum. **CAMERA** renders the solved
 pose and FOV at the selected source frame; scene-orbit preset controls are
-disabled there. When a DPVO build exposes compatible map geometry, the finished
+disabled there. When the solver reconstructs map geometry (pycolmap), the finished
 job may include a bounded optional landmark cloud (at most 8,000 finite points).
 Its absence never affects a completed solve.
 
@@ -626,29 +658,14 @@ experiment.
 
 ### Backends
 
-DPVO ([princeton-vl/DPVO](https://github.com/princeton-vl/DPVO), MIT), pycolmap
-([colmap/pycolmap](https://github.com/colmap/pycolmap), BSD-3-Clause) and
-OpenCV/SIFT are all **optional** and lazily imported: OmniCam loads normally
-with none of them. `auto` tries them in that order and takes the first one
-installed. The DPVO checkpoint is read from one fixed, non-configurable
-managed path:
+pycolmap ([colmap/pycolmap](https://github.com/colmap/pycolmap), BSD-3-Clause)
+and OpenCV/SIFT are both **optional** and lazily imported: OmniCam loads
+normally with neither. `auto` tries them in that order and takes the first one
+installed. They are classical solvers: neither needs a model or a GPU.
+OmniCam never runs `pip install` at runtime and redistributes no third-party
+solver code.
 
-```text
-ComfyUI/models/omnicam/dpvo/dpvo.pth
-```
-
-OmniCam never runs `pip install` at runtime. No third-party solver code or
-configuration is redistributed in this package. Each DPVO solve runs in a
-fresh spawned process; sampled frames cross through a private NumPy memmap
-below ComfyUI's temp directory, removed on success, stop and failure. When the
-child exits its CUDA context exits with it, so DPVO VRAM returns to the driver
-instead of staying in ComfyUI's allocator. Frame memmap views are copied into
-writable contiguous arrays before Torch consumes them. See
-[Installing DPVO](TECHNICAL_REFERENCE.md#installing-dpvo) for the Windows
-build procedure, and [TECHNICAL_REFERENCE.md](TECHNICAL_REFERENCE.md) for the
-runtime notes.
-
-pycolmap runs incremental Structure-from-Motion rather than DPVO/OpenCV's
+pycolmap runs incremental Structure-from-Motion rather than OpenCV's
 frame-to-frame visual odometry: it extracts and matches features globally,
 then registers frames one at a time against a shared point cloud with bundle
 adjustment. That is more expensive per frame, but it does not zero out
@@ -656,7 +673,7 @@ translation on a low-parallax or rotation-only segment the way essential-matrix
 VO does -- see OpenCV/SIFT's own module docstring for that limitation. A hard
 cut in the footage can come back as more than one disconnected reconstruction;
 only the largest is used, and it is reported as a warning rather than silently
-bridged. Unlike DPVO, `pip install pycolmap` is the entire installation: it
+bridged. `pip install pycolmap` is the entire installation: it
 ships prebuilt Windows wheels with no CUDA extension to compile.
 
 ### Scene Reconstruction Mode
@@ -675,21 +692,22 @@ routed back into the panel for preview and Director adoption.
 
 Scene Reconstruct produces one of four result shapes (`recon_mode`):
 
-- **Depth Mesh**: the historical visible-surface MoGe depth mesh, kept as a reference proxy.
-- **Blockout**: MoGe (geometry evidence) + native ComfyUI SAM3.1 (semantic instance masks) → deterministically fitted **closed** MotionScene primitives plus a correctly oriented room shell. A 90° Director orbit no longer opens holes in the blocking objects because they are closed volumes, not a 2.5D surface.
+- **Depth Mesh**: the visible-surface depth mesh, kept as a reference proxy.
+- **Blockout**: the geometry model (depth evidence) + native ComfyUI SAM3.1 (semantic instance masks) → deterministically fitted **closed** MotionScene primitives plus a correctly oriented room shell. A 90° Director orbit no longer opens holes in the blocking objects because they are closed volumes, not a 2.5D surface.
 - **Hybrid**: the Blockout primitives *and* an independently toggleable dense reference mesh.
-- **Scan**: VGGT multi-view / video scene blocking with cross-view-fused closed primitives. `recon_source_mode` chooses the camera treatment: `video_scan` compiles the sampled VGGT poses into one read-only **Scan Camera** trajectory track (keyframes at the source-frame indices); `multi_view` (an unordered image set) inserts only the anchor source camera and keeps the other poses in `scan_evidence.json`. Scan view counts follow the quality preset — Fast 12 geometry / 3 segmentation views, Balanced 24 / 6, High 48 / 10 (`custom` uses the explicit `recon_vggt_max_views` / `recon_vggt_segmentation_views` fields).
+- **Scan**: Depth Anything 3 multi-view / video scene blocking with cross-view-fused closed primitives. `recon_source_mode` chooses the camera treatment: `video_scan` compiles the sampled poses into one read-only **Scan Camera** trajectory track (keyframes at the source-frame indices); `multi_view` (an unordered image set) inserts only the anchor source camera and keeps the other poses in `scan_evidence.json`. Scan view counts follow the quality preset — Fast 12 geometry / 3 segmentation views, Balanced 24 / 6, High 48 / 10 (`custom` uses the explicit `recon_scan_max_views` / `recon_scan_segmentation_views` fields).
 
-#### Providers & Capabilities
+#### Models
 
-- **`comfy_moge`** (geometry, single view): ComfyUI's native geometry estimation (`comfy_extras.nodes_moge`). MoGe checkpoint in `ComfyUI/models/geometry_estimation/`.
-- **`comfy_sam3`** (segmentation): native ComfyUI SAM3 / SAM3.1 via the official `CheckpointLoaderSimple → CLIPTextEncode → SAM3_Detect` chain. Needs a `sam3*` checkpoint (e.g. `sam3.1_multiplex_fp16.safetensors`) in `ComfyUI/models/checkpoints`. No second segmentation dependency is added.
-- **`vggt`** (geometry, multi-view / Scan): optional. Needs the `vggt` Python package and a checkpoint under `ComfyUI/models/geometry_estimation/vggt/` (recommended: `VGGT-1B-Commercial/model.pt`) and a CUDA GPU. `VGGT-1B-Commercial` is the documented production checkpoint.
-- **`vggt_omega_research`**: explicitly **non-commercial / research only** (FAIR Noncommercial Research License) and is **never auto-selected**; OmniCam does not fall back to it from the commercial checkpoint.
-- **`sam3d_objects`** (optional completion): improves weak hidden dimensions of individual blockout objects. Official baseline is **Linux 64-bit + an NVIDIA CUDA GPU with ≥ 32 GB VRAM**, the `sam3d_objects` package, and a pipeline config under `ComfyUI/models/sam3d_objects/`. It is capability-gated and its absence does not affect Depth Mesh, Blockout or Scan.
-- **Asset library** (`recon_blockout_assets`: `off` / `proxy` / `replace`): swap each fitted box for a real GLB prop from a local CC0 kit library (23 Kenney props by default; `--download` fetches them). `proxy` adds the prop beside the box; `replace` hides the box. Populate it once with `scripts/fetch_blockout_library.py` — see [BLOCKOUT_ASSET_LIBRARY.md](BLOCKOUT_ASSET_LIBRARY.md). Requesting it without the library installed fails with `RECON_ASSET_LIBRARY_UNAVAILABLE` / `RECON_ASSET_LIBRARY_INVALID` rather than silently producing boxes only. `recon_asset_library_path` points at your own library folder instead of the managed default.
-- **No auto-download policy**: OmniCam never triggers silent package installs or weight downloads. If a checkpoint is missing, the panel surfaces a clear status message with placement instructions; the run button explains a missing SAM3 checkpoint and offers Depth Mesh rather than silently changing the requested mode.
-- **Discarding results & VRAM**: **✕ DISCARD** (reconstruction actions row) throws away just the current result — it deletes that reconstruction's `<fingerprint>/` cache folder so the next identical run recomputes, and leaves the camera track and every other cached reconstruction alone. The **Clear Cache** trash icon (in the mode bar, next to the Camera Track / Scene Reconstruct tabs) is the wider reset: it wipes the whole reconstruction disk cache *and* this node's cached camera track. Both release the resident MoGe / SAM3 weights back to ComfyUI (`unload_all_models` + `soft_empty_cache`) — a completed reconstruction no longer leaves ~14 GiB pinned against your next workflow. The next reconstruction reloads the models (~2–4 s).
+The Extractor loads no model itself: connect the native ComfyUI loader nodes.
+The inputs are lazy, so only what the selected mode uses is loaded, and
+ComfyUI decides when to unload it.
+
+- **`geometry_model`**: `Load MoGe Model` or `Load Depth Anything 3`, files in `ComfyUI/models/geometry_estimation/`. **Scan** needs Depth Anything 3 **Small or Base**: MoGe reads a single view, and the Mono and Metric variants do not estimate cameras.
+- **`sam3_model`** and **`sam3_clip`**: both outputs of one `Load Checkpoint` node holding SAM3 / SAM3.1 (e.g. `sam3.1_multiplex_fp16.safetensors`). Required by Blockout, Hybrid and Scan, unused by Depth Mesh.
+- A missing connection stops the run and names the node to add; the requested mode is never silently changed.
+- **Asset library** (`recon_blockout_assets`: `off` / `proxy` / `replace`): swap each fitted box for a GLB model of the same class, scaled to the box. The built-in kit covers common classes; an installed library takes precedence (23 CC0 Kenney props with `--download`). `proxy` adds the prop beside the box; `replace` hides the box. To install that library, run `scripts/fetch_blockout_library.py` — see [BLOCKOUT_ASSET_LIBRARY.md](BLOCKOUT_ASSET_LIBRARY.md). A class with no model keeps its box; an invalid library fails with `RECON_ASSET_LIBRARY_INVALID`. `recon_asset_library_path` names a sub-folder of `input/majoor_omnicam/blockout_library/` holding your own library; paths outside it are refused.
+- **Discarding results**: **✕ DISCARD** (reconstruction actions row) throws away just the current result — it deletes that reconstruction's `<fingerprint>/` cache folder so the next identical run recomputes, and leaves the camera track and every other cached reconstruction alone. The **Clear Cache** trash icon (in the mode bar, next to the Camera Track / Scene Reconstruct tabs) is the wider reset: it wipes the whole reconstruction disk cache *and* this node's cached camera track. Neither touches loaded models: ComfyUI manages those.
 - **Semantic labels & phantom detections**: SAM3 is open-vocabulary and will force a match for *every* requested label — asking it for `counter` or `cabinet` on a night street scene hands back a shopfront at score ~0.7. The default label set (`recon_semantic_labels` empty) is therefore a small, scene-agnostic list of layout anchors and large occluders that read reliably indoors *and* outdoors (`person`, `car`, `truck`, `bicycle`, `motorcycle`, `chair`, `sofa`, `table`, `bed`, `door`, `window`, `television`, `plant`, `building`, `tree`). For a specific scene, set `recon_semantic_labels` explicitly (e.g. `car, person, building, window, door` for an exterior) — this is the precise lever for eliminating hallucinated props. `recon_sam3_threshold` (default `0.60`) is the coarse lever: raise it to drop low-score phantoms, lower it if real objects are being missed. In `recon_blockout_assets: proxy` / `replace`, a detection must additionally clear a higher confidence bar (`0.55`) before it is promoted from a plain grey box to a fully modelled GLB prop.
 
 #### Reconstruction Controls & Quality Presets
@@ -711,15 +729,14 @@ Scene Reconstruct itself is queue-only: the panel writes the reconstruction
 widgets and queues the same partial Extractor execution used by Camera Track.
 There is no `/reconstruction/jobs` execution API.
 
-The remaining reconstruction HTTP surface is read-only or cache-only:
+The remaining reconstruction HTTP surface is cache-only:
 
 ```text
-GET    /majoor/omnicam/reconstruction/capabilities
 DELETE /majoor/omnicam/reconstruction/cache
 DELETE /majoor/omnicam/reconstruction/cache/{fingerprint}
 ```
 
-Provider progress and cancellation for an active reconstruction belong to the
+Progress and cancellation for an active reconstruction belong to the
 queued Extractor execution. The result returns through the Extractor result
 envelope and is then adopted by the reconstruction panel / Director.
 
@@ -921,7 +938,8 @@ contract depends on, verified against the installed ComfyUI by
 ## Agent control
 
 There is no Agent node and none is planned. Agent control belongs to
-Director: an external Agent process reaches the same `ui.directorApi`
+Director. Its AGENT tab uses the language model connected to the `clip` input
+(see `docs/AGENT_INTEGRATION.md`); an external Agent process reaches the same `ui.directorApi`
 transaction/query surface an interactive edit uses, through a loopback-only
 broker described in `docs/AGENT_INTEGRATION.md`. Generic workflow discovery
 and execution -- including of these three nodes -- remains the official Comfy

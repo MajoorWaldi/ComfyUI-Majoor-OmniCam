@@ -16,8 +16,10 @@ import {
   MAX_ENTITY_NAME_LENGTH,
   MAX_OPERATIONS_PER_TRANSACTION,
 } from "./constants.js";
+import { validateFollow, validatePerform } from "./choreography-ops.js";
 import { AGENT_OBJECT_TYPES } from "./entity-ops.js";
 import { CAMERA_PATH_PRESET_TYPES } from "../director/camera-path-presets.js";
+import { SHOT_SIZES } from "../director/shot-framing.js";
 import { DirectorApiError } from "./errors.js";
 import { hasRecentTransactionId } from "./tx-id-cache.js";
 
@@ -132,6 +134,9 @@ function validateOperationShape(operation, index) {
       }
       assertString(asset.id, "asset.id", index);
       assertString(asset.kind, "asset.kind", index);
+      if (operation.rotation !== undefined) assertVec3(operation.rotation, "rotation", index);
+      if (operation.parentId !== undefined) assertString(operation.parentId, "parentId", index, MAX_ENTITY_ID_LENGTH);
+      if (operation.motion !== undefined) assertString(operation.motion?.clip_id, "motion.clip_id", index);
       if (String(asset.id).length > 120 || String(asset.kind).length > 32) {
         throw new DirectorApiError("BAD_VALUE", "asset.id / asset.kind exceed their bounds", index);
       }
@@ -207,6 +212,7 @@ function validateOperationShape(operation, index) {
       if (operation.name !== undefined) assertString(operation.name, "name", index, MAX_ENTITY_NAME_LENGTH);
       if (operation.position !== undefined) assertVec3(operation.position, "position", index);
       if (operation.rotation !== undefined) assertVec3(operation.rotation, "rotation", index);
+      if (operation.size !== undefined) assertVec3(operation.size, "size", index);
       break;
 
     case DIRECTOR_OPS.OBJECT_DUPLICATE:
@@ -251,6 +257,24 @@ function validateOperationShape(operation, index) {
       if (operation.point === undefined && operation.objectId === undefined) {
         throw new DirectorApiError("EMPTY_OPERATION", "camera.look_at needs a point or an objectId", index);
       }
+      break;
+
+    case DIRECTOR_OPS.CAMERA_FRAME_SHOT:
+      if (operation.cameraId !== undefined) assertString(operation.cameraId, "cameraId", index);
+      assertString(operation.objectId, "objectId", index);
+      if (operation.frame !== undefined) assertFrame(operation.frame, "frame", index);
+      if (!SHOT_SIZES.includes(operation.shot)) {
+        throw new DirectorApiError("BAD_VALUE", `shot must be one of: ${SHOT_SIZES.join(", ")}`, index);
+      }
+      break;
+
+    case DIRECTOR_OPS.CAMERA_FOLLOW:
+      if (operation.cameraId !== undefined) assertString(operation.cameraId, "cameraId", index);
+      validateFollow(operation, index);
+      break;
+
+    case DIRECTOR_OPS.OBJECT_PERFORM:
+      validatePerform(operation, index);
       break;
 
     case DIRECTOR_OPS.OBJECT_TRANSFORM:

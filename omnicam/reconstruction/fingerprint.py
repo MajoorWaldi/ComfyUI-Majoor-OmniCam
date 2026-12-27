@@ -1,4 +1,4 @@
-"""Deterministic fingerprint calculation for reconstruction inputs and cache keys."""
+"""Deterministic fingerprints naming each reconstruction's managed folder."""
 
 from __future__ import annotations
 
@@ -6,38 +6,42 @@ import hashlib
 import json
 from typing import Any
 
+import numpy as np
+
 from .settings import ReconstructionSettings
 
 GEOMETRY_SETTINGS_KEYS = (
-    "checkpoint",
     "detect_ground",
     "detect_walls",
     "discontinuity_threshold",
     "mode",
-    "provider",
     "quality",
     "recover_fov",
     "scene_scale",
     "source_texture",
     "triangle_budget",
     # semantic blockout + multi-view: every field below changes the produced
-    # MotionScene, so a change to any of them must invalidate a cached result.
+    # MotionScene, so a change to any of them must yield a different result folder.
     "source_mode",
-    "segmentation_provider",
-    "completion_provider",
-    "sam3_checkpoint",
     "sam3_threshold",
     "sam3_refine_iterations",
     "semantic_labels",
     "min_instance_area_ratio",
     "instance_iou_dedup",
     "max_blockout_objects",
-    "completion_policy",
-    "max_completion_objects",
-    "vggt_checkpoint",
-    "vggt_max_views",
-    "vggt_segmentation_views",
+    "scan_max_views",
+    "scan_segmentation_views",
 )
+
+
+def evidence_digest(points: Any) -> str:
+    """Digest of the predicted point map.
+
+    The wired model carries no file identity, so the geometry it produced is
+    what keeps two models from sharing (and overwriting) one result folder.
+    """
+    array = points.detach().cpu().numpy() if hasattr(points, "detach") else np.asarray(points)
+    return hashlib.sha256(np.ascontiguousarray(array).tobytes()).hexdigest()[:16]
 
 
 def compute_reconstruction_fingerprint(

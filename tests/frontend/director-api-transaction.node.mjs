@@ -371,6 +371,19 @@ test("camera.set_locked and object.set_locked stay usable on a locked entity, an
   assert.deepEqual(ui.state.cameras.find((c) => c.id === "camera_1").camera.position, [9, 9, 9]);
 });
 
+test("camera.transform moves the only key of a still camera, and no key of a moving one", () => {
+  const ui = makeUi();
+  const place = (position) => executeDirectorTransaction(ui, tx({ operations: [{ type: "camera.transform", position }] }));
+  const keys = () => ui.state.cameras.find((c) => c.id === ui.state.active_camera_id).keyframes;
+  const [first] = keys();
+  keys().splice(0, keys().length, first);
+  place([9, 9, 9]);
+  assert.deepEqual(keys()[0].camera.position, [9, 9, 9]);
+  keys().push({ ...structuredClone(first), frame: 50 });
+  place([1, 1, 1]);
+  assert.deepEqual(keys()[0].camera.position, [9, 9, 9]);
+});
+
 test("camera.look_at at a point retargets every key and clears object tracking", () => {
   const ui = makeUi();
   const result = executeDirectorTransaction(ui, tx({ operations: [{ type: "camera.look_at", point: [1, 2, 3] }] }));

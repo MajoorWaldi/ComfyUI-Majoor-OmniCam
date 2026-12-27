@@ -1,7 +1,5 @@
 // Thin fetch client for the built-in Agent's Preview/Apply endpoints (design
-// spec sections 30-31). Never sends a credential -- the server resolves it
-// from the SecretStore using the same session the Agent bridge already
-// registered.
+// spec sections 30-31).
 
 const PLAN_ROUTE = "/majoor/omnicam/agent/v1/plan";
 const APPLY_ROUTE = "/majoor/omnicam/agent/v1/apply-plan";
@@ -33,14 +31,13 @@ async function requestJson(api, path, body, { signal } = {}) {
   return parsed ?? {};
 }
 
-/**
- * @param {{sessionId: string, instruction: string, provider: object}} params
- */
-export async function requestPlan(api, { sessionId, instruction, provider }, options) {
+/** Record an instruction; the returned request_id is what the queued run plans. */
+export async function requestPlan(api, { sessionId, instruction, maxPlannerSteps, maxOutputTokens }, options) {
   return requestJson(api, PLAN_ROUTE, {
     session_id: sessionId,
     instruction,
-    provider,
+    max_planner_steps: maxPlannerSteps,
+    max_output_tokens: maxOutputTokens,
   }, options);
 }
 

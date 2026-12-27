@@ -1,5 +1,7 @@
 // OmniCam Director methods extracted from the UI facade.
 
+import { buildStoryboard, captureStills } from "../../stills.js";
+import { isControlPass } from "../../viewport/control-pass.js";
 import { applyAimConstraint } from "../../aim-constraint.js";
 import { drawAxisGizmo } from "../../axis-gizmo-view.js";
 import { unregisterDirector } from "../../settings.js";
@@ -102,6 +104,8 @@ export function createRenderMethods(dependencies) {
         else c.drawImage(this.webgl.canvas, 0, 0, w, h);
         webglRendered = true;
       } catch (err) {
+        // The 2D fallback cannot draw a depth or normal map: fail the capture instead.
+        if (this.recording && isControlPass(this.state.guide_capture_style)) throw err;
         console.error("[OmniCam WebGL Render Error]", err);
       }
       // Attach/detach/update the real TransformControls for the current
@@ -235,6 +239,12 @@ export function createRenderMethods(dependencies) {
   },
   async makePlayblast(options) {
     return makePlayblast(this, options);
+  },
+  async captureStills(frames) {
+    return captureStills(this, frames);
+  },
+  async buildStoryboard() {
+    return buildStoryboard(this);
   },
   async waitForMediaFrame() {
     return waitForMediaFrame(this);

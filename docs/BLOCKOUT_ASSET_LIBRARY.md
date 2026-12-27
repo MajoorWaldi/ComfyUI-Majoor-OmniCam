@@ -43,7 +43,6 @@ downloaded at pipeline time — you populate the folder once.
 | Fast, deterministic, editable layout | **Blockout** (boxes only — default, no library) |
 | Real geometry + appearance of the whole scene | **Hybrid** (boxes + MoGe dense mesh) |
 | Recognisable per-object meshes (furniture, people, street props) | **Blockout / Hybrid + asset library** |
-| Watertight per-object 3D from the photo itself | SAM3D completion (Linux + ≥32 GB VRAM only) |
 
 The library is the realistic way to get labelled real props on a Windows / 24 GB
 machine.
@@ -86,11 +85,14 @@ the **3D assets** dropdown on the *Labels* row —
 
 **Node graph**: advanced widgets `recon_blockout_assets` (`off` / `proxy` /
 `replace`) and `recon_asset_library_path` (empty = the managed default folder,
-otherwise an explicit library root).
+otherwise the name of one of its sub-folders).
 
 **In Director**: retrieved props adopt with role `asset_proxy` — unlocked and
 visible, parented under `Reconstructed Scene → Assets`. They are ordinary GLB
 objects; move / rescale / delete them like any other.
+
+The [built-in kit](ASSET_LIBRARY.md#built-in-kit) already covers common classes,
+so this library is optional; when installed, its models are preferred.
 
 ### Errors instead of silent fallback
 
@@ -100,7 +102,7 @@ specific code rather than silently producing boxes only:
 
 | Code | Cause |
 |---|---|
-| `RECON_ASSET_LIBRARY_INVALID` | an explicit `recon_asset_library_path` with no `library.json`, or a malformed one |
+| `RECON_ASSET_LIBRARY_INVALID` | a `recon_asset_library_path` outside the managed folder or with no `library.json`, or a malformed manifest |
 | `RECON_ASSET_LIBRARY_UNAVAILABLE` | a manifest is valid but its GLBs are not on disk, and the unified catalog is also empty |
 
 A missing / disabled blockout `library.json` at the default managed location is
@@ -158,11 +160,15 @@ the library and the next run re-resolves instead of serving a stale scene.
 
 ## Bring your own library
 
-Point `recon_asset_library_path` (node) at any folder containing a valid
-`library.json` — e.g. a converted Kitbash3D / Megascans set you have licensed,
-or Mixamo characters you exported yourself (Mixamo assets cannot be
-redistributed, so they are never bundled). The GLBs must sit under that folder;
-absolute paths outside it are refused.
+Put your library in a sub-folder of
+`<ComfyUI>/input/majoor_omnicam/blockout_library/`, with its own `library.json`,
+and give that sub-folder's name in `recon_asset_library_path` (node), e.g.
+`my_kit`. It can be a converted Kitbash3D / Megascans set you have licensed, or
+Mixamo characters you exported yourself (Mixamo assets cannot be redistributed,
+so they are never bundled).
+
+Absolute paths, `..` and links leading outside the managed folder are refused,
+and a manifest can only name `.glb` files inside its own folder.
 
 The classes you map are matched against the SAM3 semantic labels
 (`omnicam/reconstruction/segmentation/taxonomy.py` — `chair`, `sofa`, `table`,

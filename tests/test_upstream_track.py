@@ -49,7 +49,7 @@ def extractor_track(fingerprint="abc123", fps=30, duration=90, fov=53.0):
                                      "target": [0, 0, -4]}, "interpolation": "linear"},
         ],
         "objects": [],
-        "metadata": {"source": "omnicam_extractor", "backend": "dpvo", "confidence": 0.94,
+        "metadata": {"source": "omnicam_extractor", "backend": "pycolmap", "confidence": 0.94,
                      "monocular_scale": True, "extractor_fingerprint": fingerprint},
     }
 
@@ -77,7 +77,7 @@ def test_unimported_upstream_fingerprint_uses_upstream_camera_motion():
     assert resolved["fps"] == 30
     assert resolved["duration_frames"] == 90
     assert resolved["metadata"][UPSTREAM_METADATA_KEY]["fingerprint"] == "abc123"
-    assert resolved["metadata"][UPSTREAM_METADATA_KEY]["backend"] == "dpvo"
+    assert resolved["metadata"][UPSTREAM_METADATA_KEY]["backend"] == "pycolmap"
 
 
 def test_matching_imported_fingerprint_preserves_local_camera_edits():

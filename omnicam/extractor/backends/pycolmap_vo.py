@@ -1,14 +1,14 @@
 """Optional pycolmap (COLMAP) backend: incremental Structure-from-Motion.
 
 pycolmap (https://github.com/colmap/pycolmap, BSD-3-Clause) is COLMAP's
-Python binding. It is *optional*, exactly like DPVO: nothing here imports
-``pycolmap`` at module scope, and no code path installs it. Unlike DPVO it
-ships prebuilt wheels for Windows with no compiled CUDA extension to match
-against ComfyUI's own PyTorch build. See the optional extractor backend
+Python binding. It is *optional*, nothing here imports
+``pycolmap`` at module scope, and no code path installs it. It ships prebuilt
+wheels for Windows with no compiled CUDA extension to match against ComfyUI's
+own PyTorch build. See the optional extractor backend
 installation documentation for setup.
 
-Where this differs from DPVO and OpenCV/SIFT is the algorithm, not just the
-implementation: both of those are sequential visual odometry, integrating one
+Where this differs from OpenCV/SIFT is the algorithm, not just the
+implementation: that one is sequential visual odometry, integrating one
 frame at a time. pycolmap runs incremental *Structure-from-Motion* -- it
 extracts and matches features globally first, then registers images one by
 one against a shared 3D point cloud and re-optimizes the whole trajectory with
@@ -29,8 +29,7 @@ against a real solve in this repository's environment:
   ``Rotation3d()`` (identity) reports ``quat == [0, 0, 0, 1]``. No reordering
   needed for ``quaternion_xyzw``.
 * the basis is COLMAP's usual computer-vision one: +X right, +Y down, +Z
-  forward -- the same as DPVO's, so :data:`PycolmapBackend.basis` is
-  ``"opencv"`` for the same reason.
+  forward, so :data:`PycolmapBackend.basis` is ``"opencv"``.
 
 The known intrinsics OmniCam already resolved (from ``lens_mode``) are seeded
 as a locked PINHOLE camera rather than left for COLMAP to self-calibrate:
@@ -117,7 +116,7 @@ class _CancellationBridge:
                 return
 
 
-#: Inspection cloud cap, matching the DPVO backend. The Extractor's 3D view and
+#: Inspection cloud cap. The Extractor's 3D view and
 #: the "points that show the motion" both read from this; it is never part of
 #: the camera-track contract, so a failure to read it is silently no cloud.
 MAX_LANDMARKS_3D = 8_000
@@ -170,12 +169,6 @@ def _managed_exchange_root() -> Path:
 class PycolmapBackend:
     name = "pycolmap"
     basis = "opencv"
-    #: The PyPI wheel is CPU-only (no bundled CUDA kernels); a self-built,
-    #: CUDA-enabled pycolmap only ever uses the GPU for SIFT extraction and
-    #: matching, never the whole solve the way DPVO does. Treating it as
-    #: exclusive by default would serialize an essentially CPU-bound backend
-    #: behind ComfyUI generation for no reason on the common install path.
-    gpu_exclusive = False
 
     @classmethod
     def availability(cls) -> BackendAvailability:

@@ -1,5 +1,7 @@
 // Event bindings and settings sync for reconstruction DOM controls.
 
+import { t } from "../../i18n.js";
+
 // Mirrors omnicam/reconstruction/settings.py::QUALITY_PRESETS exactly (only
 // the two fields this panel exposes as separate number inputs). "custom" has
 // no entry there and none here either -- it is the one quality that keeps
@@ -38,9 +40,6 @@ export function applyQualityPreset(root, quality) {
 // Legacy serialized modes -> current names, matching settings.py _MODE_ALIASES.
 const MODE_ALIASES = { geometry: "depth_mesh", layout: "depth_mesh" };
 const SEMANTIC_MODES = new Set(["blockout", "hybrid", "scan"]);
-// Geometry providers that only work in Scan mode (multi-view).
-const SCAN_ONLY_PROVIDERS = new Set(["vggt", "vggt_omega_research"]);
-
 export function readReconstructionSettings(root) {
   if (!root) return {};
 
@@ -48,27 +47,16 @@ export function readReconstructionSettings(root) {
   const getChecked = (role) => Boolean(root.querySelector(`[data-role="${role}"]`)?.checked);
 
   const rawMode = getVal("reconstruction-mode") || "depth_mesh";
-  let mode = MODE_ALIASES[rawMode] || rawMode;
-  const rawProvider = getVal("reconstruction-provider") || "";
-  // A multi-view provider is only valid in Scan mode; coerce rather than send a
-  // combination the backend has to reject (mirrors the scan -> vggt default).
-  if (SCAN_ONLY_PROVIDERS.has(rawProvider)) mode = "scan";
-  const provider = rawProvider || (mode === "scan" ? "vggt" : "comfy_moge");
+  const mode = MODE_ALIASES[rawMode] || rawMode;
 
   const labels = String(getVal("reconstruction-semantic-labels") || "")
     .split(/[\n,]/)
     .map((s) => s.trim())
     .filter(Boolean);
 
-  const checkpoint = getVal("reconstruction-checkpoint") || "auto";
   const settings = {
-    provider,
     mode,
     quality: getVal("reconstruction-quality") || "balanced",
-    checkpoint,
-    // Scan geometry (VGGT) reads vggt_checkpoint, not the generic `checkpoint`
-    // field; forward the same value so a chosen VGGT weight is actually used.
-    ...(mode === "scan" ? { vggt_checkpoint: checkpoint } : {}),
     recover_fov: getChecked("reconstruction-recover-fov"),
     source_texture: getChecked("reconstruction-source-texture"),
     detect_ground: getChecked("reconstruction-detect-ground"),
@@ -81,19 +69,21 @@ export function readReconstructionSettings(root) {
   };
 
   if (SEMANTIC_MODES.has(mode)) {
-    settings.segmentation_provider = getVal("reconstruction-segmentation") || "comfy_sam3";
-    settings.completion_policy = getVal("reconstruction-completion-policy") || "off";
-    // A non-off policy is meaningless without a provider: the backend default
-    // is "none" and the resolver then returns nothing. SAM3D Objects is the
-    // only real completion provider, so select it whenever the policy is on
-    // (it stays capability-gated and errors explicitly if unavailable).
-    settings.completion_provider =
-      settings.completion_policy === "off" ? "none" : "sam3d_objects";
     settings.max_blockout_objects = Number(getVal("reconstruction-max-objects")) || 24;
     settings.blockout_assets = getVal("reconstruction-blockout-assets") || "off";
     if (labels.length) settings.semantic_labels = labels;
   }
   return settings;
+}
+
+function modelsHint(mode) {
+  if (mode === "scan") {
+    return t("Connect Load Depth Anything 3 (Small or Base) to geometry_model, and a SAM3 Load Checkpoint to sam3_model and sam3_clip.");
+  }
+  if (SEMANTIC_MODES.has(mode)) {
+    return t("Connect Load MoGe Model or Load Depth Anything 3 to geometry_model, and a SAM3 Load Checkpoint to sam3_model and sam3_clip.");
+  }
+  return t("Connect Load MoGe Model or Load Depth Anything 3 to geometry_model.");
 }
 
 // Show/hide the semantic controls based on the selected Result mode.
@@ -105,6 +95,8 @@ export function updateReconstructionModeVisibility(root) {
     const el = root.querySelector(`[data-role="${role}"]`);
     if (el) el.hidden = !semantic;
   }
+  const hint = root.querySelector('[data-role="reconstruction-models-hint"]');
+  if (hint) hint.textContent = modelsHint(mode);
 }
 
 export function bindReconstructionControls(
@@ -126,10 +118,8 @@ export function bindReconstructionControls(
   };
 
   const roles = [
-    "reconstruction-provider",
     "reconstruction-mode",
     "reconstruction-quality",
-    "reconstruction-checkpoint",
     "reconstruction-recover-fov",
     "reconstruction-source-texture",
     "reconstruction-detect-ground",
@@ -137,8 +127,6 @@ export function bindReconstructionControls(
     "reconstruction-triangle-budget",
     "reconstruction-edge-threshold",
     "reconstruction-scene-scale",
-    "reconstruction-segmentation",
-    "reconstruction-completion-policy",
     "reconstruction-max-objects",
     "reconstruction-semantic-labels",
   ];

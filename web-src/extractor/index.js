@@ -1,3 +1,5 @@
+import { t } from "../i18n.js";
+import { stateLabel } from "../shared/state-labels.js";
 import { api, app } from "../comfy-runtime.js";
 import { RequestLifetime } from "../request-lifetime.js";
 import { panelWheelKeeper } from "../shared/panel-scroll.js";
@@ -38,6 +40,7 @@ import { trackHealth } from "./track-timeline.js";
 import { bindExtractorTransport } from "./transport.js";
 import { TrackingOverlay } from "./tracking-overlay.js";
 import { renderAnomalies } from "./views.js";
+import { syncWidgetVisibility } from "./widget-visibility.js";
 import { loadTrackViewer } from "./track-viewer-host.js";
 import { renderExtractorRuler, renderFrameReadouts } from "./transport-readouts.js";
 
@@ -501,7 +504,7 @@ export class ExtractorUI {
     const appliedState = appliedLabel(this.state);
     const applied = this.$("applied-state");
     applied.dataset.state = appliedState;
-    applied.textContent = appliedState;
+    applied.textContent = stateLabel(appliedState);
 
     const stepSource = this.root.querySelector('[data-step="source"]');
     const stepTrack = this.root.querySelector('[data-step="track"]');
@@ -566,7 +569,7 @@ export class ExtractorUI {
     const notice = this.$("stage-notice");
     if (notice) {
       const message = this.state.source.playbackError
-        || (this.upstreamPreviewActive ? "Preview only -- connect Load Video, or run the graph once, to track this source." : "");
+        || (this.upstreamPreviewActive ? t("Preview only -- connect Load Video, or run the graph once, to track this source.") : "");
       notice.hidden = !message || !showingSource;
       notice.textContent = message;
     }
@@ -655,6 +658,7 @@ export class ExtractorUI {
       modeWidget.value = mode;
       this.node.setDirtyCanvas?.(true, true);
     }
+    syncWidgetVisibility(this.node);
   }
 
   // Visual/media disposal only. A queued solve outlives this workbench --

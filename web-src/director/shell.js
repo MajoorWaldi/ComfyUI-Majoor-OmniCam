@@ -20,7 +20,7 @@ const MIN_WIDGET_HEIGHT = 420;
 const RECORD_NOTICE_MS = 6000;
 
 function hideInternalWidgets(node) {
-  for (const name of ["state_json", "recording_path", "card_asset"]) {
+  for (const name of ["state_json", "recording_path", "card_asset", "agent_request", "scene_edit"]) {
     const widget = node.widgets?.find((w) => w.name === name);
     if (!widget) continue;
     widget.computeSize = () => [0, -4];
@@ -40,7 +40,7 @@ function updateShell(runtime) {
   runtime.shell?.setDirty(snapshot.isDirty);
   runtime.shell?.setMeta(metaParts.join("  |  "));
   runtime.shell?.setStatus(
-    runtime.recordNotice || `${snapshot.cameraCount} ${t("cameras")}  |  ${snapshot.objectCount} ${t("objects")}`,
+    runtime.recordNotice || `${snapshot.cameraCount} ${snapshot.cameraCount === 1 ? t("camera") : t("cameras")}  |  ${snapshot.objectCount} ${snapshot.objectCount === 1 ? t("object") : t("objects")}`,
   );
   // Live-mirrors onto the open workbench's own top bar, if one is mounted
   // right now (DirectorInlineView.expand() sets/clears this ref).

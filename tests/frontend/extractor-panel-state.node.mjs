@@ -31,6 +31,7 @@ import {
   statusLabel,
   statusTone,
 } from "../../web-src/extractor/state.js";
+import { withConnections } from "./graph-double.mjs";
 
 // --- doubles ---------------------------------------------------------------
 
@@ -59,7 +60,7 @@ class FakeGraph {
   }
 
   add(id, type) {
-    const node = new FakeNode(id, type, this);
+    const node = withConnections(new FakeNode(id, type, this));
     this.nodes.set(id, node);
     return node;
   }
@@ -154,18 +155,6 @@ test("a connected Load Video resolves through modern Map links", () => {
   const linkId = graph.next++;
   graph.links.set(linkId, { origin_id: loader.id, target_id: extractor.id });
   extractor.inputs.push({ name: "video", link: linkId });
-
-  const source = resolveInteractiveExtractorSource(extractor, graph);
-  assert.equal(source.available, true);
-  assert.equal(source.label, "shot.mov");
-});
-
-test("a connected Load Video resolves when the input carries its link object", () => {
-  const graph = new FakeGraph();
-  const loader = graph.add(1, "LoadVideo");
-  loader.addWidget("combo", "file", "shot.mov");
-  const extractor = graph.add(2, "MajoorOmniCamExtractor");
-  extractor.inputs.push({ name: "video", link: { originId: loader.id, targetId: extractor.id } });
 
   const source = resolveInteractiveExtractorSource(extractor, graph);
   assert.equal(source.available, true);
@@ -358,7 +347,7 @@ test("a completed solve with a refined track can be applied", () => {
 
 test("completion reports the server's real pose count, not the throttled live one", () => {
   // Regression: every backend hands its poses to the observer in one tight
-  // loop once the solve itself is done (DPVO after terminate(), pycolmap
+  // loop once the solve itself is done (pycolmap
   // after incremental_mapping(), ...), so the live POSE websocket event --
   // throttled to one per THROTTLE_SECONDS -- lets only the first of them
   // through. A 71-pose solve read back as poseCount: 1 in a real run before
@@ -422,11 +411,11 @@ test("a status poll recovers everything a dropped socket lost", () => {
     type: "STATUS",
     status: {
       job_id: "j1", state: "SOLVING", progress: 0.8, frame: 100, frame_count: 121,
-      backend: "dpvo", pose_count: 100, warnings: ["scale is relative"], anomalies: [], error: "",
+      backend: "pycolmap", pose_count: 100, warnings: ["scale is relative"], anomalies: [], error: "",
     },
   });
   assert.equal(state.solveState, "SOLVING");
-  assert.equal(state.backend, "dpvo");
+  assert.equal(state.backend, "pycolmap");
   assert.deepEqual(state.warnings, ["scale is relative"]);
 });
 

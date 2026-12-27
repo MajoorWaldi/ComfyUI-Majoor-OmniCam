@@ -4,7 +4,7 @@
 // without another round trip. No DOM, no i18n -- the panel maps tab ids to
 // labels itself.
 
-export const KIND_TABS = Object.freeze(["all", "character", "prop", "environment", "vehicle"]);
+export const KIND_TABS = Object.freeze(["all", "character", "animal", "prop", "environment", "vehicle"]);
 
 export function normalizeFilter(raw = {}) {
   const kind = String(raw.kind || "all").toLowerCase();

@@ -1,4 +1,4 @@
-"""Build one MotionScene camera trajectory track from VGGT scan poses.
+"""Build one MotionScene camera trajectory track from scan poses.
 
 One track with many keyframes -- never one MotionScene camera per sampled view.
 Cameras must already be in OmniCam anchor coordinates (see ``coordinates``).
@@ -124,5 +124,5 @@ def build_scan_camera_track(
             }
         ],
         "objects": [],
-        "metadata": {"source": "vggt_scan"},
+        "metadata": {"source": "multi_view_scan"},
     }

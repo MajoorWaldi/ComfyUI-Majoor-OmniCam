@@ -211,7 +211,7 @@ def diagnose_setup(capabilities: dict[str, Any] | None = None) -> dict[str, Any]
             "severity": "warning",
             "message": f"No camera-tracking backend is installed ({reasons}).",
             "remediation": (
-                "Install DPVO, pycolmap, or OpenCV/SIFT to use OmniCam Extractor. "
+                "Install pycolmap or OpenCV/SIFT to use OmniCam Extractor. "
                 "See docs/NODES.md"
             ),
             "docs": "https://github.com/MajoorWaldi/ComfyUI-Majoor-OmniCam/tree/main/docs/NODES.md",

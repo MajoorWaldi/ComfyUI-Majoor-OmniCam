@@ -42,14 +42,14 @@ test("round-trip: widgets -> settings -> widgets is stable (hybrid/high/walls=tr
     recon_quality: "high",
     recon_detect_walls: true,
     recon_semantic_labels: "chair, table",
-    recon_vggt_max_views: 16,
+    recon_scan_max_views: 16,
   });
   const s = readReconSettingsFromWidgets(node);
   assert.equal(s.mode, "hybrid");
   assert.equal(s.quality, "high");
   assert.equal(s.detectWalls, true);
   assert.deepEqual(s.semanticLabels, ["chair", "table"]);
-  assert.equal(s.vggtMaxViews, 16);
+  assert.equal(s.scanMaxViews, 16);
 
   const fresh = fakeNode();
   writeReconSettingsToWidgets(fresh, s);
@@ -64,11 +64,8 @@ test("every advanced widget name is covered by the sync bridge", () => {
   for (const key of [
     "mode",
     "sourceMode",
-    "segmentationProvider",
-    "completionProvider",
     "sam3Threshold",
-    "vggtSegmentationViews",
-    "completionPolicy",
+    "scanSegmentationViews",
     "detectGround",
     "sceneScale",
   ]) {
@@ -118,11 +115,10 @@ test("hydratePanelFromWidgets pushes saved widget values into the DOM controls",
   assert.equal(root._els.get("reconstruction-max-objects").value, "40");
 });
 
-test("syncWidgetsFromPanel writes the DOM back and derives recon_completion_provider", () => {
+test("syncWidgetsFromPanel writes the DOM back", () => {
   const node = fakeNode();
   const root = fakeRoot({
     "reconstruction-mode": "blockout",
-    "reconstruction-completion-policy": "all_bounded",
     "reconstruction-max-objects": "32",
     "reconstruction-detect-ground": true,
     "reconstruction-blockout-assets": "proxy",
@@ -130,25 +126,17 @@ test("syncWidgetsFromPanel writes the DOM back and derives recon_completion_prov
   const changed = syncWidgetsFromPanel(node, root);
   assert.equal(changed, true);
   assert.equal(widgetValue(node, "recon_mode"), "blockout");
-  assert.equal(widgetValue(node, "recon_completion_policy"), "all_bounded");
   assert.equal(widgetValue(node, "recon_max_objects"), 32);
   assert.equal(widgetValue(node, "recon_blockout_assets"), "proxy");
-  // a non-off policy selects the real provider
-  assert.equal(widgetValue(node, "recon_completion_provider"), "sam3d_objects");
-
-  root._els.get("reconstruction-completion-policy").value = "off";
-  syncWidgetsFromPanel(node, root);
-  assert.equal(widgetValue(node, "recon_completion_provider"), "none");
 });
 
 test("round-trip stabilises: a second hydrate+sync is a no-op", () => {
   const node = fakeNode({
     recon_mode: "scan", recon_quality: "fast", recon_scene_scale: 1.5,
-    recon_completion_provider: "none", recon_completion_policy: "off",
   });
   const root = fakeRoot();
   hydratePanelFromWidgets(node, root);
-  syncWidgetsFromPanel(node, root); // first pass may set derived widgets
+  syncWidgetsFromPanel(node, root);
   hydratePanelFromWidgets(node, root);
   assert.equal(syncWidgetsFromPanel(node, root), false, "settled: nothing changes");
 });

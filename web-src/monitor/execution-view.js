@@ -1,3 +1,5 @@
+import { checkTitle } from "./check-labels.js";
+import { stateLabel } from "../shared/state-labels.js";
 import { t } from "../i18n.js";
 import { diagnosticState, escapeHtml } from "./html.js";
 
@@ -34,12 +36,12 @@ function checkMarkup(check) {
   const state = diagnosticState(check.state);
   const message = check.message ? `<br><small>${escapeHtml(check.message)}</small>` : "";
   const recoverable = check.recoverable ? ` <span class="oc-recoverable">${escapeHtml(t("recoverable"))}</span>` : "";
-  return `<div class="oc-row"${check.code ? ` data-code="${escapeHtml(check.code)}"` : ""}><span><strong>${escapeHtml(check.label || check.id)}</strong>${recoverable}${message}${suggestionsMarkup(check)}</span><span class="oc-state" data-state="${state}">${escapeHtml(check.state || "UNKNOWN")}</span></div>`;
+  return `<div class="oc-row"${check.code ? ` data-code="${escapeHtml(check.code)}"` : ""}><span><strong>${escapeHtml(checkTitle(check))}</strong>${recoverable}${message}${suggestionsMarkup(check)}</span><span class="oc-state" data-state="${state}">${escapeHtml(stateLabel(check.state || "UNKNOWN"))}</span></div>`;
 }
 
 function mappingQualityMarkup(check) {
   const message = check.message ? `<br><small>${escapeHtml(check.message)}</small>` : "";
-  return `<div class="oc-row"><span><strong>${escapeHtml(check.label || check.id)}</strong>${message}${suggestionsMarkup(check)}</span><span class="oc-mapping-quality" data-quality="${escapeHtml(check.mapping_quality)}">${escapeHtml(check.mapping_quality)}</span></div>`;
+  return `<div class="oc-row"><span><strong>${escapeHtml(checkTitle(check))}</strong>${message}${suggestionsMarkup(check)}</span><span class="oc-mapping-quality" data-quality="${escapeHtml(check.mapping_quality)}">${escapeHtml(check.mapping_quality)}</span></div>`;
 }
 
 function isGuideHealthCheck(check) {
@@ -115,9 +117,9 @@ export function renderMonitorExecution(root, message, { live = false } = {}) {
     ? entries.map((entry) => `<div class="oc-row"><span>${escapeHtml(entry.display || entry.adapter)}</span><span class="oc-state" data-state="${diagnosticState(entry.state)}">${escapeHtml(entry.state)}</span></div>`).join("")
     : `<div class="oc-empty">${escapeHtml(t("No optional downstream capability detected."))}</div>`;
 
-  const blocked = result.preflight.some((check) => String(check.state).toUpperCase() === t("BLOCKED"));
+  const blocked = result.preflight.some((check) => String(check.state).toUpperCase() === "BLOCKED");
   const badge = root.querySelector('[data-role="monitor-status"]');
-  badge.dataset.state = blocked ? t("BLOCKED") : t("READY");
+  badge.dataset.state = blocked ? "BLOCKED" : "READY";
   badge.lastChild.textContent = blocked ? " " + t("BLOCKED") : " " + t("READY");
   root.querySelector('[data-role="output-status"]').textContent =
     outputStatusText(blocked, result.targetProfile, live);

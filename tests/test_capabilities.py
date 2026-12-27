@@ -243,7 +243,7 @@ def test_socket_discovery_survives_hostile_shapes():
 
 def test_capabilities_report_extractor_backend_availability():
     report = detect_capabilities(set())["extractor"]
-    assert set(report) == {"dpvo", "pycolmap", "opencv_sift"}
+    assert set(report) == {"pycolmap", "opencv_sift"}
     for entry in report.values():
         assert isinstance(entry["available"], bool)
         if not entry["available"]:
@@ -253,12 +253,11 @@ def test_capabilities_report_extractor_backend_availability():
 def test_a_missing_tracker_is_a_warning_not_an_error(monkeypatch):
     from omnicam.extractor.backends import (
         BackendAvailability,
-        DpvoBackend,
         OpenCvSiftBackend,
         PycolmapBackend,
     )
 
-    for backend in (DpvoBackend, PycolmapBackend, OpenCvSiftBackend):
+    for backend in (PycolmapBackend, OpenCvSiftBackend):
         monkeypatch.setattr(
             backend, "availability", classmethod(lambda cls: BackendAvailability(False, "not here"))
         )

@@ -1,4 +1,4 @@
-// Bounded, inspection-only DPVO landmark cloud.
+// Bounded, inspection-only landmark cloud.
 
 import { BufferGeometry, Float32BufferAttribute, Points, PointsMaterial } from "../three-runtime.js";
 

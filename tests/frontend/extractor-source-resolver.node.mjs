@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 
 import { resolveInteractiveExtractorSource } from "../../web-src/extractor/source-resolver.js";
+import { withConnections } from "./graph-double.mjs";
 
 /** A minimal graph + node pair with one link from `origin` into `node`'s "video" input. */
 function connectedGraph(origin) {
@@ -12,7 +13,7 @@ function connectedGraph(origin) {
     },
     links: new Map([[1, link]]),
   };
-  const node = { id: 2, graph, inputs: [{ name: "video", link: 1 }], widgets: [] };
+  const node = withConnections({ id: 2, graph, inputs: [{ name: "video", link: 1 }], widgets: [] });
   return { graph, node };
 }
 

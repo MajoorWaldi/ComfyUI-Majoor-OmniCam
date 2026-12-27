@@ -5,17 +5,17 @@
 //     Extractor node, and never touches the retired /extractor/jobs route;
 //   * the prompt id is captured deterministically from the /prompt POST
 //     response -- not guessed from "the first execution_start";
-//   * a node inside a subgraph refuses rather than target the wrong node.
+//   * a node inside a subgraph is targeted by its execution path.
 
 import assert from "node:assert/strict";
 import test from "node:test";
 
 import {
-  isInsideSubgraph,
   queueExtractor,
   resolveExecutionId,
   waitForPromptSubmissionIdle,
 } from "../../web-src/extractor/queue/execution.js";
+import { executionIds, isInsideSubgraph } from "../../web-src/execution-path.js";
 
 globalThis.__COMFYUI_FRONTEND_VERSION__ = "1.52.7";
 
@@ -73,7 +73,22 @@ test("resolveExecutionId returns the string node id for a root-graph node", () =
   assert.equal(resolveExecutionId(null), null);
 });
 
-test("resolveExecutionId refuses a node inside a subgraph", () => {
+/** Node 9 in a subgraph used twice: by root node 5, and by node 3 inside root node 7. */
+function nestedNode() {
+  const inner = { nodes: [] };
+  const middle = { nodes: [{ id: 3, subgraph: inner }] };
+  const rootGraph = { isRootGraph: true, nodes: [{ id: 1 }, { id: 5, subgraph: inner }, { id: 7, subgraph: middle }] };
+  inner.rootGraph = rootGraph;
+  return { id: 9, graph: inner };
+}
+
+test("a nested node has one execution id per use of its subgraph", () => {
+  assert.deepEqual(executionIds(nestedNode()), ["5:9", "7:3:9"]);
+  assert.equal(resolveExecutionId(nestedNode()), "5:9");
+  assert.deepEqual(executionIds({ id: 4, graph: { isRootGraph: true } }), ["4"]);
+});
+
+test("a nested node that nothing uses has no execution id", () => {
   assert.equal(resolveExecutionId({ id: 5, graph: { isRootGraph: false } }), null);
   assert.equal(resolveExecutionId({ id: 5, graph: { _is_subgraph: true } }), null);
   assert.equal(resolveExecutionId({ id: "3:5" }), null);
@@ -151,10 +166,10 @@ test("a node with no id refuses to queue rather than run the whole graph", async
   assert.equal(ui.queueCalls.length, 0);
 });
 
-test("a subgraph Extractor refuses with a clear reason", async () => {
+test("an Extractor in an unused subgraph refuses with a clear reason", async () => {
   const ui = fakeUi({ nodeId: 5, graph: { isRootGraph: false } });
   const result = await queueExtractor(ui, "camera_track");
-  assert.deepEqual(result, { accepted: false, reason: "subgraph-not-supported" });
+  assert.deepEqual(result, { accepted: false, reason: "no-execution-id" });
   assert.equal(ui.queueCalls.length, 0);
   assert.equal(ui.events.prepared, 0);
 });

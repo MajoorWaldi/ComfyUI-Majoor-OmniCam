@@ -117,28 +117,15 @@ def test_blockout_setting_change_invalidates_fingerprint():
 def test_multiview_and_semantic_fields_are_fingerprinted():
     base = ReconstructionSettings(mode="scan")
     base_fp = compute_reconstruction_fingerprint(
-        source_fingerprint="abc123", provider="vggt", settings=base
+        source_fingerprint="abc123", provider="depth_anything_3", settings=base
     )
     for changed in (
-        ReconstructionSettings(mode="scan", vggt_max_views=12),
-        ReconstructionSettings(mode="scan", vggt_segmentation_views=3),
-        ReconstructionSettings(mode="scan", segmentation_provider="fake"),
-        ReconstructionSettings(mode="scan", completion_policy="all_bounded"),
+        ReconstructionSettings(mode="scan", scan_max_views=12),
+        ReconstructionSettings(mode="scan", scan_segmentation_views=3),
+        ReconstructionSettings(mode="scan", sam3_threshold=0.7),
         ReconstructionSettings(mode="scan", semantic_labels=("chair",)),
     ):
         changed_fp = compute_reconstruction_fingerprint(
-            source_fingerprint="abc123", provider="vggt", settings=changed
+            source_fingerprint="abc123", provider="depth_anything_3", settings=changed
         )
         assert base_fp != changed_fp, changed
-
-
-def test_debug_only_completion_flag_does_not_change_fingerprint():
-    base = ReconstructionSettings(mode="blockout")
-    dbg = ReconstructionSettings(mode="blockout", save_completion_debug=True)
-    base_fp = compute_reconstruction_fingerprint(
-        source_fingerprint="abc123", provider="comfy_moge", settings=base
-    )
-    dbg_fp = compute_reconstruction_fingerprint(
-        source_fingerprint="abc123", provider="comfy_moge", settings=dbg
-    )
-    assert base_fp == dbg_fp

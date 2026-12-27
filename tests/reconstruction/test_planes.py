@@ -14,8 +14,8 @@ from .fakes import FakeReconstructionProvider
 
 def test_deterministic_ransac_ground_detection():
     provider = FakeReconstructionProvider(grid_size=32)
-    evidence = provider.reconstruct(None, ReconstructionSettings(provider="fake"))
-    settings = ReconstructionSettings(provider="fake", detect_ground=True, detect_walls=False)
+    evidence = provider.reconstruct(None, ReconstructionSettings())
+    settings = ReconstructionSettings(detect_ground=True, detect_walls=False)
 
     planes1 = detect_planes(evidence, settings, seed="fixed_seed_abc")
     planes2 = detect_planes(evidence, settings, seed="fixed_seed_abc")
@@ -72,7 +72,7 @@ def test_ground_extents_percentiles():
 
 def test_walls_disabled_by_default():
     provider = FakeReconstructionProvider(grid_size=32)
-    evidence = provider.reconstruct(None, ReconstructionSettings(provider="fake"))
+    evidence = provider.reconstruct(None, ReconstructionSettings())
     settings = ReconstructionSettings(detect_ground=True, detect_walls=False)
 
     planes = detect_planes(evidence, settings, seed=10)

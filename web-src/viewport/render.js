@@ -2,7 +2,7 @@
 
 import { DEFAULT_BG_COLOR, applyQuality, qualityPreset, setStudioEnabled } from "./studio.js";
 import { createQualityMonitor, recordFrame, resetMonitor } from "./adaptive-quality.js";
-import { motionClipTime } from "../assets/character/motion-state.js";
+import { ControlPass, isControlPass } from "./control-pass.js";
 
 export function createRenderMethods(dependencies) {
   const { THREE, FBXLoader, GLTFLoader, OBJLoader, PLYLoader, STLLoader, neutral, wire, checkerMaterial, objectMaterial, applyModelMaterial, disposeObject, textureFor, cardMesh, generatePointField, sampleCamera, sampleObjectTransform, hasOutlineMesh, SelectionOutlineRenderer } = dependencies;
@@ -15,9 +15,10 @@ export function createRenderMethods(dependencies) {
     // motion_proxy / depth_rich want it off (flat readable / neutral lighting,
     // doc 5.1 / 5.3) even under "beauty". All three only apply while actually
     // recording.
+    const controlPass = cleanCapture && isControlPass(captureStyle);
     const wantStudio = cleanCapture && captureStyle === "clay"
       ? true
-      : cleanCapture && (captureStyle === "motion_proxy" || captureStyle === "depth_rich")
+      : cleanCapture && (controlPass || captureStyle === "motion_proxy" || captureStyle === "depth_rich")
         ? false
         : !cleanCapture || (state.render_mode || "") === "beauty";
     if (wantStudio !== this.studioEnabled) {
@@ -134,9 +135,12 @@ export function createRenderMethods(dependencies) {
       if (!model.mixer || !(model.duration > 0)) continue;
       const motion = motionByModel.get(id);
       if (motion) {
-        this.applyMotionClip?.(id, motion);
-        model.mixer.setTime(motionClipTime(motion, frame, fps, model.duration));
+        this.poseMotion(id, motion, frame, fps);
       } else {
+        if (model.motion) {
+          model.motion = null;
+          this.selectAnimation(id, model.selectedClip);
+        }
         model.mixer.setTime((frame / fps) % model.duration);
       }
     }
@@ -160,7 +164,7 @@ export function createRenderMethods(dependencies) {
     // the recipe itself, not the optional "keep the grid in the playblast"
     // toggle -- force it on for that capture regardless of playblast_grid.
     const captureGrid = captureStyle === "depth_rich" || Boolean(state.playblast_grid);
-    this.gridGroup.visible = cleanCapture ? captureGrid : editorGrid;
+    this.gridGroup.visible = cleanCapture ? captureGrid && !controlPass : editorGrid;
 
     // Looking through the active camera, its own path and frustum are just
     // clutter drawn over the shot -- the look-at target still shows so it can
@@ -276,7 +280,11 @@ export function createRenderMethods(dependencies) {
         outlined = true;
       }
     }
-    if (!outlined) {
+    if (controlPass) {
+      this.controlPass ||= new ControlPass(THREE);
+      if (this.measuringDepth) this.controlPass.measure(this.renderer, this.scene, camera, aspect);
+      this.controlPass.render(this.renderer, this.scene, camera, captureStyle);
+    } else if (!outlined) {
       this.renderer.render(this.scene, camera);
     }
 
@@ -289,6 +297,16 @@ export function createRenderMethods(dependencies) {
         this.onQualityDowngrade?.(downgraded);
       }
     }
+  },
+
+  beginDepthRange() {
+    this.controlPass ||= new ControlPass(THREE);
+    this.controlPass.range = null;
+    this.measuringDepth = true;
+  },
+
+  endDepthRange() {
+    this.measuringDepth = false;
   },
 
   setViewportQuality(quality) {
@@ -315,6 +333,7 @@ export function createRenderMethods(dependencies) {
     for (const model of this.models.values()) disposeObject(model.scene, true);
     this.models.clear(); this.modelLoads.clear();
     this.studio?.dispose();
+    this.controlPass?.dispose();
     this.outlineRenderer?.dispose();
     this.renderer.dispose(); this.renderer.forceContextLoss(); this.canvas.width = 1; this.canvas.height = 1;
   }

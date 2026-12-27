@@ -302,3 +302,32 @@ def test_the_monitor_length_matches_what_its_profile_resolves(path: Path):
             assert timeline.frame_count in {requested, requested + 1, requested + 2, requested + 3}, (
                 f"{path.name}: {profile_id} resolves {requested} to {timeline.frame_count}"
             )
+
+
+@pytest.mark.parametrize("path", WORKFLOWS, ids=lambda path: path.name)
+def test_extractor_widget_values_follow_the_schema(path: Path):
+    pytest.importorskip("comfy_api.latest")
+    from omnicam.nodes.extractor import MajoorOmniCamExtractor
+
+    widgets = [item for item in MajoorOmniCamExtractor.define_schema().inputs if not item.optional and item.id != "video"]
+    for node in _load(path)["nodes"]:
+        if node["type"] != "MajoorOmniCamExtractor":
+            continue
+        # The panel appends its own hidden cache widgets after the schema's.
+        assert len(node["widgets_values"]) >= len(widgets), path.name
+        for item, value in zip(widgets, node["widgets_values"]):
+            options = getattr(item, "options", None)
+            if options:
+                assert value in options, (path.name, item.id)
+            else:
+                assert isinstance(value, bool) == isinstance(item.default, bool), (path.name, item.id)
+                assert isinstance(value, str) == isinstance(item.default, str), (path.name, item.id)
+
+
+def test_the_reconstruction_example_connects_a_geometry_model():
+    payload = _load(next(path for path in WORKFLOWS if path.name.startswith("06_")))
+    extractor = next(node for node in payload["nodes"] if node["type"] == "MajoorOmniCamExtractor")
+    link_id = next(item["link"] for item in extractor["inputs"] if item["name"] == "geometry_model")
+    link = next(link for link in payload["links"] if link[0] == link_id)
+    source = next(node for node in payload["nodes"] if node["id"] == link[1])
+    assert source["type"] == "LoadMoGeModel"

@@ -1,18 +1,17 @@
-import { linkedOrigin } from "../graph-links.js";
+import { watchGraphConnections } from "../graph-connection-watch.js";
+import { namedInputOrigin } from "../graph-links.js";
+
+// Links are followed through graph events. This slow check only covers what
+// ComfyUI never announces, such as another image picked on a third-party node.
+const FALLBACK_INTERVAL_MS = 2000;
 
 function nodeClassOf(node) {
   return String(node?.comfyClass || node?.constructor?.type || "");
 }
 
-function originFor(node, inputName) {
-  const input = node?.inputs?.find((item) => item.name === inputName);
-  if (input?.link == null || !node?.graph) return null;
-  return linkedOrigin(node.graph, input.link);
-}
-
 export function readMonitorSource(node) {
-  const sceneOrigin = originFor(node, "motion_scene");
-  const playblastOrigin = originFor(node, "playblast_video");
+  const sceneOrigin = namedInputOrigin(node, "motion_scene");
+  const playblastOrigin = namedInputOrigin(node, "playblast_video");
   return {
     sceneConnected: Boolean(sceneOrigin),
     sceneOrigin,
@@ -24,16 +23,21 @@ export function readMonitorSource(node) {
 }
 
 export class MonitorSourceWatcher {
-  constructor(node, onChange, interval = 250) {
+  /** `onIdle` runs on each slow check, for upstream nodes that report nothing. */
+  constructor(node, onChange, { interval = FALLBACK_INTERVAL_MS, onIdle = () => {} } = {}) {
     this.node = node;
     this.onChange = onChange;
     this.initialized = false;
     this.last = "";
-    this.timer = setInterval(() => this.poll(), interval);
+    this.unwatchGraph = watchGraphConnections(node, () => setTimeout(() => this.poll(), 0));
+    this.timer = setInterval(() => {
+      if (!this.poll()) onIdle();
+    }, interval);
     this.poll();
   }
 
   poll() {
+    if (this.timer === null) return false;
     const source = readMonitorSource(this.node);
     const key = JSON.stringify([
       source.sceneOrigin?.id ?? null,
@@ -48,6 +52,7 @@ export class MonitorSourceWatcher {
   }
 
   dispose() {
+    this.unwatchGraph();
     clearInterval(this.timer);
     this.timer = null;
   }

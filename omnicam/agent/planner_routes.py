@@ -5,13 +5,14 @@
     POST /majoor/omnicam/agent/v1/apply-plan
 
 Both are browser-callback routes: the Director's own Agent panel calls them
-for the session it already registered over the existing Agent bridge. No
-credential is ever accepted in the request body -- it is resolved
-server-side from the SecretStore/environment, exactly like the provider
-test/models routes.
+for the session it already registered over the existing Agent bridge. /plan
+only records the instruction; the planning itself runs inside the queued
+Director node, with the CLIP connected to it.
 """
 
 from __future__ import annotations
+
+import logging
 
 try:
     from aiohttp import web
@@ -21,12 +22,11 @@ except ImportError:  # pragma: no cover - aiohttp ships with ComfyUI
 from ..comfy_compat.server import PromptServer
 from ..http_json import read_bounded_json_object
 from .broker import BROKER
-from .planner import run_planner
-from .planner_schema import PLANNER_OPERATIONS, PLANNER_QUERIES
+from .plan_requests import PLAN_REQUESTS, PlanRequest
+from .plan_store import PLAN_STORE
 from .protocol import AgentProtocolError, bounded_string
-from .providers.models import PROVIDER_IDS, ProviderConfig
-from .providers.public_errors import public_planner_error
-from .providers.secret_store import SECRET_STORE
+
+logger = logging.getLogger(__name__)
 
 MAX_PLAN_JSON_BYTES = 64 * 1024
 MAX_INSTRUCTION_CHARS = 4000
@@ -46,44 +46,13 @@ def _clamp_int(value: object, fallback: int, minimum: int, maximum: int) -> int:
     return max(minimum, min(maximum, value))
 
 
-def _provider_config_from_body(body: dict) -> tuple[ProviderConfig, int]:
-    provider_body = body.get("provider")
-    if not isinstance(provider_body, dict):
-        raise AgentProtocolError("BAD_REQUEST", "provider must be an object")
-
-    provider_id = provider_body.get("id")
-    if provider_id not in PROVIDER_IDS:
-        raise AgentProtocolError("UNKNOWN_PROVIDER", f"Unknown provider: {provider_id!r}")
-
-    model = provider_body.get("model")
-    if not isinstance(model, str):
-        model = ""
-    base_url = provider_body.get("base_url")
-    if not isinstance(base_url, str):
-        base_url = ""
-
-    max_output_tokens = _clamp_int(provider_body.get("max_output_tokens"), 4096, 512, 32768)
-    max_planner_steps = _clamp_int(provider_body.get("max_planner_steps"), 6, 1, 12)
-    timeout_seconds = _clamp_int(provider_body.get("timeout_seconds"), 120, 15, 300)
-
-    config = ProviderConfig(
-        provider_id=provider_id,
-        model=model,
-        base_url=base_url,
-        max_output_tokens=max_output_tokens,
-        timeout_seconds=timeout_seconds,
-    )
-    return config, max_planner_steps
-
-
 async def create_plan(request: web.Request) -> web.Response:
     try:
         body = await read_bounded_json_object(request, max_bytes=MAX_PLAN_JSON_BYTES)
         session_id = bounded_string(body.get("session_id"), "session_id", 64)
         instruction = bounded_string(body.get("instruction"), "instruction", MAX_INSTRUCTION_CHARS)
-        config, max_planner_steps = _provider_config_from_body(body)
 
-        # Fail fast, before spending an LLM call, if the Director session this
+        # Fail fast, before queuing a run, if the Director session this
         # plan would target is not actually live.
         session = BROKER.require_session(session_id)
 
@@ -95,42 +64,18 @@ async def create_plan(request: web.Request) -> web.Response:
         if session.owner_id != owner_id:
             raise AgentProtocolError("UNKNOWN_SESSION", "No such OmniCam Agent session", 404)
 
-        credential = SECRET_STORE.resolve(request, config.provider_id)
-
-        result = await run_planner(
-            session_id=session_id,
-            owner_id=owner_id,
-            instruction=instruction,
-            provider_config=config,
-            credential=credential,
-            max_planner_steps=max_planner_steps,
-            operations=list(PLANNER_OPERATIONS),
-            queries=list(PLANNER_QUERIES),
+        request_id = PLAN_REQUESTS.add(
+            PlanRequest(
+                session_id=session_id,
+                owner_id=owner_id,
+                instruction=instruction,
+                max_planner_steps=_clamp_int(body.get("max_planner_steps"), 6, 1, 12),
+                max_output_tokens=_clamp_int(body.get("max_output_tokens"), 4096, 512, 32768),
+            )
         )
-
-        if result.finished:
-            return web.json_response({"ok": True, "finished": True, "message": result.message or ""})
-
-        plan = result.plan
-        if plan is None:  # pragma: no cover - result.finished is False iff a plan exists
-            raise AgentProtocolError("PLANNER_FAILED", "Planner produced neither a plan nor a finish message", 502)
-        preview = plan.preview
-        return web.json_response({
-            "ok": True,
-            "plan_id": plan.plan_id,
-            "revision": preview.get("revision", plan.base_revision),
-            "description": plan.transaction.get("description", ""),
-            "changes": preview.get("changes", []),
-            "warnings": preview.get("warnings", []),
-            "truncated": bool(preview.get("truncated", False)),
-        })
+        return web.json_response({"ok": True, "request_id": request_id})
     except AgentProtocolError as error:
         return _error_response(error)
-    except Exception as error:  # noqa: BLE001 - redacted via public_planner_error, never str(error)
-        public = public_planner_error(error)
-        return web.json_response(
-            {"ok": False, "error": {"code": public.code, "message": public.message}}, status=public.status
-        )
 
 
 async def apply_plan(request: web.Request) -> web.Response:
@@ -138,8 +83,6 @@ async def apply_plan(request: web.Request) -> web.Response:
         body = await read_bounded_json_object(request, max_bytes=1024)
         plan_id = bounded_string(body.get("plan_id"), "plan_id", 64)
         owner_id = _request_user_id(request)
-
-        from .plan_store import PLAN_STORE
 
         plan = PLAN_STORE.get(plan_id)
         # A plan owned by someone else is reported exactly like a missing one
@@ -176,11 +119,11 @@ async def apply_plan(request: web.Request) -> web.Response:
         return web.json_response({"ok": True, "revision": result.get("revision"), "applied": result.get("applied")})
     except AgentProtocolError as error:
         return _error_response(error)
-    except Exception as error:  # noqa: BLE001 - redacted via public_planner_error, never str(error)
-        public = public_planner_error(error)
-        code = "APPLY_FAILED" if public.code == "PLANNER_FAILED" else public.code
+    except Exception:  # The browser gets a fixed message, the log the details
+        logger.exception("OmniCam Agent could not apply a plan")
         return web.json_response(
-            {"ok": False, "error": {"code": code, "message": public.message}}, status=public.status
+            {"ok": False, "error": {"code": "APPLY_FAILED", "message": "The Director could not apply this preview."}},
+            status=502,
         )
 
 

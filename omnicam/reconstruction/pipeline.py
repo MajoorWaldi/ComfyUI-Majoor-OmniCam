@@ -2,8 +2,8 @@
 
 The per-mode orchestrators live in ``reconstruction.pipelines``. This module
 keeps the historical entry point ``run_reconstruction_pipeline`` and routes by
-``ReconstructionSettings.resolved_mode()`` so existing callers (node bridge, job
-runner, tests) do not need to know which path runs.
+``ReconstructionSettings.resolved_mode()`` so callers do not need to know which
+path runs.
 """
 
 from __future__ import annotations
@@ -13,19 +13,13 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
-from ..comfy_compat.gpu_guard import GpuContentionGuard
 from .errors import (
     ReconAssetLibraryInvalidError,
     ReconAssetLibraryUnavailableError,
     ReconRequestInvalidError,
-    ReconSegmentationUnavailableError,
+    ReconSourceSetInvalidError,
 )
-from .pipelines.base import (
-    _HASH_CHUNK_BYTES,
-    PipelineOutput,
-    hash_source_file,
-    resolve_provider_version,
-)
+from .pipelines.base import PipelineOutput
 from .pipelines.depth_mesh import run_depth_mesh_pipeline
 from .pipelines.single_blockout import run_single_blockout_pipeline
 from .providers.base import CancelToken, ProgressSink, ReconstructionProvider
@@ -34,51 +28,9 @@ from .types import ReconstructionSource
 
 logger = logging.getLogger(__name__)
 
-# Back-compat re-exports: tests and other modules import these names from here.
-_resolve_provider_version = resolve_provider_version
-_hash_file = hash_source_file
+__all__ = ["PipelineOutput", "run_reconstruction_pipeline"]
 
-__all__ = [
-    "_HASH_CHUNK_BYTES",
-    "PipelineOutput",
-    "_hash_file",
-    "_resolve_provider_version",
-    "run_reconstruction_pipeline",
-]
-
-_DEPTH_MESH_MODES = frozenset({"depth_mesh"})
 _BLOCKOUT_MODES = frozenset({"blockout", "hybrid"})
-#: Geometry providers that only implement ``reconstruct_views`` (multi-view).
-#: Using one outside Scan mode is a request error, not an AttributeError.
-_SCAN_ONLY_PROVIDERS = frozenset({"vggt", "vggt_omega_research"})
-#: Single-view geometry providers valid for depth_mesh / blockout / hybrid.
-_SINGLE_VIEW_PROVIDERS = frozenset({"comfy_moge", "fake", "sam3d", "lucida"})
-
-
-def _resolve_segmentation_provider(settings: ReconstructionSettings) -> Any:
-    """Resolve the segmentation provider for a mode that requires one.
-
-    ``segmentation_provider="none"`` is a hard error here rather than a silent
-    fall-through to the fake provider -- a blockout/hybrid/scan run with no
-    segmentation must fail loudly, not fabricate synthetic instances.
-    """
-    from .segmentation.registry import get_segmentation_provider
-
-    provider_id = settings.segmentation_provider or "comfy_sam3"
-    if provider_id == "none":
-        raise ReconSegmentationUnavailableError(
-            f"mode {settings.resolved_mode()!r} needs semantic segmentation but "
-            "segmentation_provider is 'none'; choose 'comfy_sam3' or switch to Depth Mesh"
-        )
-    return get_segmentation_provider(provider_id)
-
-
-def _resolve_completion_provider(settings: ReconstructionSettings) -> Any | None:
-    if settings.completion_provider == "none" or settings.completion_policy == "off":
-        return None
-    from .completion.registry import get_completion_provider
-
-    return get_completion_provider(settings.completion_provider)
 
 
 def _catalog_has_assets(input_root: Path | str | None) -> bool:
@@ -112,34 +64,24 @@ def _resolve_asset_library(
     if mode == "off":
         return None, "off"
     from .asset_library import load_asset_library
-    from .asset_library.library import stage_custom_library
 
-    path = settings.asset_library_path.strip() or None
+    folder = settings.asset_library_path.strip()
     try:
-        library = load_asset_library(path, input_root=input_root)
+        library = load_asset_library(folder, input_root=input_root)
     except ReconAssetLibraryInvalidError:
         # No legacy blockout manifest at the managed location. That is fine as
         # long as the unified catalog -- the single source of truth -- can
-        # supply assets on its own; a bad *custom* path is still a hard error.
-        if path is None and _catalog_has_assets(input_root):
+        # supply assets on its own; a bad *custom* folder is still a hard error.
+        if not folder and _catalog_has_assets(input_root):
             return None, mode
         raise
     available, reason = library.status()
     if not available:
         # The unified catalog is the single source of truth: fall through to it
         # when the (optional) legacy blockout library is absent or incomplete.
-        if path is None and _catalog_has_assets(input_root):
+        if not folder and _catalog_has_assets(input_root):
             return None, mode
         raise ReconAssetLibraryUnavailableError(reason)
-    if path is not None:
-        # A library outside the managed folder must be materialised there or its
-        # annotated-input GLB references will not load (F09).
-        try:
-            library = stage_custom_library(library, input_root)
-        except OSError as exc:
-            raise ReconAssetLibraryUnavailableError(
-                f"could not stage custom asset library into the managed folder: {exc}"
-            ) from exc
     return library, mode
 
 
@@ -158,8 +100,6 @@ def _resolve_scan_input(
     managed video source is decoded into frames; a single still is rejected
     with an actionable message.
     """
-    from .errors import ReconSourceSetInvalidError
-
     if scan_samples is not None:
         return scan_samples, 24.0
     if source is None:
@@ -207,30 +147,13 @@ def run_reconstruction_pipeline(
     input_root: Path | str | None = None,
     triangulate_fn: Callable[..., Any] | None = None,
     save_glb_fn: Callable[..., Any] | None = None,
-    gpu_guard: GpuContentionGuard | None = None,
     segmentation_provider: Any | None = None,
-    completion_provider: Any | None = None,
     scan_samples: Any | None = None,
 ) -> PipelineOutput:
     """Dispatch to the orchestrator for ``settings.resolved_mode()``."""
     mode = settings.resolved_mode()
-    provider_id = getattr(provider, "provider_id", "")
 
-    # A multi-view provider only has reconstruct_views(); routing it into a
-    # single-view orchestrator would blow up with an AttributeError deep in the
-    # stack. Fail fast with an actionable code instead.
-    if provider_id in _SCAN_ONLY_PROVIDERS and mode != "scan":
-        raise ReconRequestInvalidError(
-            f"{provider_id!r} is a multi-view geometry provider and only works in "
-            f"Scan mode; got mode {mode!r}. Select Scan, or use 'comfy_moge' for "
-            "Depth Mesh / Blockout / Hybrid."
-        )
-    if mode == "scan" and provider_id in _SINGLE_VIEW_PROVIDERS and provider_id != "fake":
-        raise ReconRequestInvalidError(
-            f"Scan mode needs a multi-view geometry provider (vggt); got {provider_id!r}."
-        )
-
-    if mode in _DEPTH_MESH_MODES:
+    if mode == "depth_mesh":
         return run_depth_mesh_pipeline(
             source=source,
             settings=settings,
@@ -240,19 +163,15 @@ def run_reconstruction_pipeline(
             input_root=input_root,
             triangulate_fn=triangulate_fn,
             save_glb_fn=save_glb_fn,
-            gpu_guard=gpu_guard,
         )
 
     if mode in _BLOCKOUT_MODES:
-        seg = segmentation_provider or _resolve_segmentation_provider(settings)
-        comp = completion_provider or _resolve_completion_provider(settings)
         asset_library, asset_mode = _resolve_asset_library(settings, input_root)
         return run_single_blockout_pipeline(
             source=source,
             settings=settings,
             geometry_provider=provider,
-            segmentation_provider=seg,
-            completion_provider=comp,
+            segmentation_provider=segmentation_provider,
             asset_library=asset_library,
             asset_mode=asset_mode,
             progress=progress,
@@ -260,37 +179,30 @@ def run_reconstruction_pipeline(
             input_root=input_root,
             triangulate_fn=triangulate_fn,
             save_glb_fn=save_glb_fn,
-            gpu_guard=gpu_guard,
         )
 
     if mode == "scan":
+        if not hasattr(provider, "reconstruct_views"):
+            raise ReconRequestInvalidError(
+                "Scan needs a multi-view geometry model: connect 'Load Depth Anything 3' "
+                "(Small or Base) to geometry_model."
+            )
         from .pipelines.scan import run_scan_pipeline
 
-        seg = segmentation_provider or _resolve_segmentation_provider(settings)
-        comp = completion_provider or _resolve_completion_provider(settings)
         asset_library, asset_mode = _resolve_asset_library(settings, input_root)
-        # The queued node builds scan_samples from its IMAGE batch. The
-        # interactive HTTP job only carries a file-backed `source`; resolve the
-        # views here (a managed video -> decoded frames) so Scan is not dead on
-        # that path -- and fail loudly for a single still rather than deep in
-        # the orchestrator with "samples is None".
-        resolved_samples, source_fps = _resolve_scan_input(
-            source, settings, scan_samples, input_root
-        )
+        samples, source_fps = _resolve_scan_input(source, settings, scan_samples, input_root)
         return run_scan_pipeline(
             source=source,
             settings=settings,
             geometry_provider=provider,
-            segmentation_provider=seg,
-            samples=resolved_samples,
-            completion_provider=comp,
+            segmentation_provider=segmentation_provider,
+            samples=samples,
             asset_library=asset_library,
             asset_mode=asset_mode,
             source_fps=source_fps,
             progress=progress,
             cancel=cancel,
             input_root=input_root,
-            gpu_guard=gpu_guard,
         )
 
     raise ReconRequestInvalidError(f"Unsupported reconstruction mode {mode!r}")

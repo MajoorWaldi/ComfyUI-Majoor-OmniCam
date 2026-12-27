@@ -27,7 +27,7 @@ test("a character compiles to type glb with additive semantic fields", () => {
   assert.equal(object.asset_kind, "character");
   assert.deepEqual(object.position, [1, 0, 2]);
   assert.deepEqual(object.rotation, [0, 0, 0]);
-  assert.deepEqual(object.size, [1, 1, 1]);
+  assert.deepEqual(object.size, [0.72, 0.72, 0.72]); // 1.8 m tall once the viewport scales it to 2.5
   assert.equal(object.character.rig_profile, "omnicam_humanoid_v1");
   assert.deepEqual(object.character.pose, { preset_id: "neutral", root_offset: [0, 0, 0], joints: {} });
   assert.equal(object.character.motion, null);
@@ -39,6 +39,11 @@ test("a legacy prop resolves against the blockout-library prefix", () => {
   assert.equal(object.id, "prop_1");
   assert.equal(object.character, undefined);
   assert.deepEqual(object.tags, ["reconstruction", "chair"]);
+});
+
+test("a model whose size was never measured keeps the viewport's own size", () => {
+  assert.deepEqual(compileInstance(LEGACY_PROP, { idSeed: "1" }).size, [1, 1, 1]);
+  assert.deepEqual(compileInstance({ ...LEGACY_PROP, base_size: [1, 1, 1] }, { idSeed: "1" }).size, [1, 1, 1]);
 });
 
 test("a rig-less character gets a null rig_profile", () => {

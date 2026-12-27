@@ -1,8 +1,8 @@
 // The reconstruction HTTP surface the panel still needs after the out-of-queue
-// job scheduler was retired: provider capabilities and the disk cache. Scene
+// job scheduler was retired: the disk cache. Scene
 // reconstruction execution goes through the Extractor's partial queue now.
 //
-// Every call here is read-only or cache-only. It never queues a prompt and
+// Every call here is cache-only. It never queues a prompt and
 // never talks to the retired reconstruction job routes.
 
 async function readError(response) {
@@ -39,12 +39,7 @@ export class ReconstructionClient {
     return response.json();
   }
 
-  /** Aggregated provider capabilities (which geometry / segmentation backends exist). */
-  capabilities(options = {}) {
-    return this._request("/majoor/omnicam/reconstruction/capabilities", options);
-  }
-
-  /** Delete every cached reconstruction (manifests, GLBs, source images) from disk. */
+  /** Delete every cached reconstruction (GLBs, blockout data, source images) from disk. */
   clearCache() {
     return this._request("/majoor/omnicam/reconstruction/cache", { method: "DELETE" });
   }

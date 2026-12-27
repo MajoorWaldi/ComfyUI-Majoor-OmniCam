@@ -15,6 +15,10 @@ function fileTab() {
       <div class="menu-divider"></div>
       <button data-act="scene-reset"><i class="pi pi-undo"></i> ${t("Reset Scene")}</button>
       <span class="hint">${t("Reset reverts to the last saved or opened scene.")}</span>
+      <div class="menu-divider"></div>
+      <div class="menu-title">${t("Stills")}</div>
+      <button data-act="storyboard" title="${t("A sheet with the first, last and key frames plus a top-down plan, saved as PNG")}"><i class="pi pi-table"></i> ${t("Storyboard Sheet")}</button>
+      <button data-act="first-last-frames" title="${t("Saves both frames to the ComfyUI input folder, ready for Load Image and first/last-frame models")}"><i class="pi pi-images"></i> ${t("First & Last Frames")}</button>
     </div></details>`;
 }
 
@@ -77,6 +81,17 @@ function camerasTab() {
       <div class="menu-divider"></div><div class="menu-title">${t("Targeting")}</div>
       <button data-act="aim-at-object" class="primary"><i class="pi pi-compass"></i> ${t("Aim at Target Subject")}</button>
       <button data-act="focus-target"><i class="pi pi-expand"></i> ${t("Frame Camera Target")}</button>
+      <div class="menu-title">${t("Shot Size")}</div>
+      <div class="menu-grid" title="${t("Moves the camera so the selected object, or the subject, fills the frame at this size. Direction and lens are kept.")}">
+        <button data-shot="extreme_close_up">${t("Extreme Close-Up")}</button>
+        <button data-shot="close_up">${t("Close-Up")}</button>
+        <button data-shot="medium_close_up">${t("Medium Close-Up")}</button>
+        <button data-shot="medium_shot">${t("Medium Shot")}</button>
+        <button data-shot="medium_long_shot">${t("Medium Long Shot")}</button>
+        <button data-shot="full_shot">${t("Full Shot")}</button>
+        <button data-shot="wide_shot">${t("Wide Shot")}</button>
+        <button data-shot="extreme_wide_shot">${t("Extreme Wide Shot")}</button>
+      </div>
       <div class="menu-section" data-density-min="animation">
         <div class="menu-grid">
           <button data-act="bake-aim-keys"><i class="pi pi-check-square"></i> ${t("Bake")}</button>
@@ -248,6 +263,8 @@ export function toolbarMarkup() {
         <option value="motion_proxy">${t("Guide: Motion Proxy")}</option>
         <option value="clay">${t("Guide: Clay")}</option>
         <option value="depth_rich">${t("Guide: Depth Rich")}</option>
+        <option value="depth_map">${t("Guide: Depth Pass")}</option>
+        <option value="normal_map">${t("Guide: Normal Pass")}</option>
       </select>
       <button class="oc-playblast" data-act="record" title="${t("Record proxy playblast")}"><span class="oc-playblast-dot"></span>${t("Playblast")}</button>
     </div>`;

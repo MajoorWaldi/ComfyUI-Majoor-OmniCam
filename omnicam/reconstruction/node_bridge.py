@@ -12,22 +12,17 @@ import torch
 from PIL import Image
 
 from .pipeline import run_reconstruction_pipeline
-from .providers import get_provider
+from .providers import geometry_provider_for_model
+from .segmentation.comfy_sam3 import ComfySam3Provider
 from .settings import (
     KNOWN_BLOCKOUT_ASSET_MODES,
-    KNOWN_COMPLETION_POLICIES,
-    KNOWN_COMPLETION_PROVIDERS,
     KNOWN_MODES,
-    KNOWN_SEGMENTATION_PROVIDERS,
     KNOWN_SOURCE_MODES,
     ReconstructionSettings,
 )
 from .types import ReconstructionSource
 
 logger = logging.getLogger(__name__)
-
-#: Geometry provider ids the Extractor node offers for reconstruction.
-RECON_GEOMETRY_PROVIDERS = ("comfy_moge", "vggt", "vggt_omega_research")
 
 
 def _clamp(value: float, lo: float, hi: float) -> float:
@@ -53,20 +48,12 @@ def reconstruction_settings_from_widgets(
     *,
     recon_mode: str = "depth_mesh",
     recon_source_mode: str = "auto",
-    recon_geometry_provider: str = "comfy_moge",
-    recon_segmentation_provider: str = "comfy_sam3",
-    recon_completion_provider: str = "none",
     recon_quality: str = "balanced",
-    recon_sam3_checkpoint: str = "auto",
     recon_sam3_threshold: float = 0.55,
     recon_semantic_labels: str = "",
     recon_max_objects: int = 24,
-    recon_vggt_checkpoint: str = "auto",
-    recon_vggt_max_views: int = 24,
-    recon_vggt_segmentation_views: int = 6,
-    recon_completion_policy: str = "off",
-    recon_max_completion_objects: int = 4,
-    recon_completion_object_ids: str = "",
+    recon_scan_max_views: int = 24,
+    recon_scan_segmentation_views: int = 6,
     recon_blockout_assets: str = "off",
     recon_asset_library_path: str = "",
     recon_source_texture: bool = True,
@@ -76,47 +63,19 @@ def reconstruction_settings_from_widgets(
 ) -> ReconstructionSettings:
     """Build a validated :class:`ReconstructionSettings` from Extractor widgets.
 
-    The same object interactive Start and a queued graph run must both produce.
     Unknown enum values fall back to the safe default rather than raising, so a
     stale saved workflow still loads.
     """
     mode = recon_mode if recon_mode in KNOWN_MODES else "depth_mesh"
-    provider = (
-        recon_geometry_provider
-        if recon_geometry_provider in RECON_GEOMETRY_PROVIDERS
-        else "comfy_moge"
-    )
-    # Scan needs a multi-view geometry provider; anything else uses MoGe.
-    if mode == "scan" and provider == "comfy_moge":
-        provider = "vggt"
-    if mode != "scan" and provider != "comfy_moge":
-        provider = "comfy_moge"
-
-    seg = (
-        recon_segmentation_provider
-        if recon_segmentation_provider in KNOWN_SEGMENTATION_PROVIDERS
-        else "comfy_sam3"
-    )
-    comp = (
-        recon_completion_provider
-        if recon_completion_provider in KNOWN_COMPLETION_PROVIDERS
-        else "none"
-    )
-    policy = (
-        recon_completion_policy
-        if recon_completion_policy in KNOWN_COMPLETION_POLICIES
-        else "off"
-    )
     source_mode = recon_source_mode if recon_source_mode in KNOWN_SOURCE_MODES else "auto"
     blockout_assets = (
         recon_blockout_assets if recon_blockout_assets in KNOWN_BLOCKOUT_ASSET_MODES else "off"
     )
 
-    vggt_max_views = int(_clamp(int(recon_vggt_max_views), 2, 128))
-    vggt_seg_views = int(_clamp(int(recon_vggt_segmentation_views), 1, min(vggt_max_views, 32)))
+    scan_max_views = int(_clamp(int(recon_scan_max_views), 2, 128))
+    scan_seg_views = int(_clamp(int(recon_scan_segmentation_views), 1, min(scan_max_views, 32)))
 
     return ReconstructionSettings(
-        provider=provider,
         mode=mode,
         quality=recon_quality if recon_quality in {"fast", "balanced", "high", "custom"} else "balanced",
         source_texture=bool(recon_source_texture),
@@ -124,38 +83,36 @@ def reconstruction_settings_from_widgets(
         detect_walls=bool(recon_detect_walls),
         scene_scale=float(_clamp(float(recon_scene_scale), 0.001, 1000.0)),
         source_mode=source_mode,
-        segmentation_provider=seg,
-        completion_provider=comp,
-        sam3_checkpoint=str(recon_sam3_checkpoint or "auto"),
         sam3_threshold=float(_clamp(float(recon_sam3_threshold), 0.0, 1.0)),
         semantic_labels=_split_labels(recon_semantic_labels),
         max_blockout_objects=int(_clamp(int(recon_max_objects), 1, 128)),
-        completion_policy=policy,
-        max_completion_objects=int(_clamp(int(recon_max_completion_objects), 0, 16)),
-        completion_object_ids=_split_labels(recon_completion_object_ids),
         blockout_assets=blockout_assets,
         asset_library_path=str(recon_asset_library_path or "").strip()[:512],
-        vggt_checkpoint=str(recon_vggt_checkpoint or "auto"),
-        vggt_max_views=vggt_max_views,
-        vggt_segmentation_views=vggt_seg_views,
+        scan_max_views=scan_max_views,
+        scan_segmentation_views=scan_seg_views,
     )
 
 
 def execute_reconstruction(
     image_input: Any,
     *,
+    geometry_model: Any | None = None,
+    sam3_model: Any | None = None,
+    sam3_clip: Any | None = None,
     settings: ReconstructionSettings | None = None,
-    provider_id: str | None = None,
     progress: Any | None = None,
     cancel: Any | None = None,
 ) -> tuple[dict[str, Any], float, str, dict[str, Any]]:
     """Execute scene reconstruction synchronously for ComfyUI graph execution.
 
+    ``geometry_model``, ``sam3_model`` and ``sam3_clip`` are whatever native
+    loader nodes supplied; nothing is loaded here.
+
     Returns (motion_scene, solver_coverage, report, envelope). ``progress`` is
     an optional :class:`omnicam.comfy_compat.progress.ExecutionProgress`;
     ``cancel`` an optional :class:`~omnicam.reconstruction.providers.base.CancelToken`
     (a ComfyReconCancel in the queued path). Both are threaded into
-    ``run_reconstruction_pipeline`` so MoGe / segmentation / completion / Scan
+    ``run_reconstruction_pipeline`` so geometry / segmentation / Scan
     report progress natively and stop promptly on a Comfy job cancel.
     """
     from ..comfy_compat.progress import SCENE_RECONSTRUCT_PHASES
@@ -177,9 +134,13 @@ def execute_reconstruction(
             f"Scene reconstruction expects IMAGE [B, H, W, C], got shape {list(image_input.shape)}."
         )
 
-    active_settings = settings or ReconstructionSettings(provider=provider_id or "comfy_moge")
+    active_settings = settings or ReconstructionSettings()
     resolved_mode = active_settings.resolved_mode()
     batch = int(image_input.shape[0])
+
+    # Resolved first so a missing connection fails before any file is written.
+    provider = geometry_provider_for_model(geometry_model)
+    segmentation = None if resolved_mode == "depth_mesh" else ComfySam3Provider(sam3_model, sam3_clip)
 
     # Scan mode consumes the whole batch as views; every other mode keeps its
     # single-still contract (and a batch is rejected there, as before).
@@ -234,17 +195,16 @@ def execute_reconstruction(
     source = ReconstructionSource(kind="annotated_input", value=rel_value)
     _mark("source")
 
-    provider = get_provider(active_settings.provider)
-
     output = run_reconstruction_pipeline(
         source=source,
         settings=active_settings,
         provider=provider,
+        segmentation_provider=segmentation,
         scan_samples=scan_samples,
         progress=_progress_sink if progress is not None else None,
         cancel=cancel,
     )
-    _mark("completion")
+    _mark("compile")
 
     # solver_coverage must report the overall reconstruction confidence, not
     # the ground plane's alone -- an excellent mesh over a scene with no
@@ -257,7 +217,7 @@ def execute_reconstruction(
     confidence = float(overall_conf) if overall_conf is not None else 1.0
 
     tri_count = output.summary.get("triangle_count", 0)
-    prov_name = output.summary.get("provider", active_settings.provider)
+    prov_name = output.summary.get("provider", provider.provider_id)
     if resolved_mode in {"blockout", "hybrid", "scan"}:
         n_obj = output.summary.get("blockout_object_count", 0)
         n_inst = output.summary.get("instance_count", output.summary.get("view_count", 0))

@@ -14,14 +14,12 @@ test("inspector rows expose semantic + per-axis confidence as strings", () => {
       semantic: "chair",
       confidence: 0.823,
       axis_confidence: { width: 0.9, height: 0.9, depth: 0.41, yaw: 0.7 },
-      completion_provider: "sam3d_objects",
     },
   };
   const rows = Object.fromEntries(reconstructionInspectorRows(obj));
   assert.equal(rows.Semantic, "chair");
   assert.equal(rows.Confidence, "0.82");
   assert.equal(rows.Depth, "0.41");
-  assert.equal(rows.Completion, "sam3d_objects");
 });
 
 test("no reconstruction metadata -> no rows", () => {

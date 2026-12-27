@@ -36,11 +36,11 @@ def _make_dense_triangulate_stub():
 
 def test_decimation_loop_reduces_triangles_below_budget():
     provider = FakeReconstructionProvider(grid_size=16)
-    evidence = provider.reconstruct(None, ReconstructionSettings(provider="fake"))
+    evidence = provider.reconstruct(None, ReconstructionSettings())
     # quality="custom" is required for an explicit triangle_budget to reach
     # build_proxy_mesh at all -- fast/balanced/high resolve their own budget
     # from QUALITY_PRESETS regardless of what this field says.
-    settings = ReconstructionSettings(provider="fake", quality="custom", triangle_budget=30_000)
+    settings = ReconstructionSettings(quality="custom", triangle_budget=30_000)
 
     mesh = build_proxy_mesh(evidence, settings, triangulate_fn=_make_dense_triangulate_stub())
 
@@ -55,15 +55,15 @@ def test_fast_quality_resolves_its_own_budget_and_threshold_ignoring_explicit_fi
     # preset for "fast" (40_000 / 0.06) is what actually governs, exactly as
     # if the caller had passed nothing at all.
     provider = FakeReconstructionProvider(grid_size=16)
-    evidence = provider.reconstruct(None, ReconstructionSettings(provider="fake"))
+    evidence = provider.reconstruct(None, ReconstructionSettings())
     stub = _make_dense_triangulate_stub()
 
     explicit_low_budget = ReconstructionSettings(
-        provider="fake", quality="fast", triangle_budget=1_000, discontinuity_threshold=0.99
+        quality="fast", triangle_budget=1_000, discontinuity_threshold=0.99
     )
     mesh_a = build_proxy_mesh(evidence, explicit_low_budget, triangulate_fn=stub)
 
-    no_override = ReconstructionSettings(provider="fake", quality="fast")
+    no_override = ReconstructionSettings(quality="fast")
     mesh_b = build_proxy_mesh(evidence, no_override, triangulate_fn=stub)
 
     assert mesh_a.triangle_count == mesh_b.triangle_count
@@ -71,20 +71,20 @@ def test_fast_quality_resolves_its_own_budget_and_threshold_ignoring_explicit_fi
 
 def test_custom_quality_honors_the_caller_supplied_budget_and_threshold():
     provider = FakeReconstructionProvider(grid_size=16)
-    evidence = provider.reconstruct(None, ReconstructionSettings(provider="fake"))
+    evidence = provider.reconstruct(None, ReconstructionSettings())
     stub = _make_dense_triangulate_stub()
 
-    custom = ReconstructionSettings(provider="fake", quality="custom", triangle_budget=1_000)
+    custom = ReconstructionSettings(quality="custom", triangle_budget=1_000)
     with pytest.raises(MeshTooLargeError):
         build_proxy_mesh(evidence, custom, triangulate_fn=stub)
 
 
 def test_over_budget_geometry_raises_mesh_too_large():
     provider = FakeReconstructionProvider(grid_size=16)
-    evidence = provider.reconstruct(None, ReconstructionSettings(provider="fake"))
+    evidence = provider.reconstruct(None, ReconstructionSettings())
     # Stub at decimation 8 returns 12,500; if budget is 5,000, it cannot satisfy it.
     # quality="custom" is required for this explicit budget to actually apply.
-    settings = ReconstructionSettings(provider="fake", quality="custom", triangle_budget=5_000)
+    settings = ReconstructionSettings(quality="custom", triangle_budget=5_000)
 
     with pytest.raises(MeshTooLargeError, match="exceeding budget"):
         build_proxy_mesh(evidence, settings, triangulate_fn=_make_dense_triangulate_stub())
@@ -92,7 +92,7 @@ def test_over_budget_geometry_raises_mesh_too_large():
 
 def test_opencv_coordinate_system_is_converted_to_omnicam():
     provider = FakeReconstructionProvider(grid_size=16)
-    evidence = provider.reconstruct(None, ReconstructionSettings(provider="fake"))
+    evidence = provider.reconstruct(None, ReconstructionSettings())
     evidence.coordinate_system = "opencv_x_right_y_down_z_forward"
 
     def stub(points, decimation=1, discontinuity_threshold=0.04, depth=None):
@@ -101,7 +101,7 @@ def test_opencv_coordinate_system_is_converted_to_omnicam():
         uvs = torch.zeros((3, 2))
         return verts, faces, uvs
 
-    settings = ReconstructionSettings(provider="fake", triangle_budget=50_000, scene_scale=1.0)
+    settings = ReconstructionSettings(triangle_budget=50_000, scene_scale=1.0)
     mesh = build_proxy_mesh(evidence, settings, triangulate_fn=stub)
 
     # OpenCV [1, 2, 3] -> glTF [1, -2, -3]
@@ -112,7 +112,7 @@ def test_opencv_coordinate_system_is_converted_to_omnicam():
 
 def test_already_gltf_coordinate_system_is_untouched():
     provider = FakeReconstructionProvider(grid_size=16)
-    evidence = provider.reconstruct(None, ReconstructionSettings(provider="fake"))
+    evidence = provider.reconstruct(None, ReconstructionSettings())
     evidence.coordinate_system = "gltf_y_up_z_back"
 
     def stub(points, decimation=1, discontinuity_threshold=0.04, depth=None):
@@ -124,7 +124,7 @@ def test_already_gltf_coordinate_system_is_untouched():
         uvs = torch.zeros((3, 2))
         return verts, faces, uvs
 
-    settings = ReconstructionSettings(provider="fake")
+    settings = ReconstructionSettings()
     mesh = build_proxy_mesh(evidence, settings, triangulate_fn=stub)
 
     assert torch.allclose(mesh.vertices[0], torch.tensor([1.0, 2.0, 3.0]))
@@ -133,7 +133,7 @@ def test_already_gltf_coordinate_system_is_untouched():
 
 def test_scene_scale_and_texture_handling():
     provider = FakeReconstructionProvider(grid_size=16)
-    evidence = provider.reconstruct(None, ReconstructionSettings(provider="fake"))
+    evidence = provider.reconstruct(None, ReconstructionSettings())
 
     def stub(points, decimation=1, discontinuity_threshold=0.04, depth=None):
         # Assertions below only look at vertex/face index 0; the other two
@@ -145,14 +145,14 @@ def test_scene_scale_and_texture_handling():
         return verts, faces, uvs
 
     # Scaled x2 with texture
-    settings_textured = ReconstructionSettings(provider="fake", scene_scale=2.0, source_texture=True)
+    settings_textured = ReconstructionSettings(scene_scale=2.0, source_texture=True)
     mesh1 = build_proxy_mesh(evidence, settings_textured, triangulate_fn=stub)
     # [1, -2, -3] * 2 = [2, -4, -6]
     assert torch.allclose(mesh1.vertices[0], torch.tensor([2.0, -4.0, -6.0]))
     assert mesh1.texture is not None
 
     # Scaled x1 with no texture
-    settings_untextured = ReconstructionSettings(provider="fake", scene_scale=1.0, source_texture=False)
+    settings_untextured = ReconstructionSettings(scene_scale=1.0, source_texture=False)
     mesh2 = build_proxy_mesh(evidence, settings_untextured, triangulate_fn=stub)
     assert mesh2.texture is None
 
@@ -198,8 +198,8 @@ def test_build_proxy_mesh_attaches_normals_matching_final_vertices(monkeypatch):
     from .fakes import FakeReconstructionProvider
 
     provider = FakeReconstructionProvider(grid_size=16)
-    evidence = provider.reconstruct(None, ReconstructionSettings(provider="fake"))
-    settings = ReconstructionSettings(provider="fake")
+    evidence = provider.reconstruct(None, ReconstructionSettings())
+    settings = ReconstructionSettings()
 
     mesh = build_proxy_mesh(evidence, settings)
 

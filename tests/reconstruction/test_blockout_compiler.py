@@ -70,7 +70,6 @@ def test_blockout_metadata_carries_bounded_semantic_fields():
     assert recon["version"] == 2
     assert set(recon["axis_confidence"]) == {"width", "height", "depth", "yaw"}
     assert 0.0 <= recon["axis_confidence"]["depth"] <= 1.0
-    assert recon["completion_provider"] == "none"
 
 
 def test_vertical_fov_and_source_canvas_preserved():

@@ -15,6 +15,7 @@
 // There is deliberately no import of `SolveJobClient` or any `/extractor/jobs`
 // route here. TRACK must never reach the old out-of-queue scheduler.
 
+import { executionIds } from "../../execution-path.js";
 import { queuePartialPrompt } from "./compat.js";
 
 /** Telemetry attribution only -- ComfyUI never executes differently for it. */
@@ -24,34 +25,15 @@ const TRIGGER_SOURCE = {
 };
 
 /**
- * The partial-execution target ID for an Extractor node.
- *
- * For a root-graph node this is just the string node id. A node inside a
- * subgraph instance needs a colon-separated execution path; that is not
- * supported yet, so this returns null there rather than target the wrong node.
+ * The partial-execution target ID for an Extractor node, or null when it is
+ * not reachable from the root graph. A subgraph used several times runs once
+ * per use; TRACK targets the first.
  *
  * @param {object} node - a LiteGraph node.
  * @returns {string | null}
  */
 export function resolveExecutionId(node) {
-  const id = node?.id;
-  if (id === undefined || id === null || id === "") return null;
-  if (isInsideSubgraph(node)) return null;
-  return String(id);
-}
-
-/** Whether this node lives inside a subgraph instance rather than the root graph. */
-export function isInsideSubgraph(node) {
-  if (node == null) return false;
-  // A colon in the id is the execution-path form ComfyUI uses for nested nodes.
-  if (String(node.id ?? "").includes(":")) return true;
-  const graph = node.graph;
-  if (!graph) return false;
-  // LiteGraph/ComfyUI subgraph graphs expose one of these.
-  if (graph.isRootGraph === false) return true;
-  if (graph._is_subgraph || graph.is_subgraph || graph._subgraph_node) return true;
-  if (graph.rootGraph && graph.rootGraph !== graph) return true;
-  return false;
+  return executionIds(node)[0] ?? null;
 }
 
 /**
@@ -104,9 +86,6 @@ export async function queueExtractor(ui, mode = "camera_track", { idle } = {}) {
   const source = ui.refreshSource();
   if (!source?.available) return { accepted: false, reason: "no-source" };
 
-  if (isInsideSubgraph(ui.node)) {
-    return { accepted: false, reason: "subgraph-not-supported" };
-  }
   const executionId = resolveExecutionId(ui.node);
   if (!executionId) return { accepted: false, reason: "no-execution-id" };
 
