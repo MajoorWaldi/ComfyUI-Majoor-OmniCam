@@ -203,6 +203,37 @@ ComfyUI input directory, including through symbolic links or junctions.
 Superseded background uploads are ignored and their partial managed files are
 removed through the validated cleanup route.
 
+## Registry archive scan
+
+Before a version is published, the workflow packs `node.zip` with Comfy CLI,
+checks its contents (`scripts/registry_package_audit.py`) and scans every file
+in it with YARA (`scripts/registry_yara_scan.py`). The report lists the file,
+line, rule and code of each match and is kept with the workflow run. The
+publishing job then checks that the files it uploads are the scanned ones.
+
+- **A new match blocks the release** until someone has read the code. Remove the
+  code, or add the match to `scripts/registry_false_positives.json` with the
+  reason. Tests on a branch only warn.
+- **A review covers an exact number of matches.** One more or one less in the
+  same file, for instance after a three.js update, asks for a new review.
+- **The Registry's own rules are private.** `scripts/registry_rules.yar` rebuilds
+  them from the reports it sent for 0.1.0 to 0.4.1 and adds a few. A clean scan
+  here does not guarantee the Registry's verdict.
+
+### Confirmed false positives
+
+All of them are JavaScript method names that the rule for Python sockets and the
+`requests` module also matches. None opens a connection.
+
+| File | Matches | What the code does |
+|---|---|---|
+| OmniCam bundle | `.bind(` x2 | `SkinnedMesh.bind`: attaches an outline to a skeleton |
+| mediabunny | `Requests.get(`, `Requests.delete(` x4 | A `Map` of messages sent to a Web Worker |
+| mediabunny | `.connect(` x2 | Web Audio: links two audio nodes |
+| mediabunny | `.bind(` x3 | `Function.prototype.bind` |
+| three.js | `.connect(` x3 | Pointer listeners on the canvas, WebXR controllers |
+| three.js | `.bind(` x13 | Event handlers, animation tracks, skeletons, WebGL uniforms |
+
 ## Resource ceilings
 
 Every upload, cache and complexity ceiling is a fixed constant in

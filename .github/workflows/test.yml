@@ -258,10 +258,21 @@ jobs:
       - run: python scripts/verify_package.py
       - name: Pack and audit the exact Registry archive
         run: |
-          pip install comfy-cli==1.20.0
+          pip install comfy-cli==1.20.0 yara-python==4.5.4
           comfy --skip-prompt --no-enable-telemetry node pack
           test -f node.zip
           python scripts/registry_package_audit.py node.zip
+      # New matches are warnings here and block in publish_action.yml.
+      - name: Scan the Registry archive with YARA
+        run: |
+          python scripts/registry_yara_scan.py node.zip --warn-only --json-out registry-yara.json --markdown-out registry-yara.md
+          cat registry-yara.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v5
+        with:
+          name: registry-yara-report
+          path: |
+            registry-yara.json
+            registry-yara.md
       - run: npm run check
       - run: npm run test:unit
       - run: npx playwright install --with-deps chromium

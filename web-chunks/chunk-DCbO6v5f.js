@@ -1,9 +1,9 @@
-import { y as i, z as xe, T as _, A as qe, B as je } from "./chunk-Sbetvqe0.js";
-import { s as C, M as Ve, E as Ue } from "./chunk-CgFg9N9s.js";
+import { y as i, z as xe, T as _, A as qe, B as je } from "./chunk-Bm_76-Qn.js";
+import { s as C, M as Ve, E as Ue } from "./chunk-BLsHlRc7.js";
 import { app as X } from "../../scripts/app.js";
 import { api as R } from "../../scripts/api.js";
-import { d as Ge, u as We, S as Be, b as ze, p as He } from "./chunk-B8CDpPxJ.js";
-import { c as ye, S as we, F as ke, a as j, e as Qe, r as Ke, b as Ye, m as Z, d as ee, f as Xe, s as Je, p as Ze, n as et, L as tt, g as rt } from "./chunk-BfWABT2n.js";
+import { d as Ge, u as We, S as Be, b as ze, p as He } from "./chunk-C9nL9VEg.js";
+import { c as ye, S as we, F as ke, a as j, e as Qe, r as Ke, b as Ye, m as Z, d as ee, f as Xe, s as Je, p as Ze, n as et, L as tt, g as rt } from "./chunk-T96iKqTt.js";
 import { n as ot, w as at } from "./chunk-eDH1quSt.js";
 import { e as nt, c as L, q as st } from "./chunk-Bj1r3_cp.js";
 function it(t) {
@@ -1021,7 +1021,7 @@ class sr {
     return e ? e.motion_scene || e : null;
   }
   async ensurePreview() {
-    return this.preview || this.disposed ? this.preview : (this.previewLoad ||= import("./chunk-D7xIiR0i.js").then(({ TrackViewer: e }) => {
+    return this.preview || this.disposed ? this.preview : (this.previewLoad ||= import("./chunk-u5-4_h86.js").then(({ TrackViewer: e }) => {
       if (this.disposed || this.preview) return this.preview;
       const r = this.root.querySelector('[data-role="reconstruction-3d"]');
       return this.preview = r ? new e(r) : null, this.preview;
@@ -1277,7 +1277,7 @@ class vr {
     frameCount: l = 0,
     fps: c = 24,
     loop: d = !1,
-    // Closures, not .bind(globalThis): the receiver is what matters here and a
+    // Closures, not bound functions: the receiver is what matters here and a
     // closure states it directly instead of through a partial application.
     requestAnimationFrame: p = (u) => globalThis.requestAnimationFrame?.(u),
     cancelAnimationFrame: h = (u) => globalThis.cancelAnimationFrame?.(u)
@@ -2457,7 +2457,7 @@ function uo(t) {
   return (t || []).map((e, r) => [i("Note {number}", { number: r + 1 }), String(e)]);
 }
 function ho(t) {
-  return import("./chunk-D7xIiR0i.js").then(({ TrackViewer: e }) => (t.viewerLoad = null, t.disposed || t.viewer || (t.viewer = new e(t.$("track-canvas")), t.pushTracksToViewer()), t.viewer)).catch((e) => (t.viewerLoad = null, console.warn("OmniCam track viewer unavailable", e), null));
+  return import("./chunk-u5-4_h86.js").then(({ TrackViewer: e }) => (t.viewerLoad = null, t.disposed || t.viewer || (t.viewer = new e(t.$("track-canvas")), t.pushTracksToViewer()), t.viewer)).catch((e) => (t.viewerLoad = null, console.warn("OmniCam track viewer unavailable", e), null));
 }
 function be(t) {
   const e = t.$("frame");

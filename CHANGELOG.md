@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Releases scan the packed Registry archive with YARA and stop on any match that
+  was not reviewed. Confirmed false positives are listed in `docs/SECURITY.md`.
 - The Video menu chooses what a playblast records: Grey layout (default), Depth,
   Contours, Lit render or Normals. The depth range is constant over the shot.
 - Model preview shows exactly the image the playblast will record.

@@ -6244,7 +6244,7 @@ ae.registerExtension({
     const t = !ce, a = t ? null : Dt(e);
     await kt(e, async () => {
       Ie("director:import:start", e);
-      const { attachDirectorShell: o } = await import("./chunk-D67nQ03G.js").then((n) => n.z);
+      const { attachDirectorShell: o } = await import("./chunk-B73zVa6g.js").then((n) => n.z);
       return Ie("director:import:resolved", e), o;
     });
     const r = e.__majoorOmniCamDirectorRuntime;
@@ -6259,7 +6259,7 @@ ae.registerExtension({
   async nodeCreated(e) {
     if (Xe(e) !== We) return;
     const t = !ce, a = t ? null : Dt(e);
-    await kt(e, async () => (await import("./chunk-C1cYI40I.js")).attachExtractor), e.__majoorOmniCamExtractorRuntime && Tt(e, We, t, a?.());
+    await kt(e, async () => (await import("./chunk-DCbO6v5f.js")).attachExtractor), e.__majoorOmniCamExtractorRuntime && Tt(e, We, t, a?.());
   }
 });
 ae.registerExtension({
@@ -6267,7 +6267,7 @@ ae.registerExtension({
   async nodeCreated(e) {
     if (Xe(e) !== ut) return;
     const t = !ce, a = t ? null : Dt(e);
-    await kt(e, async () => (await import("./chunk-CZzDoJBA.js")).attachMonitor), e.__majoorOmniCamMonitor && Tt(e, ut, t, a?.());
+    await kt(e, async () => (await import("./chunk-Cv9HkXFN.js")).attachMonitor), e.__majoorOmniCamMonitor && Tt(e, ut, t, a?.());
   }
 });
 export {

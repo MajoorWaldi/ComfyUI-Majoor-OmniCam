@@ -1,0 +1,50 @@
+[
+  {
+    "file": "web-chunks/chunk-*.js",
+    "rule": "python_network_operations",
+    "string": "$socket4",
+    "count": 2,
+    "excerpt": "\\.bind\\(\\w+\\.skeleton, \\w+\\.bindMatrix\\)",
+    "reason": "three.js SkinnedMesh.bind: attaches the selection outline to the character's skeleton (web-src/viewport/mesh-overlays.js)."
+  },
+  {
+    "file": "web-chunks/vendor-mediabunny-*.js",
+    "rule": "python_network_operations",
+    "string": "$http1",
+    "count": 4,
+    "excerpt": "this\\.pendingRequests\\.(get|delete)\\(",
+    "reason": "Map.get and Map.delete on a map named pendingRequests: messages exchanged with a Web Worker."
+  },
+  {
+    "file": "web-chunks/vendor-mediabunny-*.js",
+    "rule": "python_network_operations",
+    "string": "$socket3",
+    "count": 2,
+    "excerpt": "_scriptProcessorNode",
+    "reason": "Web Audio AudioNode.connect: links audio nodes together."
+  },
+  {
+    "file": "web-chunks/vendor-mediabunny-*.js",
+    "rule": "python_network_operations",
+    "string": "$socket4",
+    "count": 3,
+    "excerpt": "_runWorker\\.bind\\(this\\)",
+    "reason": "Function.prototype.bind on a method."
+  },
+  {
+    "file": "web-chunks/vendor-three-*.js",
+    "rule": "python_network_operations",
+    "string": "$socket3",
+    "count": 3,
+    "excerpt": "\\.connect\\((me|t|e)\\)",
+    "reason": "three.js Controls.connect and the XR controller: attach pointer listeners to the canvas or an input source."
+  },
+  {
+    "file": "web-chunks/vendor-three-*.js",
+    "rule": "python_network_operations",
+    "string": "$socket4",
+    "count": 13,
+    "excerpt": "",
+    "reason": "three.js: Function.prototype.bind on event handlers, PropertyBinding.bind, SkinnedMesh.bind and the WebGL uniform group bind."
+  }
+]

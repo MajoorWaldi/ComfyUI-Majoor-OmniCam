@@ -22,6 +22,8 @@ dist/
 # `comfy node pack` / registry_package_audit.py output.
 node.zip
 registry-audit.json
+registry-yara.json
+registry-yara.md
 
 # Vite build output IS committed (web-chunks/, web/omnicam.js) so a plain
 # `git clone` runs without a build step. This was gitignored twice before
