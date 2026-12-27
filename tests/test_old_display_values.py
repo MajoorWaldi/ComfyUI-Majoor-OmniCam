@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import pytest
 
+pytest.importorskip("comfy_api.latest")
+
 from omnicam.core.validation import OLD_RENDER_MODES, VIEW_MODES
 from omnicam.nodes.director import MajoorOmniCamDirector
 from omnicam.nodes.monitor import MajoorOmniCamMonitor
