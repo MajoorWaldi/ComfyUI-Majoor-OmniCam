@@ -1,9 +1,9 @@
 import { app as Vn } from "../../scripts/app.js";
 import { api as ft } from "../../scripts/api.js";
-import { s as ke, a as de, c as Kn, b as Le, d as Ke, n as We, e as oe, m as Pe, f as yn, g as ae, h as mt, i as Tt, j as Jn, l as Lt, k as Pt, I as He, D as Gn, r as Yn, p as qn, t as Xn, o as Qn, q as Zn, w as er, u as Ut, v as tr, x as nr, y as O, T as U } from "./chunk-CYENgzTi.js";
-import { a as rr, n as sr, H as xt, O as ir, o as or, w as ar } from "./chunk-eDH1quSt.js";
-import { i as Se, s as cr, U as h } from "./chunk--6jypI2U.js";
-import { e as $t, d as lr } from "./chunk-BUnGcQv0.js";
+import { s as ke, a as de, c as Kn, b as Le, d as Ke, n as We, e as oe, m as Pe, f as yn, g as ae, h as mt, i as Tt, j as Jn, l as Lt, k as Pt, I as He, D as Gn, r as Yn, p as qn, t as Xn, o as Qn, q as Zn, w as er, u as Ut, v as tr, x as nr, y as O, T as U } from "./chunk-rq1ia4mV.js";
+import { a as rr, n as sr, H as xt, O as ir, o as or, w as ar } from "./chunk-D_18_i71.js";
+import { i as Se, s as cr, U as h } from "./chunk-gU418Q3M.js";
+import { e as $t, d as lr } from "./chunk-CQhF6wfx.js";
 function Bt(t, e, n = "success") {
   if (!e || t?.disposed || t?.runtime?.disposed) return !1;
   const s = (t?.app || t?.runtime?.app)?.extensionManager?.toast;
@@ -3690,7 +3690,7 @@ class Xi {
     }), this.loading);
   }
   async mount() {
-    const { openDirectorWorkbench: e, closeDirectorWorkbench: n } = await import("./chunk-CO7jxZ4P.js").then((s) => s.i);
+    const { openDirectorWorkbench: e, closeDirectorWorkbench: n } = await import("./chunk-D_X8IYeX.js").then((s) => s.i);
     if (this.disposed) return null;
     for (; me.length >= Yi && qi(); )
       ;
@@ -3889,7 +3889,7 @@ async function co(t) {
   const e = await t.inlineView.show();
   if (!e) return;
   await e.webglReady;
-  const { toggleModelPreview: n } = await import("./chunk-CYENgzTi.js").then((r) => r.c9);
+  const { toggleModelPreview: n } = await import("./chunk-rq1ia4mV.js").then((r) => r.c9);
   await n(e);
 }
 function lo(t) {

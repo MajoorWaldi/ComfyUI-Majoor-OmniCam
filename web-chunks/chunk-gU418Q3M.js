@@ -1,5 +1,5 @@
-import { P as d, c as _, y as k, S as w, C as W, g as v, E as u, F as x, s as K, a as M, G as z } from "./chunk-CYENgzTi.js";
-import { a as C } from "./chunk-eDH1quSt.js";
+import { P as d, c as _, y as k, S as w, C as W, g as v, E as u, F as x, s as K, a as M, G as z } from "./chunk-rq1ia4mV.js";
+import { a as C } from "./chunk-D_18_i71.js";
 const L = 360;
 function E({ containerWidth: e, otherColumnWidth: a = 0, resizeGutterWidth: o = 18, staticMax: r }) {
   if (!Number.isFinite(e) || e <= 0) return r;

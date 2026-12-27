@@ -51,7 +51,7 @@ const w = `
   --oc-text-primary: var(--fg-color, var(--input-text, #F1F4FA));
   --oc-text-secondary: var(--input-text, #B4BDCD);
   --oc-text-muted: var(--input-text, #98A3B8);
-`, f = "0.4.1", g = {
+`, f = "0.5.0", g = {
   version: f
 }, C = g.version;
 export {

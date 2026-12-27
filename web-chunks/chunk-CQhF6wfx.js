@@ -1,4 +1,4 @@
-import { z as p, y as i, H as m } from "./chunk-CYENgzTi.js";
+import { z as p, y as i, H as m } from "./chunk-rq1ia4mV.js";
 const c = "MajoorOmniCamDirector";
 function f(t) {
   return String(t?.comfyClass || t?.constructor?.type || "");

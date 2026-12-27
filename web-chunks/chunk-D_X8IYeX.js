@@ -1,13 +1,13 @@
 import { app as mn } from "../../scripts/app.js";
 import { api as st } from "../../scripts/api.js";
-import { a as _e, c as G, J as be, K as Ms, y as r, L as pn, M as Vo, N as qe, g as me, f as io, O as Ho, Q as Xe, R as Es, U as co, T as re, V as fn, W as Ts, X as As, Y as Ps, Z as Is, _ as zs, $ as Io, z as gr, a0 as hn, a1 as zo, a2 as yt, a3 as un, a4 as bn, b as lo, a5 as gn, h as vn, a6 as Fo, a7 as vo, a8 as vr, a9 as yr, aa as yn, u as xr, ab as Fs, ac as Ls, ad as Os, ae as wr, af as Ks, ag as Ds, ah as Ns, e as je, p as xn, o as wn, ai as Rs, d as De, aj as qs, ak as Bs, al as kn, t as Ws, am as Vs, r as Sn, an as Uo, ao as jn, ap as Hs, aq as Us, v as Gs, ar as Xs, as as Ys, at as Zs, au as Go, av as Js, aw as Qs, ax as ei, ay as ti, az as ai, aA as oi, aB as ri, aC as ni, aD as si, aE as ii, aF as ci, aG as li, aH as di, aI as mi, aJ as pi, aK as fi, aL as hi, aM as ui, aN as bi, aO as gi, aP as vi, aQ as yi, aR as xi, aS as wi, aT as ki, aU as Si, aV as ji, aW as Ci, aX as $i, aY as _i, aZ as Mi, a_ as Ei, a$ as Ti, b0 as Ai, b1 as Pi, b2 as Ii, b3 as zi, b4 as Fi, b5 as Li, b6 as Oi, b7 as Ki, b8 as Di, b9 as Ni, l as nt, ba as Ri, bb as yo, bc as qi, bd as Bi, be as Wi, bf as Vi, bg as Hi, bh as Ui, bi as Gi, bj as Re, bk as Xi, bl as Cn, G as Yi, S as Xo, bm as $n, bn as _n, bo as Yo, bp as Zi, bq as Ji, br as Qi, E as ec, bs as Ze, bt as Mn, bu as tc, bv as ac, bw as kr, bx as Zo, by as oc, bz as rc, bA as nc, j as En, bB as sc, bC as ic, bD as cc, bE as lc, B as dc, bF as mc, bG as pc, bH as fc, bI as Tn, bJ as hc, bK as uc, bL as bc, bM as gc, bN as vc, bO as yc, bP as xc, bQ as wc, bR as kc, bS as Sc, bT as jc, bU as Cc, bV as $c, bW as _c, bX as Mc, bY as Ec, bZ as Tc, b_ as Ac, b$ as Pc, s as Ic } from "./chunk-CYENgzTi.js";
-import { M as zc, c as Jo, l as Sr, s as jr, a as Cr, b as Fc, p as $r, d as Lc, f as Oc, h as Kc, e as Qo, g as Dc, n as Nc, i as xo, S as An, j as Rc, C as _r, k as qc, m as Bc, w as Wc, o as Vc, q as Hc, r as Uc, t as Gc, u as Xc, v as Yc, x as Zc, y as Jc, E as Qc } from "./chunk-DGnf6Qrx.js";
-import { L as el, h as tl, c as xt, i as zt, j as er, k as al, l as ol, o as Mr, q as rl, t as nl, u as sl, v as il, w as cl, C as Er, x as Pn, y as ll, z as dl, A as ml, B as pl, D as In, E as fl, G as hl, H as ul, I as bl, J as gl, K as vl, M as yl, N as xl, O as wl, P as kl, Q as Sl, R as jl } from "./chunk-DfqxKrpU.js";
-import { S as Cl, b as $l, p as _l, u as Ml } from "./chunk-BBO8TxJl.js";
+import { a as _e, c as G, J as be, K as Ms, y as r, L as pn, M as Vo, N as qe, g as me, f as io, O as Ho, Q as Xe, R as Es, U as co, T as re, V as fn, W as Ts, X as As, Y as Ps, Z as Is, _ as zs, $ as Io, z as gr, a0 as hn, a1 as zo, a2 as yt, a3 as un, a4 as bn, b as lo, a5 as gn, h as vn, a6 as Fo, a7 as vo, a8 as vr, a9 as yr, aa as yn, u as xr, ab as Fs, ac as Ls, ad as Os, ae as wr, af as Ks, ag as Ds, ah as Ns, e as je, p as xn, o as wn, ai as Rs, d as De, aj as qs, ak as Bs, al as kn, t as Ws, am as Vs, r as Sn, an as Uo, ao as jn, ap as Hs, aq as Us, v as Gs, ar as Xs, as as Ys, at as Zs, au as Go, av as Js, aw as Qs, ax as ei, ay as ti, az as ai, aA as oi, aB as ri, aC as ni, aD as si, aE as ii, aF as ci, aG as li, aH as di, aI as mi, aJ as pi, aK as fi, aL as hi, aM as ui, aN as bi, aO as gi, aP as vi, aQ as yi, aR as xi, aS as wi, aT as ki, aU as Si, aV as ji, aW as Ci, aX as $i, aY as _i, aZ as Mi, a_ as Ei, a$ as Ti, b0 as Ai, b1 as Pi, b2 as Ii, b3 as zi, b4 as Fi, b5 as Li, b6 as Oi, b7 as Ki, b8 as Di, b9 as Ni, l as nt, ba as Ri, bb as yo, bc as qi, bd as Bi, be as Wi, bf as Vi, bg as Hi, bh as Ui, bi as Gi, bj as Re, bk as Xi, bl as Cn, G as Yi, S as Xo, bm as $n, bn as _n, bo as Yo, bp as Zi, bq as Ji, br as Qi, E as ec, bs as Ze, bt as Mn, bu as tc, bv as ac, bw as kr, bx as Zo, by as oc, bz as rc, bA as nc, j as En, bB as sc, bC as ic, bD as cc, bE as lc, B as dc, bF as mc, bG as pc, bH as fc, bI as Tn, bJ as hc, bK as uc, bL as bc, bM as gc, bN as vc, bO as yc, bP as xc, bQ as wc, bR as kc, bS as Sc, bT as jc, bU as Cc, bV as $c, bW as _c, bX as Mc, bY as Ec, bZ as Tc, b_ as Ac, b$ as Pc, s as Ic } from "./chunk-rq1ia4mV.js";
+import { M as zc, c as Jo, l as Sr, s as jr, a as Cr, b as Fc, p as $r, d as Lc, f as Oc, h as Kc, e as Qo, g as Dc, n as Nc, i as xo, S as An, j as Rc, C as _r, k as qc, m as Bc, w as Wc, o as Vc, q as Hc, r as Uc, t as Gc, u as Xc, v as Yc, x as Zc, y as Jc, E as Qc } from "./chunk-DlxI2BWH.js";
+import { L as el, h as tl, c as xt, i as zt, j as er, k as al, l as ol, o as Mr, q as rl, t as nl, u as sl, v as il, w as cl, C as Er, x as Pn, y as ll, z as dl, A as ml, B as pl, D as In, E as fl, G as hl, H as ul, I as bl, J as gl, K as vl, M as yl, N as xl, O as wl, P as kl, Q as Sl, R as jl } from "./chunk-BAG5SX0W.js";
+import { S as Cl, b as $l, p as _l, u as Ml } from "./chunk-CdjYxBPE.js";
 import { T as El } from "./chunk-DU_f5RIJ.js";
 import { T as Tl, R as Al } from "./vendor-three-CzrtpTBu.js";
-import { b as Pl, p as zn, U as Ae, m as Il, h as pt, a as Lo, c as Oo, d as zl, r as Fl, s as Ll, e as Ol } from "./chunk--6jypI2U.js";
-import { i as Kl } from "./chunk-eDH1quSt.js";
+import { b as Pl, p as zn, U as Ae, m as Il, h as pt, a as Lo, c as Oo, d as zl, r as Fl, s as Ll, e as Ol } from "./chunk-gU418Q3M.js";
+import { i as Kl } from "./chunk-D_18_i71.js";
 function _t(e, t = 0) {
   return Math.sin(e * 1.7 + t * 3.1) * 0.5 + Math.sin(e * 3.3 + t * 5.7) * 0.3 + Math.sin(e * 7.9 + t * 11.3) * 0.2;
 }
@@ -6183,7 +6183,7 @@ function Vp(e, t) {
       n.currentTarget.setAttribute("aria-pressed", String(s));
     }, { signal: t });
 }
-const Ga = () => import("./chunk-DqlkLuah.js");
+const Ga = () => import("./chunk-CKvmWQN5.js");
 function Hp(e, t) {
   Ga().then(({ loadExchangeFormats: o }) => o(e, t)), e.root.querySelector('[data-act="import-camera"]')?.addEventListener("click", async () => {
     (await Ga()).pickCameraFile(e);
@@ -7999,7 +7999,7 @@ async function _h(e, { inline: t = !1 } = {}) {
   try {
     await _n(e, Wo);
     let c = null;
-    const l = e.root.querySelector('[data-role="encoder"]').value, { encodeDeterministicPlayblast: d, supportsDeterministicEncoding: p } = await import("./chunk-CDAzQtw3.js");
+    const l = e.root.querySelector('[data-role="encoder"]').value, { encodeDeterministicPlayblast: d, supportsDeterministicEncoding: p } = await import("./chunk-wCz3QJOU.js");
     l !== "realtime" && await p(e.canvas.width, e.canvas.height) && (c = await d(e.canvas, e.state.duration_frames, e.state.fps, async (f) => {
       e.setFrame(f, !0), e.setStatus(r("Encoding frame {value1}/{value2}…", { value1: f + 1, value2: e.state.duration_frames })), e.runtime?.dispatchEvent(new CustomEvent("playblastprogress", { detail: { frame: f + 1, total: e.state.duration_frames } })), await Wo(e), await new Promise((b) => requestAnimationFrame(b));
     }, e.abortController?.signal, e.state.playblast_quality)), c || (e.setStatus(r("WebCodecs unavailable; recording realtime fallback…")), c = await fs(e)), e.setFrame(a), i = { ok: !0, message: await hs(e, c) };
@@ -11292,7 +11292,7 @@ class br {
   async loadWebGLViewports() {
     let t;
     try {
-      ({ OmniWebGLViewport: t } = await import("./chunk-CDAzQtw3.js"));
+      ({ OmniWebGLViewport: t } = await import("./chunk-wCz3QJOU.js"));
     } catch (a) {
       console.warn("OmniCam WebGL unavailable; using Canvas fallback", a);
       return;
@@ -11381,7 +11381,7 @@ function Kb(e) {
       onAgentFirstOpen: async () => {
         if (Io())
           try {
-            const { createDirectorAgentPanel: o } = await import("./chunk-kapZa0wf.js");
+            const { createDirectorAgentPanel: o } = await import("./chunk-D1JHsqr5.js");
             a.agentPanel = o(a);
           } catch (o) {
             console.warn("[OmniCam] Agent panel unavailable", o);

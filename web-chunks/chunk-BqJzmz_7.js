@@ -1,10 +1,10 @@
-import { y as i, z as xe, T as _, A as qe, B as je } from "./chunk-CYENgzTi.js";
-import { s as C, M as Ve, E as Ue } from "./chunk-tamuTRNF.js";
+import { y as i, z as xe, T as _, A as qe, B as je } from "./chunk-rq1ia4mV.js";
+import { s as C, M as Ve, E as Ue } from "./chunk-DVjzXvtv.js";
 import { app as X } from "../../scripts/app.js";
 import { api as R } from "../../scripts/api.js";
-import { d as Ge, u as We, S as Be, b as ze, p as He } from "./chunk-BBO8TxJl.js";
-import { c as ye, S as we, F as ke, a as j, e as Qe, r as Ke, b as Ye, m as Z, d as ee, f as Xe, s as Je, p as Ze, n as et, L as tt, g as rt } from "./chunk-DfqxKrpU.js";
-import { n as ot, w as at } from "./chunk-eDH1quSt.js";
+import { d as Ge, u as We, S as Be, b as ze, p as He } from "./chunk-CdjYxBPE.js";
+import { c as ye, S as we, F as ke, a as j, e as Qe, r as Ke, b as Ye, m as Z, d as ee, f as Xe, s as Je, p as Ze, n as et, L as tt, g as rt } from "./chunk-BAG5SX0W.js";
+import { n as ot, w as at } from "./chunk-D_18_i71.js";
 import { e as nt, c as L, q as st } from "./chunk-Bj1r3_cp.js";
 function it(t) {
   return t?.name === "AbortError" || t?.code === 20;
@@ -1021,7 +1021,7 @@ class sr {
     return e ? e.motion_scene || e : null;
   }
   async ensurePreview() {
-    return this.preview || this.disposed ? this.preview : (this.previewLoad ||= import("./chunk-CN5rrNlZ.js").then(({ TrackViewer: e }) => {
+    return this.preview || this.disposed ? this.preview : (this.previewLoad ||= import("./chunk-Cx4NHnL0.js").then(({ TrackViewer: e }) => {
       if (this.disposed || this.preview) return this.preview;
       const r = this.root.querySelector('[data-role="reconstruction-3d"]');
       return this.preview = r ? new e(r) : null, this.preview;
@@ -2457,7 +2457,7 @@ function uo(t) {
   return (t || []).map((e, r) => [i("Note {number}", { number: r + 1 }), String(e)]);
 }
 function ho(t) {
-  return import("./chunk-CN5rrNlZ.js").then(({ TrackViewer: e }) => (t.viewerLoad = null, t.disposed || t.viewer || (t.viewer = new e(t.$("track-canvas")), t.pushTracksToViewer()), t.viewer)).catch((e) => (t.viewerLoad = null, console.warn("OmniCam track viewer unavailable", e), null));
+  return import("./chunk-Cx4NHnL0.js").then(({ TrackViewer: e }) => (t.viewerLoad = null, t.disposed || t.viewer || (t.viewer = new e(t.$("track-canvas")), t.pushTracksToViewer()), t.viewer)).catch((e) => (t.viewerLoad = null, console.warn("OmniCam track viewer unavailable", e), null));
 }
 function be(t) {
   const e = t.$("frame");
