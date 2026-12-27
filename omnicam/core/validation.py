@@ -27,10 +27,12 @@ INTERPOLATION_MODES = frozenset({
     "sine", "cubic", "quintic", "expo", "back",
     "ease_sine", "ease_cubic", "ease_quintic", "ease_expo", "ease_back",
 })
-# "beauty" is the only mode that records the lit studio viewport instead of a
-# flat proxy. It is opt-in because a conditioning model can copy appearance
-# from a pretty reference, which is exactly what the proxy exists to avoid.
-RENDER_MODES = frozenset({"omni_ref", "card_grid", "graybox", "textured", "grid", "point_field", "wireframe", "wireframe_texture", "beauty"})
+# How the Director draws its viewport. It never changes a recorded playblast.
+VIEW_MODES = ("solid", "textured", "wireframe", "lit")
+# Values saved before the view and the recorded video were separated; the
+# Director converts them when it opens the workflow.
+OLD_RENDER_MODES = frozenset({"omni_ref", "card_grid", "graybox", "grid", "point_field", "wireframe_texture", "beauty"})
+RENDER_MODES = frozenset(VIEW_MODES) | OLD_RENDER_MODES
 CAMERA_TYPES = frozenset({"perspective", "orthographic"})
 LIGHT_TYPES = frozenset({"sun_light", "point_light", "spot_light"})
 OBJECT_TYPES = frozenset({"card", "cube", "sphere", "cylinder", "torus", "human", "null", "ground", "model", "glb", "pyramid"}) | LIGHT_TYPES
@@ -367,7 +369,7 @@ def validate_track_payload(payload: dict[str, Any], limits: TrackLimits | None =
     track["duration_frames"] = _clamp_int(track.get("duration_frames", track["fps"] * 5), 1, limits.max_duration_frames, "duration_frames")
     track["width"] = _clamp_int(track.get("width", 1280), *DIMENSION_RANGE, "width")
     track["height"] = _clamp_int(track.get("height", 720), *DIMENSION_RANGE, "height")
-    track["render_mode"] = whitelist(track.get("render_mode", "omni_ref"), RENDER_MODES, "render_mode")
+    track["render_mode"] = whitelist(track.get("render_mode", "solid"), RENDER_MODES, "render_mode")
     track["keyframes"] = validate_camera_keyframes(track.get("keyframes", []), track["duration_frames"], "keyframes", limits)
     objects = track.get("objects", [])
     if not isinstance(objects, list):

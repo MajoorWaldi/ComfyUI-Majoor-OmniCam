@@ -1,6 +1,6 @@
-import { y as c, bY as B } from "./chunk-D2gGq0HQ.js";
-import { e as R, w as G, a as H, c as M } from "./chunk-C2qzSQPY.js";
-import { A as N } from "./chunk-DlZ8hS2a.js";
+import { y as c, c6 as B } from "./chunk-Sbetvqe0.js";
+import { e as R, w as G, a as H, c as M } from "./chunk-Bj1r3_cp.js";
+import { A as N } from "./chunk-D67nQ03G.js";
 const V = "/majoor/omnicam/agent/v1/plan", z = "/majoor/omnicam/agent/v1/apply-plan";
 async function q(e, t, i, { signal: m } = {}) {
   const f = await e.fetchApi(t, {
@@ -53,10 +53,10 @@ async function W({ node: e, app: t, api: i, requestId: m, signal: f, onProgress:
   });
   T.catch(() => {
   });
-  const b = (r) => {
+  const x = (r) => {
     const o = r.detail?.output?.[K]?.[0];
     o?.request_id === m && g.resolve(o);
-  }, x = (r) => {
+  }, b = (r) => {
     r.detail?.request_id === m && u?.(r.detail);
   }, s = (r) => {
     const o = r.detail || {};
@@ -65,7 +65,7 @@ async function W({ node: e, app: t, api: i, requestId: m, signal: f, onProgress:
   }, n = () => {
     g.reject(new DOMException("Cancelled", "AbortError")), a && M(i, a).catch((r) => console.warn("[OmniCam] Agent cancel failed", r));
   };
-  i.addEventListener("executed", b), i.addEventListener(N, x);
+  i.addEventListener("executed", x), i.addEventListener(N, b);
   for (const r of ["execution_error", "execution_interrupted", "execution_success"]) i.addEventListener(r, s);
   f?.addEventListener("abort", n);
   const E = R(e), y = w.serializeValue;
@@ -85,7 +85,7 @@ async function W({ node: e, app: t, api: i, requestId: m, signal: f, onProgress:
     for (const o of P) s(o);
     return await T;
   } finally {
-    i.removeEventListener("executed", b), i.removeEventListener(N, x);
+    i.removeEventListener("executed", x), i.removeEventListener(N, b);
     for (const r of ["execution_error", "execution_interrupted", "execution_success"]) i.removeEventListener(r, s);
     f?.removeEventListener("abort", n);
   }
@@ -105,14 +105,14 @@ function ee(e) {
   return !e || !e.length ? `<li class="oc-asset-empty">${c("No visible changes")}</li>` : e.map((t) => `<li>${O(t.entity)} · ${O(t.field)}</li>`).join("");
 }
 function ie(e, t = {}) {
-  const i = e.root, m = t.api || e.api || e.app?.api, f = t.app || e.app, u = (l) => i.querySelector(`[data-role="${l}"]`), _ = u("agent-panel"), w = u("agent-hint"), a = u("agent-describe"), g = u("agent-live"), P = u("agent-plan"), T = i.querySelector('[data-agent-act="preview"]'), b = i.querySelector('[data-agent-act="apply"]'), x = i.querySelector('[data-agent-act="cancel"]');
+  const i = e.root, m = t.api || e.api || e.app?.api, f = t.app || e.app, u = (l) => i.querySelector(`[data-role="${l}"]`), _ = u("agent-panel"), w = u("agent-hint"), a = u("agent-describe"), g = u("agent-live"), P = u("agent-plan"), T = i.querySelector('[data-agent-act="preview"]'), x = i.querySelector('[data-agent-act="apply"]'), b = i.querySelector('[data-agent-act="cancel"]');
   let s = "idle", n = null, E = null, y = !1;
   function d(l) {
     w && (w.textContent = l || "");
   }
   function r() {
     const l = s === "planning" || s === "applying";
-    if (T && (T.disabled = l), b && (b.disabled = !n || l || n.truncated || s === "stale"), x && (x.disabled = !n && s !== "planning"), a && (a.disabled = l), P && (P.innerHTML = n ? ee(n.changes) : ""), g && s !== "planning" && (g.hidden = !0, g.textContent = ""), s === "planning") d(c("Planning..."));
+    if (T && (T.disabled = l), x && (x.disabled = !n || l || n.truncated || s === "stale"), b && (b.disabled = !n && s !== "planning"), a && (a.disabled = l), P && (P.innerHTML = n ? ee(n.changes) : ""), g && s !== "planning" && (g.hidden = !0, g.textContent = ""), s === "planning") d(c("Planning..."));
     else if (s === "applying") d(c("Applying..."));
     else if (s === "stale") d(c("The Director changed after this preview. Generate a new preview."));
     else if (s === "preview_ready") {

@@ -124,7 +124,7 @@ export async function queueAndCapturePromptId(app, api, executionIds, options) {
   const original = api.fetchApi;
   let promptId = "";
 
-  api.fetchApi = async (url, opts = {}) => {
+  const capture = async (url, opts = {}) => {
     const response = await original.call(api, url, opts);
     try {
       const path = String(url).split("?")[0];
@@ -150,11 +150,13 @@ export async function queueAndCapturePromptId(app, api, executionIds, options) {
     return response;
   };
 
+  api.fetchApi = capture;
   try {
     const accepted = await queuePartialPrompt(app, executionIds, options);
     return { accepted: Boolean(accepted), promptId };
   } finally {
-    api.fetchApi = original;
+    // Another extension may have wrapped it meanwhile: leave its wrapper alone.
+    if (api.fetchApi === capture) api.fetchApi = original;
   }
 }
 

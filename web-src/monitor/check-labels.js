@@ -1,5 +1,5 @@
 // Translated titles of the fixed preflight checks sent by omnicam/profiles.
-// A title that carries a value (a duration, a size) is shown as received.
+// A title that carries a value keeps it after its translated name.
 
 import { t } from "../i18n.js";
 
@@ -25,7 +25,50 @@ const TITLES = {
   "Single-camera scene": () => t("Single-camera scene"),
 };
 
+const NAMED_VALUES = {
+  "Guide reference index": () => t("Guide reference index"),
+  "Output duration": () => t("Output duration"),
+  "Recommended video": () => t("Recommended video"),
+  "Recorded video": () => t("Recorded video"),
+  "Video duration": () => t("Video duration"),
+  "Video for the model": () => t("Video for the model"),
+  "Video frame rate": () => t("Video frame rate"),
+  "Video size": () => t("Video size"),
+};
+
+const VALUES = {
+  "Contours": () => t("Contours"),
+  "Depth": () => t("Depth"),
+  "Grey layout": () => t("Grey layout"),
+  "Lit render": () => t("Lit render"),
+  "Normals": () => t("Normals"),
+  "not used": () => t("not used"),
+  "your choice": () => t("your choice"),
+};
+
+// The advice of omnicam/profiles/model_video.py.
+const MESSAGES = {
+  "Choose it in the Director's Video menu before recording the playblast.":
+    () => t("Choose it in the Director's Video menu before recording the playblast."),
+  "Grey layout is recommended: choose it in the Director's Video menu, then record the playblast again.":
+    () => t("Grey layout is recommended: choose it in the Director's Video menu, then record the playblast again."),
+  "Grey layout for a reference-video model; Depth or Contours for a control input (depth or canny ControlNet, VACE, Fun Control, LTX Union Control).":
+    () => t("Grey layout for a reference-video model; Depth or Contours for a control input (depth or canny ControlNet, VACE, Fun Control, LTX Union Control)."),
+  "The prompt describes another video. Set the Monitor's Video for the model back to Auto.":
+    () => t("The prompt describes another video. Set the Monitor's Video for the model back to Auto."),
+  "This target receives the camera or the motion tracks. The playblast is only a preview here.":
+    () => t("This target receives the camera or the motion tracks. The playblast is only a preview here."),
+};
+
+const translated = (table, text) => (Object.hasOwn(table, text) ? table[text]() : text);
+
 export function checkTitle(check) {
   const title = String(check.label || check.id || "");
-  return Object.hasOwn(TITLES, title) ? TITLES[title]() : title;
+  const [name, value] = title.split(/: (.*)/s);
+  if (value && Object.hasOwn(NAMED_VALUES, name)) return `${NAMED_VALUES[name]()}: ${translated(VALUES, value)}`;
+  return translated(TITLES, title);
+}
+
+export function checkMessage(check) {
+  return translated(MESSAGES, String(check.message || ""));
 }

@@ -9,16 +9,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- Depth Pass and Normal Pass guides record control videos for depth or normal
-  ControlNets. The depth range is constant over the shot.
+- The Video menu chooses what a playblast records: Grey layout (default), Depth,
+  Contours, Lit render or Normals. The depth range is constant over the shot.
+- Model preview shows exactly the image the playblast will record.
+- Record depth cues adds points and a floor grid to a nearly empty scene.
+- Monitor profiles for HappyWan, Wan 3.0, MAGI-2, Meta Muse Video and LTX 2.5
+  Layout to Render, with the duration, size and fps limits of each model.
+- The Monitor names the video each model wants and warns when the playblast was
+  recorded as another type.
 - Shot Size frames the subject from extreme close-up to extreme wide shot. The
   Agent can use it too (`camera.frame_shot`).
 - Storyboard Sheet, and First & Last Frames for image-to-video models.
 - Built-in asset kit: 91 models at real size (props, buildings, nature,
-  vehicles and 4 rigged characters with 11 clips, 12 animated animals), written locally at start-up
-  without any download.
+  vehicles, 4 rigged characters with 11 clips and 12 animated animals), written
+  locally at start-up without any download.
 - Ten ready-made Sets in the Asset Browser add a furnished room, a street or a
   park as one group, in one undo step.
+- Scene Reconstruct can swap its boxes for models of the built-in kit; no library
+  has to be installed first.
 - The Asset Browser shows real sizes, edits or removes your own assets, imports
   several files at once and clears entries whose model file is gone.
 - An OmniCam skill for ComfyUI's own Agent, in `docs/agent-skill/`.
@@ -31,7 +39,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   (`camera.follow`), also once it rides in a vehicle.
 - Animals: dog, cat, horse, cow, pig, sheep, deer, bear, lion, elephant, chicken
   and bird, at real size. They walk, run, eat, sit or fly, can be followed by the
-  camera, and the larger ones can be ridden.
+  camera, and the larger ones can be ridden. They have their own tab in the
+  Asset Browser.
 - A character can play several clips in a row, each blending into the next.
 - The cars of the built-in kit have open windows and seats, so the driver shows.
 - The Director Agent works inside a subgraph and shows its answer while it is
@@ -39,6 +48,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **Breaking:** the viewport's view and the recorded video are now separate. The
+  view is Solid, Textured, Wireframe or Lit and never reaches the playblast,
+  which always records the playblast camera. Omni Ref, Card + Grid, Point Field,
+  Grid Only, Motion Proxy, Depth Rich and the proxy presets are gone. Old
+  workflows are converted when opened: most now record the grey layout.
 - The empty Subject Card is hidden when a Set or an Agent adds models.
 - **Breaking:** OmniCam no longer loads models itself. The Extractor takes them
   from native loader nodes through three new inputs: `geometry_model`
@@ -72,6 +86,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Node panels no longer stick out below their node. The Director, Extractor and
+  Monitor keep to the height ComfyUI gives them and scroll when it is too small,
+  in the classic view and in Nodes 2.0.
+- OmniCam's interface no longer loads through a route that ComfyUI 0.50
+  deprecates and will remove.
+- Queueing from the Extractor leaves another extension's request hook in place.
+- MiniMax H3 through the Comfy API was blocked as incompatible on current ComfyUI.
+- The viewport was brighter until the first change of mode, because a second
+  light rig stayed on.
+- The Director node's header follows size, FPS and duration edited on the node.
+- Scene Reconstruct failed to save its scene on ComfyUI 0.31. It now works there,
+  with flat instead of smooth shading.
 - `camera.transform` moves a camera that has a single key; it used to be ignored.
 - The Agent no longer stops when a long conversation outgrows the model's cache.
 - A reconstructed scene sent to an already open Director now appears in its

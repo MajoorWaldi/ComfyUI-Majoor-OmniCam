@@ -34,9 +34,9 @@ def test_seedance25_video_token_rejects_out_of_range(index):
 # resolve_seedance25_guide_style
 # ---------------------------------------------------------------------------
 
-def test_resolve_guide_style_camera_only_is_motion_proxy():
+def test_resolve_guide_style_defaults_to_clay():
     intent = ShotIntent(preserve=("camera_motion", "camera_framing", "camera_pacing"))
-    assert resolve_seedance25_guide_style(intent) == "motion_proxy"
+    assert resolve_seedance25_guide_style(intent) == "clay"
 
 
 def test_resolve_guide_style_blocking_intent_is_clay():
@@ -50,23 +50,16 @@ def test_resolve_guide_style_final_appearance_is_beauty_reference():
 
 
 def test_resolve_guide_style_ignore_retracts_a_preserved_role():
-    intent = ShotIntent(preserve=("camera_motion", "blocking"), ignore=("blocking",))
-    assert resolve_seedance25_guide_style(intent) == "motion_proxy"
+    intent = ShotIntent(preserve=("final_appearance", "blocking"), ignore=("blocking",))
+    assert resolve_seedance25_guide_style(intent) == "beauty_reference"
 
 
 # ---------------------------------------------------------------------------
 # build_seedance25_prompt
 # ---------------------------------------------------------------------------
 
-def test_prompt_is_role_first_for_camera_only():
+def test_prompt_describes_a_grey_layout_by_default():
     prompt = build_seedance25_prompt(orbit_track(90.0), reference_index=2)
-    assert "Use Video 2 as the camera-motion reference." in prompt
-    assert "Preserve from Video 2:" in prompt
-    assert "Do not copy from Video 2:" in prompt
-
-
-def test_prompt_swaps_to_clay_wording():
-    prompt = build_seedance25_prompt(orbit_track(90.0), reference_index=2, guide_style="clay")
     assert "Use Video 2 as the clay / white-model spatial reference." in prompt
     assert "spatial layout, subject trajectory and blocking" in prompt
     assert "Do not copy the clay guide's grey proxy materials" in prompt

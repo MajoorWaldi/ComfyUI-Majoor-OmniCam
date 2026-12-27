@@ -15,6 +15,7 @@
 //     its own (S split, Delete removes a shot). Only a small transport set
 //     (undo/redo, copy/paste, duplicate, Space, Escape) is truly global.
 
+import { leaveModelPreview } from "./director/model-preview.js";
 import { add, cameraBasis, mul } from "./director/core.js";
 import { cancelViewportInteraction } from "./viewport-controls/interactions.js";
 import { cancelMotionCreation } from "./motion-tracks/creation.js";
@@ -120,6 +121,12 @@ export function dispatchDirectorKey(ui, event) {
 
   if (ui.modalTransform) {
     handleModalTransformKey(ui, event);
+    return true;
+  }
+
+  // The preview hides every tool, so Escape leaves it whatever has the focus.
+  if (ui.modelPreview && event.key === "Escape") {
+    leaveModelPreview(ui);
     return true;
   }
 

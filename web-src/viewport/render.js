@@ -1,26 +1,16 @@
 // WebGL viewport methods extracted from the public facade.
 
-import { DEFAULT_BG_COLOR, applyQuality, qualityPreset, setStudioEnabled } from "./studio.js";
+import { DEFAULT_BG_COLOR, applyQuality, qualityPreset, setClayLook, setStudioEnabled } from "./studio.js";
 import { createQualityMonitor, recordFrame, resetMonitor } from "./adaptive-quality.js";
 import { ControlPass, isControlPass } from "./control-pass.js";
 
 export function createRenderMethods(dependencies) {
   const { THREE, FBXLoader, GLTFLoader, OBJLoader, PLYLoader, STLLoader, neutral, wire, checkerMaterial, objectMaterial, applyModelMaterial, disposeObject, textureFor, cardMesh, generatePointField, sampleCamera, sampleObjectTransform, hasOutlineMesh, SelectionOutlineRenderer } = dependencies;
   return {
-  render(state, cameraState, mediaById, width, height, modelUrlsById = new Map(), frame = 0, cleanCapture = false, selectedEntity = "camera", selectedObjectId = "subject", subSelection = null, selectedFrame = null, selectedFrames = null, captureStyle = "auto") {
-    // The studio look stays on while editing. During a capture it survives only
-    // for the explicit "beauty" mode; every other proxy mode records flat --
-    // unless Guide Capture Style overrides it: clay wants the studio rig on
-    // (broad key, soft fill, doc 5.2) even under a proxy render_mode, and
-    // motion_proxy / depth_rich want it off (flat readable / neutral lighting,
-    // doc 5.1 / 5.3) even under "beauty". All three only apply while actually
-    // recording.
-    const controlPass = cleanCapture && isControlPass(captureStyle);
-    const wantStudio = cleanCapture && captureStyle === "clay"
-      ? true
-      : cleanCapture && (controlPass || captureStyle === "motion_proxy" || captureStyle === "depth_rich")
-        ? false
-        : !cleanCapture || (state.render_mode || "") === "beauty";
+  render(state, cameraState, mediaById, width, height, modelUrlsById = new Map(), frame = 0, cleanCapture = false, selectedEntity = "camera", selectedObjectId = "subject", subSelection = null, selectedFrame = null, selectedFrames = null, captureStyle = "") {
+    // Control passes and the Textured view are flat; everything else is lit.
+    const controlPass = isControlPass(captureStyle);
+    const wantStudio = captureStyle ? !controlPass : state.render_mode !== "textured";
     if (wantStudio !== this.studioEnabled) {
       this.studioEnabled = wantStudio;
       setStudioEnabled(THREE, this.scene, this.renderer, this.studio, wantStudio);
@@ -101,6 +91,8 @@ export function createRenderMethods(dependencies) {
         : new THREE.Color(chosen ? state.viewport_bg_color : (this.studioEnabled && orthographic ? 0x16171d : DEFAULT_BG_COLOR));
     }
 
+    setClayLook(THREE, this.scene, this.studio, this.studioEnabled, captureStyle === "clay");
+
     const sceneKey = JSON.stringify([
       state.render_mode,
       state.card_fit,
@@ -109,6 +101,7 @@ export function createRenderMethods(dependencies) {
       Boolean(state.show_wireframe),
       Boolean(state.show_vertices),
       Boolean(state.backface_culling),
+      Boolean(state.guide_depth_cues),
       state.reconstruction_appearance || "neutral",
       Boolean(cleanCapture),
       captureStyle,
@@ -151,20 +144,13 @@ export function createRenderMethods(dependencies) {
       node.rotation.set(...(transform.rotation || [0, 0, 0]).map(THREE.MathUtils.degToRad));
       if (object.type !== "card" && object.type !== "null") node.scale.fromArray(transform.size || [1, 1, 1]);
       // A "null" node is just an AxesHelper, so the Show > Helper axes toggle
-      // owns its visibility outside of a clean capture.
-      if (object.type === "null") node.visible = cleanCapture ? true : state.show_helper_axes !== false;
+      // owns its visibility, and a capture never shows it.
+      if (object.type === "null") node.visible = !cleanCapture && state.show_helper_axes !== false;
     }
     this.path.visible = !cleanCapture;
-    // The editor grid follows an explicit toggle. It used to be derived from the
-    // render mode, so the "Floor Grid" checkbox appeared to do nothing while
-    // editing -- it only ever affected the capture. point_field is the one mode
-    // that is meant to read without a grid.
-    const editorGrid = state.show_grid !== false && state.render_mode !== "point_field";
-    // depth_rich's floor markers / horizon relationship (doc 5.3) are part of
-    // the recipe itself, not the optional "keep the grid in the playblast"
-    // toggle -- force it on for that capture regardless of playblast_grid.
-    const captureGrid = captureStyle === "depth_rich" || Boolean(state.playblast_grid);
-    this.gridGroup.visible = cleanCapture ? captureGrid && !controlPass : editorGrid;
+    this.gridGroup.visible = cleanCapture
+      ? Boolean(captureStyle && state.guide_depth_cues) && !controlPass
+      : state.show_grid !== false;
 
     // Looking through the active camera, its own path and frustum are just
     // clutter drawn over the shot -- the look-at target still shows so it can
@@ -283,7 +269,7 @@ export function createRenderMethods(dependencies) {
     if (controlPass) {
       this.controlPass ||= new ControlPass(THREE);
       if (this.measuringDepth) this.controlPass.measure(this.renderer, this.scene, camera, aspect);
-      this.controlPass.render(this.renderer, this.scene, camera, captureStyle);
+      this.controlPass.render(this.renderer, this.scene, camera, captureStyle, width, height);
     } else if (!outlined) {
       this.renderer.render(this.scene, camera);
     }

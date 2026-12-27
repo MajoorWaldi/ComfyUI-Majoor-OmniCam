@@ -11,6 +11,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 
 import {
+  queueAndCapturePromptId,
   queueExtractor,
   resolveExecutionId,
   waitForPromptSubmissionIdle,
@@ -118,6 +119,21 @@ test("api.fetchApi is restored after the queue call", async () => {
   const before = ui.api.fetchApi;
   await queueExtractor(ui, "camera_track");
   assert.equal(ui.api.fetchApi, before);
+});
+
+test("a hook another extension adds during the queue call is kept", async () => {
+  const api = { fetchApi: async () => ({ ok: true, clone: () => ({ json: async () => ({}) }) }) };
+  let theirs;
+  const app = {
+    queuePrompt: async () => {
+      const inner = api.fetchApi;
+      theirs = (...args) => inner(...args);
+      api.fetchApi = theirs;
+      return true;
+    },
+  };
+  await queueAndCapturePromptId(app, api, ["7"], {});
+  assert.equal(api.fetchApi, theirs);
 });
 
 test("a /prompt POST for a different target does not leak its prompt id", async () => {

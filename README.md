@@ -142,7 +142,7 @@ neutral proxy playblast. This is where a MotionScene is authored:
 - **Graph Editor & Animation Curves**: 12 easing interpolation modes (`ease`, `smooth`, `bezier`, `linear`, `ease_in`, `ease_out`, `hold`, `sine`, `cubic`, `quintic`, `expo`, `back`) and 6 Bézier tangent modes (`auto`, `clamped`, `vector`, `free`, `aligned`, `flat`) with dynamic aspect-ratio canvas scaling.
 - **Dynamic Layout Splitters**: Drag-resizable Outliner list, Camera Previews column, Right Inspector / Side Panel, and Graph Editor — all persistent in saved workflows and fully keyboard-operable (`role="separator"`).
 - **Interactive Camera Authoring**: Freehand **Draw Camera Path** in Top View with automatic keyframe timing, Follow Path orientation, Look At targets, and editable 3D spatial Bézier control handles. A real Three.js `TransformControls` gizmo drives every transform — objects, cameras, camera targets, single/multi-selected path keys and the whole path — with multi-select, double-click insert / `Delete` remove, Position/Target editing per key, per-key Timing Weight with Redistribute Timing, editable path Presets (Dolly, Truck, Orbit, Spiral, …), and read-only path diagnostics.
-- **Guides for Video Models**: record the shot as a motion proxy, clay render, or a **depth / normal pass** for control-video models; frame subjects by **Shot Size**; export a **Storyboard Sheet** or the **First & Last Frames**.
+- **Guides for Video Models**: record the shot as a **grey layout** (default), **depth**, **contours** or a lit render, whatever the viewport shows, and check it first with **Model preview**; frame subjects by **Shot Size**; export a **Storyboard Sheet** or the **First & Last Frames**.
 - **Inspector & Quick Controls**: Axis scrubbing, vector reset buttons (`⟲`), lens presets (`14mm`–`135mm`, including `18mm`), and Camera Health analysis.
 - **Unified Asset Library & Characters**: a **SCENE / ASSETS** left panel with a filtered thumbnail grid over one semantic catalog (characters, animals, props, environments, vehicles). Double-click to instantiate. Rigged characters map any Mixamo / generic-GLTF rig to `OMNICAM_HUMANOID_V1`, with an FK **Pose editor** (canonical-joint overlay + X/Y/Z rotation + source-independent presets) and **Motion clips** (timeline-driven, speed / loop / range, *Bake current frame to pose*). Objects carry semantic **tags** and visible viewport **Labels** (`Off / Selected / All`). A built-in kit of 79 models at real size (props, buildings, nature, vehicles, 4 animated characters) works offline from the first start, and ten ready-made **Sets** (living room, office, street, park, …) add a whole place in one click. `python scripts/bootstrap_asset_library.py --preset starter --download` adds a ~30–45 GLB CC0 starter set (Kenney only). See [Asset Library](docs/ASSET_LIBRARY.md) and [Characters](docs/CHARACTERS.md).
 
@@ -194,8 +194,16 @@ one exception, by design -- see below.
 | `ltx25_motion_track` | `screen_tracks` | `tracks_json` | `LTXVDrawTracks.tracks` |
 | `h3_native` | `reference_video` | `reference_frames` + `final_prompt` | `MiniMaxH3ReferenceToVideo.ref_videos` |
 | `h3_scene_coverage` | `prompt_options` | `final_prompt` + `h3edit_options` | `TextEncodeH3Edit.compiled_prompt` / `.options` |
-| `h3_api` | `reference_video` | `reference_video` + `final_prompt` | `MinimaxHailuo03ReferenceNode.reference_video` |
+| `h3_api` | `reference_video` | `reference_video` + `final_prompt` | `MinimaxHailuo03ReferenceNode.reference_videos.video_N` |
 | `seedance25_reference` | `reference_video` | `reference_video` + `final_prompt` | `ByteDance2ReferenceNodeV2.reference_videos.video_N` |
+| `happywan_reference` | `reference_video` | `reference_video` + `final_prompt` | `HappyWanReferenceToVideoApi.reference_videos.videoN` |
+| `wan3_reference` | `reference_video` | `reference_video` + `final_prompt` | `Wan3ReferenceToVideoApi.reference_videos.videoN` |
+| `magi2_reference` | `reference_video` | `reference_video` + `final_prompt` | `Magi2ReferenceToVideoApi.reference_videos.video_N` |
+| `muse_video` | `reference_video` | `reference_video` + `final_prompt` | `MetaMuseVideoEditApi.reference_videos.video_N` |
+| `ltx25_layout_to_render` | `reference_video` | `reference_video` + `final_prompt` | `LTXAddVideoICLoRAGuide.image`, through `Get Video Components` |
+
+The Monitor also names the playblast each profile wants and warns when the
+recorded one is another type, or breaks the model's duration, size or fps limits.
 
 `external_reference_video` is the Monitor default and the odd one out: it names
 no upstream node, imposes no frame grid or fps conversion, and never blocks on

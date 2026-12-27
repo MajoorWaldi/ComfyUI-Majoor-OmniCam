@@ -10,6 +10,7 @@ from __future__ import annotations
 import os
 import threading
 import uuid
+from collections.abc import Callable
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
@@ -27,8 +28,9 @@ from .animals import (
 )
 from .characters import BODIES, BONE_MAP, CLIPS, body_mesh, character_glb
 from .environments import ENVIRONMENTS
-from .mesh import static_glb
+from .mesh import Mesh, static_glb
 from .props import PROPS
+from .rig import Clip
 from .vehicles import VEHICLES
 
 #: Bump when a model changes, so installed kits are rebuilt.
@@ -37,7 +39,10 @@ BUILTIN_FOLDER = "builtin"
 
 _MODELS = {"environment": ENVIRONMENTS, "prop": PROPS, "vehicle": VEHICLES}
 #: Per family of animals: species, then how to build their mesh, clips and file.
-_ANIMALS = ((ANIMALS, quadruped_mesh, quadruped_clips, quadruped_glb), (BIRDS, bird_mesh, bird_clips, bird_glb))
+_ANIMALS: tuple[tuple[dict[str, Any], Callable[[Any], Mesh], Callable[[Any], list[Clip]], Callable[[Any], bytes]], ...] = (
+    (ANIMALS, quadruped_mesh, quadruped_clips, quadruped_glb),
+    (BIRDS, bird_mesh, bird_clips, bird_glb),
+)
 _LICENSE = {"spdx": "MIT", "source": "OmniCam built-in kit"}
 _install_lock = threading.Lock()
 

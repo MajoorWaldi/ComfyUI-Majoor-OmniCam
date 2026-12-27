@@ -27,7 +27,6 @@ export const SETTING_RENDER_MODE = "MajoorOmniCam.Defaults.RenderMode";
 export const SETTING_ENCODER = "MajoorOmniCam.Defaults.Encoder";
 export const SETTING_PLAYBLAST_RESOLUTION = "MajoorOmniCam.Defaults.PlayblastResolution";
 export const SETTING_PLAYBLAST_QUALITY = "MajoorOmniCam.Playblast.Quality";
-export const SETTING_PLAYBLAST_GRID = "MajoorOmniCam.Defaults.PlayblastGrid";
 export const SETTING_PLAYBLAST_LABELS = "MajoorOmniCam.Defaults.PlayblastLabels";
 export const SETTING_GUIDE_CAPTURE_STYLE = "MajoorOmniCam.Defaults.GuideCaptureStyle";
 
@@ -156,9 +155,13 @@ export function buildOmniCamSettings({
       "Output width applied to newly created Director nodes.", { min: 64, max: 4096, step: 16 }, 1280),
     slider(SETTING_HEIGHT, "Defaults", "Default height",
       "Output height applied to newly created Director nodes.", { min: 64, max: 4096, step: 16 }, 720),
-    choice(SETTING_RENDER_MODE, "Defaults", "Default proxy render mode",
-      "Render mode applied to newly created Director nodes.",
-      ["omni_ref", "graybox", "grid", "point_field", "wireframe", "card_grid", "beauty"], "omni_ref"),
+    choice(SETTING_RENDER_MODE, "Defaults", "Default view",
+      "How the viewport is drawn in newly created Director nodes. It never changes the recorded video.", [
+        { text: "Solid", value: "solid" },
+        { text: "Textured", value: "textured" },
+        { text: "Wireframe", value: "wireframe" },
+        { text: "Lit", value: "lit" },
+      ], "solid"),
     choice(SETTING_ENCODER, "Defaults", "Default playblast encoder",
       "WebCodecs is deterministic; realtime is the MediaRecorder fallback.", [
         { text: "WebCodecs (deterministic)", value: "auto" },
@@ -177,23 +180,19 @@ export function buildOmniCamSettings({
         { text: "Balanced", value: "balanced" },
         { text: "High", value: "high" },
       ], "balanced"),
-    toggle(SETTING_PLAYBLAST_GRID, "Defaults", "Keep the grid in the playblast",
-      "Records the floor grid into the playblast instead of hiding it for the capture.", false),
     toggle(SETTING_PLAYBLAST_LABELS, "Defaults", "Burn labels / annotations into the playblast",
       "Paints the viewport Labels overlay onto the recorded frames (they are hidden by default for a clean capture).", false),
-    choice(SETTING_GUIDE_CAPTURE_STYLE, "Defaults", "Default guide capture style",
-      "Material/lighting recipe applied only while recording a playblast -- independent of Viewport Shading. "
-      + "'Auto' records the current shading as-is.", [
-        { text: "Auto", value: "auto" },
-        { text: "Motion Proxy", value: "motion_proxy" },
-        { text: "Clay / White Model", value: "clay" },
-        { text: "Depth Rich", value: "depth_rich" },
-        { text: "Depth Pass (control video)", value: "depth_map" },
-        { text: "Normal Pass (control video)", value: "normal_map" },
-      ], "auto"),
+    choice(SETTING_GUIDE_CAPTURE_STYLE, "Defaults", "Default video for the model",
+      "What a playblast records in newly created Director nodes, whatever the view shows.", [
+        { text: "Grey layout", value: "clay" },
+        { text: "Depth", value: "depth_map" },
+        { text: "Contours", value: "edges" },
+        { text: "Lit render", value: "beauty_reference" },
+        { text: "Normals", value: "normal_map" },
+      ], "clay"),
 
     choice(SETTING_POINT_DENSITY, "Proxy", "Default point density",
-      "Point count of the omni-reference point field.",
+      "Point count of the depth cues.",
       ["none", "sparse", "balanced", "dense", "ultra"], "balanced"),
     choice(SETTING_POINT_SPREAD, "Proxy", "Default point spread",
       "How the reference points are distributed around the scene.", [

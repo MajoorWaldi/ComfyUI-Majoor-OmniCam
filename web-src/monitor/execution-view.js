@@ -1,4 +1,4 @@
-import { checkTitle } from "./check-labels.js";
+import { checkMessage, checkTitle } from "./check-labels.js";
 import { stateLabel } from "../shared/state-labels.js";
 import { t } from "../i18n.js";
 import { diagnosticState, escapeHtml } from "./html.js";
@@ -34,13 +34,13 @@ function suggestionsMarkup(check) {
 
 function checkMarkup(check) {
   const state = diagnosticState(check.state);
-  const message = check.message ? `<br><small>${escapeHtml(check.message)}</small>` : "";
+  const message = check.message ? `<br><small>${escapeHtml(checkMessage(check))}</small>` : "";
   const recoverable = check.recoverable ? ` <span class="oc-recoverable">${escapeHtml(t("recoverable"))}</span>` : "";
   return `<div class="oc-row"${check.code ? ` data-code="${escapeHtml(check.code)}"` : ""}><span><strong>${escapeHtml(checkTitle(check))}</strong>${recoverable}${message}${suggestionsMarkup(check)}</span><span class="oc-state" data-state="${state}">${escapeHtml(stateLabel(check.state || "UNKNOWN"))}</span></div>`;
 }
 
 function mappingQualityMarkup(check) {
-  const message = check.message ? `<br><small>${escapeHtml(check.message)}</small>` : "";
+  const message = check.message ? `<br><small>${escapeHtml(checkMessage(check))}</small>` : "";
   return `<div class="oc-row"><span><strong>${escapeHtml(checkTitle(check))}</strong>${message}${suggestionsMarkup(check)}</span><span class="oc-mapping-quality" data-quality="${escapeHtml(check.mapping_quality)}">${escapeHtml(check.mapping_quality)}</span></div>`;
 }
 

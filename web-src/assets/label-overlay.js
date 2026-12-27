@@ -4,6 +4,7 @@
 // renderer, no node churn. Labels are editor-only: `update()` hides the whole
 // layer during a recording / clean capture.
 
+import { showsModelVideo } from "../director/display-modes.js";
 import { sampleObjectWorldTransform } from "../director/core.js";
 import {
   labelAnchorWorld,
@@ -39,7 +40,7 @@ export function createLabelOverlay(ui, options = {}) {
 
   function update() {
     const project = ui.webgl?.projectWorldToScreen;
-    const suppressed = settings.mode === "off" || ui.recording || ui.capturingClean || !project;
+    const suppressed = settings.mode === "off" || showsModelVideo(ui) || ui.capturingClean || !project;
     if (suppressed) {
       layer.hidden = true;
       return;

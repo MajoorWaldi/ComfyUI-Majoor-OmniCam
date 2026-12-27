@@ -129,7 +129,7 @@ def test_compiles_with_a_valid_guide():
     assert result.profile_id == "seedance25_reference"
     assert result.semantic == "reference_video"
     assert result.reference_video is request.playblast_video
-    assert "Use Video 1 as the camera-motion reference." in result.final_prompt
+    assert "Use Video 1 as the clay / white-model spatial reference." in result.final_prompt
     assert result.final_prompt.startswith("A stone tower at blue hour.")
 
 
@@ -331,58 +331,24 @@ def test_capability_detection_reaches_the_nested_dynamiccombo_sockets():
 # P1: guide_style resolution from what the Director actually captured
 # ---------------------------------------------------------------------------
 
-def test_prompt_resolves_motion_proxy_when_nothing_was_captured():
-    request = _request()
-    result = SEEDANCE25_REFERENCE_PROFILE.compile(request)
-    assert "Use Video 1 as the camera-motion reference." in result.final_prompt
-
-
-def test_prompt_resolves_clay_from_a_captured_clay_playblast():
-    request = _request(captured_guide_style="clay")
-    result = SEEDANCE25_REFERENCE_PROFILE.compile(request)
-    assert "Use Video 1 as the clay / white-model spatial reference." in result.final_prompt
-
-
-def test_prompt_resolves_motion_proxy_from_a_captured_motion_proxy_playblast():
-    request = _request(captured_guide_style="motion_proxy")
-    result = SEEDANCE25_REFERENCE_PROFILE.compile(request)
-    assert "Use Video 1 as the camera-motion reference." in result.final_prompt
+def test_prompt_describes_a_grey_layout_unless_a_lit_render_was_captured():
+    layout = "Use Video 1 as the clay / white-model spatial reference."
+    for captured in (None, "auto", "motion_proxy", "clay"):
+        assert layout in SEEDANCE25_REFERENCE_PROFILE.compile(_request(captured_guide_style=captured)).final_prompt
+    lit = SEEDANCE25_REFERENCE_PROFILE.compile(_request(captured_guide_style="beauty_reference"))
+    assert layout not in lit.final_prompt
 
 
 def test_explicit_guide_style_bypasses_the_captured_resolver():
-    # Captured clay, but the Monitor widget forces motion_proxy -- the forced
-    # value wins, the resolver from _resolve_shot_intent never runs.
-    request = _request(captured_guide_style="clay", guide_style="motion_proxy")
+    request = _request(captured_guide_style="beauty_reference", guide_style="clay")
     result = SEEDANCE25_REFERENCE_PROFILE.compile(request)
-    assert "Use Video 1 as the camera-motion reference." in result.final_prompt
+    assert "Use Video 1 as the clay / white-model spatial reference." in result.final_prompt
 
 
 def test_explicit_guide_style_auto_still_resolves_from_captured():
     request = _request(captured_guide_style="clay", guide_style="auto")
     result = SEEDANCE25_REFERENCE_PROFILE.compile(request)
     assert "Use Video 1 as the clay / white-model spatial reference." in result.final_prompt
-
-
-# ---------------------------------------------------------------------------
-# P1: guide_style_mismatch preflight check
-# ---------------------------------------------------------------------------
-
-def test_no_mismatch_check_when_nothing_was_captured():
-    checks = SEEDANCE25_REFERENCE_PROFILE.preflight(_request())
-    assert not [c for c in checks if c.id == "guide_style_mismatch"]
-
-
-def test_mismatch_check_warns_when_forced_style_disagrees_with_captured():
-    request = _request(captured_guide_style="clay", guide_style="motion_proxy")
-    check = _check(SEEDANCE25_REFERENCE_PROFILE.preflight(request), "guide_style_mismatch")
-    assert check.state == "WARNING"
-    assert "clay" in check.message and "motion_proxy" in check.message
-
-
-def test_no_mismatch_check_when_captured_matches_resolved():
-    request = _request(captured_guide_style="clay")
-    checks = SEEDANCE25_REFERENCE_PROFILE.preflight(request)
-    assert not [c for c in checks if c.id == "guide_style_mismatch"]
 
 
 # ---------------------------------------------------------------------------
@@ -422,7 +388,7 @@ def test_a_declared_reference_gets_a_compilation_diff_check():
 # ---------------------------------------------------------------------------
 
 def test_a_declared_reference_sharing_the_guides_role_warns():
-    # Default guide_style resolves to motion_proxy, which claims camera_motion.
+    # Default guide_style resolves to clay, which claims camera_motion.
     plan = '[{"id": "action_video", "media_type": "video", "slot_hint": 2, "roles": ["camera_motion"]}]'
     request = _request(reference_plan_json=plan)
     check = _check(SEEDANCE25_REFERENCE_PROFILE.preflight(request), "role_conflict")

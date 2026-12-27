@@ -198,15 +198,17 @@ def _keyed(p: float, keys: list[tuple[float, Pose]]) -> Pose:
         if t <= end:
             u = max(0.0, (t - start) / (end - start))
             u = u * u * (3 - 2 * u)
-            rest = (0.0, 0.0, 0.0)
-            return {joint: tuple(a + (b - a) * u for a, b in zip(left.get(joint, rest), right.get(joint, rest), strict=True))
-                    for joint in left | right}
+            pose: Pose = {}
+            for joint in left | right:
+                (ax, ay, az), (bx, by, bz) = left.get(joint, (0, 0, 0)), right.get(joint, (0, 0, 0))
+                pose[joint] = (ax + (bx - ax) * u, ay + (by - ay) * u, az + (bz - az) * u)
+            return pose
     return keys[-1][1]
 
 
 def _ride(p: float) -> Pose:
     bounce = 4 * math.sin(p)
-    pose = {"Spine": (6 + bounce, 0, 0), "Head": (-6 - bounce, 0, 0), "LeftArm": (-34 - bounce, 0, 6), "RightArm": (-34 - bounce, 0, -6),
+    pose: Pose = {"Spine": (6 + bounce, 0, 0), "Head": (-6 - bounce, 0, 0), "LeftArm": (-34 - bounce, 0, 6), "RightArm": (-34 - bounce, 0, -6),
             "LeftForeArm": (-46, 0, 0), "RightForeArm": (-46, 0, 0)}
     for side, k in (("Left", 1), ("Right", -1)):
         pose |= {f"{side}UpLeg": (-42, 0, 40 * k), f"{side}Leg": (52, 0, -26 * k), f"{side}Foot": (-10, 0, 0)}
@@ -214,25 +216,25 @@ def _ride(p: float) -> Pose:
 
 
 def _throw(p: float) -> Pose:
-    windup = {"Spine2": (-8, -34, 0), "Head": (0, 28, 0), "RightArm": (-150, 0, 28), "RightForeArm": (-95, 0, 0), "LeftArm": (-70, 0, 12),
+    windup: Pose = {"Spine2": (-8, -34, 0), "Head": (0, 28, 0), "RightArm": (-150, 0, 28), "RightForeArm": (-95, 0, 0), "LeftArm": (-70, 0, 12),
               "LeftForeArm": (-20, 0, 0), "LeftUpLeg": (-34, 0, 0), "LeftLeg": (30, 0, 0), "RightUpLeg": (6, 0, 0), "RightLeg": (8, 0, 0)}
-    release = {"Spine2": (10, 22, 0), "Head": (-6, -18, 0), "RightArm": (-122, 0, 16), "RightForeArm": (-12, 0, 0), "LeftArm": (10, 0, 14),
+    release: Pose = {"Spine2": (10, 22, 0), "Head": (-6, -18, 0), "RightArm": (-122, 0, 16), "RightForeArm": (-12, 0, 0), "LeftArm": (10, 0, 14),
                "LeftForeArm": (-40, 0, 0), "LeftUpLeg": (-24, 0, 0), "LeftLeg": (20, 0, 0), "RightUpLeg": (20, 0, 0), "RightLeg": (12, 0, 0)}
     follow = release | {"Spine2": (24, 30, 0), "RightArm": (-42, 0, -4), "RightForeArm": (-24, 0, 0)}
     return _keyed(p, [(0, _idle(0)), (0.3, windup), (0.5, release), (0.68, follow), (1, _idle(0))])
 
 
 def _hit(p: float) -> Pose:
-    struck = {"Spine": (-14, 0, 0), "Spine2": (-14, 16, 0), "Neck": (-10, 0, 0), "Head": (-14, 0, 0), "LeftArm": (-44, 0, 34), "RightArm": (-38, 0, -34),
+    struck: Pose = {"Spine": (-14, 0, 0), "Spine2": (-14, 16, 0), "Neck": (-10, 0, 0), "Head": (-14, 0, 0), "LeftArm": (-44, 0, 34), "RightArm": (-38, 0, -34),
               "LeftForeArm": (-50, 0, 0), "RightForeArm": (-56, 0, 0), "LeftUpLeg": (-18, 0, 0), "LeftLeg": (26, 0, 0), "RightUpLeg": (16, 0, 0), "RightLeg": (10, 0, 0)}
-    hurt = {"Spine2": (24, 0, 0), "Head": (14, 0, 0), "LeftArm": (-30, 0, -6), "RightArm": (-34, 0, 6), "LeftForeArm": (-104, 0, 0),
+    hurt: Pose = {"Spine2": (24, 0, 0), "Head": (14, 0, 0), "LeftArm": (-30, 0, -6), "RightArm": (-34, 0, 6), "LeftForeArm": (-104, 0, 0),
             "RightForeArm": (-108, 0, 0), "LeftUpLeg": (-16, 0, 0), "LeftLeg": (22, 0, 0), "RightUpLeg": (-8, 0, 0), "RightLeg": (18, 0, 0)}
     return _keyed(p, [(0, _idle(0)), (0.16, struck), (0.45, hurt), (0.75, hurt), (1, _idle(0))])
 
 
 def _drive(p: float) -> Pose:
     steer = 5 * math.sin(p)
-    pose = {"Spine": (-8, 0, 0), "Head": (6, 3 * math.sin(p), 0), "LeftArm": (-52 - steer, 0, 3), "RightArm": (-52 + steer, 0, -3),
+    pose: Pose = {"Spine": (-8, 0, 0), "Head": (6, 3 * math.sin(p), 0), "LeftArm": (-52 - steer, 0, 3), "RightArm": (-52 + steer, 0, -3),
             "LeftForeArm": (-34, 0, 0), "RightForeArm": (-34, 0, 0)}
     for side, k in (("Left", 1), ("Right", -1)):
         pose |= {f"{side}UpLeg": (-94, 4 * k, 0), f"{side}Leg": (46, 0, 0)}

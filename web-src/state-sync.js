@@ -1,6 +1,7 @@
 // Editor-state serialization and ComfyUI widget synchronization.
 // The node widgets stay authoritative on queue; the UI keeps them in sync here.
 
+import { viewName } from "./director/display-modes.js";
 import { clamp, cloneCamera, sanitizeState, sampleCamera } from "./director/core.js";
 import { SEQUENCE_TARGET, cutAtFrame, sequenceActive } from "./director/sequence.js";
 import { announceDirectorWrite } from "./shared/director-signal.js";
@@ -127,13 +128,13 @@ export function syncFromWidgets(ui, persist = true) {
       return [frame, { ...key, frame }];
     })).values()].sort((a, b) => a.frame - b.frame);
   if (!ui.timelineKeyframes().some((key) => key.frame === ui.selectedKeyFrame)) ui.selectedKeyFrame = ui.timelineKeyframes()[0]?.frame ?? null;
-  ui.state.render_mode = ui.modeWidget?.value || ui.state.render_mode;
+  ui.state.render_mode = viewName(ui.modeWidget?.value || ui.state.render_mode);
   const q = (sel) => ui.root.querySelector(sel);
-  for (const el of ui.root.querySelectorAll('[data-role="mode"]')) el.value = ui.state.render_mode;
+  for (const el of ui.root.querySelectorAll('[data-role="shading-mode-select"]')) el.value = ui.state.render_mode;
   for (const el of ui.root.querySelectorAll('[data-role="guides"]')) el.checked = ui.state.guides !== false;
-  for (const el of ui.root.querySelectorAll('[data-role="playblast-grid"]')) el.checked = Boolean(ui.state.playblast_grid);
+  for (const el of ui.root.querySelectorAll('[data-role="guide-depth-cues"]')) el.checked = Boolean(ui.state.guide_depth_cues);
   for (const el of ui.root.querySelectorAll('[data-role="playblast-labels"]')) el.checked = Boolean(ui.state.playblast_labels);
-  for (const el of ui.root.querySelectorAll('[data-role="guide-capture-style"]')) el.value = ui.state.guide_capture_style || "auto";
+  for (const el of ui.root.querySelectorAll('[data-role="guide-capture-style"]')) el.value = ui.state.guide_capture_style;
   for (const el of ui.root.querySelectorAll('[data-role="reconstruction-appearance"]')) el.value = ui.state.reconstruction_appearance || "neutral";
   for (const el of ui.root.querySelectorAll('[data-role="playblast-resolution"]')) el.value = ui.state.playblast_resolution || "output";
   for (const el of ui.root.querySelectorAll('[data-role="show-wireframe"]')) el.checked = Boolean(ui.state.show_wireframe);
@@ -197,7 +198,6 @@ export function syncFromWidgets(ui, persist = true) {
   }
   for (const el of ui.root.querySelectorAll('[data-role="show-radar"]')) el.checked = Boolean(ui.state.show_radar);
   for (const el of ui.root.querySelectorAll('[data-role="encoder"]')) el.value = ui.state.encoder || "auto";
-  for (const el of ui.root.querySelectorAll('[data-role="proxy-preset"]')) el.value = ui.state.proxy_preset || "clean_proxy";
   for (const el of ui.root.querySelectorAll('[data-role="snap-frames"]')) el.value = String(ui.state.snap_frames || 1);
   for (const btn of ui.root.querySelectorAll('[data-act="auto-key"]')) {
     btn.classList.toggle("active", Boolean(ui.state.auto_key));

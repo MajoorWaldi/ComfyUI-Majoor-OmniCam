@@ -108,6 +108,37 @@ test("Monitor receives real execution and renders it inline, and resizes on a sm
   await expect(page.locator('[data-role="profile-preflight"]')).toContainText("BLOCKED", {timeout: 30_000});
 });
 
+test("Panels stay inside a node shrunk to its smallest size", async ({ page }) => {
+  await openComfyReady(page);
+  // The Director comes first: its stylesheet once let the other panels spill out.
+  for (const type of ["MajoorOmniCamDirector", "MajoorOmniCamExtractor", "MajoorOmniCamMonitor"]) {
+    await page.evaluate(async (nodeType) => {
+      const { app } = await import("/scripts/app.js");
+      app.graph.clear();
+      const node = window.LiteGraph.createNode(nodeType);
+      app.graph.add(node);
+      window.omnicamCiShrunk = node;
+      window.omnicamCiPanel = () => node.widgets.find((widget) => widget.name.startsWith("majoor_omnicam_"));
+    }, type);
+    await page.waitForFunction(() => window.omnicamCiPanel()?.element?.offsetHeight > 0);
+    await page.evaluate(async () => {
+      const { app } = await import("/scripts/app.js");
+      window.omnicamCiShrunk.setSize([window.omnicamCiShrunk.size[0], 200]);
+      app.graph.setDirtyCanvas(true, true);
+    });
+    await expect.poll(() => page.evaluate(() => {
+      const node = window.omnicamCiShrunk;
+      const { element, y, margin } = window.omnicamCiPanel();
+      const frame = element.closest("[data-node-id]"); // Nodes 2.0 only
+      return frame
+        ? Math.round(element.getBoundingClientRect().bottom - frame.getBoundingClientRect().bottom)
+        : Math.round(y + (margin || 0) + element.offsetHeight - node.size[1]);
+    }), { message: `${type} overflows its node` }).toBeLessThanOrEqual(0);
+    if (type !== "MajoorOmniCamDirector")
+      expect(await page.evaluate(() => getComputedStyle(window.omnicamCiPanel().element).overflowY)).toBe("auto");
+  }
+});
+
 async function openWorkbenchShell(page, globalNodeVar, runtimeMarker) {
   await page.waitForFunction(
     (args) => Boolean(window[args.globalNodeVar]?.[args.runtimeMarker]?.shell?.openButton),
@@ -225,6 +256,7 @@ test("Director survives widget edit, workflow reload, recreation and queueing", 
     fps.callback?.(30);
     return node.serialize();
   });
+  await expect(page.locator(".oc-director-node .oc-node-shell-meta")).toContainText("30 fps");
 
   await page.evaluate(async (workflow) => {
     const { app } = await import("/scripts/app.js");

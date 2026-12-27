@@ -1,11 +1,11 @@
-import { y as r, B as G } from "./chunk-D2gGq0HQ.js";
-import { S as F, b as V, p as z, u as B, d as K } from "./chunk-Cy1zQ4Hi.js";
+import { y as r, B as F } from "./chunk-Sbetvqe0.js";
+import { S as z, b as B, p as K, u as Y, d as J } from "./chunk-B8CDpPxJ.js";
 import "../../scripts/app.js";
 import { api as h } from "../../scripts/api.js";
-import { s as Y, M as J, E as Q } from "./chunk-B6G2_3dB.js";
-import { e as a, a as A, d as X, b as Z, r as ee } from "./chunk-BerWQIdj.js";
-import { w as te, n as $, o as oe } from "./chunk-CE5ShuNm.js";
-const T = {
+import { s as Q, M as X, E as Z } from "./chunk-CgFg9N9s.js";
+import { e as a, a as D, d as ee, b as te, r as oe } from "./chunk-aMRv4Xsh.js";
+import { w as re, n as T, o as ie } from "./chunk-eDH1quSt.js";
+const ae = {
   "Appearance reference (intentional)": () => r("Appearance reference (intentional)"),
   "Camera motion control": () => r("Camera motion control"),
   "Connected playblast media": () => r("Connected playblast media"),
@@ -25,15 +25,41 @@ const T = {
   "Reference-video budget": () => r("Reference-video budget"),
   "Selected playblast camera": () => r("Selected playblast camera"),
   "Single-camera scene": () => r("Single-camera scene")
-};
-function D(t) {
-  const e = String(t.label || t.id || "");
-  return Object.hasOwn(T, e) ? T[e]() : e;
+}, E = {
+  "Guide reference index": () => r("Guide reference index"),
+  "Output duration": () => r("Output duration"),
+  "Recommended video": () => r("Recommended video"),
+  "Recorded video": () => r("Recorded video"),
+  "Video duration": () => r("Video duration"),
+  "Video for the model": () => r("Video for the model"),
+  "Video frame rate": () => r("Video frame rate"),
+  "Video size": () => r("Video size")
+}, ne = {
+  Contours: () => r("Contours"),
+  Depth: () => r("Depth"),
+  "Grey layout": () => r("Grey layout"),
+  "Lit render": () => r("Lit render"),
+  Normals: () => r("Normals"),
+  "not used": () => r("not used"),
+  "your choice": () => r("your choice")
+}, se = {
+  "Choose it in the Director's Video menu before recording the playblast.": () => r("Choose it in the Director's Video menu before recording the playblast."),
+  "Grey layout is recommended: choose it in the Director's Video menu, then record the playblast again.": () => r("Grey layout is recommended: choose it in the Director's Video menu, then record the playblast again."),
+  "Grey layout for a reference-video model; Depth or Contours for a control input (depth or canny ControlNet, VACE, Fun Control, LTX Union Control).": () => r("Grey layout for a reference-video model; Depth or Contours for a control input (depth or canny ControlNet, VACE, Fun Control, LTX Union Control)."),
+  "The prompt describes another video. Set the Monitor's Video for the model back to Auto.": () => r("The prompt describes another video. Set the Monitor's Video for the model back to Auto."),
+  "This target receives the camera or the motion tracks. The playblast is only a preview here.": () => r("This target receives the camera or the motion tracks. The playblast is only a preview here.")
+}, w = (t, e) => Object.hasOwn(t, e) ? t[e]() : e;
+function H(t) {
+  const e = String(t.label || t.id || ""), [o, i] = e.split(/: (.*)/s);
+  return i && Object.hasOwn(E, o) ? `${E[o]()}: ${w(ne, i)}` : w(ae, e);
+}
+function j(t) {
+  return w(se, String(t.message || ""));
 }
 function y(t) {
   return Array.isArray(t) && t.length === 1 ? t[0] : t;
 }
-function re(t) {
+function ce(t) {
   const e = t?.ui && typeof t.ui == "object" ? t.ui : t || {}, o = Array.isArray(e.preflight) && e.preflight.length === 1 && Array.isArray(e.preflight[0]) ? e.preflight[0] : e.preflight, i = y(e.capabilities), n = y(e.target_profile), s = y(e.final_prompt);
   return {
     targetProfile: typeof n == "string" ? n : "",
@@ -42,40 +68,40 @@ function re(t) {
     capabilities: i && typeof i == "object" ? i : { capabilities: [] }
   };
 }
-function H(t) {
+function V(t) {
   return !Array.isArray(t.suggestions) || !t.suggestions.length ? "" : `<ul class="oc-suggestions">${t.suggestions.map((e) => `<li>${a(e)}</li>`).join("")}</ul>`;
 }
-function E(t) {
-  const e = A(t.state), o = t.message ? `<br><small>${a(t.message)}</small>` : "", i = t.recoverable ? ` <span class="oc-recoverable">${a(r("recoverable"))}</span>` : "";
-  return `<div class="oc-row"${t.code ? ` data-code="${a(t.code)}"` : ""}><span><strong>${a(D(t))}</strong>${i}${o}${H(t)}</span><span class="oc-state" data-state="${e}">${a(Y(t.state || "UNKNOWN"))}</span></div>`;
-}
-function ie(t) {
-  const e = t.message ? `<br><small>${a(t.message)}</small>` : "";
-  return `<div class="oc-row"><span><strong>${a(D(t))}</strong>${e}${H(t)}</span><span class="oc-mapping-quality" data-quality="${a(t.mapping_quality)}">${a(t.mapping_quality)}</span></div>`;
-}
 function O(t) {
+  const e = D(t.state), o = t.message ? `<br><small>${a(j(t))}</small>` : "", i = t.recoverable ? ` <span class="oc-recoverable">${a(r("recoverable"))}</span>` : "";
+  return `<div class="oc-row"${t.code ? ` data-code="${a(t.code)}"` : ""}><span><strong>${a(H(t))}</strong>${i}${o}${V(t)}</span><span class="oc-state" data-state="${e}">${a(Q(t.state || "UNKNOWN"))}</span></div>`;
+}
+function le(t) {
+  const e = t.message ? `<br><small>${a(j(t))}</small>` : "";
+  return `<div class="oc-row"><span><strong>${a(H(t))}</strong>${e}${V(t)}</span><span class="oc-mapping-quality" data-quality="${a(t.mapping_quality)}">${a(t.mapping_quality)}</span></div>`;
+}
+function M(t) {
   return String(t.id || "").startsWith("guide_health_");
 }
-function ae(t, e, o = !1) {
+function de(t, e, o = !1) {
   const i = o ? t ? r("LIVE — WOULD BLOCK") : r("LIVE PREVIEW") : t ? r("NO OUTPUT") : r("OUTPUT GENERATED");
   return e ? `${i} · ${e}` : i;
 }
-function M(t, e, { live: o = !1 } = {}) {
-  const i = re(e), n = i.preflight.filter((d) => d.mapping_quality), s = i.preflight.filter(O), c = i.preflight.filter((d) => !d.mapping_quality && !O(d)), l = t.querySelector('[data-role="compiled-prompt"]');
+function k(t, e, { live: o = !1 } = {}) {
+  const i = ce(e), n = i.preflight.filter((d) => d.mapping_quality), s = i.preflight.filter(M), c = i.preflight.filter((d) => !d.mapping_quality && !M(d)), l = t.querySelector('[data-role="compiled-prompt"]');
   l && (i.finalPrompt ? (l.textContent = i.finalPrompt, l.classList.remove("oc-empty"), l.dataset.empty = "0") : (l.textContent = r("Queue the workflow, or edit the connected Director live, to compile a prompt."), l.classList.add("oc-empty"), l.dataset.empty = "1"));
   const p = t.querySelector('[data-role="profile-preflight"]');
-  p.innerHTML = c.length ? c.map(E).join("") : `<div class="oc-empty">${a(r("No preflight checks returned."))}</div>`;
-  const w = t.querySelector('[data-role="profile-diff"]');
-  w && (w.innerHTML = n.length ? n.map(ie).join("") : `<div class="oc-empty">${a(r("No mapping-quality diagnostics for this compile."))}</div>`);
-  const _ = t.querySelector('[data-role="profile-health"]');
-  _ && (_.innerHTML = s.length ? s.map(E).join("") : `<div class="oc-empty">${a(r("No guide-health warnings."))}</div>`);
-  const S = Array.isArray(i.capabilities.capabilities) ? i.capabilities.capabilities : [], U = t.querySelector('[data-role="profile-capabilities"]');
-  U.innerHTML = S.length ? S.map((d) => `<div class="oc-row"><span>${a(d.display || d.adapter)}</span><span class="oc-state" data-state="${A(d.state)}">${a(d.state)}</span></div>`).join("") : `<div class="oc-empty">${a(r("No optional downstream capability detected."))}</div>`;
-  const g = i.preflight.some((d) => String(d.state).toUpperCase() === "BLOCKED"), C = t.querySelector('[data-role="monitor-status"]');
-  return C.dataset.state = g ? "BLOCKED" : "READY", C.lastChild.textContent = g ? " " + r("BLOCKED") : " " + r("READY"), t.querySelector('[data-role="output-status"]').textContent = ae(g, i.targetProfile, o), i;
+  p.innerHTML = c.length ? c.map(O).join("") : `<div class="oc-empty">${a(r("No preflight checks returned."))}</div>`;
+  const _ = t.querySelector('[data-role="profile-diff"]');
+  _ && (_.innerHTML = n.length ? n.map(le).join("") : `<div class="oc-empty">${a(r("No mapping-quality diagnostics for this compile."))}</div>`);
+  const S = t.querySelector('[data-role="profile-health"]');
+  S && (S.innerHTML = s.length ? s.map(O).join("") : `<div class="oc-empty">${a(r("No guide-health warnings."))}</div>`);
+  const C = Array.isArray(i.capabilities.capabilities) ? i.capabilities.capabilities : [], W = t.querySelector('[data-role="profile-capabilities"]');
+  W.innerHTML = C.length ? C.map((d) => `<div class="oc-row"><span>${a(d.display || d.adapter)}</span><span class="oc-state" data-state="${D(d.state)}">${a(d.state)}</span></div>`).join("") : `<div class="oc-empty">${a(r("No optional downstream capability detected."))}</div>`;
+  const g = i.preflight.some((d) => String(d.state).toUpperCase() === "BLOCKED"), $ = t.querySelector('[data-role="monitor-status"]');
+  return $.dataset.state = g ? "BLOCKED" : "READY", $.lastChild.textContent = g ? " " + r("BLOCKED") : " " + r("READY"), t.querySelector('[data-role="output-status"]').textContent = de(g, i.targetProfile, o), i;
 }
-const ne = "MajoorOmniCamDirector";
-function se(t) {
+const pe = "MajoorOmniCamDirector";
+function ue(t) {
   return String(t?.comfyClass || t?.constructor?.type || "");
 }
 function u(t, e, o) {
@@ -83,9 +109,9 @@ function u(t, e, o) {
   return i && i.value !== void 0 ? i.value : o;
 }
 function m(t) {
-  return se(t) === ne;
+  return ue(t) === pe;
 }
-function j(t) {
+function G(t) {
   return {
     state_json: String(u(t, "state_json", "{}")),
     recording_path: String(u(t, "recording_path", "")),
@@ -94,10 +120,10 @@ function j(t) {
     height: Number(u(t, "height", 720)),
     fps: Number(u(t, "fps", 24)),
     duration_seconds: Number(u(t, "duration_seconds", 5)),
-    render_mode: String(u(t, "render_mode", "omni_ref"))
+    render_mode: String(u(t, "render_mode", "solid"))
   };
 }
-function ce(t) {
+function me(t) {
   return {
     target_profile: String(t?.target_profile ?? ""),
     base_prompt: String(t?.base_prompt ?? ""),
@@ -111,19 +137,19 @@ function ce(t) {
     reference_plan_json: String(t?.reference_plan_json ?? "")
   };
 }
-function le(t, e) {
+function he(t, e) {
   return {
-    director: j(t),
-    monitor: ce(e)
+    director: G(t),
+    monitor: me(e)
   };
 }
-class de extends J {
+class fe extends X {
   constructor(e, { fps: o = 24, durationFrames: i = 1, onFrame: n = () => {
   } } = {}) {
     super(e, { fps: o, durationFrames: i, onFrame: n, loop: !0, muted: !0 });
   }
 }
-class pe {
+class ge {
   constructor(e, {
     delay: o = 250,
     endpoint: i = "/majoor/omnicam/monitor/live_preflight",
@@ -163,32 +189,32 @@ class pe {
     this.disposed = !0, this.generation += 1, clearTimeout(this.timer), this.timer = null, this.abort?.abort(), this.abort = null, this.scheduledKey = "";
   }
 }
-const ue = 2e3;
-function k(t) {
+const ye = 2e3;
+function N(t) {
   return String(t?.comfyClass || t?.constructor?.type || "");
 }
-function me(t) {
-  const e = $(t, "motion_scene"), o = $(t, "playblast_video");
+function ve(t) {
+  const e = T(t, "motion_scene"), o = T(t, "playblast_video");
   return {
     sceneConnected: !!e,
     sceneOrigin: e,
-    sceneNodeClass: k(e),
+    sceneNodeClass: N(e),
     playblastConnected: !!o,
     playblastOrigin: o,
-    playblastNodeClass: k(o)
+    playblastNodeClass: N(o)
   };
 }
-class he {
+class be {
   /** `onIdle` runs on each slow check, for upstream nodes that report nothing. */
-  constructor(e, o, { interval: i = ue, onIdle: n = () => {
+  constructor(e, o, { interval: i = ye, onIdle: n = () => {
   } } = {}) {
-    this.node = e, this.onChange = o, this.initialized = !1, this.last = "", this.unwatchGraph = te(e, () => setTimeout(() => this.poll(), 0)), this.timer = setInterval(() => {
+    this.node = e, this.onChange = o, this.initialized = !1, this.last = "", this.unwatchGraph = re(e, () => setTimeout(() => this.poll(), 0)), this.timer = setInterval(() => {
       this.poll() || n();
     }, i), this.poll();
   }
   poll() {
     if (this.timer === null) return !1;
-    const e = me(this.node), o = JSON.stringify([
+    const e = ve(this.node), o = JSON.stringify([
       e.sceneOrigin?.id ?? null,
       e.playblastOrigin?.id ?? null,
       e.playblastOrigin?.imageIndex ?? null
@@ -199,12 +225,12 @@ class he {
     this.unwatchGraph(), clearInterval(this.timer), this.timer = null;
   }
 }
-async function fe(t) {
+async function xe(t) {
   const e = await t.fetchApi("/majoor/omnicam/monitor/profiles");
   if (!e.ok) throw new Error(`Monitor profile catalog failed (${e.status})`);
   return e.json();
 }
-function ge(t, e) {
+function we(t, e) {
   const o = t.querySelector('[data-role="profile-catalogue"]');
   if (!o) return;
   const i = Array.isArray(e?.profiles) ? e.profiles : [], n = Array.isArray(e?.capabilities?.capabilities) ? e.capabilities.capabilities : [], s = new Map(n.map((c) => [String(c.adapter), c]));
@@ -213,17 +239,17 @@ function ge(t, e) {
     return `<div class="oc-row"><span><strong>${a(c.display_name)}</strong><br><small>${a(c.semantic)} · ${a(c.frame_policy)}</small></span><span class="oc-state" data-state="${a(p)}">${a(p)}</span></div>`;
   }).join("") : `<div class="oc-empty">${a(r("No Monitor profile is available."))}</div>`;
 }
-const P = "majoor.omnicam.monitor.preflight", ye = 1;
-function ve(t, e, o) {
+const R = "majoor.omnicam.monitor.preflight", _e = 1;
+function Se(t, e, o) {
   const i = (n) => {
     const s = n?.detail;
-    !s || Number(s.schema_version) !== ye || s.kind === "blocked_preflight" && String(s.node) === String(e.id) && (!s.output || o.disposed || o.blockedPreflight(s.output));
+    !s || Number(s.schema_version) !== _e || s.kind === "blocked_preflight" && String(s.node) === String(e.id) && (!s.output || o.disposed || o.blockedPreflight(s.output));
   };
-  return t.addEventListener(P, i), () => {
-    t.removeEventListener?.(P, i);
+  return t.addEventListener(R, i), () => {
+    t.removeEventListener?.(R, i);
   };
 }
-const N = [
+const P = [
   "camera_motion",
   "camera_framing",
   "camera_pacing",
@@ -240,36 +266,36 @@ const N = [
   "atmosphere",
   "audio_voice",
   "audio_rhythm"
-], R = ["image", "video", "audio"];
-function q(t, e) {
+], L = ["image", "video", "audio"];
+function A(t, e) {
   const o = new Set(Array.isArray(e) ? e : []);
   return t.map((i) => `<option value="${i}"${o.has(i) ? " selected" : ""}>${a(i)}</option>`).join("");
 }
-function be(t) {
-  const e = R.includes(t.media_type) ? t.media_type : "image";
+function Ce(t) {
+  const e = L.includes(t.media_type) ? t.media_type : "image";
   return `<div class="oc-reference-row" data-role="reference-row">
     <input type="text" data-field="id" placeholder="${a(r("id"))}" value="${a(t.id || "")}">
-    <select data-field="media_type">${R.map((o) => `<option value="${o}"${e === o ? " selected" : ""}>${a(o)}</option>`).join("")}</select>
+    <select data-field="media_type">${L.map((o) => `<option value="${o}"${e === o ? " selected" : ""}>${a(o)}</option>`).join("")}</select>
     <input type="number" min="1" max="30" data-field="slot_hint" placeholder="1" value="${t.slot_hint || ""}">
-    <select data-field="roles" multiple size="4" title="${a(r("Roles this reference is declared for"))}">${q(N, t.roles)}</select>
-    <select data-field="ignore" multiple size="4" title="${a(r("Roles this reference explicitly does not carry"))}">${q(N, t.ignore)}</select>
+    <select data-field="roles" multiple size="4" title="${a(r("Roles this reference is declared for"))}">${A(P, t.roles)}</select>
+    <select data-field="ignore" multiple size="4" title="${a(r("Roles this reference explicitly does not carry"))}">${A(P, t.ignore)}</select>
     <button type="button" class="oc-remove-reference" data-act="reference-row-remove" aria-label="${a(r("Remove reference"))}">✕</button>
   </div>`;
 }
-function I(t, e) {
+function q(t, e) {
   const o = t.querySelector('[data-role="reference-matrix-rows"]');
-  o && (o.innerHTML = e.length ? e.map(be).join("") : `<div class="oc-empty">${a(r("No additional references declared."))}</div>`);
+  o && (o.innerHTML = e.length ? e.map(Ce).join("") : `<div class="oc-empty">${a(r("No additional references declared."))}</div>`);
 }
-function L(t) {
+function I(t) {
   return t ? [...t.selectedOptions].map((e) => e.value) : [];
 }
 function v(t) {
   return [...t.querySelectorAll('[data-role="reference-row"]')].map((e) => {
-    const o = e.querySelector('[data-field="id"]')?.value.trim() || "", i = e.querySelector('[data-field="media_type"]')?.value || "image", n = e.querySelector('[data-field="slot_hint"]')?.value || "", s = L(e.querySelector('[data-field="roles"]')), c = L(e.querySelector('[data-field="ignore"]')), l = { id: o, media_type: i, roles: s };
+    const o = e.querySelector('[data-field="id"]')?.value.trim() || "", i = e.querySelector('[data-field="media_type"]')?.value || "image", n = e.querySelector('[data-field="slot_hint"]')?.value || "", s = I(e.querySelector('[data-field="roles"]')), c = I(e.querySelector('[data-field="ignore"]')), l = { id: o, media_type: i, roles: s };
     return n && (l.slot_hint = Number(n)), c.length && (l.ignore = c), l;
   }).filter((e) => e.id);
 }
-function xe(t) {
+function $e(t) {
   const e = String(t || "").trim();
   if (!e) return [];
   try {
@@ -279,8 +305,8 @@ function xe(t) {
     return [];
   }
 }
-const we = `${F}
-  .oc-monitor{width:100%;min-height:0;display:flex;flex-direction:column;overflow:auto;border:1px solid var(--oc-line);border-radius:var(--oc-radius);background:var(--oc-bg);container-type:inline-size}
+const Te = `${z}
+  .majoor-omnicam.oc-monitor{width:100%;height:100%;min-height:0;contain:size;contain-intrinsic-height:600px;display:flex;flex-direction:column;overflow:auto;border:1px solid var(--oc-line);border-radius:var(--oc-radius);background:var(--oc-bg);container-type:inline-size}
   .oc-monitor .oc-header{justify-content:space-between}.oc-monitor .oc-header-actions{display:flex;align-items:center;gap:7px}
   .oc-monitor button,.oc-monitor select,.oc-monitor input,.oc-monitor textarea{font:inherit;color:var(--oc-text);background:var(--oc-panel-2);border:1px solid var(--oc-line);border-radius:6px}
   .oc-monitor button{padding:5px 9px;cursor:pointer}.oc-monitor button:hover{border-color:var(--oc-accent)}
@@ -338,36 +364,40 @@ const we = `${F}
   .oc-monitor .oc-tabs{display:flex;gap:4px;overflow:auto}.oc-monitor .oc-tab[aria-selected="true"]{background:var(--oc-accent-solid);border-color:var(--oc-accent-solid);color:var(--oc-accent-ink)}
   .oc-monitor .oc-copy-row{display:flex;justify-content:flex-end}.oc-monitor pre{min-height:95px;max-height:190px;overflow:auto;margin:0;padding:8px;white-space:pre-wrap;word-break:break-word;background:var(--oc-sunken);border-radius:6px;color:var(--oc-text-dim)}
   @container(max-width:700px){.oc-monitor .oc-layout{grid-template-columns:1fr}.oc-monitor .oc-grid{grid-template-columns:1fr}}
-`, _e = [
+`, Ee = [
   ["external_reference_video", r("External / Generic Reference Video")],
   ["h3_api", "MiniMax H3 · Comfy API"],
   ["h3_native", "MiniMax H3 · Native"],
   ["h3_scene_coverage", "MiniMax H3 · Scene Coverage"],
+  ["happywan_reference", "HappyWan Reference"],
+  ["ltx25_layout_to_render", "LTX 2.5 Layout to Render"],
   ["ltx25_motion_track", "LTX 2.5 Motion Track"],
+  ["magi2_reference", "MAGI-2 Reference"],
+  ["muse_video", "Meta Muse Video"],
   ["seedance25_reference", "ByteDance Seedance 2.5 Reference"],
+  ["wan3_reference", "Wan 3.0 Reference"],
   ["wan_camera_native", "Wan Camera Native"],
   ["wan_move_native", "Wan Move Native"],
   ["wan_track_native", "Wan Track Native"],
   ["wanvideo_ati", "WanVideo ATI"]
-], Se = [
-  ["auto", r("Auto")],
-  ["motion_proxy", r("Motion Proxy")],
-  ["clay", r("Clay / White Model")],
-  ["depth_rich", r("Depth Rich")],
-  ["beauty_reference", r("Beauty Reference")],
-  ["passthrough", r("Passthrough")],
-  ["diagnostic", r("Diagnostic")]
+], Oe = [
+  ["auto", r("Auto (what was recorded)")],
+  ["clay", r("Grey layout")],
+  ["depth_map", r("Depth (near = white)")],
+  ["edges", r("Contours")],
+  ["beauty_reference", r("Lit render")],
+  ["normal_map", r("Normals")]
 ];
-function Ce() {
-  return Se.map(([t, e]) => `<option value="${t}">${a(e)}</option>`).join("");
+function Me() {
+  return Oe.map(([t, e]) => `<option value="${t}">${a(e)}</option>`).join("");
 }
-function $e() {
-  return _e.map(([t, e]) => `<option value="${t}">${a(r(e))}</option>`).join("");
+function ke() {
+  return Ee.map(([t, e]) => `<option value="${t}">${a(r(e))}</option>`).join("");
 }
-function Te() {
+function Ne() {
   return `<div class="majoor-omnicam oc-monitor">
-    <style>${we}</style>
-    <header class="oc-header">${V("OmniCam Monitor")}
+    <style>${Te}</style>
+    <header class="oc-header">${B("OmniCam Monitor")}
       <div class="oc-header-actions"><span class="oc-status-pill" data-role="monitor-status" data-state="OFFLINE"><i class="oc-status-dot"></i> ${a(r("WAITING"))}</span></div>
     </header>
     <div class="oc-source" data-role="source-status">${a(r("Connect a MotionScene and queue the workflow."))}</div>
@@ -381,7 +411,7 @@ function Te() {
       </section>
       <aside class="oc-column">
         <div class="oc-card"><div class="oc-section">${a(r("Compilation target"))}</div><div class="oc-adapter-controls">
-          <label class="wide">${a(r("Profile"))}<select data-role="profile-select">${$e()}</select></label>
+          <label class="wide">${a(r("Profile"))}<select data-role="profile-select">${ke()}</select></label>
           <div class="oc-hint" data-role="h3-setup-hint" hidden>${a(r("Connect a Motion Scene and Playblast Video output to this Monitor node to compile with an H3 profile."))}</div>
           <label class="wide">${a(r("Base prompt"))}<textarea data-setting="base_prompt" rows="3"></textarea></label>
           <label>${a(r("Width"))}<input data-setting="target_width" type="number" min="64" max="4096" step="8"></label>
@@ -389,7 +419,7 @@ function Te() {
           <label>${a(r("Duration (seconds)"))}<input data-setting="duration_seconds" type="number" min="0" max="600" step="0.1" placeholder="${a(r("auto (from shot)"))}"></label>
           <label>${a(r("FPS"))}<input data-setting="target_fps" type="number" min="0" max="120" step="1" placeholder="${a(r("auto (from shot)"))}"></label>
           <label>${a(r("Guide reference index"))}<input data-setting="guide_reference_index" type="number" min="1" max="10" step="1"></label>
-          <label>${a(r("Guide style"))}<select data-setting="guide_style">${Ce()}</select></label>
+          <label>${a(r("Video for the model"))}<select data-setting="guide_style">${Me()}</select></label>
         </div></div>
         <details class="oc-card oc-collapsible"><summary class="oc-section">${a(r("Reference Role Matrix"))}</summary>
           <div class="oc-hint">${a(r("Declare references OmniCam does not own the media for (an identity image, an action video...). Compiled into the prompt alongside the OmniCam guide."))}</div>
@@ -404,9 +434,9 @@ function Te() {
     </main>
   </div>`;
 }
-function Ee(t = document) {
+function Re(t = document) {
   const e = t.createElement("div");
-  return e.innerHTML = Te(), e.firstElementChild;
+  return e.innerHTML = Ne(), e.firstElementChild;
 }
 const f = [
   "base_prompt",
@@ -419,48 +449,49 @@ const f = [
   "guide_style",
   "reference_plan_json"
 ];
-function Oe(t) {
+function Pe(t) {
   for (const e of t.widgets || [])
     f.includes(e.name) && (e.computeSize = () => [0, -4], e.draw = () => {
     }, e.hidden = !0, e.options = { ...e.options || {}, hideInVueNodes: !0 });
 }
-const Me = /* @__PURE__ */ new Set([
+const Le = { motion_proxy: "clay", depth_rich: "clay", passthrough: "auto", diagnostic: "auto" }, Ae = /* @__PURE__ */ new Set([
   "target_width",
   "target_height",
   "duration_seconds",
   "target_fps",
   "guide_reference_index"
 ]);
-function W(t, e) {
+function U(t, e) {
   return t?.widgets?.find((o) => o.name === e);
 }
 function b(t) {
-  return Object.fromEntries(f.map((e) => [e, W(t, e)?.value]));
+  const e = Object.fromEntries(f.map((o) => [o, U(t, o)?.value]));
+  return e.guide_style = Le[e.guide_style] || e.guide_style, e;
 }
 function x(t, e, o) {
   if (!f.includes(e)) return !1;
-  const i = W(t, e);
-  return i ? (i.value = Me.has(e) ? Number(o) : o, i.callback?.(i.value), !0) : !1;
+  const i = U(t, e);
+  return i ? (i.value = Ae.has(e) ? Number(o) : o, i.callback?.(i.value), !0) : !1;
 }
-function ke(t) {
+function qe(t) {
   return String(t || "").startsWith("h3_");
 }
-const Pe = 200, Ne = /* @__PURE__ */ new Set(["duration_seconds", "target_fps"]);
-function Re(t) {
-  Oe(t);
+const Ie = 200, De = /* @__PURE__ */ new Set(["duration_seconds", "target_fps"]);
+function He(t) {
+  Pe(t);
 }
-class qe {
+class je {
   constructor(e) {
-    this.node = e, this.root = Ee(), this.events = new Q(), this.source = null, this.player = new de(
+    this.node = e, this.root = Re(), this.events = new Z(), this.source = null, this.player = new fe(
       this.root.querySelector('[data-role="proxy-player"]'),
       {
         onFrame: (o) => this.showFrame(o),
         onMetadata: ({ frameCount: o }) => this.setFrameCount(o)
       }
-    ), this.unwatchDirectors = [], this.liveTickTimer = null, this.hasExecutedOnce = !1, this._liveUnavailableText = "", this.disposed = !1, this.connectionRefreshTimer = null, this.refreshController = new pe(h, {
+    ), this.unwatchDirectors = [], this.liveTickTimer = null, this.hasExecutedOnce = !1, this._liveUnavailableText = "", this.disposed = !1, this.connectionRefreshTimer = null, this.refreshController = new ge(h, {
       onSnapshot: (o) => this.liveSnapshotReceived(o),
       onError: (o) => this.liveRefreshFailed(o)
-    }), this.bindControls(), this.syncControlsFromWidgets(), this.loadProfileInfo(), this.watcher = new he(e, (o) => this.sourceChanged(o), {
+    }), this.bindControls(), this.syncControlsFromWidgets(), this.loadProfileInfo(), this.watcher = new be(e, (o) => this.sourceChanged(o), {
       onIdle: () => {
         this.source?.playblastOrigin && this.refreshPlayblastPreview();
       }
@@ -469,15 +500,15 @@ class qe {
   async loadProfileInfo() {
     const e = this.root.querySelector('[data-role="profile-catalogue"]');
     try {
-      const o = await fe(h);
+      const o = await xe(h);
       if (this.disposed) return;
-      ge(this.root, o);
+      we(this.root, o);
     } catch (o) {
       e && (e.textContent = r("Monitor profile information unavailable.")), console.warn("OmniCam: Monitor profile catalog unavailable", o);
     }
   }
   bindControls() {
-    this.events.on(this.root, "wheel", z(this.root)), this.events.on(this.root.querySelector('[data-act="copy-compiled-prompt"]'), "click", (o) => this.copyCompiledPrompt(o.currentTarget)), this.events.on(this.root.querySelector('[data-act="proxy-play"]'), "click", () => this.player.toggle()), this.events.on(this.root.querySelector('[data-role="proxy-scrubber"]'), "input", (o) => this.player.scrub(o.target.value)), this.events.on(this.root.querySelector('[data-role="proxy-loop"]'), "change", (o) => this.player.setLoop(o.target.checked)), this.events.on(this.root.querySelector('[data-role="proxy-mute"]'), "change", (o) => this.player.setMuted(o.target.checked)), this.events.on(this.root.querySelector('[data-role="profile-select"]'), "change", (o) => {
+    this.events.on(this.root, "wheel", K(this.root)), this.events.on(this.root.querySelector('[data-act="copy-compiled-prompt"]'), "click", (o) => this.copyCompiledPrompt(o.currentTarget)), this.events.on(this.root.querySelector('[data-act="proxy-play"]'), "click", () => this.player.toggle()), this.events.on(this.root.querySelector('[data-role="proxy-scrubber"]'), "input", (o) => this.player.scrub(o.target.value)), this.events.on(this.root.querySelector('[data-role="proxy-loop"]'), "change", (o) => this.player.setLoop(o.target.checked)), this.events.on(this.root.querySelector('[data-role="proxy-mute"]'), "change", (o) => this.player.setMuted(o.target.checked)), this.events.on(this.root.querySelector('[data-role="profile-select"]'), "change", (o) => {
       x(this.node, "target_profile", o.target.value), this.updateH3SetupHint(o.target.value), this.settingsChanged();
     });
     for (const o of this.root.querySelectorAll("[data-setting]"))
@@ -500,7 +531,7 @@ class qe {
   }
   /** Repaints the matrix rows from `specs`, then commits. Only for add/remove. */
   syncReferenceMatrix(e) {
-    I(this.root, e), this.commitReferenceMatrix(e);
+    q(this.root, e), this.commitReferenceMatrix(e);
   }
   /** Serializes `specs` into the hidden reference_plan_json widget and
    * schedules a fresh preflight, without touching the rendered rows. */
@@ -519,7 +550,7 @@ class qe {
   }
   updateH3SetupHint(e) {
     const o = this.root.querySelector('[data-role="h3-setup-hint"]');
-    o && (o.hidden = !ke(e));
+    o && (o.hidden = !qe(e));
   }
   syncControlsFromWidgets() {
     const e = b(this.node), o = this.root.querySelector('[data-role="profile-select"]');
@@ -527,9 +558,9 @@ class qe {
     for (const i of f) {
       if (i === "target_profile") continue;
       const n = this.root.querySelector(`[data-setting="${i}"]`);
-      !n || e[i] == null || (Ne.has(i) && Number(e[i]) <= 0 ? n.value = "" : n.value = e[i]);
+      !n || e[i] == null || (De.has(i) && Number(e[i]) <= 0 ? n.value = "" : n.value = e[i]);
     }
-    I(this.root, xe(e.reference_plan_json)), this.reflectInheritedShot();
+    q(this.root, $e(e.reference_plan_json)), this.reflectInheritedShot();
   }
   /**
    * Fill the placeholder of any "auto" (left-blank) duration / fps field with
@@ -539,7 +570,7 @@ class qe {
    * backend inherits from the scene) but cannot be previewed here.
    */
   reflectInheritedShot() {
-    const e = this.source?.sceneOrigin, o = m(e) ? j(e) : null, i = {
+    const e = this.source?.sceneOrigin, o = m(e) ? G(e) : null, i = {
       duration_seconds: o?.duration_seconds,
       target_fps: o?.fps
     };
@@ -569,11 +600,11 @@ class qe {
   scheduleLiveTick() {
     this.liveTickTimer || (this.liveTickTimer = setTimeout(() => {
       this.liveTickTimer = null, this.liveTick();
-    }, Pe));
+    }, Ie));
   }
   followDirectors(e) {
     for (const o of this.unwatchDirectors) o();
-    this.unwatchDirectors = [.../* @__PURE__ */ new Set([e.sceneOrigin, e.playblastOrigin])].filter(m).map((o) => oe(o, () => this.scheduleLiveTick()));
+    this.unwatchDirectors = [.../* @__PURE__ */ new Set([e.sceneOrigin, e.playblastOrigin])].filter(m).map((o) => ie(o, () => this.scheduleLiveTick()));
   }
   sourceChanged(e) {
     if (this.disposed) return;
@@ -598,11 +629,11 @@ class qe {
       this.showLiveUnavailable();
       return;
     }
-    const o = le(e, b(this.node)), i = o.director, n = `${i.state_json}\0${JSON.stringify(o.monitor)}\0${i.recording_path}\0${i.card_asset}\0${i.width}x${i.height}@${i.fps}/${i.duration_seconds}:${i.render_mode}`;
+    const o = he(e, b(this.node)), i = o.director, n = `${i.state_json}\0${JSON.stringify(o.monitor)}\0${i.recording_path}\0${i.card_asset}\0${i.width}x${i.height}@${i.fps}/${i.duration_seconds}:${i.render_mode}`;
     n !== this._liveKey && (this._liveKey = n, this.refreshController.schedule(o));
   }
   liveSnapshotReceived(e) {
-    this.disposed || M(this.root, e, { live: !0 });
+    this.disposed || k(this.root, e, { live: !0 });
   }
   liveRefreshFailed(e) {
     console.warn("OmniCam: Monitor live preflight failed", e);
@@ -621,7 +652,7 @@ class qe {
   }
   refreshPlayblastPreview() {
     if (this.disposed) return;
-    const e = this.root.querySelector('[data-role="proxy-upstream-preview"]'), o = this.root.querySelector(".oc-player-empty"), i = this.source?.playblastOrigin, n = X(h, i);
+    const e = this.root.querySelector('[data-role="proxy-upstream-preview"]'), o = this.root.querySelector(".oc-player-empty"), i = this.source?.playblastOrigin, n = ee(h, i);
     if (this.updateReferenceSourceLabel(i, n), n) {
       e.hidden = !0, o.hidden = !0, this.player.setSource(n.url, {
         fps: n.fps,
@@ -629,7 +660,7 @@ class qe {
       });
       return;
     }
-    const s = B(i);
+    const s = Y(i);
     if (!s) {
       e.hidden = !0, o.hidden = !1, this.player.setSource("");
       return;
@@ -639,15 +670,15 @@ class qe {
       e.hidden = !0, o.hidden = !0, this.player.setSource(l);
       return;
     }
-    this.player.setSource(""), K(s, e, 640).then((p) => {
+    this.player.setSource(""), J(s, e, 640).then((p) => {
       this.disposed || (e.hidden = !p, o.hidden = p);
     });
   }
   updateReferenceSourceLabel(e, o) {
     const i = this.root.querySelector('[data-role="reference-source"]');
     if (!i) return;
-    const n = Z(o, e);
-    i.textContent = n, i.hidden = !n, i.dataset.warn = ee(o, e);
+    const n = te(o, e);
+    i.textContent = n, i.hidden = !n, i.dataset.warn = oe(o, e);
   }
   setFrameCount(e) {
     const o = this.root.querySelector('[data-role="proxy-scrubber"]');
@@ -659,7 +690,7 @@ class qe {
   }
   renderResult(e, { executed: o = !1 } = {}) {
     o && (this.hasExecutedOnce = !0);
-    const i = M(this.root, e);
+    const i = k(this.root, e);
     i.targetProfile && b(this.node).target_profile !== i.targetProfile && this.markOutdated();
   }
   executed(e) {
@@ -672,14 +703,14 @@ class qe {
     if (!this.disposed) {
       this.disposed = !0, clearTimeout(this.liveTickTimer);
       for (const e of this.unwatchDirectors) e();
-      clearTimeout(this.connectionRefreshTimer), G(), this.refreshController?.dispose(), this.watcher?.dispose(), this.player.dispose(), this.events.dispose();
+      clearTimeout(this.connectionRefreshTimer), F(), this.refreshController?.dispose(), this.watcher?.dispose(), this.player.dispose(), this.events.dispose();
     }
   }
 }
-function Ue(t) {
+function Ke(t) {
   if (t.__majoorOmniCamMonitor) return;
-  Re(t);
-  const e = new qe(t), o = ve(h, t, e);
+  He(t);
+  const e = new je(t), o = Se(h, t, e);
   e.events.add(o), t.__majoorOmniCamMonitor = e;
   const i = () => Math.max(620, e.root.scrollHeight || 0);
   t.addDOMWidget("majoor_omnicam_monitor", "omnicam", e.root, {
@@ -709,5 +740,5 @@ function Ue(t) {
   };
 }
 export {
-  Ue as attachMonitor
+  Ke as attachMonitor
 };

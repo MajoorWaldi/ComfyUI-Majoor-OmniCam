@@ -1,15 +1,15 @@
-import { P as d, c as _, y as k, S as w, C as W, g as v, E as x, s as u, a as K } from "./chunk-D2gGq0HQ.js";
-import { m as M, a as z } from "./chunk-CE5ShuNm.js";
-const C = 360;
-function L({ containerWidth: e, otherColumnWidth: a = 0, resizeGutterWidth: o = 18, staticMax: r }) {
+import { P as d, c as _, y as k, S as w, C as W, g as v, E as u, F as x, s as K, a as M, G as z } from "./chunk-Sbetvqe0.js";
+import { a as C } from "./chunk-eDH1quSt.js";
+const L = 360;
+function E({ containerWidth: e, otherColumnWidth: a = 0, resizeGutterWidth: o = 18, staticMax: r }) {
   if (!Number.isFinite(e) || e <= 0) return r;
-  const l = e - a - o - C;
+  const l = e - a - o - L;
   return Math.max(0, Math.min(r, l));
 }
-const E = 24;
-function N({ containerClientHeight: e, othersHeight: a, staticMax: o }) {
+const N = 24;
+function R({ containerClientHeight: e, othersHeight: a, staticMax: o }) {
   if (!Number.isFinite(e) || e <= 0) return o;
-  const r = e - a - E;
+  const r = e - a - N;
   return Math.max(0, Math.min(o, r));
 }
 const q = {
@@ -24,13 +24,13 @@ const q = {
 function A(e, a) {
   if (a.neighborStateKey) {
     const o = e.root.querySelector(".oc-body")?.clientWidth, r = Number(e.state[a.neighborStateKey]) || 0;
-    return Math.max(a.bounds.min, L({ containerWidth: o, otherColumnWidth: r, staticMax: a.bounds.max }));
+    return Math.max(a.bounds.min, E({ containerWidth: o, otherColumnWidth: r, staticMax: a.bounds.max }));
   }
   if (a.panelSelector) {
     const o = e.root.querySelector(a.panelSelector), r = o?.closest(".oc-left-body");
     if (!r || !o) return a.bounds.max;
     const l = [...r.children].filter((c) => !c.hidden && c.offsetHeight > 0), i = parseFloat(getComputedStyle(r).rowGap) || 0, h = l.reduce((c, m) => m === o ? c : c + m.offsetHeight, 0) + Math.max(0, l.length - 1) * i;
-    return Math.max(a.bounds.min, N({
+    return Math.max(a.bounds.min, R({
       containerClientHeight: r.clientHeight,
       othersHeight: h,
       staticMax: a.bounds.max
@@ -49,16 +49,16 @@ function b(e) {
       e.root.style.setProperty(a.cssVar, `${Math.round(o)}px`);
     }
 }
-function R(e) {
+function F(e) {
   e.state.outliner_height = d.outlinerHeight.default, e.state.preview_width = d.previewWidth.default, e.state.side_width = d.sideWidth.default, e.state.left_width = d.leftWidth.default, e.state.graph_height = d.graphHeight.default, e.state.assets_height = d.assetsHeight.default, e.state.agent_height = d.agentHeight.default, b(e), e.refreshCameraPreviews?.(), e.refreshGraph?.(), e.drawCurveEditor?.(), e.scheduleResizeAndRender?.(), e.refitNode?.(), e.scheduleSerialize?.(), e.setStatus?.(k("Layout reset to defaults"));
 }
-function H(e, a) {
+function D(e, a) {
   if (b(e), typeof ResizeObserver == "function") {
     const o = new ResizeObserver(() => b(e));
     o.observe(e.root), a?.addEventListener("abort", () => o.disconnect(), { once: !0 });
   }
   for (const o of e.root.querySelectorAll('[data-act="reset-layout"]'))
-    o.addEventListener("click", () => R(e), { signal: a });
+    o.addEventListener("click", () => F(e), { signal: a });
   for (const [o, r] of Object.entries(q)) {
     const l = e.root.querySelector(`[data-role="${o}"]`);
     if (!l) continue;
@@ -74,10 +74,10 @@ function H(e, a) {
     }, { signal: a }), l.addEventListener("pointermove", (s) => {
       !f || s.pointerId !== f.pointerId || h(f.start + (m(s) - f.origin) * i);
     }, { signal: a });
-    const g = (s) => {
+    const y = (s) => {
       !f || s.pointerId !== f.pointerId || (l.releasePointerCapture?.(s.pointerId), c(f.start + (m(s) - f.origin) * i), f = null);
     };
-    l.addEventListener("pointerup", g, { signal: a }), l.addEventListener("pointercancel", g, { signal: a }), l.addEventListener("dblclick", (s) => {
+    l.addEventListener("pointerup", y, { signal: a }), l.addEventListener("pointercancel", y, { signal: a }), l.addEventListener("dblclick", (s) => {
       s.preventDefault(), c(r.bounds.default);
     }, { signal: a }), l.addEventListener("keydown", (s) => {
       const p = (s.shiftKey ? 48 : 16) * i, t = Number(e.state[r.stateKey]) || r.bounds.default;
@@ -97,13 +97,13 @@ function B(e) {
   }
   return e.state.cameras.find((a) => a.id === e.state.playblast_camera_id) || S(e);
 }
-function F(e) {
+function I(e) {
   const a = S(e);
   a && (a.camera = v(e.camera), a.keyframes = e.state.keyframes, e.state.camera = v(e.camera));
 }
-function D(e) {
+function T(e) {
   if (e.disposed) return;
-  e.directorRevision = (Number.isInteger(e.directorRevision) ? Math.max(0, e.directorRevision) : 0) + 1, e.renderRevision = (e.renderRevision || 0) + 1, F(e);
+  e.directorRevision = (Number.isInteger(e.directorRevision) ? Math.max(0, e.directorRevision) : 0) + 1, e.renderRevision = (e.renderRevision || 0) + 1, I(e);
   const a = e.state.playblast_camera_id === w && W(e.state), o = B(e);
   e.recordingWidget && (a ? e.recordingWidget.value = e.state.sequence.recording_path || "" : (!e.state.cameras.some((i) => !!i.recording_path) && !o.recording_path && e.recordingWidget.value && (o.recording_path = String(e.recordingWidget.value)), e.recordingWidget.value = o.recording_path || "")), e.state.metadata = {
     ...e.state.metadata,
@@ -111,9 +111,9 @@ function D(e) {
     playblast_camera_name: a ? "Sequence" : o.name
   };
   const r = { ...e.state, camera: v(o.camera), keyframes: o.keyframes };
-  r.metadata = { ...r.metadata, motion_scene_fingerprint_live: M(e.state) }, e.stateWidget && (e.stateWidget.value = JSON.stringify(r)), e.widthWidget && (e.widthWidget.value = e.state.width), e.heightWidget && (e.heightWidget.value = e.state.height), e.fpsWidget && (e.fpsWidget.value = e.state.fps), e.durationWidget && (e.durationWidget.value = e.state.duration_frames / e.state.fps), e.modeWidget && (e.modeWidget.value = e.state.render_mode), e.cardWidget && (e.cardWidget.value = e.state.card_asset || ""), e.node.graph?.setDirtyCanvas?.(!0, !0), z(e.node);
+  r.metadata = { ...r.metadata, motion_scene_fingerprint_live: u(e.state) }, e.stateWidget && (e.stateWidget.value = JSON.stringify(r)), e.widthWidget && (e.widthWidget.value = e.state.width), e.heightWidget && (e.heightWidget.value = e.state.height), e.fpsWidget && (e.fpsWidget.value = e.state.fps), e.durationWidget && (e.durationWidget.value = e.state.duration_frames / e.state.fps), e.modeWidget && (e.modeWidget.value = e.state.render_mode), e.cardWidget && (e.cardWidget.value = e.state.card_asset || ""), e.node.graph?.setDirtyCanvas?.(!0, !0), C(e.node);
 }
-function T(e) {
+function j(e) {
   for (const a of [e.widthWidget, e.heightWidget, e.fpsWidget, e.durationWidget, e.modeWidget]) {
     if (!a || a.__omnicamCallback) continue;
     const o = a.callback;
@@ -123,26 +123,26 @@ function T(e) {
     }, a.__omnicamCallback = !0;
   }
 }
-function j(e, a = !0) {
+function O(e, a = !0) {
   const o = e.state.duration_frames, r = e.state.fps;
   e.state.width = Number(e.widthWidget?.value || e.state.width), e.state.height = Number(e.heightWidget?.value || e.state.height), e.state.fps = Number(e.fpsWidget?.value || e.state.fps), e.state.duration_frames = Math.max(1, Math.round(Number(e.durationWidget?.value || 5) * e.state.fps));
   for (const t of e.state.cameras) {
     for (const n of t.keyframes) n.frame = Math.max(0, Math.round(n.frame));
-    t.keyframes = [...new Map(t.keyframes.map((n) => [n.frame, n])).values()].sort((n, y) => n.frame - y.frame);
+    t.keyframes = [...new Map(t.keyframes.map((n) => [n.frame, n])).values()].sort((n, g) => n.frame - g.frame);
   }
   e.state.keyframes = S(e).keyframes;
   for (const t of e.state.objects)
     t.keyframes = [...new Map((t.keyframes || []).map((n) => {
-      const y = Math.max(0, Math.round(n.frame));
-      return [y, { ...n, frame: y }];
-    })).values()].sort((n, y) => n.frame - y.frame);
-  e.timelineKeyframes().some((t) => t.frame === e.selectedKeyFrame) || (e.selectedKeyFrame = e.timelineKeyframes()[0]?.frame ?? null), e.state.render_mode = e.modeWidget?.value || e.state.render_mode;
+      const g = Math.max(0, Math.round(n.frame));
+      return [g, { ...n, frame: g }];
+    })).values()].sort((n, g) => n.frame - g.frame);
+  e.timelineKeyframes().some((t) => t.frame === e.selectedKeyFrame) || (e.selectedKeyFrame = e.timelineKeyframes()[0]?.frame ?? null), e.state.render_mode = z(e.modeWidget?.value || e.state.render_mode);
   const l = (t) => e.root.querySelector(t);
-  for (const t of e.root.querySelectorAll('[data-role="mode"]')) t.value = e.state.render_mode;
+  for (const t of e.root.querySelectorAll('[data-role="shading-mode-select"]')) t.value = e.state.render_mode;
   for (const t of e.root.querySelectorAll('[data-role="guides"]')) t.checked = e.state.guides !== !1;
-  for (const t of e.root.querySelectorAll('[data-role="playblast-grid"]')) t.checked = !!e.state.playblast_grid;
+  for (const t of e.root.querySelectorAll('[data-role="guide-depth-cues"]')) t.checked = !!e.state.guide_depth_cues;
   for (const t of e.root.querySelectorAll('[data-role="playblast-labels"]')) t.checked = !!e.state.playblast_labels;
-  for (const t of e.root.querySelectorAll('[data-role="guide-capture-style"]')) t.value = e.state.guide_capture_style || "auto";
+  for (const t of e.root.querySelectorAll('[data-role="guide-capture-style"]')) t.value = e.state.guide_capture_style;
   for (const t of e.root.querySelectorAll('[data-role="reconstruction-appearance"]')) t.value = e.state.reconstruction_appearance || "neutral";
   for (const t of e.root.querySelectorAll('[data-role="playblast-resolution"]')) t.value = e.state.playblast_resolution || "output";
   for (const t of e.root.querySelectorAll('[data-role="show-wireframe"]')) t.checked = !!e.state.show_wireframe;
@@ -196,7 +196,6 @@ function j(e, a = !0) {
     t.classList.toggle("active", e.state.timecode_mode === "timecode"), t.setAttribute("aria-pressed", String(e.state.timecode_mode === "timecode"));
   for (const t of e.root.querySelectorAll('[data-role="show-radar"]')) t.checked = !!e.state.show_radar;
   for (const t of e.root.querySelectorAll('[data-role="encoder"]')) t.value = e.state.encoder || "auto";
-  for (const t of e.root.querySelectorAll('[data-role="proxy-preset"]')) t.value = e.state.proxy_preset || "clean_proxy";
   for (const t of e.root.querySelectorAll('[data-role="snap-frames"]')) t.value = String(e.state.snap_frames || 1);
   for (const t of e.root.querySelectorAll('[data-act="auto-key"]'))
     t.classList.toggle("active", !!e.state.auto_key), t.setAttribute("aria-pressed", String(!!e.state.auto_key));
@@ -216,26 +215,26 @@ function j(e, a = !0) {
   m && (m.max = String(e.state.duration_frames - 1));
   const f = l('[data-role="frame"]');
   f && (f.max = String(e.state.duration_frames - 1));
-  const g = l('[data-role="key-frame"]');
-  g && (g.max = String(e.state.duration_frames - 1));
+  const y = l('[data-role="key-frame"]');
+  y && (y.max = String(e.state.duration_frames - 1));
   const s = l('[data-role="duration-seconds"]');
   s && (s.value = String(e.state.duration_frames / e.state.fps));
   const p = l('[data-role="timeline-fps"]');
   p && (p.value = String(e.state.fps)), e.frame = _(e.frame, 0, e.state.duration_frames - 1), a && e.serialize(), (o !== e.state.duration_frames || r !== e.state.fps) && (e.computeAudioPeaks?.(), e.setFrame(e.frame, !1, !0), e.setStatus(`Timeline: ${e.state.duration_frames} frames · ${(e.state.duration_frames / e.state.fps).toFixed(2)} s`));
 }
-function O(e) {
+function V(e) {
   let a = null;
   try {
     a = JSON.parse(e.stateWidget?.value || "{}");
   } catch {
   }
   const o = new Set(e.state.objects.map((l) => l.id));
-  e.state = u(a);
+  e.state = K(a);
   const r = new Set(e.state.objects.map((l) => l.id));
   for (const l of o) r.has(l) || e.removeObjectResources(l);
-  e.timelineKeyframes().some((l) => l.frame === e.selectedKeyFrame) || (e.selectedKeyFrame = e.timelineKeyframes()[0]?.frame ?? null), e.camera = K(e.state, Math.min(e.frame, e.state.duration_frames - 1)), e.syncFromWidgets(!1), e.root.querySelector('[data-role="gizmo-space"]').value = e.state.gizmo_space, e.restoreAssets(), e.refreshKeys(), e.refreshObjects(), e.render(), e.history?.clear(), e.sceneBaseline = e.stateWidget?.value ?? e.sceneBaseline, e.sceneName = e.state.metadata?.scene_name || "";
+  e.timelineKeyframes().some((l) => l.frame === e.selectedKeyFrame) || (e.selectedKeyFrame = e.timelineKeyframes()[0]?.frame ?? null), e.camera = M(e.state, Math.min(e.frame, e.state.duration_frames - 1)), e.syncFromWidgets(!1), e.root.querySelector('[data-role="gizmo-space"]').value = e.state.gizmo_space, e.restoreAssets(), e.refreshKeys(), e.refreshObjects(), e.render(), e.history?.clear(), e.sceneBaseline = e.stateWidget?.value ?? e.sceneBaseline, e.sceneName = e.state.metadata?.scene_name || "";
 }
-const V = Object.freeze({
+const G = Object.freeze({
   viewport: 1,
   previews: 2,
   timeline: 4,
@@ -245,22 +244,22 @@ const V = Object.freeze({
   status: 64,
   all: 127
 });
-function G(e = 0, a = 0) {
+function U(e = 0, a = 0) {
   return (e | a) >>> 0;
 }
-function U(e, a) {
+function $(e, a) {
   return (e & a) !== 0;
 }
 export {
-  V as U,
+  G as U,
   S as a,
-  H as b,
-  F as c,
-  T as d,
-  j as e,
-  U as h,
-  G as m,
+  D as b,
+  I as c,
+  j as d,
+  O as e,
+  $ as h,
+  U as m,
   B as p,
-  O as r,
-  D as s
+  V as r,
+  T as s
 };

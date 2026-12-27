@@ -85,8 +85,9 @@ export const WORKBENCH_STYLES = `
 
   /* Director node: status card, then the live inline editor
      (director/inline-view.js). While live, the card shrinks to one header
-     row and the editor takes the rest of the node. */
-  .oc-director-node{${HOST_THEME_VARS};display:flex;flex-direction:column;gap:6px;width:100%;height:100%;min-height:420px;container-type:inline-size}
+     row and the editor takes the rest of the node. contain:size keeps the
+     content from pushing the widget past the height ComfyUI gave it. */
+  .oc-director-node{${HOST_THEME_VARS};display:flex;flex-direction:column;gap:6px;width:100%;height:100%;min-height:0;contain:size;contain-intrinsic-height:400px;container-type:inline-size}
   .oc-director-node>.oc-node-shell{flex:1 1 auto;height:auto;min-height:124px}
   .oc-director-inline{display:none;flex:1 1 auto;min-height:0}
   .oc-director-inline>.majoor-omnicam{flex:1 1 auto;width:100%;min-width:0;min-height:0}

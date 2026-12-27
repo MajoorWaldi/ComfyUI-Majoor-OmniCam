@@ -1,60 +1,60 @@
-function _(r) {
+function y(r) {
   if (r == null) return !1;
   if (String(r.id ?? "").includes(":")) return !0;
   const t = r.graph;
   return t ? !!(t.isRootGraph === !1 || t._is_subgraph || t.is_subgraph || t._subgraph_node || t.rootGraph && t.rootGraph !== t) : !1;
 }
-function m(r, t, e = [], o = []) {
+function g(r, t, e = [], o = []) {
   const n = [];
   for (const s of r?.nodes || r?._nodes || []) {
     const a = s?.subgraph;
     if (!a || o.includes(a)) continue;
     const c = [...e, s.id];
-    a === t && n.push(c), n.push(...m(a, t, c, [...o, a]));
+    a === t && n.push(c), n.push(...g(a, t, c, [...o, a]));
   }
   return n;
 }
-function y(r) {
+function w(r) {
   const t = r?.id;
   if (t == null || t === "") return [];
-  if (!_(r)) return [String(t)];
+  if (!y(r)) return [String(t)];
   const e = r.graph;
-  return m(e?.rootGraph, e).map((o) => [...o, t].join(":"));
+  return g(e?.rootGraph, e).map((o) => [...o, t].join(":"));
 }
-const w = "1.49.1";
-function P(r = globalThis) {
+const P = "1.49.1";
+function S(r = globalThis) {
   const t = r?.__COMFYUI_FRONTEND_VERSION__;
   return typeof t == "string" ? t : "";
 }
-function h(r) {
+function m(r) {
   const t = String(r ?? "").match(/^(\d+)\.(\d+)\.(\d+)/);
   return t ? t.slice(1, 4).map(Number) : null;
 }
-function S(r, t) {
-  const e = h(r), o = h(t);
+function b(r, t) {
+  const e = m(r), o = m(t);
   if (!e || !o)
     throw new Error(`Unsupported ComfyUI frontend version: ${r || "(none)"}`);
   for (let n = 0; n < 3; n += 1)
     if (e[n] !== o[n]) return e[n] < o[n] ? -1 : 1;
   return 0;
 }
-async function b(r, t, { frontendVersion: e = P(), intent: o } = {}) {
+async function E(r, t, { frontendVersion: e = S(), intent: o } = {}) {
   if (!Array.isArray(t) || t.length === 0)
     throw new Error("OmniCam partial execution requires at least one target");
   if (!e)
     throw new Error(
       "Cannot select a queuePrompt signature without a ComfyUI frontend version"
     );
-  return S(e, w) >= 0 ? r.queuePrompt(0, 1, { queueNodeIds: t, intent: o }) : r.queuePrompt(0, 1, t);
+  return b(e, P) >= 0 ? r.queuePrompt(0, 1, { queueNodeIds: t, intent: o }) : r.queuePrompt(0, 1, t);
 }
-const E = {
+const I = {
   camera_track: "omnicam_track",
   scene_reconstruct: "omnicam_reconstruct"
 };
-function I(r) {
-  return y(r)[0] ?? null;
+function O(r) {
+  return w(r)[0] ?? null;
 }
-async function O(r, {
+async function q(r, {
   timeoutMs: t = 4e3,
   intervalMs: e = 16,
   now: o = () => Date.now(),
@@ -68,52 +68,53 @@ async function O(r, {
   }
   return !0;
 }
-async function N(r, t = "camera_track", { idle: e } = {}) {
+async function T(r, t = "camera_track", { idle: e } = {}) {
   if (!r.refreshSource()?.available) return { accepted: !1, reason: "no-source" };
-  const n = I(r.node);
+  const n = O(r.node);
   if (!n) return { accepted: !1, reason: "no-execution-id" };
-  if (!await O(r.app, e))
+  if (!await q(r.app, e))
     return { accepted: !1, reason: "submission-busy" };
   r.setExtractMode(t), r.syncPanelToNodeWidgets?.(), r.prepareForQueuedRun?.();
-  const { accepted: s, promptId: a } = await q(
+  const { accepted: s, promptId: a } = await A(
     r.app,
     r.api,
     [n],
-    { intent: { trigger_source: E[t] || "omnicam_track" } }
+    { intent: { trigger_source: I[t] || "omnicam_track" } }
   );
   return r.queuePromptId = s ? String(a || "") : "", { accepted: s, promptId: r.queuePromptId };
 }
-async function q(r, t, e, o) {
+async function A(r, t, e, o) {
   const n = e.map(String).sort(), s = t.fetchApi;
   let a = "";
-  t.fetchApi = async (c, p = {}) => {
-    const f = await s.call(t, c, p);
+  const c = async (p, f = {}) => {
+    const l = await s.call(t, p, f);
     try {
-      const d = String(c).split("?")[0];
-      if (String(p.method || "GET").toUpperCase() === "POST" && (d === "/prompt" || d.endsWith("/prompt")) && f.ok && !a) {
+      const h = String(p).split("?")[0];
+      if (String(f.method || "GET").toUpperCase() === "POST" && (h === "/prompt" || h.endsWith("/prompt")) && l.ok && !a) {
         let i = {};
         try {
-          i = JSON.parse(p.body || "{}");
+          i = JSON.parse(f.body || "{}");
         } catch {
           i = {};
         }
-        const l = Array.isArray(i.partial_execution_targets) ? i.partial_execution_targets.map(String).sort() : null;
-        if (l && l.length === n.length && l.every((u, g) => u === n[g])) {
-          const u = await f.clone().json().catch(() => ({}));
+        const d = Array.isArray(i.partial_execution_targets) ? i.partial_execution_targets.map(String).sort() : null;
+        if (d && d.length === n.length && d.every((u, _) => u === n[_])) {
+          const u = await l.clone().json().catch(() => ({}));
           typeof u?.prompt_id == "string" && (a = u.prompt_id);
         }
       }
     } catch {
     }
-    return f;
+    return l;
   };
+  t.fetchApi = c;
   try {
-    return { accepted: !!await b(r, e, o), promptId: a };
+    return { accepted: !!await E(r, e, o), promptId: a };
   } finally {
-    t.fetchApi = s;
+    t.fetchApi === c && (t.fetchApi = s);
   }
 }
-async function T(r, t) {
+async function U(r, t) {
   if (!t) return !1;
   const e = await r.fetchApi(
     `/api/jobs/${encodeURIComponent(t)}/cancel`,
@@ -124,9 +125,9 @@ async function T(r, t) {
   return !!(await e.json().catch(() => ({})))?.cancelled;
 }
 export {
-  q as a,
-  T as c,
-  y as e,
-  N as q,
-  O as w
+  A as a,
+  U as c,
+  w as e,
+  T as q,
+  q as w
 };

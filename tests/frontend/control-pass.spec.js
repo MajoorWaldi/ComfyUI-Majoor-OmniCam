@@ -12,11 +12,10 @@ async function mount(page) {
     const track = ui.activeCameraTrack();
     track.keyframes = [{ frame: 0, camera: pose(9), interpolation: "linear" }, { frame: ui.state.duration_frames - 1, camera: pose(6), interpolation: "linear" }];
     ui.state.keyframes = track.keyframes;
-    ui.state.playblast_grid = true;
     ui.state.show_wireframe = true;
     ui.state.show_vertices = true;
     ui.state.burn_in = true;
-    ui.state.render_mode = "omni_ref";
+    ui.state.render_mode = "solid";
     ui.setFrame(0);
     window.stillsOf = async (style) => {
       ui.state.guide_capture_style = style;
@@ -66,11 +65,21 @@ test("a normal pass paints a camera-facing surface blue on black", async ({ page
   expect(b).toBeGreaterThan(250);
 });
 
+test("a contour pass draws thin bright lines on black", async ({ page }) => {
+  await mount(page);
+  const levels = await page.evaluate(async () => window.levels((await window.stillsOf("edges"))[0].image));
+  expect(levels[0].rgb).toEqual([0, 0, 0]);
+  const bright = levels.filter(({ rgb }) => rgb[0] > 100).reduce((total, level) => total + level.share, 0);
+  expect(bright).toBeGreaterThan(0.001);
+  expect(bright).toBeLessThan(0.06);
+  for (const { rgb } of levels) expect(Math.max(...rgb) - Math.min(...rgb)).toBeLessThanOrEqual(1);
+});
+
 test("the storyboard sheet and shot sizes work from the menus", async ({ page }) => {
   await mount(page);
   const result = await page.evaluate(async () => {
     const ui = window.omnicamNode.__majoorOmniCam;
-    ui.state.guide_capture_style = "auto";
+    ui.state.guide_capture_style = "clay";
     const { sheet, stills } = await ui.buildStoryboard();
     window.sheetPng = sheet.toDataURL("image/png");
     ui.selectedObjectId = "near_box";

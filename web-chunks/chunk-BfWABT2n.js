@@ -1,6 +1,6 @@
-import { y as p, g as _, a as L, bp as D, O, S as T, s as ee, bi as P, bR as te } from "./chunk-D2gGq0HQ.js";
-import { a as ae, U as oe } from "./chunk-Zusep-QY.js";
-import { d as $, n as re } from "./chunk-CE5ShuNm.js";
+import { y as p, g as _, a as L, by as D, U as O, S as T, s as ee, bq as P, b_ as te } from "./chunk-Sbetvqe0.js";
+import { a as ae, U as oe } from "./chunk-93afXSwN.js";
+import { d as $, n as re } from "./chunk-eDH1quSt.js";
 function Pe(e, t) {
   const a = { "add-camera": "Create a new animated camera from the current view", record: "Record the primary camera preview as a proxy playblast", "load-card": "Replace the subject card with an image or video", "add-card": "Create another image or video card", "load-model": "Import a local GLB, OBJ, FBX, STL, or PLY scene", "reset-camera": "Reset the active camera transform and lens", play: "Play or stop the timeline (Space)", key: "Insert or replace a key at the playhead (I)", "auto-key": "Record camera or object edits at the playhead", "delete-key": "Delete the selected keyframe (Delete)", "copy-key": "Copy the selected keyframe (Ctrl/Cmd+C)", "paste-key": "Paste a keyframe at the playhead (Ctrl/Cmd+V)", "previous-key": "Jump to the previous keyframe (,)", "next-key": "Jump to the next keyframe (.)", "previous-frame": "Move one frame backward (Left Arrow)", "next-frame": "Move one frame forward (Right Arrow)", "toggle-camera-view": "Show or hide the camera preview strip", "update-key": "Store the current camera view in the selected key", "view-key": "Load the selected key's camera view" };
   for (const o of e.querySelectorAll("button,select,input,summary")) {
@@ -10,7 +10,7 @@ function Pe(e, t) {
   }
   t.title = "Viewport: drag to orbit, Shift+drag to pan, wheel to dolly, WASD/QE to fly. Right-click for scene actions.", e.querySelector('[data-role="keys"]').title = "Timeline: click or drag to scrub. Drag a key to retime it. Right-click for key actions.";
 }
-class Ie {
+class qe {
   constructor(t) {
     this.root = t, this.menu = t.querySelector('[data-role="context-menu"]'), this.submenus = [], this.returnFocus = null, this.dismissHandler = null, this.dismissTimer = null, this.disposed = !1, this.menu && (this.menu.classList.add("majoor-omnicam"), this.menu.addEventListener("pointerdown", (a) => a.stopPropagation()), this.menu.addEventListener("mousedown", (a) => a.stopPropagation()), this.menu.addEventListener("click", (a) => a.stopPropagation()), this.menu.addEventListener("contextmenu", (a) => {
       a.preventDefault(), a.stopPropagation();
@@ -129,7 +129,7 @@ class Ie {
   }
 }
 const w = /* @__PURE__ */ new WeakMap();
-function qe(e) {
+function Ie(e) {
   const t = w.get(e);
   if (t) {
     for (const a of [...t]) a();
@@ -578,11 +578,11 @@ function be(e) {
   const t = e.state.cameras, a = t.filter((r) => r.solo), o = a.length ? a : t.filter((r) => !r.muted);
   return o.length ? o : t;
 }
-const I = 6;
+const q = 6;
 function ye(e) {
   const t = be(e);
-  if (t.length <= I) return { tracks: t, overflow: 0 };
-  const a = new Set([e.state.playblast_camera_id, e.state.active_camera_id].filter(Boolean)), o = t.filter((c) => a.has(c.id)), r = t.filter((c) => !a.has(c.id)), n = [...o, ...r].slice(0, I);
+  if (t.length <= q) return { tracks: t, overflow: 0 };
+  const a = new Set([e.state.playblast_camera_id, e.state.active_camera_id].filter(Boolean)), o = t.filter((c) => a.has(c.id)), r = t.filter((c) => !a.has(c.id)), n = [...o, ...r].slice(0, q);
   return { tracks: n, overflow: t.length - n.length };
 }
 function Q(e) {
@@ -754,7 +754,7 @@ function ke(e, t) {
 function je(e) {
   return e?.reconstruction?.recon_mode || e?.motion_scene?.metadata?.reconstruction?.mode || e?.metadata?.reconstruction?.mode || "";
 }
-function q(e, t) {
+function I(e, t) {
   const a = e?.reconstruction?.role;
   if (!a) return e;
   const o = ke(e, t);
@@ -813,7 +813,7 @@ function Ce(e, t, a = {}) {
       Se(JSON.parse(JSON.stringify(o)))
     ), e.camera = L(e.state, e.frame || 0);
     for (const c of e.state.objects || [])
-      q(c, n), (c.type === "glb" || c.type === "model") && c.asset && e.modelUrlsById?.set(c.id, P(c.asset));
+      I(c, n), (c.type === "glb" || c.type === "model") && c.asset && e.modelUrlsById?.set(c.id, P(c.asset));
   } else {
     e.checkpoint?.("Merge reconstructed environment");
     const c = new Set((e.state.objects || []).map((i) => i.id)), l = new Set((e.state.cameras || []).map((i) => i.id)), s = /* @__PURE__ */ new Map(), m = o.objects.map((i) => JSON.parse(JSON.stringify(i)));
@@ -822,7 +822,7 @@ function Ce(e, t, a = {}) {
       c.add(f), s.set(i.id, f), i.id = f;
     }
     for (const i of m)
-      i.parent_id && s.has(i.parent_id) && (i.parent_id = s.get(i.parent_id)), q(i, n), e.state.objects.push(i), (i.type === "glb" || i.type === "model") && i.asset && e.modelUrlsById?.set(i.id, P(i.asset));
+      i.parent_id && s.has(i.parent_id) && (i.parent_id = s.get(i.parent_id)), I(i, n), e.state.objects.push(i), (i.type === "glb" || i.type === "model") && i.asset && e.modelUrlsById?.set(i.id, P(i.asset));
     for (const i of Z(o)) {
       const f = F(l, i.id);
       l.add(f), i.id = f, i.enabled = !1, e.state.cameras.push(i);
@@ -1111,9 +1111,9 @@ const dt = `
 `;
 export {
   ge as A,
-  qe as B,
+  Ie as B,
   k as C,
-  Ie as D,
+  qe as D,
   Pe as E,
   A as F,
   et as G,

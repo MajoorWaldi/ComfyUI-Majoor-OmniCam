@@ -2,6 +2,7 @@
 
 import { buildStoryboard, captureStills } from "../../stills.js";
 import { isControlPass } from "../../viewport/control-pass.js";
+import { showsModelVideo } from "../display-modes.js";
 import { applyAimConstraint } from "../../aim-constraint.js";
 import { drawAxisGizmo } from "../../axis-gizmo-view.js";
 import { unregisterDirector } from "../../settings.js";
@@ -15,7 +16,7 @@ import { closeOwnedModals } from "../ui-services.js";
 import { drawCameraPathStrokeOverlay } from "../camera-path-draw.js";
 import { UI_DIRTY, mergeDirty, hasDirty } from "../ui-dirty.js";
 export function createRenderMethods(dependencies) {
-  const { app, api, EditorHistory, ContextMenuController, initializeTooltips, promptText, ObjectUrlRegistry, buildRoot, dispatchDirectorKey, activeCameraTrack, bindWidgetCallbacks, playblastCameraTrack, restoreFromWidgets, serializeEditorState, syncActiveCameraTrack, syncFromWidgets, bindEditorEvents, activateCamera, addCamera, deleteCamera, drawPreviewOverlays, duplicateCamera, maximizeCameraPreview, refreshCameraPreviews, refreshCameraSelectors, renameCamera, setPlayblastCamera, toggleCameraView, captureRealtime, makePlayblast, uploadDirectorPlayblast, waitForMediaFrame, computeAudioPeaks, loadAudioFile, releaseAudio, stopPlay, togglePlay, applyCameraPreset, applyCameraShake, applyProxyPreset, clearViewportBgImage, loadViewportBgFile, loadViewportBgSequence, drawCameraPath, drawCard, drawCube, drawCylinder, drawGrid, drawHuman, drawLine3D, drawNull, drawOverlays, drawPointField, drawSpeedHeatmap, drawSphere, drawTorus, curveChannels, drawCurveEditor, onCurvePointerDown, onCurvePointerMove, onCurvePointerUp, onTimelinePointerDown, onTimelinePointerMove, onTimelinePointerUp, refreshKeys, resetCurveZoom, resetTimelineZoom, setChannelFilter, setCurveInterpolation, setTangentMode, timelineFrameFromEvent, toggleCurveHandles, zoomCurve, drawTransformGizmo, frameTarget, gizmoAxes, gizmoGeometry, onPointerDown, onPointerMove, onPointerUp, onWheel, pickGizmo, pickSceneObject, resetCamera, setTransformMode, setViewMode, viewportCamera, loadCardFile, loadExecutionPreview, loadMediaUrl, loadModelFile, loadSelectedReference, onModelLoaded, restoreAssets, syncUpstreamInputs, configureDomMedia, refreshSetupDiagnostic, addMediaCard, addPrimitive, applyObjectAnimationFrame, beginCameraEdit, beginObjectEdit, commitCameraEdit, commitObjectEdit, copyKeyframe, deleteKeyframe, deleteObject, duplicateObject, exitKeyEdit, finishCameraEdit, goToAdjacentKey, insertKeyframe, loadSelectedKeyView, pasteKeyframe, playblastCameraAtFrame, refreshInspector, refreshKeyEditor, refreshObjects, removeObjectResources, renameObject, retimeSelectedKey, selectKeyframe, selectedKeyframe, selectedObject, selectObjectAnimation, setKeyInterpolation, setObjectParent, timelineKeyframes, timelineObject, toggleAutoKey, toggleObject, updateCameraFromHud, updateEditState, updateKeyVisualState, updateSelectedKey, updateSelectedObject, clamp, cloneCamera, configureCore, defaultCamera, sampleCamera, sampleObjectTransform, sanitizeState, worldTransform } = dependencies;
+  const { app, api, EditorHistory, ContextMenuController, initializeTooltips, promptText, ObjectUrlRegistry, buildRoot, dispatchDirectorKey, activeCameraTrack, bindWidgetCallbacks, playblastCameraTrack, restoreFromWidgets, serializeEditorState, syncActiveCameraTrack, syncFromWidgets, bindEditorEvents, activateCamera, addCamera, deleteCamera, drawPreviewOverlays, duplicateCamera, maximizeCameraPreview, refreshCameraPreviews, refreshCameraSelectors, renameCamera, setPlayblastCamera, toggleCameraView, captureRealtime, makePlayblast, uploadDirectorPlayblast, waitForMediaFrame, computeAudioPeaks, loadAudioFile, releaseAudio, stopPlay, togglePlay, applyCameraPreset, applyCameraShake, clearViewportBgImage, loadViewportBgFile, loadViewportBgSequence, drawCameraPath, drawCard, drawCube, drawCylinder, drawGrid, drawHuman, drawLine3D, drawNull, drawOverlays, drawPointField, drawSpeedHeatmap, drawSphere, drawTorus, curveChannels, drawCurveEditor, onCurvePointerDown, onCurvePointerMove, onCurvePointerUp, onTimelinePointerDown, onTimelinePointerMove, onTimelinePointerUp, refreshKeys, resetCurveZoom, resetTimelineZoom, setChannelFilter, setCurveInterpolation, setTangentMode, timelineFrameFromEvent, toggleCurveHandles, zoomCurve, drawTransformGizmo, frameTarget, gizmoAxes, gizmoGeometry, onPointerDown, onPointerMove, onPointerUp, onWheel, pickGizmo, pickSceneObject, resetCamera, setTransformMode, setViewMode, viewportCamera, loadCardFile, loadExecutionPreview, loadMediaUrl, loadModelFile, loadSelectedReference, onModelLoaded, restoreAssets, syncUpstreamInputs, configureDomMedia, refreshSetupDiagnostic, addMediaCard, addPrimitive, applyObjectAnimationFrame, beginCameraEdit, beginObjectEdit, commitCameraEdit, commitObjectEdit, copyKeyframe, deleteKeyframe, deleteObject, duplicateObject, exitKeyEdit, finishCameraEdit, goToAdjacentKey, insertKeyframe, loadSelectedKeyView, pasteKeyframe, playblastCameraAtFrame, refreshInspector, refreshKeyEditor, refreshObjects, removeObjectResources, renameObject, retimeSelectedKey, selectKeyframe, selectedKeyframe, selectedObject, selectObjectAnimation, setKeyInterpolation, setObjectParent, timelineKeyframes, timelineObject, toggleAutoKey, toggleObject, updateCameraFromHud, updateEditState, updateKeyVisualState, updateSelectedKey, updateSelectedObject, clamp, cloneCamera, configureCore, defaultCamera, sampleCamera, sampleObjectTransform, sanitizeState, worldTransform } = dependencies;
   return {
   // Immediate, full repaint -- the compatibility path every discrete one-shot
   // action still uses. High-frequency sources go through requestUiUpdate()
@@ -48,7 +49,7 @@ export function createRenderMethods(dependencies) {
     } else if (this.viewportBgImage) {
       try { c.drawImage(this.viewportBgImage, 0, 0, w, h); } catch (_) {}
     }
-    const mode = this.state.render_mode, viewCamera = this.viewportCamera();
+    const capturing = showsModelVideo(this), viewCamera = this.viewportCamera();
     const worldObjects = this.state.objects.some((obj) => obj.parent_id) ? this.state.objects.map((obj) => obj.parent_id ? { ...obj, ...worldTransform(this.state.objects, obj) } : obj) : this.state.objects;
     const backgroundSequence = (this.viewportBgSequenceImages || []).map((image) => image.src);
     const backgroundImage = this.viewportBgImage?.src || "";
@@ -85,7 +86,7 @@ export function createRenderMethods(dependencies) {
         // crisp studio look from a soft one; it is off during a capture (which
         // needs exact pixels) and clamped so a huge panel never asks the GPU
         // for more than ~4K on its long edge.
-        const factor = this.recording ? 1 : (this.webgl.supersampleFactor?.() ?? 1);
+        const factor = capturing ? 1 : (this.webgl.supersampleFactor?.() ?? 1);
         const scale = factor > 1 ? Math.min(factor, 4096 / Math.max(1, w, h)) : 1;
         const rw = scale > 1 ? Math.round(w * scale) : w;
         const rh = scale > 1 ? Math.round(h * scale) : h;
@@ -97,15 +98,15 @@ export function createRenderMethods(dependencies) {
         // runs after the draw so next frame's gizmo position tracks this
         // frame's just-configured camera exactly (see its own comment).
         if (this.webgl.activeCamera) this.transformControlsWiring?.sync();
-        this.webgl.render(renderState, viewCamera, this.cardMediaById, rw, rh, this.modelUrlsById, this.frame, this.recording, this.selectedEntity, this.selectedObjectId, this.subSelection, this.selectedKeyFrame ?? null, this.selectedKeyFrames ? [...this.selectedKeyFrames] : null, this.recording ? (this.state.guide_capture_style || "auto") : "auto");
+        this.webgl.render(renderState, viewCamera, this.cardMediaById, rw, rh, this.modelUrlsById, this.frame, capturing, this.selectedEntity, this.selectedObjectId, this.subSelection, this.selectedKeyFrame ?? null, this.selectedKeyFrames ? [...this.selectedKeyFrames] : null, capturing ? this.state.guide_capture_style : "");
         c.imageSmoothingEnabled = true;
         c.imageSmoothingQuality = "high";
         if (rw !== w || rh !== h) c.drawImage(this.webgl.canvas, 0, 0, rw, rh, 0, 0, w, h);
         else c.drawImage(this.webgl.canvas, 0, 0, w, h);
         webglRendered = true;
       } catch (err) {
-        // The 2D fallback cannot draw a depth or normal map: fail the capture instead.
-        if (this.recording && isControlPass(this.state.guide_capture_style)) throw err;
+        // The 2D fallback cannot draw a control pass: fail the capture instead.
+        if (capturing && isControlPass(this.state.guide_capture_style)) throw err;
         console.error("[OmniCam WebGL Render Error]", err);
       }
       // Attach/detach/update the real TransformControls for the current
@@ -116,22 +117,23 @@ export function createRenderMethods(dependencies) {
       this.transformControlsWiring?.sync();
     }
     if (!webglRendered) {
-      (!this.recording && ["omni_ref", "card_grid", "graybox", "grid", "wireframe"].includes(mode) || this.recording && this.state.playblast_grid) && this.drawGrid();
-      ["omni_ref", "point_field"].includes(mode) && this.drawPointField();
+      const depthCues = capturing && this.state.guide_depth_cues;
+      (capturing ? depthCues : this.state.show_grid !== false) && this.drawGrid();
+      depthCues && this.drawPointField();
       for (const obj of worldObjects) {
         if (obj.enabled === false) continue;
-        if (obj.type === "card" && ["omni_ref", "card_grid", "graybox", "wireframe"].includes(mode)) this.drawCard(obj);
-        else if (["cube", "ground", "glb", "model"].includes(obj.type) && mode !== "grid" && mode !== "point_field") this.drawCube(obj);
-        else if (obj.type === "sphere" && mode !== "grid" && mode !== "point_field") this.drawSphere(obj);
-        else if (obj.type === "cylinder" && mode !== "grid" && mode !== "point_field") this.drawCylinder(obj);
-        else if (obj.type === "torus" && mode !== "grid" && mode !== "point_field") this.drawTorus(obj);
-        else if (obj.type === "human" && mode !== "grid" && mode !== "point_field") this.drawHuman(obj);
+        if (obj.type === "card") this.drawCard(obj);
+        else if (["cube", "ground", "glb", "model"].includes(obj.type)) this.drawCube(obj);
+        else if (obj.type === "sphere") this.drawSphere(obj);
+        else if (obj.type === "cylinder") this.drawCylinder(obj);
+        else if (obj.type === "torus") this.drawTorus(obj);
+        else if (obj.type === "human") this.drawHuman(obj);
         else if (obj.type === "null") this.drawNull(obj);
       }
-      if (!this.recording && this.state.show_camera_paths) this.drawCameraPath();
+      if (!capturing && this.state.show_camera_paths) this.drawCameraPath();
     }
-    !this.recording && this.state.speed_heatmap && this.drawSpeedHeatmap();
-    !this.recording && drawCameraPathStrokeOverlay(this);
+    !capturing && this.state.speed_heatmap && this.drawSpeedHeatmap();
+    !capturing && drawCameraPathStrokeOverlay(this);
     this.drawOverlays();
     drawMotionOverlay(this);
     // The gizmo is DOM, so it repaints with the view and never reaches the
@@ -218,7 +220,7 @@ export function createRenderMethods(dependencies) {
         context.fillRect(0, 0, width, height);
         if (this.cameraWebgl) {
           try {
-            this.cameraWebgl.render({ ...this.state, keyframes: [], playblast_grid: false, viewport_bg_image: this.viewportBgImage?.src || "", viewport_bg_sequence: (this.viewportBgSequenceImages || []).map((image) => image.src), __omnicamRevision: this.renderRevision || 0 }, camera, this.cardMediaById, width, height, this.modelUrlsById, this.frame, true);
+            this.cameraWebgl.render({ ...this.state, keyframes: [], viewport_bg_image: this.viewportBgImage?.src || "", viewport_bg_sequence: (this.viewportBgSequenceImages || []).map((image) => image.src), __omnicamRevision: this.renderRevision || 0 }, camera, this.cardMediaById, width, height, this.modelUrlsById, this.frame, true);
             context.drawImage(this.cameraWebgl.canvas, 0, 0, width, height);
           } catch (err) {
             console.error("[OmniCam Preview Render Error]", err);

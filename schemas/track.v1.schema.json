@@ -11,7 +11,7 @@
     "duration_frames": {"type": "integer", "minimum": 1, "maximum": 14400},
     "width": {"type": "integer", "minimum": 64, "maximum": 4096},
     "height": {"type": "integer", "minimum": 64, "maximum": 4096},
-    "render_mode": {"enum": ["beauty", "card_grid", "graybox", "grid", "omni_ref", "point_field", "textured", "wireframe", "wireframe_texture"]},
+    "render_mode": {"enum": ["beauty", "card_grid", "graybox", "grid", "lit", "omni_ref", "point_field", "solid", "textured", "wireframe", "wireframe_texture"]},
     "keyframes": {
       "type": "array",
       "minItems": 1,

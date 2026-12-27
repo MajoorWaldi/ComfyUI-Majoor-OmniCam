@@ -30,7 +30,7 @@ _server = types.ModuleType("server")
 
 
 class _PromptServer:
-    instance = types.SimpleNamespace(routes=web.RouteTableDef())
+    instance = types.SimpleNamespace(routes=web.RouteTableDef(), app=web.Application())
 
 
 _server.PromptServer = _PromptServer

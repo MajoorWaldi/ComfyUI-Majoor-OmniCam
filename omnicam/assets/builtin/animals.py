@@ -183,7 +183,7 @@ def quadruped_mesh(a: Quadruped) -> Mesh:
     k = a.head
     m.ball(0, head[1] - 0.32 * k, head[2] - 0.3 * k, 0.62 * k, 0.64 * k, 0.72 * k, a.fur, seg=10, rings=6)
     _rod(m, (0, head[1] - 0.04 * k, head[2] + 0.12 * k), (0, head[1] - (0.1 + a.snout * 0.25) * k, head[2] + (0.2 + a.snout) * k), 0.24 * k, 0.15 * k, a.fur)
-    for x in (-1, 1):
+    for x in (-1.0, 1.0):
         m.ball(x * 0.27 * k, head[1] + 0.04 * k, head[2] + 0.12 * k, 0.09 * k, 0.1 * k, 0.1 * k, "dark", seg=6, rings=4)
     a.details(m, head, k)
     tail = on("Tail")

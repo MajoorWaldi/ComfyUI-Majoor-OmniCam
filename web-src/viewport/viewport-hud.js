@@ -137,7 +137,7 @@ export function updateViewportControls(ui) {
   const shadingSelect = ui.root.querySelector('[data-role="shading-mode-select"]');
   const isFocused = typeof document !== "undefined" && document.activeElement === shadingSelect;
   if (shadingSelect && !isFocused) {
-    shadingSelect.value = ui.state.render_mode || "omni_ref";
+    shadingSelect.value = ui.state.render_mode;
   }
 }
 
@@ -287,19 +287,16 @@ export function setupViewportHudHandlers(ui, signal) {
     }, { signal });
   }
 
-  // Shading Mode Selector -- render_mode has three readouts (this select, the
-  // node's mode widget, and the settings-panel [data-role="mode"] dropdowns).
-  // state-sync.js rehydrates render_mode from ui.modeWidget, so all three must
-  // be written together or the choice is lost on the next sync.
+  // state-sync.js rehydrates render_mode from the node's widget, so both are
+  // written together or the choice is lost on the next sync.
   for (const sel of ui.root.querySelectorAll('[data-role="shading-mode-select"]')) {
     sel.addEventListener("change", (e) => {
-      if (ui.state.render_mode !== e.target.value) ui.checkpoint?.("Change shading mode");
+      if (ui.state.render_mode !== e.target.value) ui.checkpoint?.("Change view");
       ui.state.render_mode = e.target.value;
       if (ui.modeWidget) ui.modeWidget.value = e.target.value;
-      for (const el of ui.root.querySelectorAll('[data-role="mode"]')) el.value = e.target.value;
       ui.serialize?.();
       (ui.render ? ui.render() : ui.requestRender?.());
-      ui.setStatus?.(t("Shading: {mode}").replace("{mode}", ui.state.render_mode));
+      ui.setStatus?.(t("View: {mode}").replace("{mode}", e.target.selectedOptions?.[0]?.textContent || e.target.value));
     }, { signal });
   }
 

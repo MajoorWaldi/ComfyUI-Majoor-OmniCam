@@ -1,11 +1,7 @@
 from __future__ import annotations
 
-import pytest
-
 from omnicam.core.motion_scene import MotionScene
-from omnicam.profiles.base import CompileRequest
-from omnicam.profiles.catalog import PROFILE_REGISTRY
-from omnicam.profiles.playblast_freshness import captured_guide_style, guide_style_mismatch_check
+from omnicam.profiles.playblast_freshness import captured_guide_style
 
 
 def _scene(*, metadata: dict | None = None) -> MotionScene:
@@ -74,41 +70,3 @@ def test_captured_guide_style_reads_the_recorded_value():
 def test_captured_guide_style_ignores_a_non_string_value():
     scene = _scene(metadata={"playblast": {"guide_style": 123}})
     assert captured_guide_style(scene) is None
-
-
-# ---------------------------------------------------------------------------
-# guide_style_mismatch_check
-# ---------------------------------------------------------------------------
-
-def test_no_check_when_nothing_was_captured():
-    scene = _scene()
-    assert guide_style_mismatch_check(scene, expected="motion_proxy", display_name="X", block=False) is None
-
-
-def test_no_check_when_captured_matches_expected():
-    scene = _scene(metadata={"playblast": {"guide_style": "clay"}})
-    assert guide_style_mismatch_check(scene, expected="clay", display_name="X", block=False) is None
-
-
-def test_warns_on_mismatch_by_default():
-    scene = _scene(metadata={"playblast": {"guide_style": "clay"}})
-    check = guide_style_mismatch_check(scene, expected="motion_proxy", display_name="X", block=False)
-    assert check is not None
-    assert check.id == "guide_style_mismatch"
-    assert check.state == "WARNING"
-    assert "clay" in check.message
-    assert "motion_proxy" in check.message
-
-
-def test_blocks_on_mismatch_when_requested():
-    scene = _scene(metadata={"playblast": {"guide_style": "clay"}})
-    check = guide_style_mismatch_check(scene, expected="motion_proxy", display_name="X", block=True)
-    assert check.state == "BLOCKED"
-
-
-@pytest.mark.parametrize("style,warned", [("clay", True), ("depth_map", False), ("normal_map", False)])
-def test_external_reference_accepts_control_passes(style, warned):
-    scene = _scene(metadata={"playblast": {"guide_style": style}})
-    request = CompileRequest(scene, None, "", 832, 480, 2.0, 24.0)
-    checks = PROFILE_REGISTRY.require("external_reference_video").preflight(request)
-    assert any(c.id == "guide_style_mismatch" for c in checks) is warned

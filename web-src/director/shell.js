@@ -11,6 +11,7 @@ import { DirectorRuntime } from "./runtime.js";
 import { attachDirectorApi } from "../director-api/index.js";
 import { createDirectorAgentBridge } from "../agent/bridge.js";
 import { watchGraphConnections } from "../graph-connection-watch.js";
+import { onDirectorWrite } from "../shared/director-signal.js";
 import { createNodeShell } from "../workbench/node-shell.js";
 import { workbenchSessions } from "../workbench/session-manager.js";
 import { directorPlayblastSource } from "../monitor/reference-source.js";
@@ -203,6 +204,8 @@ export function attachDirectorShell(node) {
   runtime.addEventListener("statechange", () => updateShell(runtime));
   runtime.addEventListener("statuschange", () => updateShell(runtime));
   runtime.addEventListener("upstreamchange", () => updateShell(runtime));
+  // Edits made on the node's own widgets only reach the scene through a write.
+  onDirectorWrite(node, () => updateShell(runtime));
 
   node.__majoorOmniCamDirectorRuntime = runtime;
   node.addDOMWidget("majoor_omnicam_director_shell", "omnicam", widgetRoot, {

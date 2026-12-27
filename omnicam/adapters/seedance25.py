@@ -74,11 +74,9 @@ def resolve_seedance25_guide_style(intent: ShotIntent) -> str:
     to add the widget, not this function.
     """
     preserve = set(intent.net_preserve)
-    if {"spatial_layout", "blocking"} & preserve:
-        return "clay"
-    if "final_appearance" in preserve:
+    if "final_appearance" in preserve and not {"spatial_layout", "blocking"} & preserve:
         return "beauty_reference"
-    return "motion_proxy"
+    return "clay"
 
 
 def _readable_direction(direction: str) -> str:
@@ -138,7 +136,7 @@ def build_seedance25_prompt(
     track: OmniCamTrack,
     *,
     reference_index: int = 1,
-    guide_style: str = "motion_proxy",
+    guide_style: str = "clay",
     max_phases: int = 4,
     include_camera_schedule: bool = False,
     other_references: tuple[ReferenceSpec, ...] = (),
@@ -157,15 +155,7 @@ def build_seedance25_prompt(
     catch-all sentence with the specific role each one was declared for.
     """
     token = seedance25_video_token(reference_index)
-    if guide_style == "clay":
-        role_block = (
-            f"Use {token} as the clay / white-model spatial reference.\n\n"
-            f"Preserve from {token}:\n"
-            f"camera movement, pacing, shot-size transitions, composition, "
-            f"spatial layout, subject trajectory and blocking.\n\n"
-            f"Do not copy the clay guide's grey proxy materials or temporary lighting."
-        )
-    elif guide_style == "beauty_reference":
+    if guide_style == "beauty_reference":
         # Doc 18.1: an intentional appearance-transfer role, not a
         # contamination risk -- must not tell the guide to hide the exact
         # appearance it exists to provide.
@@ -179,13 +169,11 @@ def build_seedance25_prompt(
         )
     else:
         role_block = (
-            f"Use {token} as the camera-motion reference.\n\n"
+            f"Use {token} as the clay / white-model spatial reference.\n\n"
             f"Preserve from {token}:\n"
-            f"camera movement, viewpoint trajectory, framing evolution, pacing, "
-            f"shot-size changes, parallax and shot timing.\n\n"
-            f"Do not copy from {token}:\n"
-            f"proxy geometry, grey materials, placeholder subjects, textures, "
-            f"colors, lighting or final appearance."
+            f"camera movement, pacing, shot-size transitions, composition, "
+            f"spatial layout, subject trajectory and blocking.\n\n"
+            f"Do not copy the clay guide's grey proxy materials or temporary lighting."
         )
     sections = [role_block]
     if other_references:

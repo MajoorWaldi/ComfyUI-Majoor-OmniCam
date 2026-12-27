@@ -5,6 +5,7 @@ from ..core.director_compile import compile_director_motion_scene, parse_directo
 from ..core.importers import import_load3d_camera
 from ..core.motion_scene import MotionScene
 from ..core.scene_edit import is_pending_scene_edit
+from ..core.validation import RENDER_MODES, VIEW_MODES
 from .base import OMNICAM_MOTION_SCENE, resolve_video
 from .media import as_image_batch, as_video, media_input
 
@@ -34,7 +35,8 @@ class MajoorOmniCamDirector(IO.ComfyNode):
                 IO.Float.Input("duration_seconds", default=5.0, min=0.25, max=120.0, step=0.25),
                 IO.Combo.Input(
                     "render_mode",
-                    options=["omni_ref", "graybox", "grid", "point_field", "wireframe", "card_grid", "beauty"],
+                    options=list(VIEW_MODES),
+                    tooltip="How the viewport is drawn. It never changes the recorded video.",
                 ),
                 # Both optional: API prompts saved before these existed keep running.
                 IO.String.Input(
@@ -108,6 +110,13 @@ class MajoorOmniCamDirector(IO.ComfyNode):
             return ["clip"] if clip is None else []
         media = ("image", "video", "audio", "scene_3d", "camera_info", "solved_scene")
         return [name for name in media if name in kwargs and kwargs[name] is None]
+
+    @classmethod
+    def validate_inputs(cls, render_mode="solid") -> bool | str:
+        # Naming the input here lets a workflow saved with an older value run.
+        if render_mode is None or render_mode in RENDER_MODES:
+            return True
+        return f"Unknown render_mode {render_mode!r}"
 
     @classmethod
     def execute(

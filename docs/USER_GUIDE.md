@@ -97,7 +97,7 @@ Extractor returns relative camera motion. It does not reconstruct metric scene s
 6. Click **Reconstruct Scene** to run geometry estimation interactively (runs outside the Comfy prompt queue).
 7. Click **Open in Director** to adopt the reconstructed environment mesh and camera hold into the Director viewport.
 
-In Director, reconstructed objects appear locked by default to prevent accidental moves, with confidence badges (`High`, `Medium`, `Low`) reflecting estimation inlier ratios. Toggle **Reconstruction Appearance** between `Neutral` (ideal for `omni_ref` conditioning playblasts) and `Source Texture` (for interactive shot staging).
+In Director, reconstructed objects appear locked by default to prevent accidental moves, with confidence badges (`High`, `Medium`, `Low`) reflecting estimation inlier ratios. Toggle **Reconstruction Appearance** between `Neutral` (plain volumes) and `Source Texture` (for interactive shot staging). The playblast follows the *Video* menu, not this toggle.
 
 
 ## Deliver to a Video Workflow
@@ -105,7 +105,8 @@ In Director, reconstructed objects appear locked by default to prevent accidenta
 1. Connect `motion_scene` from Director or Extractor to **OmniCam Monitor**.
 2. Connect `playblast_video` as well. Reference-video profiles require it, and
    every profile uses it for the preview.
-3. Choose the `target_profile` your downstream model needs.
+3. Choose the `target_profile` your downstream model needs. The preflight names
+   the playblast it wants (usually the grey layout) and warns about another one.
 4. Queue, then read the preflight. Anything `BLOCKED` stops the compile and says
    why; resolve it before wiring the output.
 5. Wire the one output that profile populates:
@@ -117,7 +118,7 @@ In Director, reconstructed objects appear locked by default to prevent accidenta
 
 `external_reference_video` applies no model-specific contract: no frame grid, no
 fps conversion, no required downstream node, and it never blocks. Use it for a
-model OmniCam has no named profile for -- Seedance, Kling, Veo, a private API.
+model OmniCam has no named profile for -- Kling, Veo, a private API.
 Choose a named profile only when you want OmniCam to enforce that model's exact
 contract and block the compile when the scene or the connected media cannot
 satisfy it.

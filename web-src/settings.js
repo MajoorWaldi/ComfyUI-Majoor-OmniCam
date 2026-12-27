@@ -8,6 +8,7 @@
 
 // `t` was used by applyDirectorDefaults() without being imported, so a quality
 // downgrade threw a ReferenceError instead of showing its status message.
+import { modelVideoName, viewName } from "./director/display-modes.js";
 import { getLocale, registerLocale, setLocale, t } from "./i18n.js";
 import { FR } from "./locales/fr.js";
 import {
@@ -19,7 +20,7 @@ import {
   SETTING_GUIDE_CAPTURE_STYLE,
   SETTING_HEIGHT, SETTING_INVERT_ORBIT_Y, SETTING_LOCALE, SETTING_LOOP_PLAYBACK,
   SETTING_MONITOR_PROFILE, SETTING_NAVIGATION_PROFILE, SETTING_ORBIT_SENSITIVITY,
-  SETTING_PAN_SENSITIVITY, SETTING_PLAYBLAST_GRID, SETTING_PLAYBLAST_LABELS, SETTING_PLAYBLAST_QUALITY,
+  SETTING_PAN_SENSITIVITY, SETTING_PLAYBLAST_LABELS, SETTING_PLAYBLAST_QUALITY,
   SETTING_PLAYBLAST_RESOLUTION, SETTING_POINT_COLOR, SETTING_POINT_DENSITY, SETTING_POINT_SPREAD,
   SETTING_PREVIEW_LAYOUT, SETTING_QUALITY, SETTING_RENDER_MODE, SETTING_RESOLUTION_GATE,
   SETTING_SAFE_AREAS, SETTING_SELECT_MODE, SETTING_SHOW_CAMERA_GIZMOS, SETTING_SHOW_CAMERA_PATHS,
@@ -228,13 +229,12 @@ export function directorDefaults() {
     durationSeconds: numericSetting(SETTING_DURATION, 5, 1, 120, true),
     width: numericSetting(SETTING_WIDTH, 1280, 64, 4096, true),
     height: numericSetting(SETTING_HEIGHT, 720, 64, 4096, true),
-    renderMode: String(readSetting(SETTING_RENDER_MODE, "omni_ref")),
+    renderMode: viewName(readSetting(SETTING_RENDER_MODE, "solid")),
     encoder: String(readSetting(SETTING_ENCODER, "auto")),
     playblastResolution: choiceSetting(SETTING_PLAYBLAST_RESOLUTION, "output", ["viewport", "half", "output", "double"]),
     playblastQuality: choiceSetting(SETTING_PLAYBLAST_QUALITY, "balanced", ["low", "balanced", "high"]),
-    playblastGrid: booleanSetting(SETTING_PLAYBLAST_GRID, false),
     playblastLabels: booleanSetting(SETTING_PLAYBLAST_LABELS, false),
-    guideCaptureStyle: choiceSetting(SETTING_GUIDE_CAPTURE_STYLE, "auto", ["auto", "motion_proxy", "clay", "depth_rich", "depth_map", "normal_map"]),
+    guideCaptureStyle: modelVideoName(readSetting(SETTING_GUIDE_CAPTURE_STYLE, "clay")),
 
     pointDensity: choiceSetting(SETTING_POINT_DENSITY, "balanced", ["none", "sparse", "balanced", "dense", "ultra"]),
     pointSpread: choiceSetting(SETTING_POINT_SPREAD, "all_views", ["all_views", "ground_focus", "dome"]),
@@ -340,7 +340,6 @@ export function seedDirectorDefaults(ui) {
   Object.assign(ui.state, {
     playblast_resolution: defaults.playblastResolution,
     playblast_quality: defaults.playblastQuality,
-    playblast_grid: defaults.playblastGrid,
     playblast_labels: defaults.playblastLabels,
     guide_capture_style: defaults.guideCaptureStyle,
 

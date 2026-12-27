@@ -36,7 +36,7 @@ def _registered_paths() -> set[str]:
     if "server" not in sys.modules:
         server_stub = types.ModuleType("server")
         server_stub.PromptServer = types.SimpleNamespace(
-            instance=types.SimpleNamespace(routes=web.RouteTableDef())
+            instance=types.SimpleNamespace(routes=web.RouteTableDef(), app=web.Application())
         )
         sys.modules["server"] = server_stub
     sys.modules.setdefault("folder_paths", _folder_paths_stub())

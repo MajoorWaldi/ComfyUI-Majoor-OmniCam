@@ -1,183 +1,138 @@
 import { expect, test } from "@playwright/test";
 
-// Guide Capture Style (P1): a material/lighting override that fires only
-// during an actual recording pass, decoupled from Viewport Shading
-// (state.render_mode) and from any object's own material_mode. Mirrors the
-// clean-capture assertions in live-director.spec.js, but on the standalone
-// director-mount.html fixture (no live ComfyUI backend needed).
-test("guide capture style overrides material/lighting only while recording, without mutating state", async ({ page }) => {
+// The view and the model video are independent: changing one never touches the
+// other, and the preview shows the same pixels as the recording.
+async function mount(page) {
   await page.goto("/tests/frontend/director-mount.html");
   await page.waitForFunction(() => document.querySelector("#status")?.textContent !== "loading", null, { timeout: 15000 });
   expect(await page.locator("#status").textContent()).toBe("ready");
+  await page.evaluate(() => {
+    window.look = () => {
+      const { webgl } = window.omnicamNode.__majoorOmniCam;
+      const material = webgl.objectNodes.get("qa_cube")?.material;
+      const guides = [];
+      webgl.content.traverse((node) => { if (node.userData.omnicamCaptureGuide) guides.push(node.visible); });
+      return {
+        map: Boolean(material?.map),
+        wireframe: Boolean(material?.wireframe),
+        color: material?.color?.getHexString?.(),
+        points: webgl.content.children.some((child) => child.isPoints),
+        grid: guides.length > 0 && guides.every(Boolean),
+        path: webgl.path.visible,
+      };
+    };
+  });
+}
 
+test("the grey layout ignores materials, view and helpers, and leaves the scene as it was", async ({ page }) => {
+  await mount(page);
   const result = await page.evaluate(() => {
     const ui = window.omnicamNode.__majoorOmniCam;
     const cube = ui.state.objects.find((object) => object.id === "qa_cube");
-
-    // Give the primitive an explicit, distinctive material choice so a
-    // capture override actually has something to override.
     cube.material_mode = "checker";
-    ui.state.render_mode = "beauty";
-    ui.render();
-    const beforeMaterial = ui.webgl.objectNodes.get("qa_cube")?.material;
-    const before = {
-      hasMap: Boolean(beforeMaterial?.map),
-      wireframe: Boolean(beforeMaterial?.wireframe),
-      studioEnabled: ui.webgl.studioEnabled,
-    };
-
-    // Record a clay guide while the viewport itself stays in Beauty.
     ui.state.guide_capture_style = "clay";
-    ui.recording = true;
+    const seen = {};
+    for (const view of ["lit", "wireframe", "textured", "solid"]) {
+      ui.state.render_mode = view;
+      ui.recording = true;
+      ui.render();
+      seen[view] = window.look();
+      ui.recording = false;
+      ui.render();
+    }
+    ui.state.render_mode = "lit";
     ui.render();
-    const clayMaterial = ui.webgl.objectNodes.get("qa_cube")?.material;
-    const duringClay = {
-      hasMap: Boolean(clayMaterial?.map),
-      wireframe: Boolean(clayMaterial?.wireframe),
-      colorHex: clayMaterial?.color?.getHexString?.(),
-      studioEnabled: ui.webgl.studioEnabled,
-    };
-    ui.recording = false;
-
-    // motion_proxy: flat lighting regardless of render_mode.
-    ui.state.guide_capture_style = "motion_proxy";
-    ui.recording = true;
-    ui.render();
-    const duringMotionProxy = { studioEnabled: ui.webgl.studioEnabled };
-    ui.recording = false;
-
-    // Back to a live (non-recording) render: the override must not leak.
-    ui.render();
-    ui.serialize();
-    const afterMaterial = ui.webgl.objectNodes.get("qa_cube")?.material;
-    const after = {
-      hasMap: Boolean(afterMaterial?.map),
-      wireframe: Boolean(afterMaterial?.wireframe),
-      studioEnabled: ui.webgl.studioEnabled,
-      renderMode: ui.state.render_mode,
-      materialMode: cube.material_mode,
-      serializedGuideStyle: JSON.parse(ui.stateWidget.value).guide_capture_style,
-    };
-
-    return { before, duringClay, duringMotionProxy, after };
+    return { seen, after: window.look(), view: ui.state.render_mode, material: cube.material_mode };
   });
-
-  // Beauty viewport, checker material, studio lighting on: the baseline.
-  expect(result.before.hasMap).toBe(true);
-  expect(result.before.studioEnabled).toBe(true);
-
-  // Clay capture: checker is gone (neutral material, no map), studio stays on.
-  expect(result.duringClay.hasMap).toBe(false);
-  expect(result.duringClay.wireframe).toBe(false);
-  expect(result.duringClay.colorHex).toBe("9ca3af");
-  expect(result.duringClay.studioEnabled).toBe(true);
-
-  // motion_proxy: flat lighting, explicitly off.
-  expect(result.duringMotionProxy.studioEnabled).toBe(false);
-
-  // Nothing about the authored scene changed.
-  expect(result.after.renderMode).toBe("beauty");
-  expect(result.after.materialMode).toBe("checker");
-  expect(result.after.serializedGuideStyle).toBe("motion_proxy");
-
-  // And the override itself doesn't leak into the next live render: back to
-  // Beauty's checker + studio lighting.
-  expect(result.after.hasMap).toBe(true);
-  expect(result.after.studioEnabled).toBe(true);
+  for (const look of Object.values(result.seen)) {
+    expect(look).toEqual({ map: false, wireframe: false, color: "a0a0a0", points: false, grid: false, path: false });
+  }
+  expect(result.after.map).toBe(true);
+  expect(result.view).toBe("lit");
+  expect(result.material).toBe("checker");
 });
 
-test("guide capture style toolbar select mirrors and serializes state without touching render_mode", async ({ page }) => {
-  await page.goto("/tests/frontend/director-mount.html");
-  await page.waitForFunction(() => document.querySelector("#status")?.textContent !== "loading", null, { timeout: 15000 });
-  expect(await page.locator("#status").textContent()).toBe("ready");
-
-  const select = page.locator('[data-role="guide-capture-style"]').first();
-  await expect(select).toHaveValue("auto");
-  await select.selectOption("clay");
-
-  const result = await page.evaluate(() => {
+test("the grey layout looks the same whatever was drawn before it", async ({ page }) => {
+  await mount(page);
+  const same = await page.evaluate(async () => {
     const ui = window.omnicamNode.__majoorOmniCam;
-    return {
-      state: ui.state.guide_capture_style,
-      renderMode: ui.state.render_mode,
-      serialized: JSON.parse(ui.stateWidget.value).guide_capture_style,
+    const shoot = async (video) => {
+      ui.state.guide_capture_style = video;
+      return (await ui.captureStills([0]))[0].image.toDataURL();
     };
+    const first = await shoot("clay");
+    await shoot("depth_map");
+    return first === await shoot("clay");
   });
-  expect(result.state).toBe("clay");
-  expect(result.renderMode).toBe("omni_ref");
-  expect(result.serialized).toBe("clay");
+  expect(same).toBe(true);
 });
 
-// ---------------------------------------------------------------------------
-// P3: depth_rich -- reuses the omni_ref/point_field layered point generator
-// at capture time (independent of render_mode), forces the floor grid, and
-// records flat (no studio lighting), same as motion_proxy.
-// ---------------------------------------------------------------------------
-
-test("depth_rich draws depth-cue points and forces the floor grid regardless of render_mode", async ({ page }) => {
-  await page.goto("/tests/frontend/director-mount.html");
-  await page.waitForFunction(() => document.querySelector("#status")?.textContent !== "loading", null, { timeout: 15000 });
-  expect(await page.locator("#status").textContent()).toBe("ready");
-
-  const result = await page.evaluate(() => {
+test("the lit render keeps materials", async ({ page }) => {
+  await mount(page);
+  const look = await page.evaluate(() => {
     const ui = window.omnicamNode.__majoorOmniCam;
-    ui.state.render_mode = "beauty";
-    ui.state.playblast_grid = false;
-    ui.render();
-    const before = { hasPoints: [...ui.webgl.content.children].some((child) => child.isPoints) };
-
-    ui.state.guide_capture_style = "depth_rich";
+    ui.state.objects.find((object) => object.id === "qa_cube").material_mode = "checker";
+    ui.state.guide_capture_style = "beauty_reference";
     ui.recording = true;
     ui.render();
-    const grids = [];
-    ui.webgl.content.traverse((object) => { if (object.userData.omnicamCaptureGuide) grids.push(object.visible); });
-    const during = {
-      hasPoints: [...ui.webgl.content.children].some((child) => child.isPoints),
-      gridsVisible: grids.length > 0 && grids.every(Boolean),
-      studioEnabled: ui.webgl.studioEnabled,
-    };
-    ui.recording = false;
-
-    // Back to a live render: the depth-cue points and forced grid must not leak.
-    ui.render();
-    const after = {
-      hasPoints: [...ui.webgl.content.children].some((child) => child.isPoints),
-      renderMode: ui.state.render_mode,
-      playblastGrid: ui.state.playblast_grid,
-    };
-
-    return { before, during, after };
+    return window.look();
   });
-
-  expect(result.before.hasPoints).toBe(false);
-  expect(result.during.hasPoints).toBe(true);
-  expect(result.during.gridsVisible).toBe(true);
-  expect(result.during.studioEnabled).toBe(false);
-  expect(result.after.hasPoints).toBe(false);
-  expect(result.after.renderMode).toBe("beauty");
-  expect(result.after.playblastGrid).toBe(false);
+  expect(look.map).toBe(true);
+  expect(look.grid).toBe(false);
 });
 
-test("depth_rich enriches a sparse, single-object scene even when point_density is none", async ({ page }) => {
-  await page.goto("/tests/frontend/director-mount.html");
-  await page.waitForFunction(() => document.querySelector("#status")?.textContent !== "loading", null, { timeout: 15000 });
-  expect(await page.locator("#status").textContent()).toBe("ready");
-
+test("depth cues are recorded only when asked for", async ({ page }) => {
+  await mount(page);
   const result = await page.evaluate(() => {
     const ui = window.omnicamNode.__majoorOmniCam;
-    // director-mount.html's scene has exactly one real object (qa_cube).
     ui.state.point_density = "none";
-    ui.state.guide_capture_style = "depth_rich";
+    ui.state.guide_depth_cues = true;
     ui.recording = true;
     ui.render();
-    const pointsMesh = [...ui.webgl.content.children].find((child) => child.isPoints);
-    const pointCount = pointsMesh?.geometry?.attributes?.position?.count || 0;
+    const recorded = window.look();
     ui.recording = false;
     ui.render();
-    // The enrichment is capture-only -- the authored setting must survive untouched.
-    return { pointCount, densityUnchanged: ui.state.point_density };
+    return { recorded, density: ui.state.point_density };
   });
+  expect(result.recorded.points).toBe(true);
+  expect(result.recorded.grid).toBe(true);
+  expect(result.density).toBe("none");
+});
 
-  expect(result.pointCount).toBeGreaterThan(0);
-  expect(result.densityUnchanged).toBe("none");
+test("the Video menu changes the video, not the view", async ({ page }) => {
+  await mount(page);
+  const select = page.locator('[data-role="guide-capture-style"]').first();
+  await expect(select).toHaveValue("clay");
+  await select.selectOption("edges");
+  const saved = await page.evaluate(() => JSON.parse(window.omnicamNode.__majoorOmniCam.stateWidget.value));
+  expect(saved.guide_capture_style).toBe("edges");
+  expect(saved.render_mode).toBe("solid");
+});
+
+test("the model preview shows the recorded pixels, and Escape leaves it", async ({ page }) => {
+  await mount(page);
+  const button = page.locator('[data-act="toggle-model-preview"]').first();
+  const pixels = () => page.evaluate(() => {
+    const ui = window.omnicamNode.__majoorOmniCam;
+    ui.render();
+    return { url: ui.canvas.toDataURL(), size: [ui.canvas.width, ui.canvas.height] };
+  });
+  const before = await pixels();
+  for (const video of ["clay", "depth_map", "edges"]) {
+    await page.locator('[data-role="guide-capture-style"]').first().selectOption(video);
+    await button.click();
+    await expect(button).toHaveAttribute("aria-pressed", "true");
+    const preview = await pixels();
+    const still = await page.evaluate(async () => {
+      const ui = window.omnicamNode.__majoorOmniCam;
+      const [first] = await ui.captureStills([ui.frame]);
+      return { url: first.image.toDataURL(), size: [first.image.width, first.image.height] };
+    });
+    expect(preview.size).toEqual(still.size);
+    expect(preview.url === still.url).toBe(true);
+    if (await button.getAttribute("aria-pressed") !== "true") await button.click();
+    await page.keyboard.press("Escape");
+    await expect(button).toHaveAttribute("aria-pressed", "false");
+  }
+  expect((await pixels()).size).toEqual(before.size);
 });

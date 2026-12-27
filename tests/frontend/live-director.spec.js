@@ -60,9 +60,6 @@ test("Director serializes and remains interactive in Nodes 2.0", async ({ page }
   // .viewport-actions wrapper at some point; this test had not been kept in
   // sync (pre-existing drift, not a migration regression).
   await expect(page.locator('.majoor-omnicam [data-act="record"]').first()).toBeVisible();
-  // The proxy-preset select is feature-gated to the "animation" UI density;
-  // this fixture starts at "basic", so only assert it is mounted.
-  await expect(page.locator('.majoor-omnicam [data-role="proxy-preset"]').first()).toBeAttached();
   // The default "simple" navigation profile binds right-drag to panning and
   // deliberately swallows the viewport's own context menu (see
   // onContextMenu in director/methods/editor.js) -- unrelated to the
@@ -451,12 +448,6 @@ test("Director serializes and remains interactive in Nodes 2.0", async ({ page }
   await page.evaluate(() => { const input = window.omnicamLiveNode.__majoorOmniCam.root.querySelector('[data-role="duration-seconds"]'); input.value = "5"; input.dispatchEvent(new Event("change", { bubbles: true })); });
   const cleanCapture = await page.evaluate(() => {
     const ui = window.omnicamLiveNode.__majoorOmniCam;
-    // A persisted "OmniCam Playblast Grid" ComfyUI setting (settings.js
-    // SETTING_PLAYBLAST_GRID) seeds playblast_grid on node creation and can be
-    // left true from prior interactive use of this install -- unrelated to
-    // the workbench migration and to this scene's own state. Force it off so
-    // this checks the capture-guide-hiding behavior, not that leftover value.
-    ui.state.playblast_grid = false;
     ui.recording = true; ui.render();
     const grids = []; ui.webgl.content.traverse((object) => { if (object.userData.omnicamCaptureGuide) grids.push(object.visible); });
     const result = { grids, pathVisible: ui.webgl.path.visible };
@@ -465,13 +456,13 @@ test("Director serializes and remains interactive in Nodes 2.0", async ({ page }
   expect(cleanCapture.grids.every((visible) => !visible)).toBe(true); expect(cleanCapture.pathVisible).toBe(false);
   const optionalGridAndGround = await page.evaluate(() => {
     const ui = window.omnicamLiveNode.__majoorOmniCam;
-    const toggle = ui.root.querySelector('[data-role="playblast-grid"]'); toggle.checked = true; toggle.dispatchEvent(new Event("change", { bubbles: true }));
+    const toggle = ui.root.querySelector('[data-role="guide-depth-cues"]'); toggle.checked = true; toggle.dispatchEvent(new Event("change", { bubbles: true }));
     ui.recording = true; ui.render();
     const grids = []; ui.webgl.content.traverse((object) => { if (object.userData.omnicamCaptureGuide) grids.push(object.visible); });
     ui.recording = false; ui.addPrimitive("ground"); ui.render();
     const ground = ui.state.objects.find((object) => object.type === "ground");
     let renderedGround = false; ui.webgl.content.traverse((object) => { if (object.userData.omnicamId === ground.id) renderedGround = true; });
-    return { grids, ground: { position: ground.position, size: ground.size }, renderedGround, serializedGrid: JSON.parse(ui.stateWidget.value).playblast_grid };
+    return { grids, ground: { position: ground.position, size: ground.size }, renderedGround, serializedCues: JSON.parse(ui.stateWidget.value).guide_depth_cues };
   });
   expect(optionalGridAndGround.grids.every(Boolean)).toBe(true);
   // addPrimitive("ground") (scene/objects.js) centers the ground box at the
@@ -479,7 +470,7 @@ test("Director serializes and remains interactive in Nodes 2.0", async ({ page }
   // the workbench migration.
   expect(optionalGridAndGround.ground).toEqual({ position: [0, 0, 0], size: [12, 0.1, 12] });
   expect(optionalGridAndGround.renderedGround).toBe(true);
-  expect(optionalGridAndGround.serializedGrid).toBe(true);
+  expect(optionalGridAndGround.serializedCues).toBe(true);
   // The restored node is a fresh compact shell too (Task 10) -- like
   // omnicamLiveNode above, it never mounts __majoorOmniCam until its
   // workbench is opened, so this waitForFunction hung forever pre-fix.

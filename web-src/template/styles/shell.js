@@ -81,11 +81,17 @@ export const SHELL_STYLES = `
       .majoor-omnicam .menu-panel input[type=color]{width:46px;height:24px;padding:0;background:transparent;cursor:pointer}
       .majoor-omnicam .menu-panel label>input[type=checkbox]{width:16px;height:16px;padding:0;cursor:pointer}
       .majoor-omnicam .oc-shelf-modes{display:flex;align-items:center;gap:5px;margin-right:4px}
-      .majoor-omnicam .oc-render-mode{min-width:146px;height:26px;padding:2px 8px;background:var(--oc-panel-2);border:1px solid var(--oc-line);border-radius:var(--oc-radius-sm);color:var(--oc-text);font-size:11.5px;font-weight:600;cursor:pointer;transition:border-color .15s ease,box-shadow .15s ease}
-      .majoor-omnicam .oc-render-mode:hover{border-color:var(--oc-accent);box-shadow:0 0 0 1px var(--oc-accent-soft)}
-      .majoor-omnicam .oc-render-mode:focus-visible{outline:none;border-color:var(--oc-accent);box-shadow:0 0 0 2px var(--oc-accent-soft)}
-      .majoor-omnicam .oc-render-mode optgroup,.majoor-omnicam .vp-shading-select optgroup{background:var(--oc-panel);color:var(--oc-text-dim);font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
-      .majoor-omnicam .oc-render-mode option,.majoor-omnicam .vp-shading-select option{background:var(--oc-panel-2);color:var(--oc-text);font-size:11px;font-weight:500}
+      .majoor-omnicam .oc-model-video{display:flex;align-items:center;gap:6px;color:var(--oc-text-dim);font-size:11.5px;white-space:nowrap}
+      .majoor-omnicam .oc-model-video select{min-width:120px;height:26px;padding:2px 8px;background:var(--oc-panel-2);border:1px solid var(--oc-line);border-radius:var(--oc-radius-sm);color:var(--oc-text);font-size:11.5px;font-weight:600;cursor:pointer}
+      .majoor-omnicam .oc-model-video select:hover{border-color:var(--oc-accent)}
+      .majoor-omnicam .oc-model-video select:focus-visible{outline:none;border-color:var(--oc-accent);box-shadow:0 0 0 2px var(--oc-accent-soft)}
+      .majoor-omnicam .oc-model-video option,.majoor-omnicam .oc-model-video optgroup,.majoor-omnicam .vp-shading-select option{background:var(--oc-panel-2);color:var(--oc-text);font-size:11px}
+      .majoor-omnicam .oc-model-preview{gap:6px;white-space:nowrap}
+      .majoor-omnicam .oc-model-preview.active{background:var(--oc-accent-soft);border-color:var(--oc-accent);color:#fff}
+      /* The preview is the recorded frame and nothing else. */
+      .majoor-omnicam.model-preview .viewport-wrap{background:#000}
+      .majoor-omnicam.model-preview .viewport-wrap>canvas{object-fit:contain;pointer-events:none}
+      .majoor-omnicam.model-preview .viewport-wrap>:not(canvas){visibility:hidden}
       .majoor-omnicam .oc-playblast{gap:6px;padding:4px 12px;border-radius:var(--oc-radius-sm);background:var(--oc-accent);border-color:var(--oc-accent);color:var(--oc-accent-ink);font-weight:600;font-size:12px}
       .majoor-omnicam .oc-playblast:hover{background:var(--oc-accent-hover);border-color:var(--oc-accent-hover);color:#fff}
       .majoor-omnicam .oc-playblast-dot{width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}

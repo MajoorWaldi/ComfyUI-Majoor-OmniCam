@@ -27,15 +27,17 @@ FRAME_POLICIES = frozenset(
         "8n_plus_1",
         "h3_scene_coverage_profiles",
         "seedance25_duration_seconds",
+        "reference_video_seconds",
     }
 )
 
-#: The Guide Capture Style vocabulary, in the order a Combo widget should list
-#: it (doc section 4.2). "auto" means "resolve it" and is never itself a
-#: captured or compiled value.
-GUIDE_STYLE_OPTIONS = (
-    "auto", "motion_proxy", "clay", "depth_rich", "beauty_reference", "passthrough", "diagnostic",
-)
+#: The videos a Director can record, in the order a Combo widget should list
+#: them. "auto" means "the one that was recorded" and is never itself captured.
+GUIDE_STYLE_OPTIONS = ("auto", "clay", "depth_map", "edges", "beauty_reference", "normal_map")
+#: Values saved by workflows made before those five videos existed.
+OLD_GUIDE_STYLES = {
+    "motion_proxy": "clay", "depth_rich": "clay", "passthrough": "auto", "diagnostic": "auto",
+}
 GUIDE_STYLES = frozenset(GUIDE_STYLE_OPTIONS)
 
 #: ``external_reference_video``'s prompt widget (doc's "we don't know the
@@ -132,6 +134,7 @@ class CompileRequest:
         if self.guide_reference_index is not None:
             _positive_int(self.guide_reference_index, "guide_reference_index")
         if self.guide_style is not None:
+            object.__setattr__(self, "guide_style", OLD_GUIDE_STYLES.get(self.guide_style, self.guide_style))
             validate_guide_style(self.guide_style)
         if self.prompt_mode not in PROMPT_MODES:
             raise ValueError(f"prompt_mode must be one of {sorted(PROMPT_MODES)}")

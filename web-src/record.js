@@ -3,6 +3,7 @@
 
 import { api } from "../../scripts/api.js";
 import { captureRealtimePlayblast, uploadPlayblast, waitForSeekingMedia } from "./omnicam-playblast.js";
+import { leaveModelPreview } from "./director/model-preview.js";
 import { SEQUENCE_TARGET } from "./director/sequence.js";
 import { t } from "./i18n.js";
 import { storePlayblastManifest } from "./playblast-contract.js";
@@ -50,9 +51,10 @@ export async function uploadDirectorPlayblast(ui, blob) {
 export async function makePlayblast(ui, { inline = false } = {}) {
   if (ui.recording) return { ok: false, message: "" };
   ui.stopPlay();
+  leaveModelPreview(ui);
   ui.recording = true;
   ui.root.classList.add("recording");
-  ui.setStatus(t("Encoding deterministic proxy…"));
+  ui.setStatus(t("Encoding the video…"));
   const oldFrame = ui.frame;
   const restoreW = ui.canvas.width;
   const restoreH = ui.canvas.height;

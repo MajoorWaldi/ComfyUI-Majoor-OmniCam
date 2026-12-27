@@ -11,7 +11,7 @@ def _check(checks, check_id):
 
 
 def test_a_static_hold_warns_about_motion_readability():
-    checks = guide_health_checks(base_track(), guide_style="motion_proxy")
+    checks = guide_health_checks(base_track(), guide_style="clay")
     check = _check(checks, "guide_health_peak_speed")
     assert check is not None
     assert check.state == "WARNING"
@@ -32,14 +32,14 @@ def test_beauty_reference_reports_an_intentional_appearance_check():
 
 def test_a_moderate_orbit_has_no_motion_warnings():
     # 90 degrees over ~5 seconds (124 frames @ 24fps) is a normal, readable move.
-    checks = guide_health_checks(orbit_track(90.0, frames=124), guide_style="motion_proxy")
+    checks = guide_health_checks(orbit_track(90.0, frames=124), guide_style="clay")
     assert _check(checks, "guide_health_peak_speed") is None
     assert _check(checks, "guide_health_angular_velocity") is None
 
 
 def test_a_fast_whip_orbit_warns_about_angular_velocity():
     # 270 degrees in exactly one second (24 frames @ 24fps) is a whip pan.
-    checks = guide_health_checks(orbit_track(270.0, frames=24, fps=24), guide_style="motion_proxy")
+    checks = guide_health_checks(orbit_track(270.0, frames=24, fps=24), guide_style="clay")
     check = _check(checks, "guide_health_angular_velocity")
     assert check is not None
     assert check.state == "WARNING"
@@ -54,7 +54,7 @@ def test_a_large_fov_swing_warns_about_focal_length():
             {"frame": 23, "camera": {"position": [0.0, 0.0, 5.0], "target": [0.0, 0.0, 0.0], "fov": 90.0, "roll": 0.0}, "interpolation": "linear"},
         ],
     })
-    checks = guide_health_checks(track, guide_style="motion_proxy")
+    checks = guide_health_checks(track, guide_style="clay")
     check = _check(checks, "guide_health_focal_length")
     assert check is not None
     assert check.state == "WARNING"

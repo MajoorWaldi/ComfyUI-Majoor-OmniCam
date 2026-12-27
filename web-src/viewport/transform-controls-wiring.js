@@ -28,6 +28,7 @@
 // over the same drag; `ui.transformControlsDragging` (set from
 // onDraggingChanged) is the same signal for "a drag is already in progress".
 
+import { showsModelVideo } from "../director/display-modes.js";
 import * as THREE from "../three-runtime.js";
 import { createTransformControlsAdapter } from "./transform-controls-adapter.js";
 import { resolveTransformTarget } from "../viewport-controls/transform-target.js";
@@ -323,7 +324,7 @@ export function createTransformControlsWiring(ui, { controlsFactory, anchorFacto
     if (!ui.webgl || !ui.interactionElement) return;
     // Never bake the gizmo mesh into a playblast/clean-capture frame -- it is
     // an editor affordance, not scene content (plan Definition of Done).
-    const spec = ui.recording ? null : resolveTransformTarget(ui);
+    const spec = showsModelVideo(ui) ? null : resolveTransformTarget(ui);
     const mode = ui.state.gizmo_mode || "translate";
     // A read-only target (a look-at target driven by an active Look-At
     // constraint, plan section 12.2) never gets a live gizmo: there is

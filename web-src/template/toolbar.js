@@ -144,7 +144,8 @@ function viewTab() {
         <label>${t("Spatial grid size")} <input data-role="spatial-grid-size" type="number" min="0.01" max="100" step="0.01" value="0.5"></label>
       </div>
       <label>${t("Move speed")} <input data-role="speed" type="number" min="0.05" max="5" step="0.05" value="1"></label>
-      <div class="menu-divider"></div><div class="menu-title">${t("Proxy Reference")}</div>
+      <div class="menu-divider"></div><div class="menu-title">${t("Depth cues")}</div>
+      <label title="${t("Adds points and a floor grid to the recorded layout, for a scene that is nearly empty")}"><span>${t("Record depth cues")}</span><input data-role="guide-depth-cues" type="checkbox"></label>
       <label>${t("Point density")} <select data-role="point-density">
         <option value="none">${t("None (0)")}</option><option value="sparse">${t("Sparse (300)")}</option>
         <option value="balanced" selected>${t("Balanced (800)")}</option><option value="dense">${t("Dense (1800)")}</option>
@@ -185,7 +186,6 @@ function displayTab() {
       <label><span>${t("Camera Gizmos (body / frustum)")}</span><input data-role="show-camera-gizmos" type="checkbox" checked></label>
       <label><span>${t("Look-At Targets")}</span><input data-role="show-look-at" type="checkbox" checked></label>
       <label><span>${t("Helper Axes (nulls)")}</span><input data-role="show-helper-axes" type="checkbox" checked></label>
-      <label><span>${t("Keep the grid in the playblast")}</span><input data-role="playblast-grid" type="checkbox"></label>
       <label><span>${t("Burn labels / annotations into the playblast")}</span><input data-role="playblast-labels" type="checkbox"></label>
       <label>${t("Reconstruction Appearance")} <select data-role="reconstruction-appearance">
         <option value="neutral">${t("Neutral")}</option>
@@ -240,32 +240,21 @@ export function toolbarMarkup() {
       <input data-role="viewport-bg-seq-file" type="file" accept="image/*" multiple hidden>
       <span class="oc-toolbar-spacer"></span>
       <div class="oc-shelf-modes">
-        <select class="oc-render-mode" data-role="mode" title="${t("Proxy / Shading Mode: Visual conditioning reference for generative video models and scene staging")}">
-          <optgroup label="${t("AI Video Reference")}">
-            <option value="omni_ref">${t("Omni Ref (Card + Grid + Depth)")}</option>
-            <option value="card_grid">${t("Card + Grid (Clean Reference)")}</option>
-            <option value="point_field">${t("Point Field (Wan ATI Trajectories)")}</option>
-          </optgroup>
-          <optgroup label="${t("Layout & Geometry")}">
-            <option value="graybox">${t("Clay Blockout (Neutral Massing)")}</option>
-            <option value="wireframe">${t("Wireframe (Mesh Structure)")}</option>
-            <option value="grid">${t("Grid Only (Camera Motion)")}</option>
-          </optgroup>
-          <optgroup label="${t("Presentation")}">
-            <option value="beauty">${t("Beauty (Studio Lit)")}</option>
-          </optgroup>
-        </select>
         <button class="icon-button oc-strip-toggle" data-act="toggle-camera-view" title="${t("Toggle Camera Previews Strip")}"><i class="pi pi-video"></i></button>
         <button class="icon-button oc-drawer-toggle" data-act="toggle-inspector-panel" title="${t("Inspector")}" aria-pressed="false"><i class="pi pi-sliders-h"></i></button>
       </div>
-      <select class="oc-guide-capture-style" data-role="guide-capture-style" title="${t("Guide Capture Style: the material/lighting recipe recorded into the playblast, independent of Proxy mode")}">
-        <option value="auto">${t("Guide: Auto")}</option>
-        <option value="motion_proxy">${t("Guide: Motion Proxy")}</option>
-        <option value="clay">${t("Guide: Clay")}</option>
-        <option value="depth_rich">${t("Guide: Depth Rich")}</option>
-        <option value="depth_map">${t("Guide: Depth Pass")}</option>
-        <option value="normal_map">${t("Guide: Normal Pass")}</option>
-      </select>
-      <button class="oc-playblast" data-act="record" title="${t("Record proxy playblast")}"><span class="oc-playblast-dot"></span>${t("Playblast")}</button>
+      <label class="oc-model-video" title="${t("Video for the model: what the playblast records, whatever the view shows")}"><span>${t("Video")}</span>
+        <select data-role="guide-capture-style" aria-label="${t("Video for the model")}">
+          <option value="clay">${t("Grey layout")}</option>
+          <option value="depth_map">${t("Depth (near = white)")}</option>
+          <option value="edges">${t("Contours")}</option>
+          <option value="beauty_reference">${t("Lit render")}</option>
+          <optgroup label="${t("Advanced")}">
+            <option value="normal_map">${t("Normals")}</option>
+          </optgroup>
+        </select>
+      </label>
+      <button class="oc-model-preview" data-act="toggle-model-preview" aria-pressed="false" title="${t("Show exactly what the playblast will record")}"><i class="pi pi-eye"></i> ${t("Model preview")}</button>
+      <button class="oc-playblast" data-act="record" title="${t("Record the video for the model")}"><span class="oc-playblast-dot"></span>${t("Playblast")}</button>
     </div>`;
 }

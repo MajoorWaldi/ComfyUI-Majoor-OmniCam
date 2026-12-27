@@ -1,3 +1,4 @@
+import { showsModelVideo } from "../director/display-modes.js";
 import { projectWorldSource } from "./projection.js";
 
 export function visibleLayerPoints(state, layer, frame, width, height) {
@@ -9,7 +10,7 @@ export function visibleLayerPoints(state, layer, frame, width, height) {
 }
 
 export function drawMotionOverlay(ui) {
-  if (ui.recording) return;
+  if (showsModelVideo(ui)) return;
   const context = ui.ctx, width = ui.canvas.width, height = ui.canvas.height;
   context.save();
   for (const layer of ui.state.motion_layers || []) {

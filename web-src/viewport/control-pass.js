@@ -1,11 +1,13 @@
-// Depth and normal passes: the guide capture styles that record a ControlNet
-// style control video instead of a shaded proxy.
+// Depth, contour and normal passes: the model videos that record a ControlNet
+// style control signal instead of a shaded layout.
 //
 // Depth is inverse depth, near = white, the convention MiDaS / Depth Anything
 // maps use. Its range is measured once for the whole shot: normalising each
 // frame on its own would make the greys pump as the camera moves.
 
-export const CONTROL_PASS_STYLES = Object.freeze(["depth_map", "normal_map"]);
+import { EdgePass } from "./edge-pass.js";
+
+export const CONTROL_PASS_STYLES = Object.freeze(["depth_map", "edges", "normal_map"]);
 
 export function isControlPass(style) {
   return CONTROL_PASS_STYLES.includes(style);
@@ -70,20 +72,21 @@ export class ControlPass {
       side: THREE.DoubleSide,
     });
     this.normal = new THREE.MeshNormalMaterial({ side: THREE.DoubleSide });
+    this.edges = new EdgePass(THREE);
     this.black = new THREE.Color(0x000000);
     this.range = null;
   }
 
-  /** Runs `draw` with every surface using `material`, on black, without lines or helpers. */
-  withMaterial(scene, material, draw) {
+  /** Runs `draw` with every surface using `material`, without lines or helpers. */
+  withMaterial(scene, material, draw, backdrop = this.black) {
     const hidden = [];
     scene.traverse((object) => {
-      const unshaded = object.isLine || object.isSprite || (object.isPoints && material === this.normal);
+      const unshaded = object.isLine || object.isSprite || (object.isPoints && material !== this.depth);
       if (object.visible && (unshaded || object.userData.omnicamHelper)) hidden.push(object);
     });
     for (const object of hidden) object.visible = false;
     const { background, overrideMaterial } = scene;
-    scene.background = this.black;
+    scene.background = backdrop;
     scene.overrideMaterial = material;
     try {
       draw();
@@ -115,7 +118,14 @@ export class ControlPass {
     this.range = probeRange(pixels, this.range);
   }
 
-  render(renderer, scene, camera, style) {
+  render(renderer, scene, camera, style, width, height) {
+    if (style === "edges") {
+      this.edges.render(renderer, camera, width, height, () => {
+        // No backdrop: an empty pixel must stay empty, a black one would be a surface.
+        this.withMaterial(scene, this.edges.surface, () => renderer.render(scene, camera), null);
+      });
+      return;
+    }
     if (style === "depth_map") {
       this.depth.uniforms.near.value = this.range?.near ?? camera.near;
       this.depth.uniforms.far.value = this.range?.far ?? camera.far;
@@ -126,17 +136,18 @@ export class ControlPass {
   dispose() {
     this.depth.dispose();
     this.normal.dispose();
+    this.edges.dispose();
   }
 }
 
 /**
  * Measures the shot's depth range before a depth pass is recorded. Called with
- * `ui.recording` already set, so each frame renders exactly as it will record.
+ * `ui.recording` or `ui.modelPreview` already set, so each frame renders exactly as it will record.
  */
 export async function prepareControlPass(ui, waitForMedia) {
   const style = ui.state.guide_capture_style;
   if (!isControlPass(style)) return;
-  if (!ui.webgl) throw new Error("depth and normal passes need WebGL");
+  if (!ui.webgl) throw new Error("this model video needs WebGL");
   if (style !== "depth_map") return;
   ui.webgl.beginDepthRange();
   try {

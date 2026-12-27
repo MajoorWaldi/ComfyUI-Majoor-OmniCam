@@ -82,8 +82,8 @@ test("viewport and outliner templates contain wireframe overlay button and new m
   const vp = viewportMarkup();
   assert.match(vp, /data-role="overlay-wireframe-btn"/);
   assert.match(vp, /data-act="toggle-wireframe-overlay"/);
-  assert.match(vp, /value="wireframe_texture"/);
-  assert.match(vp, /value="textured"/);
+  for (const view of ["solid", "textured", "wireframe", "lit"]) assert.match(vp, new RegExp(`value="${view}"`));
+  assert.doesNotMatch(vp, /value="(omni_ref|wireframe_texture|beauty)"/);
 
   const outliner = outlinerPanel();
   assert.match(outliner, /value="wireframe_texture"/);

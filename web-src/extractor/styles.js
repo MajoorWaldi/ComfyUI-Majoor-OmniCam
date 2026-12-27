@@ -8,7 +8,7 @@ import { SHARED_STYLES } from "../template/styles/shared.js";
 import { LOWER_DECK_STYLES } from "../template/styles/lower-deck.js";
 
 export const EXTRACTOR_STYLES = `${SHARED_STYLES}${LOWER_DECK_STYLES}
-  .oc-extractor{width:100%;min-height:700px;display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--oc-line);border-radius:var(--oc-radius);background:var(--oc-bg);isolation:isolate}
+  .majoor-omnicam.oc-extractor{width:100%;height:100%;min-height:0;contain:size;contain-intrinsic-height:600px;display:flex;flex-direction:column;overflow:hidden auto;border:1px solid var(--oc-line);border-radius:var(--oc-radius);background:var(--oc-bg);isolation:isolate}
   /* Node 2.0's DOM-widget layer can drop a clip-path / z-index notch over the
      widget's extreme top edge, so no interactive control lives in row 1 -- the
      header carries only the brand + status; Clear Cache sits in the mode bar. */

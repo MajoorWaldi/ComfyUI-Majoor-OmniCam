@@ -20,11 +20,6 @@ export function headerMarkup() {
           <div class="menu-title">${t("Output")}</div>
           <label>${t("Playblast camera")} <select data-role="playblast-camera"></select></label>
           <div class="menu-section" data-density-min="animation">
-            <label>${t("Proxy preset")} <select data-role="proxy-preset">
-              <option value="clean_proxy">${t("Clean proxy")}</option>
-              <option value="debug_motion">${t("Debug motion")}</option>
-              <option value="cinematic_view">${t("Cinematic view")}</option>
-            </select></label>
             <label>${t("Encoder")} <select data-role="encoder">
               <option value="auto">${t("WebCodecs")}</option>
               <option value="realtime">${t("Realtime fallback")}</option>

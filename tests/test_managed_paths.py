@@ -38,6 +38,7 @@ def test_the_asset_library_refuses_them_without_resolving(tmp_path, monkeypatch,
 
 @pytest.mark.parametrize("path", UNSAFE)
 def test_the_director_recording_refuses_them_without_asking_comfyui(monkeypatch, path):
+    pytest.importorskip("comfy_api.latest")
     from omnicam.nodes import base
 
     def touched(_path):

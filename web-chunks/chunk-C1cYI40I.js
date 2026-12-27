@@ -1,11 +1,11 @@
-import { y as i, z as xe, T as _, A as qe, B as je } from "./chunk-D2gGq0HQ.js";
-import { s as C, M as Ve, E as Ue } from "./chunk-B6G2_3dB.js";
+import { y as i, z as xe, T as _, A as qe, B as je } from "./chunk-Sbetvqe0.js";
+import { s as C, M as Ve, E as Ue } from "./chunk-CgFg9N9s.js";
 import { app as X } from "../../scripts/app.js";
 import { api as R } from "../../scripts/api.js";
-import { d as Ge, u as We, S as Be, b as ze, p as He } from "./chunk-Cy1zQ4Hi.js";
-import { c as ye, S as we, F as ke, a as j, e as Qe, r as Ke, b as Ye, m as Z, d as ee, f as Xe, s as Je, p as Ze, n as et, L as tt, g as rt } from "./chunk-DAGjQn28.js";
-import { n as ot, w as at } from "./chunk-CE5ShuNm.js";
-import { e as nt, c as L, q as st } from "./chunk-C2qzSQPY.js";
+import { d as Ge, u as We, S as Be, b as ze, p as He } from "./chunk-B8CDpPxJ.js";
+import { c as ye, S as we, F as ke, a as j, e as Qe, r as Ke, b as Ye, m as Z, d as ee, f as Xe, s as Je, p as Ze, n as et, L as tt, g as rt } from "./chunk-BfWABT2n.js";
+import { n as ot, w as at } from "./chunk-eDH1quSt.js";
+import { e as nt, c as L, q as st } from "./chunk-Bj1r3_cp.js";
 function it(t) {
   return t?.name === "AbortError" || t?.code === 20;
 }
@@ -1021,7 +1021,7 @@ class sr {
     return e ? e.motion_scene || e : null;
   }
   async ensurePreview() {
-    return this.preview || this.disposed ? this.preview : (this.previewLoad ||= import("./chunk-Pm2vNgzz.js").then(({ TrackViewer: e }) => {
+    return this.preview || this.disposed ? this.preview : (this.previewLoad ||= import("./chunk-D7xIiR0i.js").then(({ TrackViewer: e }) => {
       if (this.disposed || this.preview) return this.preview;
       const r = this.root.querySelector('[data-role="reconstruction-3d"]');
       return this.preview = r ? new e(r) : null, this.preview;
@@ -1577,7 +1577,7 @@ function oe(t, e) {
   t.coordinator.setFrameCount(r), r !== t.state.frameCount && (t.dispatch({ type: "FRAME_COUNT", frameCount: r }), t.coordinator.seek(t.coordinator.frame, "source"));
 }
 const Mr = `${Be}${tt}
-  .oc-extractor{width:100%;min-height:700px;display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--oc-line);border-radius:var(--oc-radius);background:var(--oc-bg);isolation:isolate}
+  .majoor-omnicam.oc-extractor{width:100%;height:100%;min-height:0;contain:size;contain-intrinsic-height:600px;display:flex;flex-direction:column;overflow:hidden auto;border:1px solid var(--oc-line);border-radius:var(--oc-radius);background:var(--oc-bg);isolation:isolate}
   /* Node 2.0's DOM-widget layer can drop a clip-path / z-index notch over the
      widget's extreme top edge, so no interactive control lives in row 1 -- the
      header carries only the brand + status; Clear Cache sits in the mode bar. */
@@ -2457,7 +2457,7 @@ function uo(t) {
   return (t || []).map((e, r) => [i("Note {number}", { number: r + 1 }), String(e)]);
 }
 function ho(t) {
-  return import("./chunk-Pm2vNgzz.js").then(({ TrackViewer: e }) => (t.viewerLoad = null, t.disposed || t.viewer || (t.viewer = new e(t.$("track-canvas")), t.pushTracksToViewer()), t.viewer)).catch((e) => (t.viewerLoad = null, console.warn("OmniCam track viewer unavailable", e), null));
+  return import("./chunk-D7xIiR0i.js").then(({ TrackViewer: e }) => (t.viewerLoad = null, t.disposed || t.viewer || (t.viewer = new e(t.$("track-canvas")), t.pushTracksToViewer()), t.viewer)).catch((e) => (t.viewerLoad = null, console.warn("OmniCam track viewer unavailable", e), null));
 }
 function be(t) {
   const e = t.$("frame");

@@ -65,7 +65,7 @@ def analyze_lighting(objects: list[dict[str, Any]], camera: CameraState, *, fram
     lights = [obj for obj in objects if isinstance(obj, dict) and obj.get("enabled", True) and obj.get("type") in LIGHT_TYPES]
     if not lights:
         return None
-    candidates = []
+    candidates: list[dict[str, Any]] = []
     for obj in lights:
         transform = sample_object_world_transform(objects, obj, frame)
         vector = _light_vector(obj, transform, subject_center)

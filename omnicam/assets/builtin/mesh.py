@@ -167,9 +167,12 @@ class GlbWriter:
         return len(self.accessors) - 1
 
     def mesh(self, mesh: Mesh, *, skinned: bool = False) -> tuple[dict, list[dict]]:
-        primitives, materials = [], []
+        primitives: list[dict] = []
+        materials: list[dict] = []
         for color, triangles in mesh.triangles.items():
-            positions, normals, joints = [], [], []
+            positions: list[Vec3] = []
+            normals: list[tuple[float, ...]] = []
+            joints: list[tuple[int, ...]] = []
             for points, joint in triangles:
                 (ax, ay, az), (bx, by, bz), (cx, cy, cz) = points
                 ux, uy, uz, vx, vy, vz = bx - ax, by - ay, bz - az, cx - ax, cy - ay, cz - az

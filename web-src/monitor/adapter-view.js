@@ -10,6 +10,11 @@ export const ADAPTER_LABELS = {
   wan_track_native: "Wan Motion Tracks",
   wanvideo_ati: "Wan 2.1 ATI · WanVideoWrapper",
   ltx25_motion_track: "LTX 2.5 Motion Track",
+  ltx25_layout_to_render: "LTX 2.5 Layout to Render",
+  happywan_reference: "HappyWan Reference",
+  wan3_reference: "Wan 3.0 Reference",
+  magi2_reference: "MAGI-2 Reference",
+  muse_video: "Meta Muse Video",
 };
 
 /**

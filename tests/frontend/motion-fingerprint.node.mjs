@@ -27,11 +27,12 @@ test("adding an object changes the fingerprint", () => {
   assert.notEqual(motionFingerprint(a), motionFingerprint(b));
 });
 
-test("render settings that shape the recorded frame change the fingerprint", () => {
+test("the recorded video and its timing change the fingerprint, the view does not", () => {
   const a = baseState();
   const b = baseState();
-  b.render_mode = "graybox";
+  b.guide_capture_style = "depth_map";
   assert.notEqual(motionFingerprint(a), motionFingerprint(b));
+  assert.equal(motionFingerprint(a), motionFingerprint({ ...baseState(), render_mode: "wireframe", show_grid: false }));
   const c = baseState();
   c.fps = 30;
   assert.notEqual(motionFingerprint(a), motionFingerprint(c));

@@ -191,6 +191,12 @@ for (const [nodeType] of CASES) {
       const state = await rootState(page, "__omniPrimary");
       expect(state.connected, `root detached after resize to ${size}`).toBe(true);
       expect(state.width, `root collapsed to zero width after resize to ${size}`).toBeGreaterThan(0);
+      await expect.poll(() => page.evaluate(() => {
+        const node = window.__omniPrimary;
+        const panel = node.widgets.find((widget) => widget.name.startsWith("majoor_omnicam_")).element;
+        const frame = panel.closest("[data-node-id]");
+        return frame ? Math.round(panel.getBoundingClientRect().bottom - frame.getBoundingClientRect().bottom) : 0;
+      }), { message: `panel overflows its node at ${size}` }).toBeLessThanOrEqual(0);
     }
 
     // For Director (still open from the mount/resize checks above), the

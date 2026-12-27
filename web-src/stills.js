@@ -1,7 +1,8 @@
 // Still frames from the Director: a storyboard sheet to share, and the first
 // and last frames for image-to-video models that take both. They are captured
-// exactly like a playblast (same camera, size and guide capture style).
+// exactly like a playblast (same camera, size and model video).
 
+import { leaveModelPreview } from "./director/model-preview.js";
 import { SEQUENCE_TARGET, sequenceCuts } from "./director/sequence.js";
 import { sampleCamera } from "./director/core.js";
 import { drawSheet, sheetLayout, storyboardFrames } from "./director/storyboard.js";
@@ -16,12 +17,10 @@ const PATH_SAMPLES = 48;
 /** Renders `frames` as clean captures; each still keeps its own canvas copy and camera. */
 export async function captureStills(ui, frames) {
   ui.stopPlay();
+  leaveModelPreview(ui);
   const oldFrame = ui.frame;
   const restore = [ui.canvas.width, ui.canvas.height];
-  const viewMode = ui.state.view_mode;
   const size = playblastDimensions(ui, { inline: true });
-  // Stills are the shot, whichever view the artist is working in.
-  ui.state.view_mode = "camera";
   ui.recording = true;
   ui.root.classList.add("recording");
   try {
@@ -44,7 +43,6 @@ export async function captureStills(ui, frames) {
     return stills;
   } finally {
     ui.recording = false;
-    ui.state.view_mode = viewMode;
     ui.root.classList.remove("recording");
     [ui.canvas.width, ui.canvas.height] = restore;
     ui.resizeCanvas?.();

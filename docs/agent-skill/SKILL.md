@@ -86,14 +86,19 @@ Rules:
   duration in frames minus 1.
 - At most 50 operations per change, counting every model of a set.
 
-## Choosing the guide
+## Choosing the video
 
-The Director's Guide menu sets what the playblast shows:
+The Director's Video menu sets what the playblast records. The viewport's view
+does not change it. `guide_capture_style` holds the value:
 
-- Motion Proxy: reference-video models that should copy only the camera.
-- Clay: when the blocking and the volumes must carry over too.
-- Depth Pass, Normal Pass: control-video models only (depth or normal
-  ControlNet, VACE, Fun-Control). Never send one as an appearance reference.
+- Grey layout (`clay`, default): Seedance, MiniMax H3, HappyWan, Wan 3.0,
+  MAGI-2, Muse and LTX Layout to Render. They copy camera and blocking; the look
+  comes from the prompt and the reference images.
+- Depth (`depth_map`), Contours (`edges`), Normals (`normal_map`): control inputs
+  only (ControlNet, VACE, Fun Control, LTX Union Control). Never send one as an
+  appearance reference.
+- Lit render (`beauty_reference`): when the model must copy the look too.
+- The Monitor warns when the recorded video does not suit its profile.
 - For image-to-video models with a first and a last frame, use Scene menu,
   First & Last Frames, then `Load Image`.
 

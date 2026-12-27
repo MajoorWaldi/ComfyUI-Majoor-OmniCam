@@ -89,16 +89,14 @@ test("a hidden object is skipped", () => {
   assert.equal(ui.ctx.calls.fillText.length, 0);
 });
 
-test("viewportCamera preserves editor view mode during recording", () => {
-  const ui = fakeUi();
+test("viewportCamera records and previews the camera, whatever the viewport looks at", () => {
+  const ui = fakeUi({ recording: false });
   ui.state.view_mode = "front";
-  ui.recording = true;
   assert.equal(viewportCamera(ui), ui.state.editor_views.front);
-
-  ui.state.view_mode = "top";
-  assert.equal(viewportCamera(ui), ui.state.editor_views.top);
-
-  ui.state.view_mode = "camera";
+  ui.recording = true;
+  assert.equal(viewportCamera(ui), ui.camera);
+  ui.recording = false;
+  ui.modelPreview = true;
   assert.equal(viewportCamera(ui), ui.camera);
 });
 
@@ -136,17 +134,16 @@ test("drawPlayblastLabels supports selected object with single selectedObjectId"
   assert.equal(ui.ctx.calls.fillText[0].text, "target");
 });
 
-test("drawOverlays includes labels in playblast during editor view modes when viewport labels are active", () => {
+test("drawOverlays never records the viewport's own labels", () => {
   const ui = fakeUi({
     recording: true,
     state: {
       view_mode: "front",
       metadata: { viewport_labels: { mode: "all", content: "tag" } },
-      playblast_labels: false, // Notice false, but view mode has active labels!
+      playblast_labels: false,
       objects: [{ id: "hero", type: "cube", position: [0, 1, 0], size: [1, 1, 1], enabled: true, tags: ["front-label"] }],
     },
   });
   drawOverlays(ui);
-  assert.equal(ui.ctx.calls.fillText.length, 1, "labels automatically burn in during view mode playblast");
-  assert.equal(ui.ctx.calls.fillText[0].text, "front-label");
+  assert.equal(ui.ctx.calls.fillText.length, 0);
 });

@@ -124,8 +124,8 @@ OMNICAM_LIVE_URL=http://127.0.0.1:8188 OMNICAM_LIVE_MATCH=live-docs-screens.spec
 *then copy `test-results/live-*.png` into `docs/assets/`. `npx playwright test tests/frontend/docs-screens.spec.js` regenerates the Director outliner/inspector close-ups from an isolated module mount instead, with no server required.*
 
 **Inputs.** `width`, `height`, `fps`, `duration_seconds`, `render_mode`
-(`omni_ref`, `graybox`, `textured`, `grid`, `point_field`, `wireframe`,
-`wireframe_texture`, `card_grid`, `beauty`), optional `image` / `video` (either media type) and `audio`, an
+(`solid`, `textured`, `wireframe`, `lit`: the viewport's view, which never
+changes the recorded video), optional `image` / `video` (either media type) and `audio`, an
 optional `scene_3d`, an optional upstream `solved_scene` (an OmniCam
 Extractor connects here), and an optional `clip`: the language model of the
 AGENT tab, from a `Load CLIP` node. `clip` is only loaded when you ask the Agent
@@ -159,7 +159,7 @@ the playblast stays a single first-class conditioning artifact.
 Both WebCodecs and MediaRecorder capture exactly `duration_frames` at the
 authored fps and current playblast resolution. Capture mode suppresses
 selection outlines, gizmos, Motion Track overlays and other editor chrome while
-retaining intentional scene content such as cards, graybox objects and grids.
+retaining intentional scene content such as cards and objects.
 
 After a successful managed upload, `MotionScene.metadata.playblast` records the
 encoder, MIME type, fps, frame count, exact duration, dimensions, aspect ratio,
@@ -168,17 +168,28 @@ the connected ComfyUI `VIDEO` through `get_dimensions`, `get_frame_rate`,
 `get_frame_count` and `get_duration`; file-backed videos provide these facts
 without decoding their image tensors.
 
-**Depth and normal passes.** `Guide: Depth Pass` and `Guide: Normal Pass`
-record a control video instead of a viewable guide, for depth or normal
-ControlNets and VACE-style control inputs. Depth is inverse depth, near white
-and far black, with one range measured over the whole shot so brightness never
-pulses. Both leave out the grid, helpers, labels and burn-in. They need WebGL:
-without it the recording fails instead of producing a wrong map. Use the
-Monitor's `external_reference_video` profile, or connect the playblast directly
-to the control node; the reference-video profiles warn about the mismatch.
+**View and video are separate.** The viewport's *View* (Solid, Textured,
+Wireframe, Lit) is only how you work. The *Video* menu chooses what a playblast
+records, always through the playblast camera:
 
-**Which view is recorded.** The playblast records the active working view.
-Switch to the Camera view before recording a guide meant for a video model.
+| Video | Records | Use it for |
+|---|---|---|
+| Grey layout (default) | neutral grey volumes with soft shadows; no texture, grid, label or text | reference-video models, LTX Layout to Render |
+| Depth | near is white, one range for the whole shot so it never pulses | depth ControlNet, VACE, Fun Control, LTX Union Control |
+| Contours | white lines on black, drawn from the geometry | canny control inputs |
+| Lit render | your materials and lights | a reference whose look must be copied too |
+| Normals | surface directions | normal ControlNet |
+
+*Model preview* shows exactly the image that will be recorded; `Esc` leaves it.
+*Record depth cues*, in the View menu, adds points and a floor grid to a grey
+layout or lit render whose scene is nearly empty. Depth, Contours and Normals
+need WebGL: without it the recording fails instead of producing a wrong map.
+
+Workflows saved with the former modes are converted when opened. `omni_ref`,
+`card_grid`, `grid` and `point_field` become the Lit view and record a grey
+layout, `graybox` becomes Solid, `beauty` keeps recording a lit render, and
+`depth_rich` turns the depth cues on. An existing playblast is not marked
+outdated by the conversion.
 
 **Stills.** `Scene → Stills` always renders through the camera:
 
@@ -400,7 +411,7 @@ The lower deck houses an animation curve editor and dope sheet for fine-grained 
 - **Camera HUD & OSD**: Live lens focal length (`35mm`), FOV (`54.4°`), distance to subject, and a **Camera Lock toggle (`🔒`)** that prevents accidental navigation moves when framing in Camera View.
 - **Coordinate Space & Snapping**: Direct 1-click **World / Local (`W`/`L`)** toggle and **Snapping (`OFF`/`GRID`)** toggle on the vertical tool rail.
 - **Transform gizmo**: `T` (Select/Translate) / `R` (Rotate) / `S` (Scale) drive a real Three.js `TransformControls` handle for whatever is currently selected — an object, the active camera, its look-at target, or a camera-path key/selection/whole path (see Draw Camera Path above). Each target type only offers the modes that make sense for it: a camera cannot be scaled, and a bare look-at point or lone path key cannot rotate or scale either.
-- **Quick Overlays Cluster & Shading Select**: Instant toggles for Grid, Gizmos, Guides, Safe Areas, Radar, and Shading Mode (`Omni Ref`, `Graybox`, `Wireframe`, `Grid`, `Beauty`) in the viewport header corner.
+- **Quick Overlays Cluster & View Select**: Instant toggles for Grid, Gizmos, Guides, Safe Areas, Radar, and the View (`Solid`, `Textured`, `Wireframe`, `Lit`) in the viewport header corner.
 - **Fullscreen Floating Transport**: Minimalist playback, timecode, and keyframe controls during fullscreen presentation mode.
 - **Outliner Isolate**: Alt-click an object's eye icon to isolate it in the viewport.
 - **Sensor / Gate Presets**: Film & digital camera sensor presets in the Inspector (Full Frame 35mm, Super 35, Micro 4/3, 16:9 Digital Cinema, Mobile 9:16).
@@ -810,11 +821,11 @@ The watcher follows the **sockets**, not the upstream node class: any source of
 | `motion_scene` | — | the canonical scene to compile |
 | `playblast_video` | optional | the shot the scene describes, `VIDEO` or `IMAGE` batch |
 | `base_prompt` | empty | user intent, kept at the head of `final_prompt` |
-| `target_profile` | `external_reference_video` | one of the ten profiles below |
+| `target_profile` | `external_reference_video` | one of the fifteen profiles below |
 | `target_width`, `target_height` | `832`, `480` | target frame size |
 | `duration_seconds`, `target_fps` | `0` (auto), `0` (auto) | length and frame rate of the shot being compiled; `0` inherits `timeline.duration_seconds` / `timeline.authoring_fps` from the connected MotionScene (the Director's authored shot) |
-| `guide_reference_index` | `1` | which `<Video N>` / `Video N` slot the OmniCam guide occupies on the target model; H3 accepts 1-3, Seedance 2.5 accepts 1-10, out of range is reported at preflight |
-| `guide_style` | `auto` | forces the compiled prompt's guide semantics (`auto`, `motion_proxy`, `clay`, `depth_rich`, `beauty_reference`, `passthrough`, `diagnostic`); `auto` resolves it from the Guide Capture Style the Director actually recorded with (`metadata.playblast.guide_style`), reported as a non-blocking `guide_style_mismatch` check when it disagrees |
+| `guide_reference_index` | `1` | which `<Video N>` / `Video N` slot the OmniCam guide occupies on the target model; H3 accepts 1-3, Wan 3.0, MAGI-2 and Muse 1-5, Seedance 2.5 and HappyWan 1-10, out of range is reported at preflight |
+| `guide_style` | `auto` | *Video for the model* in the panel: which video the prompt describes (`auto`, `clay`, `depth_map`, `edges`, `beauty_reference`, `normal_map`). `auto` uses the one the Director recorded (`metadata.playblast.guide_style`). Former values are converted |
 | `reference_plan_json` | empty | advanced: a JSON array declaring references OmniCam does not own the media for (an identity image, an action video...), authored through the Monitor panel's Reference Role Matrix editor. Each entry compiles into its own role-first prompt block; overlapping, unresolved roles across declared references (including the OmniCam guide itself) surface as a non-blocking `role_conflict` check |
 
 **Outputs**, in schema order: `final_prompt`, `reference_video`,
@@ -828,7 +839,7 @@ frame rate (`24.0` for both H3 profiles).
 Only the selected profile's outputs are computed; the rest are `None`. Which one
 carries the payload is decided by the profile's **semantic**, not by its model.
 
-### The ten profiles, by semantic
+### The fifteen profiles, by semantic
 
 `external_reference_video` is the only permissive one: no upstream node
 requirement, no frame grid, no fps conversion, and it never blocks on a missing
@@ -855,8 +866,19 @@ restatement of the coordinates the control signal already encodes.
 | `ltx25_motion_track` | `screen_tracks` | `tracks_json` | `LTXVDrawTracks.tracks`, then IC-LoRA Motion Track; length 8n+1 |
 | `h3_native` | `reference_video` | `reference_frames` + `final_prompt` | `MiniMaxH3ReferenceToVideo.ref_videos`; resampled to 24 fps, length 17n+5 |
 | `h3_scene_coverage` | `prompt_options` | `final_prompt` + `h3edit_options` | `TextEncodeH3Edit.compiled_prompt` / `.options`; no playblast required; 24 fps, length 124/243/362 |
-| `h3_api` | `reference_video` | `reference_video` + `final_prompt` | `MinimaxHailuo03ReferenceNode.reference_video` |
+| `h3_api` | `reference_video` | `reference_video` + `final_prompt` | `MinimaxHailuo03ReferenceNode.reference_videos.video_N` |
 | `seedance25_reference` | `reference_video` | `reference_video` + `final_prompt` | `ByteDance2ReferenceNodeV2.reference_videos.video_N`; role-first prompt, `task_type=reference`; guide duration >= 1.8s, output 4-30s |
+| `happywan_reference` | `reference_video` | `reference_video` + `final_prompt` | `HappyWanReferenceToVideoApi.reference_videos.videoN`; 2-45 s, sides 240-4096 px, output 2-45 s; the prompt names the video `@VideoN` |
+| `wan3_reference` | `reference_video` | `reference_video` + `final_prompt` | `Wan3ReferenceToVideoApi.reference_videos.videoN`; up to 15 s, and 30 s shared by reference and output; the prompt names the video `@VideoN` |
+| `magi2_reference` | `reference_video` | `reference_video` + `final_prompt` | `Magi2ReferenceToVideoApi.reference_videos.video_N`; 2 s or more, trimmed at 30 s, output 4-30 s; the prompt names the video `@VideoN` |
+| `muse_video` | `reference_video` | `reference_video` + `final_prompt` | `MetaMuseVideoEditApi.reference_videos.video_N`; 4-30 s at exactly 24 fps; 1280x720, 720x1280, 960x720, 720x960, 720x720 or 1680x720; the prompt names the video `@VideoN` |
+| `ltx25_layout_to_render` | `reference_video` | `reference_video` + `final_prompt` | `LTXAddVideoICLoRAGuide.image` with the Layout to Render LoRA; 24 fps, length 8n+1, sides divisible by 64; `final_prompt` is `base_prompt` alone, and the look comes from a separate first frame |
+
+The `model_video` check names the video each profile wants (grey layout for the
+reference-video ones, `clay` only for LTX Layout to Render) and warns, without
+blocking, when the playblast was recorded as another type. Camera and track
+profiles do not send the playblast to the model. Limits a node would refuse
+(duration, size, fps) block before the queue.
 
 `h3_native`/`h3_api`/`h3_scene_coverage` render MiniMax's documented Ref2VA
 six-section prompt (`subject_definitions`/`summary`/`retention_analysis`/

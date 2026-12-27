@@ -288,7 +288,8 @@ altitude dot coloured by height band. The scale adapts to keep the paths, the
 - **World / Local Space Toggle (`W` / `L`)**: Switch the active transformation coordinate space directly on the vertical tool rail without opening menus.
 - **Snapping Toggle (🧲)**: 1-click grid snapping toggle on the tool rail.
 - **Quick Overlays Cluster**: Direct header toggle buttons for Floor Grid (⊞), Wireframe on Shaded Geometry, Backface Culling (Solid Interior / Single-Sided), Transform Gizmos (✛), Rule of Thirds Guides (#), Safe Areas (⊡), and 2D Radar (◎).
-- **Shading Mode Selector**: Direct switch between Omni Ref, Graybox, Textured, Wireframe, Wireframe + Texture, Grid, and Beauty.
+- **View Selector**: Solid, Textured, Wireframe or Lit. It never changes the recorded video.
+- **Model preview** (top bar): shows exactly what the playblast will record. `Esc` leaves it.
 - **Fullscreen Floating Transport**: Glassmorphic player pill at the bottom of the viewport during fullscreen mode with step backward/forward, play/pause, timecode, and keyframe insertion (`I`).
 
 ## Inspector & Vector Scrubbing

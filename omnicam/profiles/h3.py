@@ -17,13 +17,8 @@ from ..guides.health import guide_health_checks
 from ..guides.prompt_ir import PromptCompileIR, build_prompt_compile_ir
 from ..monitor.result import Check, CompiledMotion, PromptCompilation, ResolvedTimeline, raise_on_blocked
 from .base import CompileRequest
-from .playblast_freshness import guide_style_mismatch_check, stale_playblast_check
+from .playblast_freshness import stale_playblast_check
 from .shots import MULTI_SHOT_PROMPT, multi_shot_check
-
-#: H3's guide_style default (doc section 12.1's profile-driven defaults table).
-#: H3 has no role-matrix concept, so this is a fixed expectation, never resolved
-#: from intent the way Seedance's is.
-H3_DEFAULT_GUIDE_STYLE = "motion_proxy"
 
 #: MinimaxHailuo03ReferenceNode's own duration contract -- the API rejects a
 #: request outside this range after the upload, so it is enforced here first.
@@ -241,11 +236,8 @@ class H3NativeProfile:
         freshness = stale_playblast_check(
             request.motion_scene, display_name="MiniMax H3 Native", block=True
         )
-        mismatch = guide_style_mismatch_check(
-            request.motion_scene, expected=H3_DEFAULT_GUIDE_STYLE, display_name="MiniMax H3 Native", block=False,
-        )
         health_checks = (
-            guide_health_checks(camera.track, guide_style=H3_DEFAULT_GUIDE_STYLE) if camera is not None else []
+            guide_health_checks(camera.track, guide_style="clay") if camera is not None else []
         )
         return [
             Check(
@@ -270,7 +262,6 @@ class H3NativeProfile:
             *_reference_media_checks(request, H3_NATIVE_MEDIA_LIMITS),
             *_reference_frame_count_check(request, timeline.frame_count),
             *([freshness] if freshness else []),
-            *([mismatch] if mismatch else []),
             *health_checks,
             multi_shot_check(
                 request.motion_scene,
@@ -373,11 +364,8 @@ class H3ApiProfile:
         freshness = stale_playblast_check(
             request.motion_scene, display_name="MiniMax H3 API", block=True
         )
-        mismatch = guide_style_mismatch_check(
-            request.motion_scene, expected=H3_DEFAULT_GUIDE_STYLE, display_name="MiniMax H3 API", block=False,
-        )
         health_checks = (
-            guide_health_checks(camera.track, guide_style=H3_DEFAULT_GUIDE_STYLE) if camera is not None else []
+            guide_health_checks(camera.track, guide_style="clay") if camera is not None else []
         )
         return [
             Check(
@@ -402,7 +390,6 @@ class H3ApiProfile:
             *_reference_media_checks(request, H3_API_MEDIA_LIMITS),
             _api_output_duration_check(request),
             *([freshness] if freshness else []),
-            *([mismatch] if mismatch else []),
             *health_checks,
             multi_shot_check(
                 request.motion_scene,

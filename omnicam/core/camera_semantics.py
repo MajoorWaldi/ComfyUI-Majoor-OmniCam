@@ -129,9 +129,9 @@ def _framing(camera: CameraState, subject: dict[str, Any], objects: list[dict[st
     animal = subject.get("asset_kind") == "animal"
     if animal:
         size = [side * MODEL_UNIT * part for side, part in zip(size, subject.get("proportions") or (1, 1, 1), strict=True)]
-    height = size[1] * MODEL_UNIT if person and not human else size[1]
+    tall = size[1] * MODEL_UNIT if person and not human else size[1]
     # People and animals stand on their origin; everything else is centred on it.
-    levels = (0.0, height) if person or animal else (-height * 0.5, height * 0.5)
+    levels = (0.0, tall) if person or animal else (-tall * 0.5, tall * 0.5)
     corners = [[x * size[0] * 0.5, y, z * size[2] * 0.5] for x in (-1, 1) for y in levels for z in (-1, 1)]
     projected = []
     for corner in corners:

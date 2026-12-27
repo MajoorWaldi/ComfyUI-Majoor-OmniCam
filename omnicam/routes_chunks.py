@@ -75,7 +75,6 @@ def _register() -> None:
         # as a plain list, which has no .static()/.get() to call anyway.
         return
 
-    @PromptServer.instance.routes.get(CHUNK_URL_PREFIX + "/{name:.*}")
     async def _serve_chunk(request: web.Request) -> web.Response:
         raw = request.match_info.get("name", "")
         target = resolve_chunk_path(raw)
@@ -89,6 +88,11 @@ def _register() -> None:
             content_type=content_type,
             headers={"Cache-Control": cache_control_for(target.name)},
         )
+
+    # On the application, not PromptServer.routes: ComfyUI duplicates that table
+    # under /api and will stop serving the unprefixed copies. These are module
+    # files, like /extensions/<node>/, and must stay at this depth.
+    PromptServer.instance.app.router.add_get(CHUNK_URL_PREFIX + "/{name:.*}", _serve_chunk)
 
 
 if CHUNK_DIRECTORY.is_dir():

@@ -26,7 +26,7 @@ from ..guides.model import ReferenceSpec, ShotIntent, omnicam_guide_reference, p
 from ..guides.prompt_ir import PromptCompileIR, build_prompt_compile_ir
 from ..monitor.result import Check, CompiledMotion, PromptCompilation, ResolvedTimeline, raise_on_blocked
 from .base import CompileRequest
-from .playblast_freshness import captured_guide_style, guide_style_mismatch_check, stale_playblast_check
+from .playblast_freshness import captured_guide_style, stale_playblast_check
 from .shots import MULTI_SHOT_PROMPT, multi_shot_check
 
 DISPLAY_NAME = "ByteDance Seedance 2.5 Reference"
@@ -35,7 +35,6 @@ DISPLAY_NAME = "ByteDance Seedance 2.5 Reference"
 #: ReferenceSpec (doc 12.4's camera-only vs clay/blocking examples, plus the
 #: beauty_reference role from doc 18.1).
 _GUIDE_STYLE_ROLES: dict[str, tuple[str, ...]] = {
-    "motion_proxy": ("camera_motion", "camera_framing", "camera_pacing", "composition"),
     "clay": (
         "camera_motion", "camera_framing", "camera_pacing", "composition",
         "spatial_layout", "blocking", "subject_trajectory",
@@ -45,27 +44,20 @@ _GUIDE_STYLE_ROLES: dict[str, tuple[str, ...]] = {
 
 
 def _guide_reference_spec(reference_index: int, guide_style: str) -> ReferenceSpec:
-    roles = _GUIDE_STYLE_ROLES.get(guide_style, _GUIDE_STYLE_ROLES["motion_proxy"])
+    roles = _GUIDE_STYLE_ROLES.get(guide_style, _GUIDE_STYLE_ROLES["clay"])
     return omnicam_guide_reference(slot_hint=reference_index, roles=roles)
 
 
 def _resolve_shot_intent(request: CompileRequest) -> ShotIntent:
     """What the shot means to preserve, from what the Director actually captured.
 
-    No Reference Role Matrix yet (P2) -- the Guide Capture Style the artist
-    recorded with is itself the best available signal of intent.
+    No Reference Role Matrix yet (P2) -- the video the artist
+    recorded is itself the best available signal of intent.
     """
-    captured = captured_guide_style(request.motion_scene)
-    if captured == "clay":
-        return ShotIntent(
-            preserve=("camera_motion", "camera_framing", "camera_pacing", "spatial_layout", "blocking"),
-        )
-    if captured == "beauty_reference":
-        return ShotIntent(
-            preserve=("camera_motion", "camera_framing", "camera_pacing", "final_appearance"),
-        )
-    # motion_proxy, passthrough, diagnostic, depth_rich, or nothing captured yet.
-    return ShotIntent(preserve=("camera_motion", "camera_framing", "camera_pacing"))
+    motion = ("camera_motion", "camera_framing", "camera_pacing")
+    if captured_guide_style(request.motion_scene) == "beauty_reference":
+        return ShotIntent(preserve=(*motion, "final_appearance"))
+    return ShotIntent(preserve=(*motion, "spatial_layout", "blocking"))
 
 
 def _resolve_guide_style(request: CompileRequest) -> str:
@@ -277,9 +269,6 @@ class Seedance25ReferenceProfile:
             request.motion_scene, display_name=DISPLAY_NAME, block=True
         )
         guide_style = _resolve_guide_style(request)
-        mismatch = guide_style_mismatch_check(
-            request.motion_scene, expected=guide_style, display_name=DISPLAY_NAME, block=False,
-        )
 
         declared, plan_error = _parse_reference_plan(request)
         guide_spec = _guide_reference_spec(_resolve_reference_index(request), guide_style)
@@ -310,7 +299,6 @@ class Seedance25ReferenceProfile:
             ),
             _task_type_check(),
             *([freshness] if freshness else []),
-            *([mismatch] if mismatch else []),
             *([plan_error] if plan_error else []),
             *conflict_checks,
             *health_checks,

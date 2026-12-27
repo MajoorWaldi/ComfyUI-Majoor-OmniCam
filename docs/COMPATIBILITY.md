@@ -58,6 +58,11 @@ The low-poly `human` primitive is unaffected and still available.
 | ltx25_motion_track | screen tracks | LTX Motion Track | verified by capability gate | pending |
 | h3_native | IMAGE reference + prompt | MiniMaxH3ReferenceToVideo | verified by capability gate | pending |
 | h3_api | VIDEO reference + prompt | MinimaxHailuo03ReferenceNode | verified by capability gate | pending |
+| happywan_reference | VIDEO reference + prompt | HappyWanReferenceToVideoApi | verified by capability gate | pending |
+| wan3_reference | VIDEO reference + prompt | Wan3ReferenceToVideoApi | verified by capability gate | pending |
+| magi2_reference | VIDEO reference + prompt | Magi2ReferenceToVideoApi | verified by capability gate | pending |
+| muse_video | VIDEO reference + prompt | MetaMuseVideoEditApi | verified by capability gate | pending |
+| ltx25_layout_to_render | layout video | LTXAddVideoICLoRAGuide | verified by capability gate | pending |
 
 `Contract` verifies representation/socket compatibility.
 

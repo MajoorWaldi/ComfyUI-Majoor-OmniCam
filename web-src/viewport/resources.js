@@ -54,6 +54,8 @@ export function buildCaptureGrid(THREE) {
   return gridGroup;
 }
 
+const CLAY_COLOR = 0xa0a0a0;
+
 export function createResourceMethods(dependencies) {
   const { THREE, FBXLoader, GLTFLoader, OBJLoader, PLYLoader, STLLoader, neutral, wire, checkerMaterial, objectMaterial, applyModelMaterial, disposeObject, textureFor, cardMesh, generatePointField, sampleCamera, sampleObjectTransform } = dependencies;
   return {
@@ -127,7 +129,7 @@ export function createResourceMethods(dependencies) {
     this.invalidate();
   },
 
-  rebuild(state, mediaById, modelUrlsById, cleanCapture = false, captureStyle = "auto") {
+  rebuild(state, mediaById, modelUrlsById, cleanCapture = false, captureStyle = "") {
     const persistentChildren = this.content.children.filter((child) => child.userData?.omnicamPersistent);
     for (const child of persistentChildren) this.content.remove(child);
     this.content.traverse((parent) => {
@@ -141,47 +143,23 @@ export function createResourceMethods(dependencies) {
     for (const child of persistentChildren) this.content.add(child);
     this.objectNodes.clear();
     this.selectionKey = "";
-    const mode = state.render_mode;
-    // Guide Capture Style is orthogonal to Viewport Shading (state.render_mode):
-    // it overrides *material* only, only during an actual recording pass, and
-    // never mutates state.render_mode or any object's material_mode.
-    //
-    // objectMaterial(object, mode, ...) only reads `mode` to detect the global
-    // "wireframe" Viewport Shading override -- every other look comes from
-    // object.material_mode, which a capture override must not touch. So a
-    // capture-active primitive gets a dedicated neutral material built here
-    // instead of going through objectMaterial at all.
-    const captureOverrideActive = cleanCapture && ["clay", "motion_proxy", "depth_rich"].includes(captureStyle);
-    const captureOverrideMaterial = (object, backfaceCulling) => {
+    // A model video never follows the view: it is grey, or lit with the
+    // authored materials. Only the camera strip renders clean without a style.
+    const mode = captureStyle ? (captureStyle === "beauty_reference" ? "lit" : "clay") : state.render_mode;
+    const grey = mode === "clay" || mode === "solid";
+    const greyMaterial = (object, backfaceCulling) => {
       const mat = neutral.clone();
       mat.side = backfaceCulling ? THREE.FrontSide : THREE.DoubleSide;
-      if (object.color) mat.color = new THREE.Color(object.color);
+      if (mode === "clay") mat.color.set(CLAY_COLOR);
+      else if (object.color) mat.color.set(object.color);
       return mat;
     };
-    const primitiveMaterial = (object) => (captureOverrideActive || mode === "graybox")
-      ? captureOverrideMaterial(object, Boolean(state.backface_culling))
+    const lightColor = (object) => (mode === "clay" ? 0xffffff : object.color);
+    const primitiveMaterial = (object) => grey
+      ? greyMaterial(object, Boolean(state.backface_culling))
       : objectMaterial(object, mode, Boolean(state.backface_culling));
-    // depth_rich reuses the same layered near/mid/far point field omni_ref /
-    // point_field already draw for Viewport Shading (generatePointField's four
-    // depth-stratified layers already are doc 5.3's "near/mid/far landmarks"
-    // and "different neutral luminance values by depth band") -- but at
-    // *capture* time, independent of render_mode, since the artist may be
-    // editing in Beauty or Graybox while recording a depth_rich guide.
-    const controlPass = cleanCapture && isControlPass(captureStyle);
-    const wantsDepthCues = cleanCapture && captureStyle === "depth_rich";
-    if (!controlPass && (["omni_ref", "point_field"].includes(mode) || wantsDepthCues)) {
-      // Capture-only enrichment (doc section 23): a depth_rich guide with no
-      // declared density and at most one real object has nothing to convey
-      // depth with, so it borrows "sparse" for this capture. Never written
-      // back to state.point_density -- the next edit or non-depth_rich
-      // capture sees the authored value exactly as before.
-      const realObjectCount = state.objects.filter((object) => object.enabled !== false
-        && !["sun_light", "point_light", "spot_light", "null"].includes(object.type)).length;
-      const density = wantsDepthCues && realObjectCount <= 1 && (!state.point_density || state.point_density === "none")
-        ? "sparse"
-        : (mode === "omni_ref" && (!state.point_density || state.point_density === "none")
-          ? "balanced"
-          : (state.point_density || "balanced"));
+    if (captureStyle && !isControlPass(captureStyle) && state.guide_depth_cues) {
+      const density = !state.point_density || state.point_density === "none" ? "sparse" : state.point_density;
       const { points, colors } = generatePointField(density, state.point_spread || "all_views", state.point_color || null);
       if (points.length > 0) {
         const pointGeometry = new THREE.BufferGeometry();
@@ -197,8 +175,6 @@ export function createResourceMethods(dependencies) {
         this.content.add(ptMesh);
       }
     }
-    // The grid-only modes hide the objects, but a depth or normal map is made of them.
-    if (!controlPass && ["grid", "point_field"].includes(mode)) return;
     for (const object of state.objects) {
       if (object.enabled === false) continue;
       const size = object.size || [1, 1, 1]; let mesh;
@@ -208,15 +184,12 @@ export function createResourceMethods(dependencies) {
         const format = object.format || (object.type === "glb" ? "glb" : "");
         if (url && (model?.url !== url || model?.format !== format)) this.loadModel(object.id, url, format);
         const cull = Boolean(state.backface_culling);
-        // Clay demands *all* scene geometry neutralized, not only reconstructed
-        // objects -- a straight matte/textured GLB must go neutral too. motion_proxy
-        // is not this strict (doc 5.1 vs 5.2): it leaves GLB handling as today.
-        const effectiveAppearance = (cleanCapture && captureStyle === "clay") || mode === "graybox"
+        const effectiveAppearance = grey
           ? "neutral"
           : mode === "wireframe"
             ? "wireframe"
-            : reconstructionMaterialMode(object, state, cleanCapture) ?? (object.material_mode || "textured");
-        if (model?.url === url) { mesh = model.scene; applyModelMaterial(mesh, effectiveAppearance, object, cull); }
+            : (captureStyle ? null : reconstructionMaterialMode(object, state)) ?? (object.material_mode || "textured");
+        if (model?.url === url) { mesh = model.scene; applyModelMaterial(mesh, effectiveAppearance, mode === "clay" ? { color: CLAY_COLOR } : object, cull); }
       } else if (object.type === "sphere") {
         mesh = new THREE.Mesh(new THREE.SphereGeometry(0.5, 24, 16), primitiveMaterial(object));
       } else if (object.type === "cylinder") {
@@ -231,7 +204,7 @@ export function createResourceMethods(dependencies) {
         mesh = new THREE.Mesh(pyrGeom, primitiveMaterial(object));
       } else if (object.type === "sun_light") {
         const lightGroup = new THREE.Group();
-        const dirLight = new THREE.DirectionalLight(object.color || 0xfff6ec, object.intensity ?? 2.2);
+        const dirLight = new THREE.DirectionalLight(lightColor(object) || 0xfff6ec, object.intensity ?? 2.2);
         dirLight.castShadow = object.cast_shadow !== false;
         if (dirLight.castShadow) {
           dirLight.shadow.mapSize.set(1024, 1024);
@@ -257,7 +230,7 @@ export function createResourceMethods(dependencies) {
         mesh = lightGroup;
       } else if (object.type === "point_light") {
         const lightGroup = new THREE.Group();
-        const pLight = new THREE.PointLight(object.color || 0xffffff, object.intensity ?? 2.0, 0, 2);
+        const pLight = new THREE.PointLight(lightColor(object) || 0xffffff, object.intensity ?? 2.0, 0, 2);
         lightGroup.add(pLight);
         const pointHelper = new THREE.Mesh(
           new THREE.SphereGeometry(0.2, 12, 8),
@@ -271,7 +244,7 @@ export function createResourceMethods(dependencies) {
         const lightGroup = new THREE.Group();
         const coneAngle = ((object.cone_angle ?? 45) * Math.PI) / 180;
         const penumbra = object.penumbra ?? 0.25;
-        const sLight = new THREE.SpotLight(object.color || 0xffffff, object.intensity ?? 3.0, 0, coneAngle, penumbra, 2);
+        const sLight = new THREE.SpotLight(lightColor(object) || 0xffffff, object.intensity ?? 3.0, 0, coneAngle, penumbra, 2);
         const rot = (object.rotation || [0, 0, 0]).map(THREE.MathUtils.degToRad);
         const dir = new THREE.Vector3(0, 0, -1).applyEuler(new THREE.Euler(rot[0], rot[1], rot[2], "YXZ"));
         sLight.target.position.copy(sLight.position).add(dir.multiplyScalar(10));
@@ -288,7 +261,7 @@ export function createResourceMethods(dependencies) {
         mesh = new THREE.Mesh(createLowPolyHumanGeometry(THREE), primitiveMaterial(object));
       } else if (object.type === "ground") mesh = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), primitiveMaterial(object));
       else if (object.type === "card") {
-        const isCardTextured = !["graybox", "wireframe"].includes(mode) && (!object.material_mode || ["textured", "wireframe_texture"].includes(object.material_mode));
+        const isCardTextured = !["clay", "wireframe"].includes(mode) && (!object.material_mode || ["textured", "wireframe_texture"].includes(object.material_mode));
         if (!isCardTextured) {
           const planeGeom = mode === "wireframe"
             ? new THREE.PlaneGeometry(size[0], size[1], 4, 4)
@@ -316,13 +289,12 @@ export function createResourceMethods(dependencies) {
 
       if (!isLight) {
         const isWireframeActive = Boolean(
-          state.show_wireframe ||
+          (!captureStyle && state.show_wireframe) ||
           mode === "wireframe" ||
-          state.render_mode === "wireframe_texture" ||
-          object.material_mode === "wireframe_texture" ||
-          object.material_mode === "wireframe_neutral"
+          (mode !== "clay" && object.material_mode === "wireframe_texture") ||
+          (mode !== "clay" && object.material_mode === "wireframe_neutral")
         );
-        attachMeshOverlays(THREE, mesh, { wireframe: isWireframeActive, vertices: state.show_vertices });
+        attachMeshOverlays(THREE, mesh, { wireframe: isWireframeActive, vertices: !captureStyle && state.show_vertices });
       }
 
       this.objectNodes.set(object.id, mesh);

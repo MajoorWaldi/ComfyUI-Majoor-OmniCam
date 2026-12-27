@@ -40,6 +40,13 @@ def test_framing_projects_subject_bounds_and_classifies_shot():
     assert semantic.framing.subject_id == "subject"
 
 
+def test_a_square_subject_covers_a_square_image_evenly():
+    subject = {"id": "sign", "type": "card", "position": [0, 0, 0], "rotation": [0, 0, 0], "size": [0.5, 0.5, 0.01]}
+    framing = analyze_camera_view(CameraState([0, 0, 5], [0, 0, 0]), objects=[subject], width=1000, height=1000, frame=0).framing
+    assert framing.coverage_x == pytest.approx(framing.coverage_y)
+    assert framing.coverage_x > 0.1
+
+
 def test_no_subject_does_not_invent_framing():
     semantic = analyze_camera_view(CameraState([0, 0, 5], [0, 0, 0]), objects=[{"id": "ground", "type": "ground"}], width=1280, height=720, frame=0)
     assert semantic.framing is None

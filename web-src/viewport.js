@@ -190,11 +190,11 @@ export class OmniWebGLViewport {
     this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     this.scene = new THREE.Scene();
     this.scene.background = new THREE.Color(0x121212);
-    // Flat rig kept for the neutral proxy render; the studio group below is what
-    // the editor actually looks at.
+    // Flat rig of the Textured view; everything else is lit by the studio below.
     this.scene.add(new THREE.HemisphereLight(0xffffff, 0x30343b, 2.2));
     const key = new THREE.DirectionalLight(0xffffff, 2.4); key.position.set(5, 8, 4); this.scene.add(key);
     this.flatLights = [this.scene.children.at(-2), key];
+    for (const light of this.flatLights) light.visible = false;
     this.studio = createStudio(THREE, this.renderer, DEFAULT_QUALITY);
     this.scene.add(this.studio.group);
     this.studioEnabled = true;

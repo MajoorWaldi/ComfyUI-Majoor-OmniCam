@@ -96,6 +96,11 @@ registerNodeHelp("MajoorOmniCamMonitor", {
         ["h3_scene_coverage", "Prompt + options. No playblast: compiles the selected camera's orbit/arc directly into a complete H3 prompt and H3EDIT_OPTIONS for TextEncodeH3Edit; length resolves to 124/243/362 at 24 fps. Blocks on moving targets, cuts or more than one full turn, and recommends h3_native instead."],
         ["h3_api", "Reference video. The playblast as a VIDEO plus a prompt, for MinimaxHailuo03ReferenceNode."],
         ["seedance25_reference", "Reference video. The playblast plus a role-first prompt, for ByteDance Seedance 2.5 Reference to Video (ByteDance2ReferenceNodeV2); guide duration must be at least 1.8s, output resolves to 4-30s. guide_reference_index picks which Video N slot the guide occupies (1-10); guide_style and the Reference Role Matrix (reference_plan_json) describe what it and any other declared references are for."],
+        ["happywan_reference", "Reference video. The playblast as @VideoN plus a prompt, for HappyWanReferenceToVideoApi: 2-45s, sides of 240-4096 px."],
+        ["wan3_reference", "Reference video. The playblast as @VideoN plus a prompt, for Wan3ReferenceToVideoApi: up to 15s, and 30s shared with the output."],
+        ["magi2_reference", "Reference video. The playblast as @VideoN plus a prompt, for Magi2ReferenceToVideoApi: 2-30s, output 4-30s."],
+        ["muse_video", "Reference video. The playblast as @VideoN plus a prompt, for MetaMuseVideoEditApi: 4-30s at exactly 24 fps, and one of six sizes such as 1280x720."],
+        ["ltx25_layout_to_render", "Reference video. The grey layout for LTX Add Video IC-LoRA Guide with the Layout to Render LoRA: 24 fps, 8n+1 frames, sides divisible by 64. The look comes from a separate first frame."],
       ],
     },
     {

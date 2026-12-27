@@ -1,5 +1,6 @@
 // Extracted DOM bindings.
 
+import { refreshModelPreview, toggleModelPreview } from "../director/model-preview.js";
 import { clamp } from "../director/core.js";
 import { DEFAULT_BG_COLOR } from "../viewport/studio.js";
 import { applyCinemaLens } from "../cameras.js";
@@ -35,25 +36,16 @@ export function bindViewportSettings(ui, q, signal) {
     }, { signal });
   }
 
-  for (const el of ui.root.querySelectorAll('[data-role="mode"]')) {
-    el.addEventListener("change", (e) => {
-      if (ui.state.render_mode !== e.target.value) ui.checkpoint("Change render mode");
-      ui.state.render_mode = e.target.value;
-      if (ui.modeWidget) ui.modeWidget.value = e.target.value;
-      for (const o of ui.root.querySelectorAll('[data-role="mode"]')) o.value = e.target.value;
-      ui.serialize();
-      ui.render();
-    }, { signal });
-  }
   for (const el of ui.root.querySelectorAll('[data-role="guide-capture-style"]')) {
     el.addEventListener("change", (e) => {
-      if (ui.state.guide_capture_style !== e.target.value) ui.checkpoint("Change guide capture style");
+      if (ui.state.guide_capture_style !== e.target.value) ui.checkpoint("Change model video");
       ui.state.guide_capture_style = e.target.value;
-      for (const o of ui.root.querySelectorAll('[data-role="guide-capture-style"]')) o.value = e.target.value;
       ui.serialize();
-      // Only the next recording is affected -- the live viewport never
-      // renders with a capture-style override, so no repaint is needed here.
+      refreshModelPreview(ui);
     }, { signal });
+  }
+  for (const btn of ui.root.querySelectorAll('[data-act="toggle-model-preview"]')) {
+    btn.addEventListener("click", () => toggleModelPreview(ui), { signal });
   }
   for (const el of ui.root.querySelectorAll('[data-role="frame"]')) {
     el.addEventListener("change", (e) => ui.setFrame(Number(e.target.value)), { signal });
@@ -195,11 +187,11 @@ export function bindViewportSettings(ui, q, signal) {
       ui.render();
     }, { signal });
   }
-  for (const box of ui.root.querySelectorAll('[data-role="playblast-grid"]')) {
+  for (const box of ui.root.querySelectorAll('[data-role="guide-depth-cues"]')) {
     box.addEventListener("change", (e) => {
-      if (ui.state.playblast_grid !== e.target.checked) ui.checkpoint("Toggle playblast grid");
-      ui.state.playblast_grid = e.target.checked;
-      syncMirroredControl(ui.root, "playblast-grid", e.target, "checked");
+      if (ui.state.guide_depth_cues !== e.target.checked) ui.checkpoint("Toggle depth cues");
+      ui.state.guide_depth_cues = e.target.checked;
+      syncMirroredControl(ui.root, "guide-depth-cues", e.target, "checked");
       ui.scheduleSerialize();
       ui.render();
     }, { signal });
@@ -468,17 +460,6 @@ export function bindViewportSettings(ui, q, signal) {
       ui.state.reference_index = Number(e.target.value);
       ui.serialize();
       ui.loadSelectedReference();
-    }, { signal });
-  }
-  for (const btn of ui.root.querySelectorAll("[data-proxy-preset]")) {
-    btn.addEventListener("click", () => {
-      ui.applyProxyPreset(btn.dataset.proxyPreset);
-      ui.closeMenus();
-    }, { signal });
-  }
-  for (const sel of ui.root.querySelectorAll('select[data-role="proxy-preset"]')) {
-    sel.addEventListener("change", (e) => {
-      ui.applyProxyPreset(e.target.value);
     }, { signal });
   }
   for (const btn of ui.root.querySelectorAll("[data-lens]")) {
